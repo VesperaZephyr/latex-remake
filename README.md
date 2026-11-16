@@ -10,6 +10,8 @@ This repository collects high-fidelity LaTeX retypesettings of mathematics textb
 |---|---|---|
 | `atiyah-macdonald/` | Introduction to Commutative Algebra（交换代数导引） | Atiyah & Macdonald |
 | `yosida-functional-analysis/` | Functional Analysis（泛函分析） | Kōsaku Yosida |
+| `conway-gtm96/` | A Course in Functional Analysis（泛函分析教程，GTM 96） | John B. Conway |
+| `conway-gtm11/` | Functions of One Complex Variable（单复变函数，GTM 11） | John B. Conway |
 | `ahlfors-complex-analysis/` | Complex Analysis（复分析，3rd ed.） | Lars Ahlfors |
 | `serre-abelian-l-adic/` | Abelian l-Adic Representations and Elliptic Curves（l进表示与椭圆曲线） | Jean-Pierre Serre |
 | `samuel-algebraic-theory-of-numbers/` | Algebraic Theory of Numbers（代数数论） | Pierre Samuel |

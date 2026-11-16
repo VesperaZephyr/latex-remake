@@ -1,0 +1,211 @@
+% ==============================================================================
+% TikZ Figures for Chapter V: Singularities
+% All figures are native TikZ vector graphics (no bitmaps).
+% NOTE: \usepackage{tikz} and \usetikzlibrary are already loaded by gtm11.cls.
+% Do NOT add \usepackage or \usetikzlibrary in this file.
+% ==============================================================================
+
+% ------------------------------------------------------------------------------
+% Figure 1: Triangle T = [a, b, c, a] with vertex a, subdivided by xy (Theorem 1.2)
+% ------------------------------------------------------------------------------
+\newcommand{\figremovablesingone}{%
+  \begin{tikzpicture}[scale=0.9, >=Stealth, line join=round, line cap=round]
+    \coordinate (a) at (0.0, 0.0);
+    \coordinate (b) at (5.5, 0.0);
+    \coordinate (c) at (2.7, 3.2);
+    \coordinate (x) at (1.4, 0.0);
+    \coordinate (y) at ($(a)!0.32!(c)$);
+
+    \draw[thick] (a) -- (b) -- (c) -- cycle;
+    \draw[thick] (y) -- (x);
+
+    \node[left=1pt] at (a) {$a$};
+    \node[right=1pt] at (b) {$b$};
+    \node[above=2pt] at (c) {$c$};
+    \node[below=2pt] at (x) {$x$};
+    \node[above left=-1pt] at (y) {$y$};
+  \end{tikzpicture}%
+}
+
+% ------------------------------------------------------------------------------
+% Figure 2: Triangle T = [x, y, z, x] with interior point a (Theorem 1.2)
+% ------------------------------------------------------------------------------
+\newcommand{\figremovablesingtwo}{%
+  \begin{tikzpicture}[scale=0.9, >=Stealth, line join=round, line cap=round]
+    \coordinate (x) at (0.0, 0.0);
+    \coordinate (y) at (5.5, 0.0);
+    \coordinate (z) at (4.2, 3.8);
+    \coordinate (a) at (2.8, 1.0);
+
+    \draw[thick] (x) -- (y) -- (z) -- cycle;
+    \draw[thick] (a) -- (x);
+    \draw[thick] (a) -- (y);
+    \draw[thick] (a) -- (z);
+
+    \node[below left=1pt] at (x) {$x$};
+    \node[below right=1pt] at (y) {$y$};
+    \node[above right=1pt] at (z) {$z$};
+    \node[above=2pt] at (a) {$a$};
+  \end{tikzpicture}%
+}
+
+% ------------------------------------------------------------------------------
+% Figure 3: Laurent series expansion in an annulus with cut lambda (Theorem 1.11)
+% ------------------------------------------------------------------------------
+\newcommand{\figlaurentannulus}{%
+  \begin{tikzpicture}[scale=1.1, >=Stealth, line join=round, line cap=round]
+    \coordinate (a) at (0, 0);
+    \def\rOne{0.9}
+    \def\rTwo{2.1}
+
+    % Inner and outer circles
+    \draw[thick] (a) circle (\rOne);
+    \draw[thick] (a) circle (\rTwo);
+
+    % Arrow on inner circle (counter-clockwise)
+    \draw[thick, ->] (a) +(-40:\rOne) arc (-40:5:\rOne);
+    % Arrow on outer circle (counter-clockwise)
+    \draw[thick, ->] (a) +(-30:\rTwo) arc (-30:0:\rTwo);
+
+    % Center a
+    \fill (a) circle (1.2pt);
+    \node[above=2pt] at (a) {$a$};
+
+    % Point z in the annulus
+    \coordinate (z) at (65:1.5);
+    \fill (z) circle (1.2pt);
+    \node[right=2pt] at (z) {$z$};
+
+    % Radial cut lambda
+    \draw[thick] (10:\rOne) -- (10:\rTwo);
+    \node[below=2pt] at (10:{0.5*(\rOne+\rTwo)}) {$\lambda$};
+
+    % Labels gamma_1 and gamma_2
+    \node[below right=-1pt] at (-45:\rOne) {$\gamma_1$};
+    \node[right=2pt] at (0:\rTwo) {$\gamma_2$};
+  \end{tikzpicture}%
+}
+
+% ------------------------------------------------------------------------------
+% Figure 4: Semicircle contour in upper half-plane with poles a_1, a_2 (Example 2.5)
+% ------------------------------------------------------------------------------
+\newcommand{\figresiduesemicircle}{%
+  \begin{tikzpicture}[scale=1.0, >=Stealth, line join=round, line cap=round]
+    \def\R{2.2}
+    % Real axis
+    \draw[thick] (-3.4, 0) -- (3.4, 0);
+
+    % Semicircle
+    \draw[thick] (\R, 0) arc (0:180:\R);
+
+    % Arrows
+    \draw[thick, ->] (\R, 0) arc (0:55:\R);
+    \draw[thick, ->] (-\R, 0) -- (0.8, 0);
+
+    % Ticks on real axis
+    \draw[thick] (-\R, 0.08) -- (-\R, -0.08) node[below=2pt] {$-R$};
+    \draw[thick] (-1.0, 0.08) -- (-1.0, -0.08) node[below=2pt] {$-1$};
+    \draw[thick] (0.0, 0.08) -- (0.0, -0.08) node[below=2pt] {$0$};
+    \draw[thick] (1.0, 0.08) -- (1.0, -0.08) node[below=2pt] {$1$};
+    \draw[thick] (\R, 0.08) -- (\R, -0.08) node[below=2pt] {$R$};
+
+    % Poles a_1, a_2
+    \coordinate (a1) at (0.9, 1.1);
+    \coordinate (a2) at (-0.9, 1.1);
+    \fill (a1) circle (1.2pt);
+    \node[right=2pt] at (a1) {$a_1$};
+    \fill (a2) circle (1.2pt);
+    \node[right=2pt] at (a2) {$a_2$};
+
+    % Label gamma
+    \node[above right=1pt] at (45:\R) {$\gamma$};
+  \end{tikzpicture}%
+}
+
+% ------------------------------------------------------------------------------
+% Figure 5: Indented semicircle contour around 0 (Example 2.7)
+% ------------------------------------------------------------------------------
+\newcommand{\figresidueindented}{%
+  \begin{tikzpicture}[scale=1.0, >=Stealth, line join=round, line cap=round]
+    \def\R{2.4}
+    \def\r{0.7}
+
+    % Real axis
+    \draw[thick] (-3.6, 0) -- (3.6, 0);
+
+    % Contour: [-R, -r], arc of radius r from -r to r, [r, R], arc of radius R from R to -R
+    \draw[thick] (-\R, 0) -- (-\r, 0);
+    \draw[thick] (-\r, 0) arc (180:0:\r);
+    \draw[thick] (\r, 0) -- (\R, 0);
+    \draw[thick] (\R, 0) arc (0:180:\R);
+
+    % Arrows
+    \draw[thick, ->] (-\R, 0) -- ({-0.5*(\R+\r)}, 0);
+    \draw[thick, ->] (-\r, 0) arc (180:125:\r);
+    \draw[thick, ->] (\r, 0) -- ({0.5*(\R+\r)}, 0);
+    \draw[thick, ->] (\R, 0) arc (0:55:\R);
+
+    % Ticks and labels
+    \draw[thick] (-\R, 0.08) -- (-\R, -0.08) node[below=2pt] {$-R$};
+    \draw[thick] (-\r, 0.08) -- (-\r, -0.08) node[below=2pt] {$-r$};
+    \fill (0, 0) circle (1.2pt);
+    \node[below=2pt] at (0, 0) {$0$};
+    \draw[thick] (\r, 0.08) -- (\r, -0.08) node[below=2pt] {$r$};
+    \draw[thick] (\R, 0.08) -- (\R, -0.08) node[below=2pt] {$R$};
+
+    % Label gamma
+    \node[above right=1pt] at (45:\R) {$\gamma$};
+  \end{tikzpicture}%
+}
+
+% ------------------------------------------------------------------------------
+% Figure 6: Keyhole contour around branch point 0 (Example 2.12)
+% ------------------------------------------------------------------------------
+\newcommand{\figresiduekeyhole}{%
+  \begin{tikzpicture}[scale=1.1, >=Stealth, line join=round, line cap=round]
+    \def\R{2.2}
+    \def\r{0.6}
+    \def\d{0.18} % half opening height
+
+    % Calculate angles
+    \pgfmathsetmacro{\angR}{asin(\d/\R)}
+    \pgfmathsetmacro{\angr}{asin(\d/\r)}
+
+    % Real axis
+    \draw[thick] (-3.0, 0) -- (3.2, 0);
+
+    % Keyhole contour:
+    % Outer arc from angR to 360-angR
+    \draw[thick] (\angR:\R) arc (\angR:{360-\angR}:\R);
+    % Top segment L1 from inner to outer
+    \draw[thick] ({\r*cos(\angr)}, \d) -- ({\R*cos(\angR)}, \d);
+    % Bottom segment L2 from outer to inner
+    \draw[thick] ({\R*cos(\angR)}, -\d) -- ({\r*cos(\angr)}, -\d);
+    % Inner arc from 360-angr down to angr (clockwise)
+    \draw[thick] ({360-\angr}:\r) arc ({360-\angr}:\angr:\r);
+
+    % Arrows
+    % Outer arc (counter-clockwise)
+    \draw[thick, ->] (\angR:\R) arc (\angR:70:\R);
+    % Top segment L1 (pointing right)
+    \draw[thick, ->] ({\r*cos(\angr)}, \d) -- ({0.5*(\r*cos(\angr)+\R*cos(\angR))}, \d);
+    % Bottom segment L2 (pointing left)
+    \draw[thick, ->] ({\R*cos(\angR)}, -\d) -- ({0.5*(\r*cos(\angr)+\R*cos(\angR))}, -\d);
+    % Inner arc (clockwise)
+    \draw[thick, ->] ({360-\angr}:\r) arc ({360-\angr}:180:\r);
+
+    % Origin 0
+    \fill (0, 0) circle (1.2pt);
+    \node[below=3pt] at (0, 0) {$0$};
+
+    % Ticks on real axis for r and R
+    \draw[thick] (\r, 0.08) -- (\r, -0.08) node[below=2pt] {$r$};
+    \draw[thick] (\R, 0.08) -- (\R, -0.08) node[below right=1pt] {$R$};
+
+    % Labels
+    \node[above=2pt] at ({0.5*(\r*cos(\angr)+\R*cos(\angR))}, \d) {$L_1$};
+    \node[below=2pt] at ({0.5*(\r*cos(\angr)+\R*cos(\angR))}, -\d) {$L_2$};
+    \node[above right=1pt] at (60:\R) {$\gamma_R$};
+    \node[below left=-1pt] at (240:\r) {$\gamma_r$};
+  \end{tikzpicture}%
+}

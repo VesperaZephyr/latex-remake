@@ -1,0 +1,725 @@
+% ==============================================================================
+% Chapter II: Metric Spaces and the Topology of C
+% ==============================================================================
+
+\chapter{Metric Spaces and the Topology of \texorpdfstring{$\mathbb{C}$}{C}}
+
+\section{Definition and examples of metric spaces}
+
+A metric space is a pair $(X, d)$ where $X$ is a set and $d$ is a function from $X \times X$ into $\mathbb{R}$, called a \emph{distance function} or \emph{metric}, which satisfies the following conditions for $x, y$, and $z$ in $X$:
+\begin{align*}
+  d(x, y) &\ge 0 \\
+  d(x, y) &= 0 \quad\text{if and only if } x = y \\
+  d(x, y) &= d(y, x) \quad\text{(symmetry)} \\
+  d(x, z) &\le d(x, y) + d(y, z) \quad\text{(triangle inequality)}
+\end{align*}
+If $x$ and $r > 0$ are fixed then define
+\begin{align*}
+  B(x; r) &= \{y \in X : d(x, y) < r\} \\
+  \bar{B}(x; r) &= \{y \in X : d(x, y) \le r\}.
+\end{align*}
+$B(x; r)$ and $\bar{B}(x; r)$ are called the \emph{open} and \emph{closed balls}, respectively, with center $x$ and radius $r$.
+
+\subsubsection*{Examples}
+
+\gtmitem Let $X = \mathbb{R}$ or $\mathbb{C}$ and define $d(z, w) = |z - w|$. This makes both $(\mathbb{R}, d)$ and $(\mathbb{C}, d)$ metric spaces. In fact, $(\mathbb{C}, d)$ will be the example of principal interest to us. If the reader has never encountered the concept of a metric space before this, he should continually keep $(\mathbb{C}, d)$ in mind during the study of this chapter.
+
+\gtmitem Let $(X, d)$ be a metric space and let $Y \subset X$; then $(Y, d)$ is also a metric space.
+
+\gtmitem Let $X = \mathbb{C}$ and define $d(x+iy, a+ib) = |x-a| + |y-b|$. Then $(\mathbb{C}, d)$ is a metric space.
+
+\gtmitem Let $X = \mathbb{C}$ and define $d(x+iy, a+ib) = \max \{|x-a|, |y-b|\}$.
+
+\gtmitem Let $X$ be any set and define $d(x, y) = 0$ if $x = y$ and $d(x, y) = 1$ if $x \ne y$. To show that the function $d$ satisfies the triangle inequality one merely considers all possibilities of equality among $x, y$, and $z$. Notice here that $B(x; \epsilon)$ consists only of the point $x$ if $\epsilon \le 1$ and $B(x; \epsilon) = X$ if $\epsilon > 1$. This metric space does not appear in the study of analytic function theory.
+
+\gtmitem Let $X = \mathbb{R}^n$ and for $x = (x_1, \ldots, x_n)$, $y = (y_1, \ldots, y_n)$ in $\mathbb{R}^n$ define
+\[
+  d(x, y) = \left[\sum_{j=1}^n (x_j - y_j)^2\right]^{\frac{1}{2}}
+\]
+
+\gtmitem Let $S$ be any set and denote by $B(S)$ the set of all functions $f: S \to \mathbb{C}$ such that
+\[
+  \|f\|_\infty \equiv \sup \{|f(s)| : s \in S\} < \infty.
+\]
+That is, $B(S)$ consists of all complex valued functions whose range is contained inside some disk of finite radius. For $f$ and $g$ in $B(S)$ define $d(f, g) = \|f - g\|_\infty$. We will show that $d$ satisfies the triangle inequality. In fact if $f$, $g$, and $h$ are in $B(S)$ and $s$ is any point in $S$ then $|f(s) - g(s)| = |f(s) - h(s) + h(s) - g(s)| \le |f(s) - h(s)| + |h(s) - g(s)| \le \|f - h\|_\infty + \|h - g\|_\infty$. Thus, when the supremum is taken over all $s$ in $S$, $\|f - g\|_\infty \le \|f - h\|_\infty + \|h - g\|_\infty$, which is the triangle inequality for $d$.
+
+\begin{definition}\label{def:2.1.8}
+For a metric space $(X, d)$ a set $G \subset X$ is \emph{open} if for each $x$ in $G$ there is an $\epsilon > 0$ such that $B(x; \epsilon) \subset G$.
+\end{definition}
+
+Thus, a set in $\mathbb{C}$ is open if it has no ``edge.'' For example, $G = \{z \in \mathbb{C} : a < \operatorname{Re} z < b\}$ is open; but $\{z : \operatorname{Re} z < 0\} \cup \{0\}$ is not because $B(0; \epsilon)$ is not contained in this set no matter how small we choose $\epsilon$.
+
+We denote the empty set, the set consisting of no elements, by $\eset$.
+
+\begin{proposition}\label{prop:2.1.9}
+Let $(X, d)$ be a metric space; then:
+\begin{enumerate}[(a)]
+  \item The sets $X$ and $\eset$ are open;
+  \item If $G_1, \ldots, G_n$ are open sets in $X$ then so is $\bigcap_{k=1}^n G_k$;
+  \item If $\{G_j : j \in J\}$ is a collection of open sets in $X$, $J$ any indexing set, then $G = \bigcup \{G_j : j \in J\}$ is also open.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+The proof of (a) is a triviality. To prove (b) let $x \in G = \bigcap_{k=1}^n G_k$; then $x \in G_k$ for $k = 1, \ldots, n$. Thus, by the definition, for each $k$ there is an $\epsilon_k > 0$ such that $B(x; \epsilon_k) \subset G_k$. But if $\epsilon = \min \{\epsilon_1, \epsilon_2, \ldots, \epsilon_n\}$ then for $1 \le k \le n$, $B(x; \epsilon) \subset B(x; \epsilon_k) \subset G_k$. Thus $B(x; \epsilon) \subset G$ and $G$ is open.
+
+The proof of (c) is left as an exercise for the reader.
+\end{proof}
+
+There is another class of subsets of a metric space which are distinguished. These are the sets which contain all their ``edge''; alternately, the sets whose complements have no ``edge.''
+
+\begin{definition}\label{def:2.1.10}
+A set $F \subset X$ is \emph{closed} if its complement, $X - F$, is open.
+\end{definition}
+
+The following proposition is the complement of Proposition \ref{prop:2.1.9}. The proof, whose execution is left to the reader, is accomplished by applying de Morgan's laws to the preceding proposition.
+
+\begin{proposition}\label{prop:2.1.11}
+Let $(X, d)$ be a metric space. Then:
+\begin{enumerate}[(a)]
+  \item The sets $X$ and $\eset$ are closed;
+  \item If $F_1, \ldots, F_n$ are closed sets in $X$ then so is $\bigcup_{k=1}^n F_k$;
+  \item If $\{F_j : j \in J\}$ is any collection of closed sets in $X$, $J$ any indexing set, then $F = \bigcap \{F_j : j \in J\}$ is also closed.
+\end{enumerate}
+\end{proposition}
+
+The most common error made upon learning of open and closed sets is to interpret the definition of closed set to mean that if a set is not open it is closed. This, of course, is false as can be seen by looking at $\{z \in \mathbb{C} : \operatorname{Re} z > 0\} \cup \{0\}$; it is neither open nor closed.
+
+\begin{definition}\label{def:2.1.12}
+Let $A$ be a subset of $X$. Then the \emph{interior} of $A$, $\operatorname{int} A$, is the set $\bigcup \{G : G \text{ is open and } G \subset A\}$. The \emph{closure} of $A$, $A^-$, is the set $\bigcap \{F : F \text{ is closed and } F \supset A\}$. Notice that $\operatorname{int} A$ may be empty and $A^-$ may be $X$. If $A = \{a+bi : a \text{ and } b \text{ are rational numbers}\}$ then simultaneously $A^- = \mathbb{C}$ and $\operatorname{int} A = \eset$. By Propositions \ref{prop:2.1.9} and \ref{prop:2.1.11} we have that $A^-$ is closed and $\operatorname{int} A$ is open. The \emph{boundary} of $A$ is denoted by $\partial A$ and defined by $\partial A = A^- \cap (X - A)^-$.
+\end{definition}
+
+\begin{proposition}\label{prop:2.1.13}
+Let $A$ and $B$ be subsets of a metric space $(X, d).$ Then:
+\begin{enumerate}[(a)]
+  \item $A$ is open if and only if $A = \operatorname{int} A$;
+  \item $A$ is closed if and only if $A = A^-$;
+  \item $\operatorname{int} A = X - (X - A)^-$; $A^- = X - \operatorname{int} (X - A)$; $\partial A = A^- - \operatorname{int} A$;
+  \item $(A \cup B)^- = A^- \cup B^-$;
+  \item $x_0 \in \operatorname{int} A$ if and only if there is an $\epsilon > 0$ such that $B(x_0; \epsilon) \subset A$;
+  \item $x_0 \in A^-$ if and only if for every $\epsilon > 0$, $B(x_0; \epsilon) \cap A \ne \eset$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+The proofs of (a)--(e) are left to the reader. To prove (f) assume $x_0 \in A^- = X - \operatorname{int} (X - A)$; thus, $x_0 \notin \operatorname{int} (X - A)$. By part (e), for every $\epsilon > 0$, $B(x_0; \epsilon)$ is not contained in $X - A$. That is, there is a point $y \in B(x_0; \epsilon)$ which is not in $X - A$. Hence, $y \in B(x_0; \epsilon) \cap A$. Now suppose $x_0 \notin A^- = X - \operatorname{int} (X - A)$. Then $x_0 \in \operatorname{int} (X - A)$ and, by (e), there is an $\epsilon > 0$ such that $B(x_0; \epsilon) \subset X - A$. That is, $B(x_0; \epsilon) \cap A = \eset$ so that $x_0$ does not satisfy the condition.
+\end{proof}
+
+Finally, one last definition of a distinguished type of set.
+
+\begin{definition}\label{def:2.1.14}
+A subset $A$ of a metric space $X$ is \emph{dense} if $A^- = X$.
+\end{definition}
+
+The set of rational numbers $\mathbb{Q}$ is dense in $\mathbb{R}$ and $\{x+iy : x, y \in \mathbb{Q}\}$ is dense in $\mathbb{C}$.
+
+\subsection*{Exercises}
+\begin{enumerate}
+  \item Show that each of the examples of metric spaces given in (1.2)--(1.6) is, indeed, a metric space. Example (1.6) is the only one likely to give any difficulty. Also, describe $B(x; r)$ for each of these examples.
+  \item Which of the following subsets of $\mathbb{C}$ are open and which are closed: (a) $\{z : |z| < 1\}$; (b) the real axis; (c) $\{z : z^n = 1 \text{ for some integer } n \ge 1\}$; (d) $\{z \in \mathbb{C} : z \text{ is real and } 0 \le z < 1\}$; (e) $\{z \in \mathbb{C} : z \text{ is real and } 0 \le z \le 1\}$?
+  \item If $(X, d)$ is any metric space show that every open ball is, in fact, an open set. Also, show that every closed ball is a closed set.
+  \item Give the details of the proof of (1.9c).
+  \item Prove Proposition 1.11.
+  \item Prove that a set $G \subset X$ is open if and only if $X - G$ is closed.
+  \item Show that $(\mathbb{C}_\infty, d)$ where $d$ is given by \eqref{eq:6.7} and \eqref{eq:6.8} is a metric space.
+  \item Let $(X, d)$ be a metric space and $Y \subset X$. Suppose $G \subset X$ is open; show that $G \cap Y$ is open in $(Y, d)$. Conversely, show that if $G_1 \subset Y$ is open in $(Y, d)$, there is an open set $G \subset X$ such that $G_1 = G \cap Y$.
+  \item Do Exercise 8 with ``closed'' in place of ``open.''
+  \item Prove Proposition 1.13.
+  \item Show that $\{\cis k : k \ge 0\}$ is dense in $T = \{z \in \mathbb{C} : |z| = 1\}$. For which values of $\theta$ is $\{\cis(k\theta) : k \ge 0\}$ dense in $T$?
+\end{enumerate}
+
+\section{Connectedness}
+
+Let us start this section by giving an example. Let $X = \{z \in \mathbb{C} : |z| \le 1\} \cup \{z : |z-3| < 1\}$ and give $X$ the metric it inherits from $\mathbb{C}$. (Henceforward, whenever we consider subsets $X$ of $\mathbb{R}$ or $\mathbb{C}$ as metric spaces we will assume, unless stated to the contrary, that $X$ has the inherited metric $d(z, w) = |z-w|$.) Then the set $A = \{z : |z| \le 1\}$ is simultaneously open and closed. It is closed because its complement in $X$, $B = X - A = \{z : |z-3| < 1\}$ is open; $A$ is open because if $a \in A$ then $B(a; 1) \subset A$. (Notice that it may not happen that $\{z \in \mathbb{C} : |z-a| < 1\}$ is contained in $A$---for example, if $a = 1$. But the definition of $B(a; 1)$ is $\{z \in X : |z-a| < 1\}$ and this is contained in $A$.) Similarly $B$ is also both open and closed in $X$.
+
+This is an example of a non-connected space.
+
+\begin{definition}\label{def:2.2.1}
+A metric space $(X, d)$ is \emph{connected} if the only subsets of $X$ which are both open and closed are $\eset$ and $X$. If $A \subset X$ then $A$ is a \emph{connected subset} of $X$ if the metric space $(A, d)$ is connected.
+\end{definition}
+
+An equivalent formulation of connectedness is to say that $X$ is not connected if there are disjoint open sets $A$ and $B$ in $X$, neither of which is empty, such that $X = A \cup B$. In fact, if this condition holds then $A = X - B$ is also closed.
+
+\begin{proposition}\label{prop:2.2.2}
+A set $X \subset \mathbb{R}$ is connected iff $X$ is an interval.
+\end{proposition}
+
+\begin{proof}
+Suppose $X = [a, b]$, $a$ and $b$ elements of $\mathbb{R}$. Let $A \subset X$ be an open subset of $X$ such that $a \in A$, and $A \ne X$. We will show that $A$ cannot also be closed---and hence, $X$ must be connected. Since $A$ is open and $a \in A$ there is an $\epsilon > 0$ such that $[a, a+\epsilon) \subset A$. Let
+\[
+  r = \sup \{\epsilon : [a, a+\epsilon) \subset A\}
+\]
+\emph{Claim.} $[a, a+r) \subset A$. In fact, if $a \le x < a+r$ then, putting $h = a+r-x > 0$, the definition of supremum implies there is an $\epsilon$ with $r-h < \epsilon < r$ and $[a, a+\epsilon) \subset A$. But $a \le x = a+(r-h) < a+\epsilon$ implies $x \in A$ and the claim is established.
+
+However, $a+r \notin A$; for if, on the contrary, $a+r \in A$ then, by the openness of $A$, there is a $\delta > 0$ with $[a+r, a+r+\delta) \subset A$. But this gives $[a, a+r+\delta) \subset A$, contradicting the definition of $r$. Now if $A$ were also closed then $a+r \in B = X - A$ which is open. Hence we could find a $\delta > 0$ such that $(a+r-\delta, a+r] \subset B$, contradicting the above claim.
+
+The proof that other types of intervals are connected is similar and it will be left as an exercise.
+
+The proof of the converse is Exercise 1.
+\end{proof}
+
+If $w$ and $z$ are in $\mathbb{C}$ then we denote the straight line segment from $z$ to $w$ by
+\[
+  [z, w] = \{tw + (1-t)z : 0 \le t \le 1\}
+\]
+A \emph{polygon} from $a$ to $b$ is a set $P = \bigcup_{k=1}^n [z_k, w_k]$ where $z_1 = a$, $w_n = b$ and $w_k = z_{k+1}$ for $1 \le k \le n-1$; or, $P = [a, z_1, \ldots, z_n, b]$.
+
+\begin{theorem}\label{thm:2.2.3}
+An open set $G \subset \mathbb{C}$ is connected iff for any two points $a, b$ in $G$ there is a polygon from $a$ to $b$ lying entirely inside $G$.
+\end{theorem}
+
+\begin{proof}
+Suppose that $G$ satisfies this condition and let us assume that $G$ is not connected. We will obtain a contradiction. From the definition, $G = A \cup B$ where $A$ and $B$ are both open and closed, $A \cap B = \eset$, and neither $A$ nor $B$ is empty. Let $a \in A$ and $b \in B$; by hypothesis there is a polygon $P$ from $a$ to $b$ such that $P \subset G$. Now a moment's thought will show that one of the segments making up $P$ will have one point in $A$ and another in $B$. So we can assume that $P = [a, b]$. Define,
+\begin{align*}
+  S &= \{s \in [0, 1] : sb + (1-s)a \in A\} \\
+  T &= \{t \in [0, 1] : tb + (1-t)a \in B\}
+\end{align*}
+Then $S \cap T = \eset$, $S \cup T = [0, 1]$, $0 \in S$ and $1 \in T$. However it can be shown that both $S$ and $T$ are open (Exercise 2), contradicting the connectedness of $[0, 1]$. Thus, $G$ must be connected.
+
+Now suppose that $G$ is connected and fix a point $a$ in $G$. To show how to construct a polygon (lying in $G$!) from $a$ to a point $b$ in $G$ would be difficult. But we don't have to perform such a construction; we merely show that one exists. For a fixed $a$ in $G$ define
+\[
+  A = \{b \in G : \text{there is a polygon } P \subset G \text{ from } a \text{ to } b\}.
+\]
+The plan is to show that $A$ is simultaneously open and closed in $G$. Since $a \in A$ and $G$ is connected this will give that $A = G$ and the theorem will be proved.
+
+To show that $A$ is open let $b \in A$ and let $P = [a, z_1, \ldots, z_n, b]$ be a polygon from $a$ to $b$ with $P \subset G$. Since $G$ is open (this was not needed in the first half), there is an $\epsilon > 0$ such that $B(b; \epsilon) \subset G$. But if $z \in B(b; \epsilon)$ then $[b, z] \subset B(b; \epsilon) \subset G$. Hence the polygon $Q = P \cup [b, z]$ is inside $G$ and goes from $a$ to $z$. This shows that $B(b; \epsilon) \subset A$, and so $A$ is open.
+
+To show that $A$ is closed suppose there is a point $z$ in $G - A$ and let $\epsilon > 0$ be such that $B(z; \epsilon) \subset G$. If there is a point $b \in A \cap B(z; \epsilon)$ then, as above, we can construct a polygon from $a$ to $z$. Thus we must have that $B(z; \epsilon) \cap A = \eset$, or $B(z; \epsilon) \subset G - A$. That is, $G - A$ is open so that $A$ is closed.
+\end{proof}
+
+\begin{corollary}\label{cor:2.2.4}
+If $G \subset \mathbb{C}$ is open and connected and $a$ and $b$ are points in $G$ then there is a polygon $P$ in $G$ from $a$ to $b$ which is made up of line segments parallel to either the real or imaginary axis.
+\end{corollary}
+
+\begin{proof}
+There are two ways of proving this corollary. One could obtain a polygon in $G$ from $a$ to $b$ and then modify each of its line segments so that a new polygon is obtained with the desired properties. However, this proof is more easily executed using compactness (see Exercise 5.7). Another proof can be obtained by modifying the proof of Theorem \ref{thm:2.2.3}. Define the set $A$ as in the proof of \eqref{thm:2.2.3} but add the restriction that the polygon's segments are all parallel to one of the axes. The remainder of the proof will be valid with one exception. If $z \in B(b; \epsilon)$ then $[b, z]$ may not be parallel to an axis. But it is easy to see that if $z = x+iy$, $b = p+iq$ then the polygon $[b, p+iy] \cup [p+iy, z] \subset B(b; \epsilon)$ and has segments parallel to an axis.
+\end{proof}
+
+It will now be shown that any set $S$ in a metric space can be expressed, in a canonical way, as the union of connected pieces.
+
+\begin{definition}\label{def:2.2.5}
+A subset $D$ of a metric space $X$ is a \emph{component} of $X$ if it is a maximal connected subset of $X$. That is, $D$ is connected and there is no connected subset of $X$ that properly contains $D$.
+\end{definition}
+
+If the reader examines the example at the beginning of this section he will notice that both $A$ and $B$ are components and, furthermore, these are the only components of $X$. For another example let $X = \{0, 1, \frac{1}{2}, \frac{1}{3}, \ldots\}$. Then clearly every component of $X$ is a point and each point is a component. Notice that while the components $\{\frac{1}{n}\}$ are all open in $X$, the component $\{0\}$ is not.
+
+\begin{lemma}\label{lem:2.2.6}
+Let $x_0 \in X$ and let $\{D_j : j \in J\}$ be a collection of connected subsets of $X$ such that $x_0 \in D_j$ for each $j$ in $J$. Then $D = \bigcup \{D_j : j \in J\}$ is connected.
+\end{lemma}
+
+\begin{proof}
+Let $A$ be a subset of the metric space $(D, d)$ which is both open and closed and suppose that $A \ne \eset$. Then $A \cap D_j$ is open in $(D_j, d)$ for each $j$ and it is also closed (Exercises 1.8 and 1.9). Since $D_j$ is connected we get that either $A \cap D_j = \eset$ or $A \cap D_j = D_j$. Since $A \ne \eset$ there is at least one $k$ such that $A \cap D_k \ne \eset$; hence, $A \cap D_k = D_k$. In particular $x_0 \in A$ so that $x_0 \in A \cap D_j$ for every $j$. Thus $A \cap D_j = D_j$, or $D_j \subset A$, for each index $j$. This gives that $D = A$, so that $D$ is connected.
+\end{proof}
+
+\begin{theorem}\label{thm:2.2.7}
+Let $(X, d)$ be a metric space. Then:
+\begin{enumerate}[(a)]
+  \item Each $x_0$ in $X$ is contained in a component of $X$.
+  \item Distinct components of $X$ are disjoint.
+\end{enumerate}
+\end{theorem}
+
+Note that part (a) says that $X$ is the union of its components.
+
+\begin{proof}
+(a) Let $\mathcal{D}$ be the collection of connected subsets of $X$ which contain the given point $x_0$. Notice that $\{x_0\} \in \mathcal{D}$ so that $\mathcal{D} \ne \eset$. Also notice that the hypotheses of the preceding lemma apply to the collection $\mathcal{D}$. Hence $C = \bigcup \{D : D \in \mathcal{D}\}$ is connected and $x_0 \in C$. But $C$ must be a component. In fact, if $D$ is connected and $C \subset D$ then $x_0 \in D$ so that $D \in \mathcal{D}$; but then $D \subset C$, so that $C = D$. Thus $C$ is maximal and part (a) is proved.
+
+(b) Suppose $C_1$ and $C_2$ are components, $C_1 \ne C_2$, and suppose there is a point $x_0$ in $C_1 \cap C_2$. Again the lemma says that $C_1 \cup C_2$ is connected. Since both $C_1$ and $C_2$ are components, this gives $C_1 = C_1 \cup C_2 = C_2$, a contradiction.
+\end{proof}
+
+\begin{proposition}\label{prop:2.2.8}
+\begin{enumerate}[(a)]
+  \item If $A \subset X$ is connected and $A \subset B \subset A^-$, then $B$ is connected.
+  \item If $C$ is a component of $X$ then $C$ is closed.
+\end{enumerate}
+\end{proposition}
+
+The proof is left as an exercise.
+
+\begin{theorem}\label{thm:2.2.9}
+Let $G$ be open in $\mathbb{C}$; then the components of $G$ are open and there are only a countable number of them.
+\end{theorem}
+
+\begin{proof}
+Let $C$ be a component of $G$ and let $x_0 \in C$. Since $G$ is open there is an $\epsilon > 0$ with $B(x_0; \epsilon) \subset G$. By Lemma \ref{lem:2.2.6}, $B(x_0; \epsilon) \cup C$ is connected and so must be $C$. That is $B(x_0; \epsilon) \subset C$ and $C$ is, therefore, open.
+
+To see that the number of components is countable let $S = \{a+ib :$ $a$ and $b$ are rational and $a+bi \in G\}$. Then $S$ is countable and each component of $G$ contains a point of $S$, so that the number of components is countable.
+\end{proof}
+
+\subsection*{Exercises}
+\begin{enumerate}
+  \item The purpose of this exercise is to show that a connected subset of $\mathbb{R}$ is an interval.
+  \begin{enumerate}[(a)]
+    \item Show that a set $A \subset \mathbb{R}$ is an interval iff for any two points $a$ and $b$ in $A$ with $a < b$, the interval $[a, b] \subset A$.
+    \item Use part (a) to show that if a set $A \subset \mathbb{R}$ is connected then it is an interval.
+  \end{enumerate}
+  \item Show that the sets $S$ and $T$ in the proof of Theorem \ref{thm:2.2.3} are open.
+  \item Which of the following subsets $X$ of $\mathbb{C}$ are connected; if $X$ is not connected, what are its components:
+  \begin{enumerate}[(a)]
+    \item $X = \{z : |z| \le 1\} \cup \{z : |z-2| < 1\}$.
+    \item $X = [0, 1) \cup \{1 + \frac{1}{n} : n \ge 1\}$.
+    \item $X = \mathbb{C} - (A \cup B)$ where $A = [0, \infty)$ and $B = \{z = r \cis \theta : r = \theta, 0 \le \theta < \infty\}$?
+  \end{enumerate}
+  \item Prove the following generalization of Lemma \ref{lem:2.2.6}. If $\{D_j : j \in J\}$ is a collection of connected subsets of $X$ and if for each $j$ and $k$ in $J$ we have $D_j \cap D_k \ne \eset$ then $D = \bigcup \{D_j : j \in J\}$ is connected.
+  \item Show that if $F \subset X$ is closed and connected then for every pair of points $a, b$ in $F$ and each $\epsilon > 0$ there are points $z_0, z_1, \ldots, z_n$ in $F$ with $z_0 = a$, $z_n = b$ and $d(z_{k-1}, z_k) < \epsilon$ for $1 \le k \le n$. Is the hypothesis that $F$ be closed needed? If $F$ is a set which satisfies this property then $F$ is not necessarily connected, even if $F$ is closed. Give an example to illustrate this.
+\end{enumerate}
+
+\section{Sequences and completeness}
+
+One of the most useful concepts in a metric space is that of a convergent sequence. Their central role in calculus is duplicated in the study of metric spaces and complex analysis.
+
+\begin{definition}\label{def:2.3.1}
+If $\{x_1, x_2, \ldots\}$ is a sequence in a metric space $(X, d)$ then $\{x_n\}$ \emph{converges} to $x$---in symbols $x = \lim x_n$ or $x_n \to x$---if for every $\epsilon > 0$ there is an integer $N$ such that $d(x, x_n) < \epsilon$ whenever $n \ge N$.
+\end{definition}
+
+Alternately, $x = \lim x_n$ if $0 = \lim d(x, x_n)$.
+
+If $X = \mathbb{C}$ then $z = \lim z_n$ means that for each $\epsilon > 0$ there is an $N$ such that $|z - z_n| < \epsilon$ when $n \ge N$.
+
+Many concepts in the theory of metric spaces can be phrased in terms of sequences. The following is an example.
+
+\begin{proposition}\label{prop:2.3.2}
+A set $F \subset X$ is closed iff for each sequence $\{x_n\}$ in $F$ with $x = \lim x_n$ we have $x \in F$.
+\end{proposition}
+
+\begin{proof}
+Suppose $F$ is closed and $x = \lim x_n$ where each $x_n$ is in $F$. So for every $\epsilon > 0$, there is a point $x_n$ in $B(x; \epsilon)$; that is $B(x; \epsilon) \cap F \ne \eset$, so that $x \in F^- = F$ by Proposition \ref{prop:2.2.8}.
+
+Now suppose $F$ is not closed; so there is a point $x_0$ in $F^-$ which is not in $F$. By Proposition \ref{prop:2.1.13}(f), for every $\epsilon > 0$ we have $B(x_0; \epsilon) \cap F \ne \eset$. In particular for every integer $n$ there is a point $x_n$ in $B(x_0; 1/n) \cap F$. Thus, $d(x_0, x_n) < 1/n$ which implies that $x_n \to x_0$. Since $x_0 \notin F$, this says the condition fails.
+\end{proof}
+
+\begin{definition}\label{def:2.3.3}
+If $A \subset X$ then a point $x$ in $X$ is a \emph{limit point} of $A$ if there is a sequence $\{x_n\}$ of distinct points in $A$ such that $x = \lim x_n$.
+\end{definition}
+
+The reason for the word ``distinct'' in this definition can be illustrated by the following example. Let $X = \mathbb{C}$ and let $A = [0, 1] \cup \{i\}$; each point in $[0, 1]$ is a limit point of $A$ but $i$ is not. We do not wish to call a point such as $i$ a limit point; but if ``distinct'' were dropped from the definition we could take $x_n = i$ for each $n$ and have $i = \lim x_n$.
+
+\begin{proposition}\label{prop:2.3.4}
+\begin{enumerate}[(a)]
+  \item A set is closed iff it contains all its limit points.
+  \item If $A \subset X$ then $A^- = A \cup \{x : x \text{ is a limit point of } A\}$.
+\end{enumerate}
+\end{proposition}
+
+The proof is left as an exercise.
+
+From real analysis we know that a basic property of $\mathbb{R}$ is that any sequence whose terms get closer together as $n$ gets large, must be convergent. Such sequences are called \emph{Cauchy sequences}. One of their attributes is that you know the limit will exist even though you can't produce it.
+
+\begin{definition}\label{def:2.3.5}
+A sequence $\{x_n\}$ is called a \emph{Cauchy sequence} if for every $\epsilon > 0$ there is an integer $N$ such that $d(x_n, x_m) < \epsilon$ for all $n, m \ge N$.
+
+If $(X, d)$ has the property that each Cauchy sequence has a limit in $X$ then $(X, d)$ is \emph{complete}.
+\end{definition}
+
+\begin{proposition}\label{prop:2.3.6}
+$\mathbb{C}$ is complete.
+\end{proposition}
+
+\begin{proof}
+If $\{x_n + i y_n\}$ is a Cauchy sequence in $\mathbb{C}$ then $\{x_n\}$ and $\{y_n\}$ are Cauchy sequences in $\mathbb{R}$. Since $\mathbb{R}$ is complete, $x_n \to x$ and $y_n \to y$ for points $x, y$ in $\mathbb{R}$. It follows that $x+iy = \lim (x_n + iy_n)$, and so $\mathbb{C}$ is complete.
+\end{proof}
+
+Consider $\mathbb{C}_\infty$ with its metric $d$ \eqref{eq:6.7} and \eqref{eq:6.8}. Let $z_n, z$ be points in $\mathbb{C}$; it can be shown that $d(z_n, z) \to 0$ if and only if $|z_n - z| \to 0$. In spite of this, any sequence $\{z_n\}$ with $\lim |z_n| = \infty$ is Cauchy in $\mathbb{C}_\infty$, but, of course, is not Cauchy in $\mathbb{C}$.
+
+If $A \subset X$ we define the \emph{diameter} of $A$ by $\operatorname{diam} A = \sup \{d(x, y) : x$ and $y$ are in $A\}$.
+
+\begin{theorem}[Cantor's Theorem]\label{thm:2.3.7}
+A metric space $(X, d)$ is complete iff for any sequence $\{F_n\}$ of non-empty closed sets with $F_1 \supset F_2 \supset \ldots$ and $\operatorname{diam} F_n \to 0$, $\bigcap_{n=1}^\infty F_n$ consists of a single point.
+\end{theorem}
+
+\begin{proof}
+Suppose $(X, d)$ is complete and let $\{F_n\}$ be a sequence of closed sets having the properties: (i) $F_1 \supset F_2 \supset \ldots$ and (ii) $\lim \operatorname{diam} F_n = 0$. For each $n$, let $x_n$ be an arbitrary point in $F_n$; if $n, m \ge N$ then $x_n, x_m$ are in $F_N$ so that, by definition, $d(x_n, x_m) \le \operatorname{diam} F_N$. By the hypothesis $N$ can be chosen sufficiently large that $\operatorname{diam} F_N < \epsilon$; this shows that $\{x_n\}$ is a Cauchy sequence. Since $X$ is complete, $x_0 = \lim x_n$ exists. Also, $x_n$ is in $F_N$ for all $n \ge N$ since $F_n \subset F_N$; hence, $x_0$ is in $F_N$ for every $N$ and this gives $x_0 \in \bigcap_{n=1}^\infty F_n = F$. So $F$ contains at least one point; if, also, $y$ is in $F$ then both $x_0$ and $y$ are in $F_n$ for each $n$ and this gives $d(x_0, y) \le \operatorname{diam} F_n \to 0$. Therefore $d(x_0, y) = 0$, or $x_0 = y$.
+
+Now let us show that $X$ is complete if it satisfies the stated condition. Let $\{x_n\}$ be a Cauchy sequence in $X$ and put $F_n = \{x_n, x_{n+1}, \ldots\}^-$; then $F_1 \supset F_2 \supset \ldots$. If $\epsilon > 0$, choose $N$ such that $d(x_n, x_m) < \epsilon$ for each $n, m \ge N$; this gives that $\operatorname{diam} \{x_n, x_{n+1}, \ldots\} \le \epsilon$ for $n \ge N$ and so $\operatorname{diam} F_n \le \epsilon$ for $n \ge N$ (Exercise 3). Thus $\operatorname{diam} F_n \to 0$ and, by hypothesis, there is a point $x_0$ in $X$ with $\{x_0\} = F_1 \cap F_2 \cap \ldots$. In particular $x_0$ is in $F_n$, and so $d(x_0, x_n) \le \operatorname{diam} F_n \to 0$. Therefore, $x_0 = \lim x_n$.
+\end{proof}
+
+There is a standard exercise associated with this theorem. It is to find a sequence of sets $\{F_n\}$ in $\mathbb{R}$ which satisfies two of the conditions:
+\begin{enumerate}[(a)]
+  \item each $F_n$ is closed,
+  \item $F_1 \supset F_2 \supset \ldots$,
+  \item $\operatorname{diam} F_n \to 0$;
+\end{enumerate}
+but which has $F = F_1 \cap F_2 \cap \ldots$ either empty or consisting of more than one point. Everyone should get examples satisfying the possible combinations.
+
+\begin{proposition}\label{prop:2.3.8}
+Let $(X, d)$ be a complete metric space and let $Y \subset X$. Then $(Y, d)$ is a complete metric space iff $Y$ is closed in $X$.
+\end{proposition}
+
+\begin{proof}
+It is left as an exercise to show that $(Y, d)$ is complete whenever $Y$ is a closed subset. Now assume $(Y, d)$ to be complete; let $x_0$ be a limit point of $Y$. Then there is a sequence $\{y_n\}$ of points in $Y$ such that $x_0 = \lim y_n$. Hence $\{y_n\}$ is a Cauchy sequence (Exercise 5) and must converge to a point $y_0$ in $Y$, since $(Y, d)$ is complete. It follows that $y_0 = x_0$ and so $Y$ contains all its limit points. Hence $Y$ is closed by Proposition \ref{prop:2.3.4}.
+\end{proof}
+
+\subsection*{Exercises}
+\begin{enumerate}
+  \item Prove Proposition \ref{prop:2.3.4}.
+  \item Furnish the details of the proof of Proposition \ref{prop:2.3.8}.
+  \item Show that $\operatorname{diam} A = \operatorname{diam} A^-$.
+  \item Let $z_n, z$ be points in $\mathbb{C}$ and let $d$ be the metric on $\mathbb{C}_\infty$. Show that $|z_n - z| \to 0$ if and only if $d(z_n, z) \to 0$. Also show that if $|z_n| \to \infty$ then $\{z_n\}$ is Cauchy in $\mathbb{C}_\infty$. (Must $\{z_n\}$ converge in $\mathbb{C}_\infty$?)
+  \item Show that every convergent sequence in $(X, d)$ is a Cauchy sequence.
+  \item Give three examples of non complete metric spaces.
+  \item Put a metric $d$ on $\mathbb{R}$ such that $|x_n - x| \to 0$ if and only if $d(x_n, x) \to 0$, but that $\{x_n\}$ is a Cauchy sequence in $(\mathbb{R}, d)$ when $|x_n| \to \infty$. (Hint: Take inspiration from $\mathbb{C}_\infty$.)
+  \item Suppose $\{x_n\}$ is a Cauchy sequence and $\{x_{n_k}\}$ is a subsequence that is convergent. Show that $\{x_n\}$ must be convergent.
+\end{enumerate}
+
+\section{Compactness}
+
+The concept of compactness is an extension of the benefits of finiteness to infinite sets. Most properties of compact sets are analogues of properties of finite sets which are quite trivial. For example, every sequence in a finite set has a convergent subsequence. This is quite trivial since there must be at least one point which is repeated an infinite number of times. However the same statement remains true if ``finite'' is replaced by ``compact.''
+
+\begin{definition}\label{def:2.4.1}
+A subset $K$ of a metric space $X$ is \emph{compact} if for every collection $\mathcal{G}$ of open sets in $X$ with the property
+\begin{gtmeq}\label{eq:2.4.2}
+  K \subset \bigcup \{G : G \in \mathcal{G}\},
+\end{gtmeq}
+there is a finite number of sets $G_1, \ldots, G_n$ in $\mathcal{G}$ such that $K \subset G_1 \cup G_2 \cup \ldots \cup G_n$. A collection of sets $\mathcal{G}$ satisfying \eqref{eq:2.4.2} is called a \emph{cover} of $K$; if each member of $\mathcal{G}$ is an open set it is called an \emph{open cover} of $K$.
+\end{definition}
+
+Clearly the empty set and all finite sets are compact. An example of a non compact set is $D = \{z \in \mathbb{C} : |z| < 1\}$. If $G_n = \{z : |z| < 1 - \frac{1}{n}\}$ for $n = 2, 3, \ldots$, then $\{G_2, G_3, \ldots\}$ is an open cover of $D$ for which there is no finite subcover.
+
+\begin{proposition}\label{prop:2.4.3}
+Let $K$ be a compact subset of $X$; then:
+\begin{enumerate}[(a)]
+  \item $K$ is closed;
+  \item If $F$ is closed and $F \subset K$ then $F$ is compact.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+To prove part (a) we will show that $K = K^-$. Let $x_0 \in K^-$; by Proposition \ref{prop:2.1.13}(f), $B(x_0; \epsilon) \cap K \ne \eset$ for each $\epsilon > 0$. Let $G_n = X - \bar{B}(x_0; \frac{1}{n})$ and suppose that $x_0 \notin K$. Then each $G_n$ is open and $K \subset \bigcup_{n=1}^\infty G_n$ (because $\bigcap_{n=1}^\infty \bar{B}(x_0; \frac{1}{n}) = \{x_0\}$). Since $K$ is compact there is an integer $m$ such that $K \subset \bigcup_{n=1}^m G_n$. But $G_1 \subset G_2 \subset \ldots$ so that $K \subset G_m = X - \bar{B}(x_0; \frac{1}{m})$. But this gives that $B(x_0; \frac{1}{m}) \cap K = \eset$, a contradiction. Thus $K = K^-$.
+
+To prove part (b) let $\mathcal{G}$ be an open cover of $F$. Then, since $F$ is closed, $\mathcal{G} \cup \{X-F\}$ is an open cover of $K$. Let $G_1, \ldots, G_n$ be sets in $\mathcal{G}$ such that $K \subset G_1 \cup \ldots \cup G_n \cup (X-F)$. Clearly, $F \subset G_1 \cup \ldots \cup G_n$ and so $F$ is compact.
+\end{proof}
+
+If $\mathcal{F}$ is a collection of subsets of $X$ we say that $\mathcal{F}$ has the \emph{finite intersection property (f.i.p.)} if whenever $\{F_1, F_2, \ldots, F_n\} \subset \mathcal{F}$, $F_1 \cap F_2 \cap \ldots \cap F_n \ne \eset$. An example of such a collection is $\{D - G_2, D - G_3, \ldots\}$ where the sets $G_n$ are as in the example preceding Proposition \ref{prop:2.4.3}.
+
+\begin{proposition}\label{prop:2.4.4}
+A set $K \subset X$ is compact iff every collection $\mathcal{F}$ of closed subsets of $K$ with the f.i.p. has $\bigcap \{F : F \in \mathcal{F}\} \ne \eset$.
+\end{proposition}
+
+\begin{proof}
+Suppose $K$ is compact and $\mathcal{F}$ is a collection of closed subsets of $K$ having the f.i.p. Assume that $\bigcap \{F : F \in \mathcal{F}\} = \eset$ and let $\mathcal{G} = \{X-F : F \in \mathcal{F}\}$. Then, $\bigcup \{X-F : F \in \mathcal{F}\} = X - \bigcap \{F : F \in \mathcal{F}\} = X$ by the assumption; in particular, $\mathcal{G}$ is an open cover of $K$. Thus, there are $F_1, \ldots, F_n \in \mathcal{F}$ such that $K \subset \bigcup_{k=1}^n (X-F_k) = X - \bigcap_{k=1}^n F_k$. But this gives that $\bigcap_{k=1}^n F_k \subset X - K$, and since each $F_k$ is a subset of $K$ it must be that $\bigcap_{k=1}^n F_k = \eset$. This contradicts the f.i.p.
+
+The proof of the converse is left as an exercise.
+\end{proof}
+
+\begin{corollary}\label{cor:2.4.5}
+Every compact metric space is complete.
+\end{corollary}
+
+\begin{proof}
+This follows easily by applying the above proposition and Theorem \ref{thm:2.3.7}.
+\end{proof}
+
+\begin{corollary}\label{cor:2.4.6}
+If $X$ is compact then every infinite set has a limit point in $X$.
+\end{corollary}
+
+\begin{proof}
+Let $S$ be an infinite subset of $X$ and suppose $S$ has no limit points. Let $\{a_1, a_2, \ldots\}$ be a sequence of distinct points in $S$; then $F_n = \{a_n, a_{n+1}, \ldots\}$ also has no limit points. But if a set has no limit points it contains all its limits points and must be closed! Thus, each $F_n$ is closed and $\{F_n : n \ge 1\}$ has the f.i.p. However, since the points $a_1, a_2, \ldots$ are distinct, $\bigcap_{n=1}^\infty F_n = \eset$, contradicting the above proposition.
+\end{proof}
+
+\begin{definition}\label{def:2.4.7}
+A metric space $(X, d)$ is \emph{sequentially compact} if every sequence in $X$ has a convergent subsequence.
+\end{definition}
+
+It will be shown that compact and sequentially compact metric spaces are the same. To do this the following is needed.
+
+\begin{lemma}[Lebesgue's Covering Lemma]\label{lem:2.4.8}
+If $(X, d)$ is sequentially compact and $\mathcal{G}$ is an open cover of $X$ then there is an $\epsilon > 0$ such that if $x$ is in $X$, there is a set $G$ in $\mathcal{G}$ with $B(x; \epsilon) \subset G$.
+\end{lemma}
+
+\begin{proof}
+The proof is by contradiction; suppose that $\mathcal{G}$ is an open cover of $X$ and no such $\epsilon > 0$ can be found. In particular, for every integer $n$ there is a point $x_n$ in $X$ such that $B(x_n; 1/n)$ is not contained in any set $G$ in $\mathcal{G}$. Since $X$ is sequentially compact there is a point $x_0$ in $X$ and a subsequence $\{x_{n_k}\}$ such that $x_0 = \lim x_{n_k}$. Let $G_0 \in \mathcal{G}$ such that $x_0 \in G_0$ and choose $\epsilon > 0$ such that $B(x_0; \epsilon) \subset G_0$. Now let $N$ be such that $d(x_0, x_{n_k}) < \epsilon/2$ for all $n_k \ge N$. Let $n_k$ be any integer larger than both $N$ and $2/\epsilon$, and let $y \in B(x_{n_k}; 1/n_k)$. Then $d(x_0, y) \le d(x_0, x_{n_k}) + d(x_{n_k}, y) < \epsilon/2 + 1/n_k < \epsilon$. That is, $B(x_{n_k}; 1/n_k) \subset B(x_0; \epsilon) \subset G_0$, contradicting the choice of $x_{n_k}$.
+\end{proof}
+
+There are two common misinterpretations of Lebesgue's Covering Lemma; one implies that it says nothing and the other that it says too much. Since $\mathcal{G}$ is an open covering of $X$ it follows that each $x$ in $X$ is contained in some $G$ in $\mathcal{G}$. Thus there is an $\epsilon > 0$ such that $B(x; \epsilon) \subset G$ since $G$ is open. The lemma, however, gives one $\epsilon > 0$ such that for any $x$, $B(x; \epsilon)$ is contained in some member of $\mathcal{G}$. The other misinterpretation is to believe that for the $\epsilon > 0$ obtained in the lemma, $B(x; \epsilon)$ is contained in each $G$ in $\mathcal{G}$ such that $x \in G$.
+
+\begin{theorem}\label{thm:2.4.9}
+Let $(X, d)$ be a metric space; then the following are equivalent statements:
+\begin{enumerate}[(a)]
+  \item $X$ is compact;
+  \item Every infinite set in $X$ has a limit point;
+  \item $X$ is sequentially compact;
+  \item $X$ is complete and for every $\epsilon > 0$ there are a finite number of points $x_1, \ldots, x_n$ in $X$ such that
+  \[
+    X = \bigcup_{k=1}^n B(x_k; \epsilon).
+  \]
+\end{enumerate}
+(The property mentioned in (d) is called \emph{total boundedness}.)
+\end{theorem}
+
+\begin{proof}
+That (a) implies (b) is the statement of Corollary \ref{cor:2.4.6}.
+
+(b) implies (c): Let $\{x_n\}$ be a sequence in $X$ and suppose, without loss of generality, that the points $x_1, x_2, \ldots$ are all distinct. By (b), the set $\{x_1, x_2, \ldots\}$ has a limit point $x_0$. Thus there is a point $x_{n_1} \in B(x_0; 1)$; similarly, there is an integer $n_2 > n_1$ with $x_{n_2} \in B(x_0; 1/2)$. Continuing we get integers $n_1 < n_2 < \ldots$, with $x_{n_k} \in B(x_0; 1/k)$. Thus, $x_0 = \lim x_{n_k}$ and $X$ is sequentially compact.
+
+(c) implies (d): To see that $X$ is complete let $\{x_n\}$ be a Cauchy sequence, apply the definition of sequential compactness, and appeal to Exercise 3.8.
+
+Now let $\epsilon > 0$ and fix $x_1 \in X$. If $X = B(x_1; \epsilon)$ then we are done; otherwise choose $x_2 \in X - B(x_1; \epsilon)$. Again, if $X = B(x_1; \epsilon) \cup B(x_2; \epsilon)$ we are done; if not, let $x_3 \in X - [B(x_1; \epsilon) \cup B(x_2; \epsilon)]$. If this process never stops we find a sequence $\{x_n\}$ such that
+\[
+  x_{n+1} \in X - \bigcup_{k=1}^n B(x_k; \epsilon).
+\]
+But this implies that for $n \ne m$, $d(x_n, x_m) \ge \epsilon > 0$. Thus $\{x_n\}$ can have no convergent subsequence, contradicting (c).
+
+(d) implies (c): This part of the proof will use a variation of the ``pigeon hole principle.'' This principle states that if you have more objects than you have receptacles then at least one receptacle must hold more than one object. Moreover, if you have an infinite number of points contained in a finite number of balls then one ball contains infinitely many points. So part (d) says that for every $\epsilon > 0$ and any infinite set in $X$, there is a point $y \in X$ such that $B(y; \epsilon)$ contains infinitely many points of this set. Let $\{x_n\}$ be a sequence of distinct points. There is a point $y_1$ in $X$ and a subsequence $\{x_n^{(1)}\}$ of $\{x_n\}$ such that $\{x_n^{(1)}\} \subset B(y_1; 1)$. Also, there is a point $y_2$ in $X$ and a subsequence $\{x_n^{(2)}\}$ of $\{x_n^{(1)}\}$ such that $\{x_n^{(2)}\} \subset B(y_2; 1/2)$. Continuing, for each integer $k \ge 2$ there is a point $y_k$ in $X$ and a subsequence $\{x_n^{(k)}\}$ of $\{x_n^{(k-1)}\}$ such that $\{x_n^{(k)}\} \subset B(y_k; 1/k)$. Let $F_k = \{x_n^{(k)}\}^-$; then $\operatorname{diam} F_k \le 2/k$ and $F_1 \supset F_2 \supset \ldots$. By Theorem \ref{thm:2.3.7}, $\bigcap_{k=1}^\infty F_k = \{x_0\}$. We claim that $x_k^{(k)} \to x_0$ (and $\{x_k^{(k)}\}$ is a subsequence of $\{x_n\}$). In fact, $x_0 \in F_k$ so that $d(x_0, x_k^{(k)}) \le \operatorname{diam} F_k \le 2/k$, and $x_0 = \lim x_k^{(k)}$.
+
+(c) implies (a): Let $\mathcal{G}$ be an open cover of $X$. The preceding lemma gives an $\epsilon > 0$ such that for every $x \in X$ there is a $G$ in $\mathcal{G}$ with $B(x; \epsilon) \subset G$. Now (c) also implies (d); hence there are points $x_1, \ldots, x_n$ in $X$ such that $X = \bigcup_{k=1}^n B(x_k; \epsilon)$. Now for $1 \le k \le n$ there is a set $G_k \in \mathcal{G}$ with $B(x_k; \epsilon) \subset G_k$. Hence $X = \bigcup_{k=1}^n G_k$; that is, $\{G_1, \ldots, G_n\}$ is a finite subcover of $\mathcal{G}$.
+\end{proof}
+
+\begin{theorem}[Heine-Borel Theorem]\label{thm:2.4.10}
+A subset $K$ of $\mathbb{R}^n$ ($n \ge 1$) is compact iff $K$ is closed and bounded.
+\end{theorem}
+
+\begin{proof}
+If $K$ is compact then $K$ is totally bounded by part (d) of the preceding theorem. It follows that $K$ must be closed (Proposition \ref{prop:2.4.3}); also, it is easy to show that a totally bounded set is also bounded.
+
+Now suppose that $K$ is closed and bounded. Hence there are real numbers $a_1, \ldots, a_n$ and $b_1, \ldots, b_n$ such that $K \subset F = [a_1, b_1] \times \ldots \times [a_n, b_n]$. If it can be shown that $F$ is compact then, because $K$ is closed, it follows that $K$ is compact (Proposition \ref{prop:2.4.3}(b)). Since $\mathbb{R}^n$ is complete and $F$ is closed it follows that $F$ is complete. Hence, again using part (d) of the preceding theorem we need only show that $F$ is totally bounded. This is easy although somewhat ``messy'' to write down. Let $\epsilon > 0$; we now will write $F$ as the union of $n$-dimensional rectangles each of diameter less than $\epsilon$. After doing this we will have $F \subset \bigcup_{k=1}^m B(x_k; \epsilon)$ where each $x_k$ belongs to one of the aforementioned rectangles. The execution of the details of this strategy is left to the reader (Exercise 3).
+\end{proof}
+
+\subsection*{Exercises}
+\begin{enumerate}
+  \item Finish the proof of Proposition \ref{prop:2.4.4}.
+  \item Let $p = (p_1, \ldots, p_n)$ and $q = (q_1, \ldots, q_n)$ be points in $\mathbb{R}^n$ with $p_k < q_k$ for each $k$. Let $R = [p_1, q_1] \times \ldots \times [p_n, q_n]$ and show that
+  \[
+    \operatorname{diam} R = d(p, q) = \left[\sum_{k=1}^n (q_k - p_k)^2\right]^{\frac{1}{2}}.
+  \]
+  \item Let $F = [a_1, b_1] \times \ldots \times [a_n, b_n] \subset \mathbb{R}^n$ and let $\epsilon > 0$; use Exercise 2 to show that there are rectangles $R_1, \ldots, R_m$ such that $F = \bigcup_{k=1}^m R_k$ and $\operatorname{diam} R_k < \epsilon$ for each $k$. If $x_k \in R_k$ then it follows that $R_k \subset B(x_k; \epsilon)$.
+  \item Show that the union of a finite number of compact sets is compact.
+  \item Let $X$ be the set of all bounded sequences of complex numbers. That is, $\{x_n\} \in X$ iff $\sup \{|x_n| : n \ge 1\} < \infty$. If $x = \{x_n\}$ and $y = \{y_n\}$, define $d(x, y) = \sup \{|x_n - y_n| : n \ge 1\}$. Show that for each $x$ in $X$ and $\epsilon > 0$, $\bar{B}(x; \epsilon)$ is not totally bounded although it is complete. (Hint: you might have an easier time of it if you first show that you can assume $x = (0, 0, \ldots)$.)
+  \item Show that the closure of a totally bounded set is totally bounded.
+\end{enumerate}
+
+\section{Continuity}
+
+One of the most elementary properties of a function is continuity. The presence of continuity guarantees a certain degree of regularity and smoothness without which it is difficult to obtain any theory of functions on a metric space. Since the main subject of this book is the theory of functions of a complex variable which possess derivatives (and so are continuous), the study of continuity is basic.
+
+\begin{definition}\label{def:2.5.1}
+Let $(X, d)$ and $(\Omega, \rho)$ be metric spaces and let $f: X \to \Omega$ be a function. If $a \in X$ and $\omega \in \Omega$, then $\lim_{x \to a} f(x) = \omega$ if for every $\epsilon > 0$ there is a $\delta > 0$ such that $\rho(f(x), \omega) < \epsilon$ whenever $0 < d(x, a) < \delta$. The function $f$ is \emph{continuous at the point} $a$ if $\lim_{x \to a} f(x) = f(a)$. If $f$ is continuous at each point of $X$ then $f$ is a \emph{continuous function from $X$ to $\Omega$}.
+\end{definition}
+
+\begin{proposition}\label{prop:2.5.2}
+Let $f: (X, d) \to (\Omega, \rho)$ be a function and $a \in X$, $\alpha = f(a)$. The following are equivalent statements:
+\begin{enumerate}[(a)]
+  \item $f$ is continuous at $a$;
+  \item For every $\epsilon > 0$, $f^{-1}(B(\alpha; \epsilon))$ contains a ball with center at $a$;
+  \item $\alpha = \lim f(x_n)$ whenever $a = \lim x_n$.
+\end{enumerate}
+\end{proposition}
+
+The proof will be left as an exercise for the reader.
+
+That was the last proposition concerning continuity of a function at a point. From now on we will concern ourselves only with functions continuous on all of $X$.
+
+\begin{proposition}\label{prop:2.5.3}
+Let $f: (X, d) \to (\Omega, \rho)$ be a function. The following are equivalent statements:
+\begin{enumerate}[(a)]
+  \item $f$ is continuous;
+  \item If $\Delta$ is open in $\Omega$ then $f^{-1}(\Delta)$ is open in $X$;
+  \item If $\Gamma$ is closed in $\Omega$ then $f^{-1}(\Gamma)$ is closed in $X$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) implies (b): Let $\Delta$ be open in $\Omega$ and let $x \in f^{-1}(\Delta)$. If $\omega = f(x)$ then $\omega$ is in $\Delta$; by definition, there is an $\epsilon > 0$ with $B(\omega; \epsilon) \subset \Delta$. Since $f$ is continuous, part (b) of the preceding proposition gives a $\delta > 0$ with $B(x; \delta) \subset f^{-1}(B(\omega; \epsilon)) \subset f^{-1}(\Delta)$. Hence, $f^{-1}(\Delta)$ is open.
+
+(b) implies (c): If $\Gamma \subset \Omega$ is closed then let $\Delta = \Omega - \Gamma$. By (b), $f^{-1}(\Delta) = X - f^{-1}(\Gamma)$ is open, so that $f^{-1}(\Gamma)$ is closed.
+
+(c) implies (a): Suppose there is a point $x$ in $X$ at which $f$ is not continuous. Then there is an $\epsilon > 0$ and a sequence $\{x_n\}$ such that $\rho(f(x_n), f(x)) \ge \epsilon$ for every $n$ while $x = \lim x_n$. Let $\Gamma = \Omega - B(f(x); \epsilon)$; then $\Gamma$ is closed and each $x_n$ is in $f^{-1}(\Gamma)$. Since (by (c)) $f^{-1}(\Gamma)$ is closed we have $x \in f^{-1}(\Gamma)$. But this implies $\rho(f(x), f(x)) \ge \epsilon > 0$, a contradiction.
+\end{proof}
+
+The following type of result is probably well understood by the reader and so the proof is left as an exercise.
+
+\begin{proposition}\label{prop:2.5.4}
+Let $f$ and $g$ be continuous functions from $X$ into $\mathbb{C}$ and let $\alpha, \beta \in \mathbb{C}$. Then $\alpha f + \beta g$ and $fg$ are both continuous. Also, $f/g$ is continuous provided $g(x) \ne 0$ for every $x$ in $X$.
+\end{proposition}
+
+\begin{proposition}\label{prop:2.5.5}
+Let $f: X \to Y$ and $g: Y \to Z$ be continuous functions. Then $g \circ f$ (where $g \circ f(x) = g(f(x))$) is a continuous function from $X$ into $Z$.
+\end{proposition}
+
+\begin{proof}
+If $U$ is open in $Z$ then $g^{-1}(U)$ is open in $Y$; hence, $f^{-1}(g^{-1}(U)) = (g \circ f)^{-1}(U)$ is open in $X$.
+\end{proof}
+
+\begin{definition}\label{def:2.5.6}
+A function $f: (X, d) \to (\Omega, \rho)$ is \emph{uniformly continuous} if for every $\epsilon > 0$ there is a $\delta > 0$ (depending only on $\epsilon$) such that $\rho(f(x), f(y)) < \epsilon$ whenever $d(x, y) < \delta$. We say that $f$ is a \emph{Lipschitz function} if there is a constant $M > 0$ such that $\rho(f(x), f(y)) \le M d(x, y)$ for all $x$ and $y$ in $X$.
+\end{definition}
+
+It is easy to see that every Lipschitz function is uniformly continuous. In fact, if $\epsilon$ is given, take $\delta = \epsilon/M$. It is even easier to see that every uniformly continuous function is continuous. What are some examples of such functions? If $X = \Omega = \mathbb{R}$ then $f(x) = x^2$ is continuous but not uniformly continuous. If $X = \Omega = [0, 1]$ then $f(x) = x^{1/2}$ is uniformly continuous but is not a Lipschitz function. The following provides a wealthy supply of Lipschitz functions.
+
+Let $A \subset X$ and $x \in X$; define the \emph{distance from $x$ to the set $A$}, $d(x, A)$, by
+\[
+  d(x, A) = \inf \{d(x, a) : a \in A\}.
+\]
+
+\begin{proposition}\label{prop:2.5.7}
+Let $A \subset X$; then:
+\begin{enumerate}[(a)]
+  \item $d(x, A) = d(x, A^-)$;
+  \item $d(x, A) = 0$ iff $x \in A^-$;
+  \item $|d(x, A) - d(y, A)| \le d(x, y)$ for all $x, y$ in $X$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) If $A \subset B$ then it is clear from the definition that $d(x, B) \le d(x, A)$. Hence, $d(x, A^-) \le d(x, A)$. On the other hand, if $\epsilon > 0$ there is a point $y$ in $A^-$ such that $d(x, A^-) \ge d(x, y) - \epsilon/2$. Also, there is a point $a$ in $A$ with $d(y, a) < \epsilon/2$. But $|d(x, y) - d(x, a)| \le d(y, a) < \epsilon/2$ by the triangle inequality. In particular, $d(x, y) > d(x, a) - \epsilon/2$. This gives, $d(x, A^-) \ge d(x, a) - \epsilon \ge d(x, A) - \epsilon$. Since $\epsilon$ was arbitrary, $d(x, A^-) \ge d(x, A)$, so that (a) is proved.
+
+(b) If $x \in A^-$ then $0 = d(x, A^-) = d(x, A)$. Now for any $x$ in $X$ there is a minimizing sequence $\{a_n\}$ in $A$ such that $d(x, A) = \lim d(x, a_n)$. So if $d(x, A) = 0$, $\lim d(x, a_n) = 0$; that is, $x = \lim a_n$ and so $x \in A^-$.
+
+(c) For $a$ in $A$, $d(x, a) \le d(x, y) + d(y, a)$. Hence, $d(x, A) = \inf \{d(x, a) : a \in A\} \le \inf \{d(x, y) + d(y, a) : a \in A\} = d(x, y) + d(y, a)$. This gives $d(x, A) - d(y, A) \le d(x, y)$. Similarly $d(y, A) - d(x, A) \le d(x, y)$ so the desired inequality follows.
+\end{proof}
+
+Notice that part (c) of the proposition says that $f: X \to \mathbb{R}$ defined by $f(x) = d(x, A)$ is a Lipschitz function. If we vary the set $A$ we get a large supply of these functions.
+
+It is not true that the product of two uniformly continuous (Lipschitz) functions is again uniformly continuous (Lipschitz). For example, $f(x) = x$ is Lipschitz but $f \cdot f$ is not even uniformly continuous. However if both $f$ and $g$ are bounded then the conclusion is valid (see Exercise 3).
+
+Two of the most important properties of continuous functions are contained in the following result.
+
+\begin{theorem}\label{thm:2.5.8}
+Let $f: (X, d) \to (\Omega, \rho)$ be a continuous function.
+\begin{enumerate}[(a)]
+  \item If $X$ is compact then $f(X)$ is a compact subset of $\Omega$.
+  \item If $X$ is connected then $f(X)$ is a connected subset of $\Omega$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+To prove (a) and (b) it may be supposed, without loss of generality, that $f(X) = \Omega$.
+
+(a) Let $\{\omega_n\}$ be a sequence in $\Omega$; then there is, for each $n \ge 1$, a point $x_n$ in $X$ with $\omega_n = f(x_n)$. Since $X$ is compact there is a point $x$ in $X$ and a subsequence $\{x_{n_k}\}$ such that $x = \lim x_{n_k}$. But if $\omega = f(x)$, then the continuity of $f$ gives that $\omega = \lim \omega_{n_k}$; hence $\Omega$ is compact by Theorem \ref{thm:2.4.9}.
+
+(b) Suppose $\Sigma \subset \Omega$ is both open and closed in $\Omega$ and that $\Sigma \ne \eset$. Then, because $f(X) = \Omega$, $\eset \ne f^{-1}(\Sigma)$; also, $f^{-1}(\Sigma)$ is both open and closed because $f$ is continuous. By connectivity, $f^{-1}(\Sigma) = X$ and this gives $\Omega = \Sigma$. Thus, $\Omega$ is connected.
+\end{proof}
+
+\begin{corollary}\label{cor:2.5.9}
+If $f: X \to \Omega$ is continuous and $K \subset X$ is either compact or connected in $X$ then $f(K)$ is compact or connected, respectively, in $\Omega$.
+\end{corollary}
+
+\begin{corollary}\label{cor:2.5.10}
+If $f: X \to \mathbb{R}$ is continuous and $X$ is connected then $f(X)$ is an interval.
+\end{corollary}
+
+This follows from the characterization of connected subsets of $\mathbb{R}$ as intervals.
+
+\begin{theorem}[Intermediate Value Theorem]\label{thm:2.5.11}
+If $f: [a, b] \to \mathbb{R}$ is continuous and $f(a) \le \xi \le f(b)$ then there is a point $x$, $a \le x \le b$, with $f(x) = \xi$.
+\end{theorem}
+
+\begin{corollary}\label{cor:2.5.12}
+If $f: X \to \mathbb{R}$ is continuous and $K \subset X$ is compact then there are points $x_0$ and $y_0$ in $K$ with $f(x_0) = \sup \{f(x) : x \in K\}$ and $f(y_0) = \inf \{f(x) : x \in K\}$.
+\end{corollary}
+
+\begin{proof}
+If $\alpha = \sup \{f(x) : x \in K\}$ then $\alpha$ is in $f(K)$ because $f(K)$ is closed and bounded in $\mathbb{R}$. Similarly $\beta = \inf \{f(x) : x \in K\}$ is in $f(K)$.
+\end{proof}
+
+\begin{corollary}\label{cor:2.5.13}
+If $K \subset X$ is compact and $f: X \to \mathbb{C}$ is continuous then there are points $x_0$ and $y_0$ in $K$ with
+\[
+  |f(x_0)| = \sup \{|f(x)| : x \in K\} \quad\text{and}\quad |f(y_0)| = \inf \{|f(x)| : x \in K\}.
+\]
+\end{corollary}
+
+\begin{proof}
+This corollary follows from the preceding one because $g(x) = |f(x)|$ defines a continuous function from $X$ into $\mathbb{R}$.
+\end{proof}
+
+\begin{corollary}\label{cor:2.5.14}
+If $K$ is a compact subset of $X$ and $x$ is in $X$ then there is a point $y$ in $K$ with $d(x, y) = d(x, K)$.
+\end{corollary}
+
+\begin{proof}
+Define $f: X \to \mathbb{R}$ by $f(y) = d(x, y)$. Then $f$ is continuous and, by Corollary \ref{cor:2.5.12}, assumes a minimum value on $K$. That is, there is a point $y$ in $K$ with $f(y) \le f(z)$ for every $z \in K$. This gives $d(x, y) = d(x, K)$.
+\end{proof}
+
+The next two theorems are extremely important and will be used repeatedly throughout this book with no specific reference to the theorem numbers.
+
+\begin{theorem}\label{thm:2.5.15}
+Suppose $f: X \to \Omega$ is continuous and $X$ is compact; then $f$ is uniformly continuous.
+\end{theorem}
+
+\begin{proof}
+Let $\epsilon > 0$; we wish to find a $\delta > 0$ such that $d(x, y) < \delta$ implies $\rho(f(x), f(y)) < \epsilon$. Suppose there is no such $\delta$; in particular, each $\delta = 1/n$ will fail to work. Then for every $n \ge 1$ there are points $x_n$ and $y_n$ in $X$ with $d(x_n, y_n) < 1/n$ but $\rho(f(x_n), f(y_n)) \ge \epsilon$. Since $X$ is compact there is a subsequence $\{x_{n_k}\}$ and a point $x \in X$ with $x = \lim x_{n_k}$.
+
+\emph{Claim.} $x = \lim y_{n_k}$. In fact, $d(x, y_{n_k}) \le d(x, x_{n_k}) + 1/n_k$ and this tends to zero as $k$ goes to $\infty$.
+
+But if $\omega = f(x)$, $\omega = \lim f(x_{n_k}) = \lim f(y_{n_k})$ so that
+\begin{align*}
+  \epsilon &\le \rho(f(x_{n_k}), f(y_{n_k})) \\
+  &\le \rho(f(x_{n_k}), \omega) + \rho(\omega, f(y_{n_k}))
+\end{align*}
+and the right hand side of this inequality goes to zero. This is a contradiction and completes the proof.
+\end{proof}
+
+\begin{definition}\label{def:2.5.16}
+If $A$ and $B$ are subsets of $X$ then define the \emph{distance from $A$ to $B$}, $d(A, B)$, by
+\[
+  d(A, B) = \inf \{d(a, b) : a \in A, b \in B\}.
+\]
+\end{definition}
+
+Notice that if $B$ is the single-point set $\{x\}$ then $d(A, \{x\}) = d(x, A)$. If $A = \{y\}$ and $B = \{x\}$ then $d(\{x\}, \{y\}) = d(x, y)$. Also, if $A \cap B \ne \eset$ then $d(A, B) = 0$, but we can have $d(A, B) = 0$ with $A$ and $B$ disjoint. The most popular type of example is to take $A = \{(x, 0) : x \in \mathbb{R}\} \subset \mathbb{R}^2$ and $B = \{(x, e^x) : x \in \mathbb{R}\}$. Notice that $A$ and $B$ are both closed and disjoint and still $d(A, B) = 0$.
+
+\begin{theorem}\label{thm:2.5.17}
+If $A$ and $B$ are disjoint sets in $X$ with $B$ closed and $A$ compact then $d(A, B) > 0$.
+\end{theorem}
+
+\begin{proof}
+Define $f: X \to \mathbb{R}$ by $f(x) = d(x, B)$. Since $A \cap B = \eset$ and $B$ is closed, $f(a) > 0$ for each $a$ in $A$. But since $A$ is compact there is a point $a$ in $A$ such that $0 < f(a) = \inf \{f(x) : x \in A\} = d(A, B)$.
+\end{proof}
+
+\subsection*{Exercises}
+\begin{enumerate}
+  \item Prove Proposition \ref{prop:2.5.2}.
+  \item Show that if $f$ and $g$ are uniformly continuous (Lipschitz) functions from $X$ into $\mathbb{C}$ then so is $f+g$.
+  \item We say that $f: X \to \mathbb{C}$ is bounded if there is a constant $M > 0$ with $|f(x)| \le M$ for all $x$ in $X$. Show that if $f$ and $g$ are bounded uniformly continuous (Lipschitz) functions from $X$ into $\mathbb{C}$ then so is $fg$.
+  \item Is the composition of two uniformly continuous (Lipschitz) functions again uniformly continuous (Lipschitz)?
+  \item Suppose $f: X \to \Omega$ is uniformly continuous; show that if $\{x_n\}$ is a Cauchy sequence in $X$ then $\{f(x_n)\}$ is a Cauchy sequence in $\Omega$. Is this still true if we only assume that $f$ is continuous? (Prove or give a counterexample.)
+  \item Recall the definition of a dense set (\ref{def:2.1.14}). Suppose that $\Omega$ is a complete metric space and that $f: (D, d) \to (\Omega, \rho)$ is uniformly continuous, where $D$ is dense in $(X, d)$. Use Exercise 5 to show that there is a uniformly continuous function $g: X \to \Omega$ with $g(x) = f(x)$ for every $x$ in $D$.
+  \item Let $G$ be an open subset of $\mathbb{C}$ and let $P$ be a polygon in $G$ from $a$ to $b$. Use Theorems \ref{thm:2.5.15} and \ref{thm:2.5.17} to show that there is a polygon $Q \subset G$ from $a$ to $b$ which is composed of line segments which are parallel to either the real or imaginary axes.
+  \item Use Lebesgue's Covering Lemma (\ref{lem:2.4.8}) to give another proof of Theorem \ref{thm:2.5.15}.
+  \item Prove the following converse to Exercise 2.5. Suppose $(X, d)$ is a compact metric space having the property that for every $\epsilon > 0$ and for any points $a, b$ in $X$, there are points $z_0, z_1, \ldots, z_n$ in $X$ with $z_0 = a, z_n = b$, and $d(z_{k-1}, z_k) < \epsilon$ for $1 \le k \le n$. Then $(X, d)$ is connected. (Hint: Use Theorem \ref{thm:2.5.17}.)
+  \item Let $f$ and $g$ be continuous functions from $(X, d)$ to $(\Omega, \rho)$ and let $D$ be a dense subset of $X$. Prove that if $f(x) = g(x)$ for $x$ in $D$ then $f = g$. Use this to show that the function $g$ obtained in Exercise 6 is unique.
+\end{enumerate}
+
+\section{Uniform convergence}
+
+Let $X$ be a set and $(\Omega, \rho)$ a metric space and suppose $f, f_1, f_2, \ldots$ are functions from $X$ into $\Omega$. The sequence $\{f_n\}$ \emph{converges uniformly} to $f$---written $f = u - \lim f_n$---if for every $\epsilon > 0$ there is an integer $N$ (depending on $\epsilon$ alone) such that $\rho(f(x), f_n(x)) < \epsilon$ for all $x$ in $X$, whenever $n \ge N$. Hence,
+\[
+  \sup \{\rho(f(x), f_n(x)) : x \in X\} \le \epsilon
+\]
+whenever $n \ge N$.
+
+The first problem is this: If $X$ is not just a set but a metric space and each $f_n$ is continuous does it follow that $f$ is continuous? The answer is yes.
+
+\begin{theorem}\label{thm:2.6.1}
+Suppose $f_n: (X, d) \to (\Omega, \rho)$ is continuous for each $n$ and that $f = u - \lim f_n$; then $f$ is continuous.
+\end{theorem}
+
+\begin{proof}
+Fix $x_0$ in $X$ and $\epsilon > 0$; we wish to find a $\delta > 0$ such that $\rho(f(x_0), f(x)) < \epsilon$ when $d(x_0, x) < \delta$. Since $f = u - \lim f_n$, there is a function $f_n$ with $\rho(f(x), f_n(x)) < \epsilon/3$ for all $x$ in $X$. Since $f_n$ is continuous there is a $\delta > 0$ such that $\rho(f_n(x_0), f_n(x)) < \epsilon/3$ when $d(x_0, x) < \delta$. Therefore, if $d(x_0, x) < \delta$,
+\[
+  \rho(f(x_0), f(x)) \le \rho(f(x_0), f_n(x_0)) + \rho(f_n(x_0), f_n(x)) + \rho(f_n(x), f(x)) < \epsilon.
+\]
+\end{proof}
+
+Let us consider the special case where $\Omega = \mathbb{C}$. If $u_n: X \to \mathbb{C}$, let $f_n(x) = u_1(x) + \ldots + u_n(x)$. We say $f(x) = \sum_{n=1}^\infty u_n(x)$ iff $f(x) = \lim f_n(x)$ for each $x$ in $X$. The series $\sum_1^\infty u_n$ is uniformly convergent to $f$ iff $f = u - \lim f_n$.
+
+\begin{theorem}[Weierstrass $M$-Test]\label{thm:2.6.2}
+Let $u_n: X \to \mathbb{C}$ be a function such that $|u_n(x)| \le M_n$ for every $x$ in $X$ and suppose the constants satisfy $\sum_{n=1}^\infty M_n < \infty$. Then $\sum_1^\infty u_n$ is uniformly convergent.
+\end{theorem}
+
+\begin{proof}
+Let $f_n(x) = u_1(x) + \ldots + u_n(x)$. Then for $n > m$,
+\[
+  |f_n(x) - f_m(x)| = |u_{m+1}(x) + \ldots + u_n(x)| \le \sum_{k=m+1}^n M_k
+\]
+for each $x$. Since $\sum_1^\infty M_k$ converges, $\{f_n(x)\}$ is a Cauchy sequence in $\mathbb{C}$. Thus there is a number $\xi \in \mathbb{C}$ with $\xi = \lim f_n(x)$. Define $f(x) = \xi$; this gives a function $f: X \to \mathbb{C}$. Now
+\[
+  |f(x) - f_n(x)| = \left|\sum_{k=n+1}^\infty u_k(x)\right| \le \sum_{k=n+1}^\infty |u_k(x)| \le \sum_{k=n+1}^\infty M_k;
+\]
+since $\sum_1^\infty M_k$ is convergent, for any $\epsilon > 0$ there is an integer $N$ such that $\sum_{k=n+1}^\infty$ $M_k < \epsilon$ whenever $n \ge N$. This gives $|f(x) - f_n(x)| < \epsilon$ for all $x$ in $X$ when $n \ge N$.
+\end{proof}
+
+\begin{exercises}[Exercise]
+  \item Let $\{f_n\}$ be a sequence of uniformly continuous functions from $(X, d)$ into $(\Omega, \rho)$ and suppose that $f = u - \lim f_n$ exists. Prove that $f$ is uniformly continuous. If each $f_n$ is a Lipschitz function with constant $M_n$ and $\sup M_n < \infty$, show that $f$ is a Lipschitz function. If $\sup M_n = \infty$, show that $f$ may fail to be Lipschitz.
+\end{exercises}

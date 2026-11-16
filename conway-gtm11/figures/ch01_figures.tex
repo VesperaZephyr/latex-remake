@@ -1,0 +1,82 @@
+% ==============================================================================
+% ch01_figures.tex -- Native TikZ figures for Chapter I
+% ==============================================================================
+
+% Figure for §5: The half plane H_0 to the left of the line L
+\newcommand{\fighalfplane}{%
+\begin{tikzpicture}[scale=0.76, line cap=round, line join=round]
+  \def\ang{13}
+  % Vertical axis
+  \draw[line width=0.6pt] (0, -1.8) -- (0, 1.7);
+  % Horizontal axis
+  \draw[line width=0.6pt] (-1.6, 0) -- (1.6, 0);
+
+  % Slanted line L
+  \coordinate (L1) at ({\ang+180}:2.2);
+  \coordinate (L2) at ({\ang}:2.2);
+  \draw[line width=0.7pt] (L1) -- (L2);
+
+  % Hatching into H_0 perpendicular to L
+  \foreach \t in {-2.0, -1.88, ..., 2.0} {
+    \draw[line width=0.45pt] ({\ang}:\t) -- ++({\ang+90}:0.48);
+  }
+
+  % Arrow for beta: vertical arrow from x-axis to L
+  \draw[-{Stealth[length=3.5pt, width=2.5pt]}, line width=0.55pt] (1.0, 0) -- (1.0, {1.0*tan(\ang)});
+  \node[right, font=\footnotesize] at (1.06, {0.6*1.0*tan(\ang)}) {$\beta$};
+
+  % Label H_0
+  \node[font=\normalsize] at (0.75, 1.2) {$H_0$};
+\end{tikzpicture}%
+}
+
+% Figure for §6: Stereographic projection onto the Riemann sphere
+\newcommand{\figstereographic}{%
+\begin{tikzpicture}[scale=1.12, line cap=round, line join=round]
+  \def\R{1.8}
+  \coordinate (N) at (0, \R);
+
+  % Plane coordinates:
+  \coordinate (P_bl) at (-2.7, -0.58);
+  \coordinate (P_br) at (1.8, -0.58);
+  \coordinate (P_tl) at (-1.7, 0.82);
+  \coordinate (P_tr) at (2.8, 0.82);
+
+  % Plane edges
+  \draw[line width=0.6pt] (P_bl) -- (P_tl);
+  \draw[line width=0.6pt] (P_br) -- (P_tr);
+  \draw[line width=0.6pt] (P_bl) -- (P_br);
+
+  % Top edge interrupted by upper hemisphere
+  \draw[line width=0.6pt] (P_tl) -- (-1.605, 0.82);
+  \draw[line width=0.6pt] (1.605, 0.82) -- (P_tr);
+
+  % Sphere outline:
+  % Upper hemisphere: solid arc
+  \draw[line width=0.7pt] (\R, 0) arc (0:180:\R cm);
+
+  % Equator: front ellipse arc
+  \draw[line width=0.65pt] (-\R, 0) arc (180:360:\R cm and 0.46cm);
+
+  % Lower hemisphere: dashed arc
+  \draw[line width=0.65pt, dashed, dash pattern=on 4pt off 3pt] (\R, 0) arc (0:-180:\R cm);
+
+  % North pole label
+  \node[above, font=\footnotesize, inner sep=2pt] at (N) {$N$};
+
+  % Point z on the plane
+  \coordinate (z) at (2.15, 0.12);
+  \fill (z) circle (1.2pt);
+  \node[right, font=\footnotesize, inner sep=2pt] at (z) {$z$};
+
+  % Intersection point Z on sphere surface
+  \coordinate (Z) at ($(N)!0.42!(z)$);
+  \fill (Z) circle (1.2pt);
+  \node[below left, font=\footnotesize, inner sep=1.5pt] at (Z) {$Z$};
+
+  % Line from N to z
+  \draw[dashed, line width=0.6pt, dash pattern=on 3.5pt off 2.5pt] (N) -- (Z);
+  \draw[line width=0.6pt] (Z) -- (z);
+
+\end{tikzpicture}%
+}

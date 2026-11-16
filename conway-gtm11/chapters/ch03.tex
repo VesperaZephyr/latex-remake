@@ -1,0 +1,1131 @@
+% ==============================================================================
+% Chapter III: Elementary Properties and Examples of Analytic Functions
+% Part A: Section 1 (Power series) and Section 2 (Analytic functions)
+% ==============================================================================
+
+\chapter{Elementary Properties and Examples of Analytic Functions}
+\label{ch:3}
+
+\section{Power series}
+\label{sec:3.1}
+
+In this section the definition and basic properties of a power series will be given. The power series will then be used to give examples of analytic functions. Before doing this it is necessary to give some elementary facts on infinite series in $\mathbb{C}$ whose statements for infinite series in $\mathbb{R}$ should be well known to the reader. If $a_n$ is in $\mathbb{C}$ for every $n \ge 0$ then the series $\sum_{n=0}^\infty a_n$ converges to $z$ iff for every $\epsilon > 0$ there is an integer $N$ such that $\left|\sum_{n=0}^m a_n - z\right| < \epsilon$ whenever $m \ge N$. The series $\sum a_n$ converges absolutely if $\sum |a_n|$ converges.
+
+\begin{proposition}\label{prop:3.1.1}
+If $\sum a_n$ converges absolutely then $\sum a_n$ converges.
+\end{proposition}
+
+\begin{proof}
+Let $\epsilon > 0$ and put $z_n = a_0 + a_1 + \ldots + a_n$. Since $\sum |a_n|$ converges there is an integer $N$ such that $\sum_{n=N}^\infty |a_n| < \epsilon$. Thus, if $m > k \ge N$,
+\[
+  |z_m - z_k| = \left|\sum_{n=k+1}^m a_n\right| \le \sum_{n=k+1}^m |a_n| \le \sum_{n=N}^\infty |a_n| < \epsilon.
+\]
+That is, $\{z_n\}$ is a Cauchy sequence and so there is a $z$ in $\mathbb{C}$ with $z = \lim z_n$. Hence $\sum a_n = z$.
+\end{proof}
+
+Also recall the definitions of limit inferior and superior of a sequence in $\mathbb{R}$. If $\{a_n\}$ is a sequence in $\mathbb{R}$ then define
+\begin{align*}
+  \liminf a_n &= \lim_{n\to\infty} \bigl[\inf \{a_n, a_{n+1}, \ldots\}\bigr] \\
+  \limsup a_n &= \lim_{n\to\infty} \bigl[\sup \{a_n, a_{n+1}, \ldots\}\bigr].
+\end{align*}
+An alternate notation for $\liminf a_n$ and $\limsup a_n$ is $\underline{\lim}\,a_n$ and $\overline{\lim}\,a_n$. If $b_n = \inf \{a_n, a_{n+1}, \ldots\}$ then $\{b_n\}$ is an increasing sequence of real numbers or $\{-\infty\}$. Hence, $\liminf a_n$ always exists although it may be $\pm\infty$. Similarly $\limsup a_n$ always exists although it may be $\pm\infty$.
+
+A number of properties of $\liminf$ and $\limsup$ are included in the exercises of this section.
+
+A power series about $a$ is an infinite series of the form $\sum_{n=0}^\infty a_n (z-a)^n$. One of the easiest examples of a power series (and one of the most useful) is the geometric series $\sum_{n=0}^\infty z^n$. For which values of $z$ does this series converge and when does it diverge? It is easy to see that $1 - z^{n+1} = (1-z)(1+z+\ldots+z^n)$, so that
+\begin{gtmeq}\label{eq:3.1.2}
+1 + z + \ldots + z^n = \frac{1-z^{n+1}}{1-z}.
+\end{gtmeq}
+If $|z| < 1$ then $0 = \lim z^n$ and so the geometric series is convergent with
+\[
+  \sum_{n=0}^\infty z^n = \frac{1}{1-z}.
+\]
+If $|z| > 1$ then $\lim |z|^n = \infty$ and the series diverges. Not only is this result an archetype for what happens to a general power series, but it can be used to explore the convergence properties of power series.
+
+\begin{theorem}\label{thm:3.1.3}
+For a given power series $\sum_{n=0}^\infty a_n (z-a)^n$ define the number $R$, $0 \le R \le \infty$, by
+\[
+  \frac{1}{R} = \limsup |a_n|^{1/n},
+\]
+then:
+\begin{enumerate}[(a)]
+  \item if $|z-a| < R$, the series converges absolutely;
+  \item if $|z-a| > R$, the terms of the series become unbounded and so the series diverges;
+  \item if $0 < r < R$ then the series converges uniformly on $\{z : |z| \le r\}$. Moreover, the number $R$ is the only number having properties (a) and (b).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We may suppose that $a = 0$. If $|z| < R$ there is an $r$ with $|z| < r < R$. Thus, there is an integer $N$ such that $|a_n|^{1/n} < \frac{1}{r}$ for all $n \ge N$ (because $\frac{1}{r} > \frac{1}{R}$). But then $|a_n| < \frac{1}{r^n}$ and so $|a_n z^n| < \left(\frac{|z|}{r}\right)^n$ for all $n \ge N$. This says that the tail end $\sum_{n=N}^\infty a_n z^n$ is dominated by the series $\sum \left(\frac{|z|}{r}\right)^n$, and since $\frac{|z|}{r} < 1$ the power series converges absolutely for each $|z| < R$.
+
+Now suppose $r < R$ and choose $\rho$ such that $r < \rho < R$. As above, let $N$ be such that $|a_n| < \frac{1}{\rho^n}$ for all $n \ge N$. Then if $|z| \le r$, $|a_n z^n| \le \left(\frac{r}{\rho}\right)^n$ and $\left(\frac{r}{\rho}\right) < 1$. Hence the Weierstrass $M$-test (Theorem \ref{thm:2.6.2}) gives that the power series converges uniformly on $\{z : |z| \le r\}$. This proves parts (a) and (c).
+
+To prove (b), let $|z| > R$ and choose $r$ with $|z| > r > R$. Hence $\frac{1}{r} < \frac{1}{R}$; from the definition of $\limsup$, this gives infinitely many integers $n$ with $\frac{1}{r} < |a_n|^{1/n}$. It follows that $|a_n z^n| > \left(\frac{|z|}{r}\right)^n$ and, since $\left(\frac{|z|}{r}\right) > 1$, these terms become unbounded.
+\end{proof}
+
+The number $R$ is called the \emph{radius of convergence} of the power series.
+
+\begin{proposition}\label{prop:3.1.4}
+If $\sum a_n (z-a)^n$ is a given power series with radius of convergence $R$, then
+\[
+  R = \lim |a_n/a_{n+1}|
+\]
+if this limit exists.
+\end{proposition}
+
+\begin{proof}
+Again assume that $a = 0$ and let $\alpha = \lim |a_n/a_{n+1}|$, which we suppose to exist. Suppose that $|z| < r < \alpha$ and find an integer $N$ such that $r < |a_n/a_{n+1}|$ for all $n \ge N$. Let $B = |a_N| r^N$; then $|a_{N+1}| r^{N+1} = |a_{N+1}| r \cdot r^N < |a_N| r^N = B$; $|a_{N+2}| r^{N+2} = |a_{N+2}| r \cdot r^{N+1} < |a_{N+1}| r^{N+1} < B$; continuing we get $|a_n r^n| \le B$ for all $n \ge N$. But then $|a_n z^n| = |a_n r^n| \frac{|z|^n}{r^n} \le B \frac{|z|^n}{r^n}$ for all $n \ge N$. Since $|z| < r$ we get that $\sum_{n=1}^\infty |a_n z^n|$ is dominated by a convergent series and hence converges. Since $r < \alpha$ was arbitrary this gives that $\alpha \le R$.
+
+On the other hand if $|z| > r > \alpha$, then $|a_n| < r|a_{n+1}|$ for all $n$ larger than some integer $N$. As before, we get $|a_n r^n| \ge B = |a_N r^N|$ for $n \ge N$. This gives $|a_n z^n| \ge B \frac{|z|^n}{r^n}$ which approaches $\infty$ as $n$ does. Hence, $\sum a_n z^n$ diverges and so $R \le \alpha$. Thus $R = \alpha$.
+\end{proof}
+
+Consider the series $\sum_{n=0}^\infty \frac{z^n}{n!}$; by Proposition \ref{prop:3.1.4} we have that this series has radius of convergence $\infty$. Hence it converges at every complex number and the convergence is uniform on each compact subset of $\mathbb{C}$. Maintaining a parallel with calculus, we designate this series by
+\[
+  e^z = \exp z = \sum_{n=0}^\infty \frac{z^n}{n!},
+\]
+the \emph{exponential series} or \emph{function}.
+
+Recall the following proposition from the theory of infinite series (the proof will not be given).
+
+\begin{proposition}\label{prop:3.1.5}
+Let $\sum a_n$ and $\sum b_n$ be two absolutely convergent series and put
+\[
+  c_n = \sum_{k=0}^n a_k b_{n-k}.
+\]
+Then $\sum c_n$ is absolutely convergent with sum
+\[
+  \biggl(\sum a_n\biggr)\biggl(\sum b_n\biggr).
+\]
+\end{proposition}
+
+\begin{proposition}\label{prop:3.1.6}
+Let $\sum a_n (z-a)^n$ and $\sum b_n (z-a)^n$ be power series with radius of convergence $\ge r > 0$. Put
+\[
+  c_n = \sum_{k=0}^n a_k b_{n-k};
+\]
+then both power series $\sum (a_n + b_n)(z-a)^n$ and $\sum c_n (z-a)^n$ have radius of convergence $\ge r$, and
+\begin{align*}
+  \sum (a_n + b_n)(z-a)^n &= \biggl[\sum a_n (z-a)^n + \sum b_n (z-a)^n\biggr] \\
+  \sum c_n (z-a)^n &= \biggl[\sum a_n (z-a)^n\biggr]\biggl[\sum b_n (z-a)^n\biggr]
+\end{align*}
+for $|z-a| < r$.
+\end{proposition}
+
+\begin{proof}
+We only give an outline of the proof. If $0 < s < r$ then for $|z| \le s$, we get
+\[
+  \sum |a_n + b_n|\,|z|^n \le \sum |a_n| s^n + \sum |b_n| s^n < \infty;
+\]
+\[
+  \sum |c_n|\,|z|^n \le \biggl(\sum |a_n| s^n\biggr)\biggl(\sum |b_n| s^n\biggr) < \infty.
+\]
+From here the proof can easily be completed.
+\end{proof}
+
+\begin{exercises}
+  \item Prove Proposition \ref{prop:3.1.5}.
+  \item Give the details of the proof of Proposition \ref{prop:3.1.6}.
+  \item Prove that $\limsup (a_n + b_n) \le \limsup a_n + \limsup b_n$ and $\liminf (a_n + b_n) \ge \liminf a_n + \liminf b_n$ for $\{a_n\}$ and $\{b_n\}$ sequences of real numbers.
+  \item Show that $\liminf a_n \le \limsup a_n$ for any sequence in $\mathbb{R}$.
+  \item If $\{a_n\}$ is a convergent sequence in $\mathbb{R}$ and $a = \lim a_n$, show that
+  \[
+    a = \liminf a_n = \limsup a_n.
+  \]
+  \item Find the radius of convergence for each of the following power series:
+  \begin{enumerate}[(a)]
+    \item $\sum_{n=0}^\infty a^n z^n$, \ $a \in \mathbb{C}$;
+    \item $\sum_{n=0}^\infty a^{n^2} z^n$, \ $a \in \mathbb{C}$;
+    \item $\sum_{n=0}^\infty k^n z^n$, \ $k$ an integer $\ne 0$;
+    \item $\sum_{n=0}^\infty z^{n!}$.
+  \end{enumerate}
+  \item Show that the radius of convergence of the power series
+  \[
+    \sum_{n=1}^\infty \frac{(-1)^n}{n} z^{n(n+1)}
+  \]
+  is 1, and discuss convergence for $z = 1$, $z = -1$, and $z = i$. (Hint: The $n$th coefficient of this series is not $\frac{(-1)^n}{n}$.)
+\end{exercises}
+
+\section{Analytic functions}
+\label{sec:3.2}
+
+In this section analytic functions are defined and some examples are given. It is also shown that the Cauchy-Riemann equations hold for the real and imaginary parts of an analytic function.
+
+\begin{definition}\label{def:3.2.1}
+If $G$ is an open set in $\mathbb{C}$ and $f: G \to \mathbb{C}$ then $f$ is \emph{differentiable} at a point $a$ in $G$ if
+\[
+  \lim_{h\to 0} \frac{f(a+h)-f(a)}{h}
+\]
+exists; the value of this limit is denoted by $f'(a)$ and is called the \emph{derivative} of $f$ at $a$. If $f$ is differentiable at each point of $G$ we say that $f$ is differentiable on $G$. Notice that if $f$ is differentiable on $G$ then $a \mapsto f'(a)$ defines a function $f': G \to \mathbb{C}$. If $f'$ is continuous then we say that $f$ is \emph{continuously differentiable}. If $f'$ is differentiable then $f$ is \emph{twice differentiable}; continuing, a differentiable function such that each successive derivative is again differentiable is called \emph{infinitely differentiable}.
+\end{definition}
+
+(Henceforward, all functions will be assumed to take their values in $\mathbb{C}$ unless it is stated to the contrary.)
+
+The following was surely predicted by the reader.
+
+\begin{proposition}\label{prop:3.2.2}
+If $f: G \to \mathbb{C}$ is differentiable at a point $a$ in $G$ then $f$ is continuous at $a$.
+\end{proposition}
+
+\begin{proof}
+In fact,
+\[
+  \lim_{z\to a} |f(z)-f(a)|
+  = \biggl[\lim_{z\to a} \frac{|f(z)-f(a)|}{|z-a|}\biggr]\cdot\biggl[\lim_{z\to a} |z-a|\biggr]
+  = |f'(a)| \cdot 0 = 0.
+\]
+\end{proof}
+
+\begin{definition}\label{def:3.2.3}
+A function $f: G \to \mathbb{C}$ is \emph{analytic} if $f$ is continuously differentiable on $G$.
+\end{definition}
+
+It follows readily, as in calculus, that sums and products of functions analytic on $G$ are analytic. Also, if $f$ and $g$ are analytic on $G$ and $G_1$ is the set of points in $G$ where $g$ doesn't vanish, then $f/g$ is analytic on $G_1$.
+
+Since constant functions and the function $z$ are clearly analytic it follows that all rational functions are analytic on the complement of the set of zeros of the denominator.
+
+Moreover, the usual laws for differentiating sums, products, and quotients remain valid.
+
+\begin{theorem}[Chain Rule]\label{thm:3.2.4}
+Let $f$ and $g$ be analytic on $G$ and $\Omega$ respectively and suppose $f(G) \subset \Omega$. Then $g \circ f$ is analytic on $G$ and
+\[
+  (g \circ f)'(z) = g'(f(z))\, f'(z)
+\]
+for all $z$ in $G$.
+\end{theorem}
+
+\begin{proof}
+Fix $z_0$ in $G$ and choose a positive number $r$ such that $B(z_0; r) \subset G$. We must show that if $0 < |h_n| < r$ and $\lim h_n = 0$ then $\lim \{h_n^{-1}[g(f(z_0 + h_n)) - g(f(z_0))]\}$ exists and equals $g'(f(z_0)) f'(z_0)$. (Why will this suffice for a proof?)
+
+\emph{Case 1.} Suppose $f(z_0) \ne f(z_0 + h_n)$ for all $n$. In this case
+\begin{align*}
+  \frac{(g \circ f)(z_0 + h_n) - (g \circ f)(z_0)}{h_n}
+  = {}& \frac{g\bigl(f(z_0+h_n)\bigr) - g\bigl(f(z_0)\bigr)}
+          {f(z_0+h_n) - f(z_0)}
+  \nonumber\\[-2pt]
+  & {}\cdot \frac{f(z_0+h_n) - f(z_0)}{h_n}.
+\end{align*}
+Since $\lim [f(z_0+h_n) - f(z_0)] = 0$ by Proposition \ref{prop:3.2.2} we have that each of the two factors on the right tends to $g'(f(z_0))$ and $f'(z_0)$ respectively.
+
+\emph{Case 2.} $f(z_0) = f(z_0+h_n)$ for infinitely many values of $n$. Write $\{h_n\}$ as the union of two sequences $\{h_n'\}$ and $\{h_n''\}$ where $f(z_0) \ne f(z_0 + h_n')$ and $f(z_0) = f(z_0 + h_n'')$ for all $n$. Since $f$ is differentiable,
+\[
+  \lim_{n\to\infty} h_n'' \frac{f(z_0+h_n'') - f(z_0)}{h_n''} = 0,
+\]
+and also
+\[
+  \lim_{n\to\infty} \frac{(g \circ f)(z_0+h_n'') - (g \circ f)(z_0)}{h_n''} = 0.
+\]
+By Case 1,
+\[
+  \lim_{n\to\infty} \frac{(g \circ f)(z_0+h_n') - (g \circ f)(z_0)}{h_n'} = g'(f(z_0))f'(z_0) = 0.
+\]
+Therefore
+\[
+  \lim_{n\to\infty} \frac{(g \circ f)(z_0+h_n) - (g\circ f)(z_0)}{h_n} = 0 = g'(f(z_0))f'(z_0).
+\]
+The general case easily follows from the preceding two.
+\end{proof}
+
+In order to define the derivative, the function was assumed to be defined on an open set. If we say $f$ is analytic on a set $A$ and $A$ is not open, we mean that $f$ is analytic on an open set containing $A$.
+
+Perhaps the definition of analytic function has been anticlimactic to many readers. After seeing books written on analytic functions and year-long courses and seminars on the theory of analytic functions, one can excuse a certain degree of disappointment in discovering that the definition has already been encountered in calculus. Is this theory to be a simple generalization of calculus? The answer is a resounding no. To show how vastly different the two subjects are let us mention that we will show that a differentiable function is analytic. This is truly a remarkable result and one for which there is no analogue in the theory of functions of a real variable (e.g., consider $x^2 \sin \frac{1}{x}$). Another equally remarkable result is that every analytic function is infinitely differentiable and, furthermore, has a power series expansion about each point of its domain. How can such a humble hypothesis give such far-reaching results? One can get some indication of what produces this phenomenon if one considers the definition of derivative.
+
+In the complex variable case there is an infinity of directions in which a variable can approach a point $a$. In the real case, however, there are only two avenues of approach. Continuity, for example, of a function defined on $\mathbb{R}$ can be discussed in terms of right and left continuity; this is far from the case for functions of a complex variable. So the statement that a function of a complex variable has a derivative is stronger than the same statement about a function of a real variable. Even more, if we consider a function $f$ defined on $G \subset \mathbb{C}$ as a function of two real variables by putting $g(x,y) = f(x+iy)$ for $(x,y) \in G$, then requiring that $f$ be Fréchet differentiable will not ensure that $f$ has a derivative in our sense. In an exercise we ask the reader to show that $f(z) = |z|^2 = x^2+y^2$ has a derivative only at $z = 0$; but $g(x,y) = f(x+iy) = x^2 + y^2$ is Fréchet differentiable.
+
+That differentiability implies analyticity is proved in Chapter IV; but right now we prove that power series are analytic functions.
+
+\begin{proposition}\label{prop:3.2.5}
+Let $f(z) = \sum_{n=0}^\infty a_n (z-a)^n$ have radius of convergence $R > 0$. Then:
+\begin{enumerate}[(a)]
+  \item For each $k \ge 1$ the series
+  \begin{gtmeq}\label{eq:3.2.6}
+  \sum_{n=k}^\infty n(n-1)\cdots(n-k+1)\,a_n (z-a)^{n-k}
+  \end{gtmeq}
+  has radius of convergence $R$;
+  \item The function $f$ is infinitely differentiable on $B(a; R)$ and, furthermore, for all $k \ge 1$ and $|z - a| < R$, $f^{(k)}(z)$ is given by the series \eqref{eq:3.2.6};  \item For $n \ge 0$,
+  \begin{gtmeq}\label{eq:3.2.7}
+  a_n = \frac{1}{n!} f^{(n)}(a).
+  \end{gtmeq}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Again assume that $a = 0$.
+
+(a) We first remark that if (a) is proved for $k = 1$ then the cases $k = 2, \ldots$ will follow. In fact, the case $k = 2$ can be obtained by applying part (a) for $k = 1$ to the series $\sum n a_n z^{n-1}$. We have that $R^{-1} = \limsup |a_n|^{1/n}$; we wish to show that $\limsup |a_n|^{1/(n-1)} = R^{-1}$. Now it follows from l'Hôpital's rule that $\lim_{n\to\infty} \frac{\log n}{n-1} = 0$, so that $\lim_{n\to\infty} n^{1/(n-1)} = 1$. The result will follow from Exercise 2 if it can be shown that $\limsup |a_n|^{1/(n-1)} = R^{-1}$.
+
+Let $(R')^{-1} = \limsup |a_n|^{1/(n-1)}$; then $R'$ is the radius of convergence of $\sum_{n=0}^\infty n a_{n+1} z^n$. Notice that
+\[
+  z \sum_{n=0}^\infty a_{n+1} z^n + a_0 = \sum_{n=0}^\infty a_n z^n;
+\]
+hence if $|z| < R'$ then
+\[
+  \sum_{n=0}^\infty |a_n z^n| \le |a_0| + |z| \sum_{n=0}^\infty |a_{n+1} z^n| < \infty.
+\]
+This gives $R' \le R$. If $|z| < R$ and $z \ne 0$ then $\sum_{n=0}^\infty |a_n z^n| < \infty$ and
+\[
+  \sum_{n=1}^\infty |a_{n+1} z^n| \le \frac{1}{|z|}\cdot \sum_{n=0}^\infty |a_n z^n| + \frac{1}{|z|}|a_0| < \infty,
+\]
+so that $R \le R'$. This gives that $R = R'$ and completes the proof of part (a).
+
+(b) For $|z| < R$ put $g(z) = \sum_{n=1}^\infty n a_n z^{n-1}$, $s_n(z) = \sum_{k=0}^n a_k z^k$, and $R_n(z) = \sum_{k=n+1}^\infty a_k z^k$. Fix a point $w$ in $B(0; R)$ and fix $r$ with $|w| < r < R$; we wish to show that $f'(w)$ exists and is equal to $g(w)$. To do this let $\delta > 0$ be arbitrary except for the restriction that $\bar{B}(w; \delta) \subset B(0; r)$. (We will further restrict $\delta$ later in the proof.) Let $z \in B(w; \delta)$; then
+\begin{gtmeq}\label{eq:3.2.8}
+\begin{split}
+\frac{f(z)-f(w)}{z-w} - g(w)
+  = {}& \biggl[\frac{s_n(z)-s_n(w)}{z-w} - s_n'(w)\biggr] \\
+  & + \bigl[s_n'(w) - g(w)\bigr]
+  + \biggl[\frac{R_n(z)-R_n(w)}{z-w}\biggr]
+\end{split}
+\end{gtmeq}
+Now
+\begin{align*}
+  \frac{R_n(z)-R_n(w)}{z-w}
+  &= \frac{1}{z-w} \sum_{k=n+1}^\infty a_k (z^k - w^k) \\
+  &= \sum_{k=n+1}^\infty a_k \biggl(\frac{z^k - w^k}{z-w}\biggr)
+\end{align*}
+But
+\[
+  \biggl|\frac{z^k - w^k}{z-w}\biggr|
+  = |z^{k-1} + z^{k-2}w + \ldots + zw^{k-2} + w^{k-1}| \le k |w|^{k-1}.
+\]
+Hence,
+\[
+  \biggl|\frac{R_n(z)-R_n(w)}{z-w}\biggr| \le \sum_{k=n+1}^\infty |a_k| k|w|^{k-1}.
+\]
+Since $r < R$, $\sum_{k=1}^\infty |a_k| k r^{k-1}$ converges and so for any $\epsilon > 0$ there is an integer $N_1$ such that for $n \ge N_1$
+\[
+  \biggl|\frac{R_n(z)-R_n(w)}{z-w}\biggr| < \frac{\epsilon}{3}
+  \qquad (z \in B(w; \delta)).
+\]
+Also, $\lim s_n'(w) = g(w)$ so there is an integer $N_2$ such that $|s_n'(w) - g(w)| < \frac{\epsilon}{3}$ whenever $n \ge N_2$. Let $n$ be the maximum of the two integers $N_1$ and $N_2$ and note that
+\begin{align*}
+  \biggl|\frac{s_n(z)-s_n(w)}{z-w} - s_n'(w)\biggr|
+  = {}& \biggl|\sum_{k=1}^n a_k \frac{z^k - w^k}{z-w}
+          - \sum_{k=1}^n k a_k w^{k-1}\biggr| \\
+  = {}& \biggl|\sum_{k=2}^n a_k (z-w)
+          \sum_{j=1}^{k-1} z^{k-j}w^{j-1}\biggr|
+\end{align*}
+so that
+\[
+  \biggl|\frac{s_n(z)-s_n(w)}{z-w} - s_n'(w)\biggr|
+  \le |z-w| \sum_{k=2}^n |a_k| \sum_{j=1}^{k-1} r^{k-1}
+  < |z-w| \sum_{k=2}^\infty |a_k| k r^{k-1}.
+\]
+Since $r < R$, the series on the right converges, so we can choose $\delta > 0$ such that
+\[
+  \biggl|\frac{s_n(z)-s_n(w)}{z-w} - s_n'(w)\biggr| < \frac{\epsilon}{3}
+\]
+whenever $0 < |z-w| < \delta$. Also, $\lim s_n'(w) = g(w)$ so there is an integer $N_2$ such that $|s_n'(w) - g(w)| < \frac{\epsilon}{3}$ whenever $n \ge N_2$. Putting these inequalities together with equation \eqref{eq:3.2.8} we have that
+\[
+  \biggl|\frac{f(z)-f(w)}{z-w} - g(w)\biggr| < \epsilon
+\]
+for $0 < |z-w| < \delta$. That is, $f'(w) = g(w)$.
+
+(c) By a straightforward evaluation we get $f(0) = f^{(0)}(0) = a_0$. Using \eqref{eq:3.2.6} (for $a = 0$), we get $f^{(k)}(0) = k! a_k$ and this gives formula \eqref{eq:3.2.7}.
+\end{proof}
+
+\begin{corollary}\label{cor:3.2.9}
+If the series $\sum_{n=0}^\infty a_n (z-a)^n$ has radius of convergence $R > 0$ then
+\[
+  f(z) = \sum_{n=0}^\infty a_n (z-a)^n
+\]
+is analytic in $B(a; R)$.
+\end{corollary}
+
+Hence, $\exp z = \sum_{n=0}^\infty \frac{z^n}{n!}$ is analytic in $\mathbb{C}$. Before further examining the exponential function and defining $\cos z$ and $\sin z$, the following result must be proved.
+
+\begin{proposition}\label{prop:3.2.10}
+If $G$ is open and connected and $f: G \to \mathbb{C}$ is differentiable with $f'(z) = 0$ for $z$ in $G$, then $f$ is constant.
+\end{proposition}
+
+\begin{proof}
+Fix $z_0$ in $G$ and let $\omega_0 = f(z_0)$. Put $A = \{z \in G : f(z) = \omega_0\}$; we will show that $A = G$ by showing that $A$ is both open and closed in $G$. Let $z \in G$ and let $\{z_n\} \subset A$ be such that $z = \lim z_n$. Since $f(z_n) = \omega_0$ for each $n \ge 1$ and $f$ is continuous we get $f(z) = \omega_0$, or $z \in A$. Thus, $A$ is closed in $G$. Now fix $a \in A$ and let $\epsilon > 0$ be such that $B(a; \epsilon) \subset G$. If $z \in B(a; \epsilon)$, set
+\[
+  g(t) = f\bigl(tz + (1-t)a\bigr), \qquad 0 \le t \le 1.
+\]
+Then
+\begin{gtmeq}\label{eq:3.2.11}
+\frac{g(t)-g(s)}{t-s}
+  = \frac{g(t)-g(s)}{(t-s)z + (s-t)a} \cdot \frac{(t-s)z + (s-t)a}{t-s}.
+\end{gtmeq}
+Thus, if we let $t \to s$ we get (A.4(b), Appendix A)
+\[
+  \lim_{t\to s} \frac{g(t)-g(s)}{t-s} = f'\bigl(sz + (1-s)a\bigr)\cdot(z-a) = 0.
+\]
+That is, $g'(s) = 0$ for $0 \le s \le 1$, implying that $g$ is a constant. Hence, $f(z) = g(1) = g(0) = f(a) = \omega_0$. That is, $B(a; \epsilon) \subset A$ and $A$ is also open.
+\end{proof}
+
+Now differentiate $f(z) = e^z$; we do this by Proposition \ref{prop:3.2.5}. This gives that
+\[
+  f'(z) = \sum_{n=1}^\infty \frac{n}{n!} z^{n-1}
+  = \sum_{n=1}^\infty \frac{1}{(n-1)!} z^{n-1}
+  = \sum_{n=0}^\infty \frac{1}{n!} z^n = f(z).
+\]
+Thus the complex exponential function has the same property as its real counterpart. That is
+\begin{gtmeq}\label{eq:3.2.12}
+\frac{d}{dz} e^z = e^z
+\end{gtmeq}
+Put $g(z) = e^z e^{a-z}$ for some fixed $a$ in $\mathbb{C}$; then $g'(z) = e^z e^{a-z} + e^z\bigl(-e^{a-z}\bigr) = 0$. Hence $g(z) = \omega$ for all $z$ in $\mathbb{C}$ and some constant $\omega$. In particular, using $e^0 = 1$ we get $\omega = g(0) = e^a$. Then $e^z e^{a-z} = e^a$ for all $z$. Thus $e^{a+b} = e^a e^b$ for all $a$ and $b$ in $\mathbb{C}$. This also gives $1 = e^z e^{-z}$ which implies that $e^z \ne 0$ for any $z$ and $e^{-z} = 1/e^z$. Returning to the power series expansion of $e^z$, since all the coefficients of this series are real we have $\overline{\exp z} = \exp \bar z$. In particular, for $\theta$ a real number we get
+\[
+  |e^{i\theta}|^2 = e^{i\theta}e^{-i\theta} = e^0 = 1.
+\]
+More generally, $|e^z|^2 = e^z \overline{e^{\bar z}} = e^{z+\bar z} = \exp (2 \operatorname{Re} z)$. Thus,
+\begin{gtmeq}\label{eq:3.2.13}
+|\exp z| = \exp (\operatorname{Re} z).
+\end{gtmeq}
+
+We see, therefore, that $e^z$ has the same properties that the real function $e^x$ has. Again by analogy with the real power series we define the functions $\cos z$ and $\sin z$ by the power series
+\begin{align*}
+  \cos z &= 1 - \frac{z^2}{2!} + \frac{z^4}{4!} - \cdots + (-1)^n \frac{z^{2n}}{(2n)!} + \cdots \\
+  \sin z &= z - \frac{z^3}{3!} + \frac{z^5}{5!} - \cdots + (-1)^n \frac{z^{2n+1}}{(2n+1)!} + \cdots
+\end{align*}
+Each of the series has infinite radius of convergence and so $\cos z$ and $\sin z$ are analytic in $\mathbb{C}$. By using Proposition \ref{prop:3.2.5} we find that $(\cos z)' = -\sin z$ and $(\sin z)' = \cos z$. By manipulating power series (which is justified since these series converge absolutely)
+\begin{gtmeq}\label{eq:3.2.14}
+\cos z = \frac{1}{2}\bigl(e^{iz}+e^{-iz}\bigr)
+\qquad\text{and}\qquad
+\sin z = \frac{1}{2i}\bigl(e^{iz}-e^{-iz}\bigr)
+\end{gtmeq}
+This gives for $z$ in $\mathbb{C}$, $\cos^2 z + \sin^2 z = 1$ and
+\begin{gtmeq}\label{eq:3.2.15}
+e^{iz} = \cos z + i \sin z.
+\end{gtmeq}
+In particular if we let $z = \theta$ a real number in \eqref{eq:3.2.15} we get
+\[
+  e^{i\theta} = \operatorname{cis} \theta.
+\]
+Hence, for $z$ in $\mathbb{C}$
+\begin{gtmeq}\label{eq:3.2.16}
+z = |z| e^{i\theta}
+\end{gtmeq}
+where $\theta = \arg z$. Since $e^{x+y} = e^x e^y$ we have $|e^z| = \exp(\operatorname{Re} z)$ and $\arg e^z = \operatorname{Im} z$.
+
+A function $f$ is \emph{periodic} with period $c$ if $f(z+c) = f(z)$ for all $z$ in $\mathbb{C}$. If $c$ is a period of $e^z$ then $e^z e^c = e^{z+c} = e^z$ implies that $e^c = 1$. Since $1 = |e^c| = \exp \operatorname{Re}(c)$, $\operatorname{Re}(c) = 0$. Thus $c = i\theta$ for some $\theta$ in $\mathbb{R}$. But $1 = e^{i\theta} = e^{i\theta} = \cos \theta + i \sin \theta$ gives that the periods of $e^z$ are the multiples of $2\pi i$. Thus, if we divide the plane into infinitely many horizontal strips by the lines $\operatorname{Im} z = \pi(2k-1)$, $k$ any integer, the exponential function behaves the same in each of these strips. This property of periodicity is one which is not present in the real exponential function. Notice that by examining complex functions we have demonstrated a relationship \eqref{eq:3.2.15} between the exponential function and the trigonometric functions which was not expected from our knowledge of the real case.
+
+Now let us define $\log z$. We could adopt the same procedure as before and let $\log z$ be the power series expansion of the real logarithm about some point. But this only gives $\log z$ in some disk. The method of defining the logarithm as the integral of $t^{-1}$ from 1 to $x > 0$, is a possibility, but proves to be risky and unsatisfying in the complex case. Also, since $e^z$ is not a one-one map as in the real case, $\log z$ cannot be defined as the inverse of $e^z$. We can, however, do something similar.
+
+We want to define $\log w$ so that it satisfies $w = e^z$ when $z = \log w$. Now since $e^z \ne 0$ for any $z$ we cannot define $\log 0$. Therefore, suppose $e^z = w$ and $w \ne 0$; if $z = x + iy$ then $w = e^x e^{iy}$ and $y = \arg w + 2\pi k$ for some $k$. Hence
+\begin{gtmeq}\label{eq:3.2.17}
+\bigl\{\log |w| + i\bigl(\arg w + 2\pi k\bigr) : k \text{ is any integer}\bigr\}
+\end{gtmeq}
+is the solution set for $e^z = w$. (Note that $\log$ is the usual real logarithm.)
+
+\begin{definition}\label{def:3.2.18}
+If $G$ is an open connected set in $\mathbb{C}$ and $f: G \to \mathbb{C}$ is a continuous function such that $z = \exp f(z)$ for all $z$ in $G$ then $f$ is a \emph{branch of the logarithm}.
+\end{definition}
+
+Notice that $0 \notin G$.
+
+Suppose $f$ is a given branch of the logarithm on the connected set $G$ and suppose $k$ is an integer. Let $g(z) = f(z) + 2\pi k i$. Then $\exp g(z) = \exp f(z) = z$, so $g$ is also a branch of the logarithm. Conversely, if $f$ and $g$ are both branches of $\log z$ then for each $z$ in $G$, $f(z) = g(z) + 2\pi k i$ for some integer $k$, where $k$ depends on $z$. Does the same $k$ work for each $z$ in $G$? The answer is yes. In fact, if
+\[
+  h(z) = \frac{f(z)-g(z)}{2\pi i}
+\]
+then $h$ is continuous on $G$ and $h(G) \subset \mathbb{Z}$, the integers. Since $G$ is connected, $h(G)$ must also be connected (Theorem \ref{thm:2.5.8}(b)). Hence there is a $k \in \mathbb{Z}$ with $f(z) + 2\pi k i = g(z)$ for all $z$ in $G$. This gives
+
+\begin{proposition}\label{prop:3.2.19}
+If $G$ is open and connected and $f$ is a branch of $\log z$ on $G$ then the totality of branches of $\log z$ are the functions $f(z) + 2\pi k i$, $k \in \mathbb{Z}$.
+\end{proposition}
+
+Now let us manufacture at least one branch of $\log z$ on some open connected set. Let
+\[
+  G = \mathbb{C} - \{z : z \le 0\};
+\]
+that is, ``slit'' the plane along the negative real axis. Clearly $G$ is connected and each $z$ in $G$ can be uniquely represented by $z = |z| e^{i\theta}$ where $-\pi < \theta < \pi$. For $\theta$ in this range, define
+\[
+  f\bigl(|z| e^{i\theta}\bigr) = \log |z| + i\theta.
+\]
+We leave the proof of continuity to the reader (Exercise 9). It follows that $f$ is a branch of the logarithm on $G$.
+
+Is $f$ analytic? To answer this we first prove a general fact.
+
+\begin{proposition}\label{prop:3.2.20}
+Let $G$ and $\Omega$ be open subsets of $\mathbb{C}$. Suppose that $f: G \to \mathbb{C}$ and $g: \Omega \to \mathbb{C}$ are continuous functions such that $f(G) \subset \Omega$ and $g(f(z)) = z$ for $z$ in $G$. If $g$ is differentiable and $g'(z) \ne 0$, $f$ is differentiable and
+\[
+  f'(z) = \frac{1}{g'(f(z))}.
+\]
+If $g$ is analytic, $f$ is analytic.
+\end{proposition}
+
+\begin{proof}
+Fix $a$ in $G$ and let $h \in \mathbb{C}$ be such that $h \ne 0$ and $a + h \in G$. Hence $a = g(f(a))$ and $a + h = g(f(a+h))$ implies $f(a) \ne f(a+h)$. Also
+\[
+  \frac{f(a+h)-f(a)}{h}
+  = \frac{g\bigl(f(a+h)\bigr) - g\bigl(f(a)\bigr)}{f(a+h) - f(a)}
+    \cdot \frac{f(a+h)-f(a)}{h}.
+\]
+Now the limit of the left hand side as $h \to 0$ is, of course, $1$; so the limit of the right hand side exists. Since $\lim [f(a+h) - f(a)] = 0$, the limit
+\[
+  \lim_{h\to 0} \frac{f(a+h)-f(a)}{h}
+\]
+exists since $g'(f(a)) \ne 0$, and $1 = g'(f(a)) f'(a)$. Thus, $f'(z) = [g'(f(z))]^{-1}$. If $g$ is analytic then $g'$ is continuous and this gives that $f$ is analytic.
+\end{proof}
+
+\begin{corollary}\label{cor:3.2.21}
+A branch of the logarithm function is analytic and its derivative is $z^{-1}$.
+\end{corollary}
+
+We designate the particular branch of the logarithm defined above on $\mathbb{C} - \{z : z \le 0\}$ to be the \emph{principal branch} of the logarithm. If we write $\log z$ as a function we will always take it to be the principal branch of the logarithm unless otherwise stated.
+
+If $f$ is a branch of the logarithm on an open connected set $G$ and if $b \in \mathbb{C}$ is fixed then define $g: G \to \mathbb{C}$ by $g(z) = \exp (b f(z))$. If $b$ is an integer, then $g(z) = z^b$. In this manner we define a branch of $z^b$ in $\mathbb{C}$, for an open connected set on which there is a branch of $\log z$. If we write $g(z) = z^b$ as a function we will always understand that $z^b = \exp (b \log z)$ where $\log z$ is the principal branch of the logarithm; $z^b$ is analytic since $\log z$ is.
+
+As is evident from the considerations just concluded, connectedness plays an important role in analytic function theory. For example, Proposition \ref{prop:3.2.10} is false unless $G$ is connected. This is analogous to the role played by intervals in calculus. Because of this it is convenient to introduce the term \emph{region}. A \emph{region} is an open connected subset of the plane.
+
+This section concludes with a discussion of the Cauchy-Riemann equations. Let $f: G \to \mathbb{C}$ be analytic and let $u(x,y) = \operatorname{Re} f(x+iy)$, $v(x,y) = \operatorname{Im} f(x+iy)$ for $x + iy$ in $G$. Let us evaluate the limit
+\[
+  f'(z) = \lim_{h\to 0} \frac{f(z+h)-f(z)}{h}
+\]
+in two different ways. First let $h \to 0$ through real values of $h$. For $z \in G$ and $h$ real we get
+\begin{align*}
+  \frac{f(z+h)-f(z)}{h}
+  = {}& \frac{f(x+h+iy)-f(x+iy)}{h} \\
+  = {}& \frac{u(x+h,y)-u(x,y)}{h}
+       + i \frac{v(x+h,y)-v(x,y)}{h}.
+\end{align*}
+Letting $h \to 0$ gives
+\begin{gtmeq}\label{eq:3.2.22}
+f'(z) = \frac{\partial u}{\partial x}(x,y) + i \frac{\partial v}{\partial x}(x,y).
+\end{gtmeq}
+Now let $h \to 0$ through purely imaginary values; that is, for $\lambda \ne 0$ and $h$ real,
+\begin{align*}
+  \frac{f(z+ih)-f(z)}{ih}
+  = {}& \frac{u(x,y+h)-u(x,y)}{ih}
+       + i \frac{v(x,y+h)-v(x,y)}{ih} \\
+  = {}& -i\frac{u(x,y+h)-u(x,y)}{h}
+       + \frac{v(x,y+h)-v(x,y)}{h}.
+\end{align*}
+Thus,
+\begin{gtmeq}\label{eq:3.2.23}
+f'(z) = -i\frac{\partial u}{\partial y}(x,y) + \frac{\partial v}{\partial y}(x,y).
+\end{gtmeq}
+Equating the real and imaginary parts of \eqref{eq:3.2.22} and \eqref{eq:3.2.23} we get the \emph{Cauchy-Riemann equations}
+\begin{gtmeq}\label{eq:3.2.24}
+\frac{\partial u}{\partial x} = \frac{\partial v}{\partial y}
+\qquad\text{and}\qquad
+\frac{\partial u}{\partial y} = -\frac{\partial v}{\partial x}
+\end{gtmeq}
+Suppose that $u$ and $v$ have continuous second partial derivatives (we will eventually show that they are infinitely differentiable). Differentiating the Cauchy-Riemann equations again we get
+\begin{gtmeq}\label{eq:3.2.25}
+\frac{\partial^2 u}{\partial x^2} = \frac{\partial^2 v}{\partial x \partial y}
+\qquad\text{and}\qquad
+\frac{\partial^2 u}{\partial y^2} = -\frac{\partial^2 v}{\partial y \partial x}
+\end{gtmeq}
+Any function with continuous second derivatives satisfying \eqref{eq:3.2.25} is said to be \emph{harmonic}. In a similar fashion, $v$ is also harmonic. We will study harmonic functions in Chapter X.
+
+Let $G$ be a region in the plane and let $u$ and $v$ be functions defined on $G$ with continuous partial derivatives. Furthermore, suppose that $u$ and $v$ satisfy the Cauchy-Riemann equations. If $f(z) = u(z) + iv(z)$ then $f$ can be shown to be analytic in $G$. To see this, let $z = x + iy \in G$ and let $B\{z; r\} \subset G$. If $w = s + it \in B(0; r)$ then
+\[
+  u(x+s,y+t) - u(x,y)
+  = \bigl[u(x+s,y+t) - u(x,y+t)\bigr] + \bigl[u(x,y+t) - u(x,y)\bigr].
+\]
+Applying the mean value theorem for the derivative of a function of one variable to each of these bracketed expressions, yields for each $s + it \in B(0; r)$ numbers $\xi$ and $\eta$ such that
+\[
+  |\xi| < |s|,\ |\eta| < |t|,\quad |u_x| < M,\ |u_y| < M,
+\]
+and
+\begin{gtmeq}\label{eq:3.2.26}
+u(x+s,y+t) - u(x,y+t) = u_x(x+\xi,y+\eta)\, s.
+\end{gtmeq}
+Letting
+\[
+  \varepsilon(s,t) = u(x+s,y+t) - u(x,y) - u_x(x,y)s - u_y(x,y)t
+\]
+\eqref{eq:3.2.26} gives that
+\[
+  \frac{\varepsilon(s,t)}{s} = u_x(x+\xi,y+\eta) - u_x(x,y)
+\]
+and
+\[
+  \frac{\varepsilon(s,t)}{t} = u_y(x,y+\eta) - u_y(x,y).
+\]
+But $|\xi| < |s|$, $|s+it| \ge |s|$, $|\eta| < |t|$, $|s+it| \ge |t|$, $|u_x|$ and $|u_y|$ are continuous gives that
+\begin{gtmeq}\label{eq:3.2.27}
+\lim_{s+it\to 0} \frac{\varepsilon(s,t)}{|s+it|} = 0
+\end{gtmeq}
+Hence
+\[
+  u(x+s,y+t) - u(x,y) = u_x(x,y)s + u_y(x,y)t + \varepsilon(s,t)
+\]
+where $\varepsilon$ satisfies \eqref{eq:3.2.27}. Similarly
+\[
+  v(x+s,y+t) - v(x,y) = v_x(x,y)s + v_y(x,y)t + \delta(s,t)
+\]
+where $\delta$ satisfies
+\begin{gtmeq}\label{eq:3.2.28}
+\lim_{s+it \to 0} \frac{\delta(s,t)}{|s+it|} = 0
+\end{gtmeq}
+Using the fact that $u$ and $v$ satisfy the Cauchy-Riemann equations it is easy to see that
+\[
+  f(z+s+it) - f(z) = f'(z)(s+it) + \varepsilon(s,t) + i \delta(s,t).
+\]
+In light of \eqref{eq:3.2.27} and \eqref{eq:3.2.28}, $f$ is differentiable and $f'(z) = u_x(z) + i v_x(z)$. Since $u_x$ and $v_x$ are continuous, $f'$ is continuous and $f$ is analytic. These results are summarized as follows.
+
+\begin{theorem}\label{thm:3.2.29}
+Let $u$ and $v$ be real-valued functions defined on a region $G$ and suppose that $u$ and $v$ have continuous partial derivatives. Then $f: G \to \mathbb{C}$ defined by $f(z) = u(z) + iv(z)$ is analytic iff $u$ and $v$ satisfy the Cauchy-Riemann equations.
+\end{theorem}
+
+\noindent\textbf{Example.} Is $w(x,y) = \log\sqrt{x^2+y^2}$ harmonic on $G = \mathbb{C} - \{0\}$? The answer is yes! This could be shown by differentiating $u$ to see that it satisfies \eqref{eq:3.2.25}. However, it can also be shown by observing that in a neighborhood of each point of $G$, $u$ is the real part of an analytic function defined in that neighborhood. (Which function?)
+
+Another problem concerning harmonic functions which will be taken up in more detail in Section VIII.3, is the following. Suppose $G$ is a region and $w: G \to \mathbb{R}$ is harmonic. Does there exist a harmonic function $v: G \to \mathbb{R}$ such that $f = u + iv$ is analytic in $G$? If such a function $v$ exists it is called a \emph{harmonic conjugate} of $w$. If $v_1$ and $v_2$ are two harmonic conjugates of $w$ then
+\[
+  i\bigl(w + iv_1\bigr) - \bigl(w + iv_2\bigr)
+\]
+is analytic on $G$ and only takes on purely imaginary values. It follows that two harmonic conjugates of a harmonic function differ by a constant (see Exercise 14).
+
+Returning to the question of the existence of a harmonic conjugate, the above example $w(z) = \log |z|$ of a harmonic function on the region $G = \mathbb{C} - \{0\}$ has no harmonic conjugate. Indeed, if it did then it would be possible to define an analytic branch of the logarithm on $G$ and this cannot be done (Exercise 21). However, there are some regions for which every harmonic function has a conjugate. In particular, it will now be shown that this is the case when $G$ is any disk or the whole plane.
+
+\begin{theorem}\label{thm:3.2.30}
+Let $G$ be either the whole plane $\mathbb{C}$ or some open disk. If $u: G \to \mathbb{R}$ is a harmonic function then $u$ has a harmonic conjugate.
+\end{theorem}
+
+\begin{proof}
+To carry out the proof of this theorem, Leibniz's rule for differentiating under the integral sign is needed (this is stated and proved in Proposition IV.2.1). Let $G = B(0; R)$, $0 < R < \infty$, and let $u: G \to \mathbb{R}$ be a harmonic function.
+
+The proof will be accomplished by finding a harmonic function $v$ such that $u$ and $v$ satisfy the Cauchy-Riemann equations. So define
+\[
+  v(x,y) = \int_0^y u_y(x,t)\, dt + \varphi(x)
+\]
+and determine $\varphi$ so that $v_x = -u_y$. Differentiating both sides of this equation with respect to $x$ gives
+\begin{align*}
+  v_x(x,y) &= \int_0^y u_{yx}(x,t)\, dt + \varphi'(x) \\
+  &= -\int_0^y u_{yy}(x,t)\, dt + \varphi'(x) \\
+  &= -u_y(x,y) + u_y(x,0) + \varphi'(x).
+\end{align*}
+So it must be that $\varphi'(x) = -u_y(x,0)$. It is easily checked that $u$ and
+\[
+  v(x,y) = \int_0^y u_y(x,t)\, dt - \int_0^x u_y(s,0)\, ds
+\]
+satisfy the Cauchy-Riemann equations.
+\end{proof}
+
+\noindent Where was the fact that $G$ is a disk or $\mathbb{C}$ used? Why can't this method of proof be doctored sufficiently that it holds for general regions $G$? Where does the proof break down when $G = \mathbb{C} - \{0\}$ and $w(z) = \log|z|$?
+
+\begin{exercises}
+  \item Show that $f(z) = |z|^2 = x^2+y^2$ has a derivative only at the origin.
+  \item Prove that if $b_n$, $a_n$ are real and positive and $0 < b = \lim b_n$, $a = \limsup a_n$ then $ab = \limsup (a_n b_n)$. Does this remain true if the requirement of positivity is dropped?
+  \item Show that $\lim n^{1/n} = 1$.
+  \item Show that $(\cos z)' = -\sin z$ and $(\sin z)' = \cos z$.
+  \item Derive formulas \eqref{eq:3.2.14}.
+  \item Describe the following sets: $\{z : e^z = i\}$, $\{z : e^z = -1\}$, $\{z : e^z = -z\}$, $\{z : \cos z = 0\}$, $\{z : \sin z = 0\}$.
+  \item Prove formulas for $\cos (z+w)$ and $\sin (z+w)$.
+  \item Define $\tan z = \dfrac{\sin z}{\cos z}$; where is this function defined and analytic?
+  \item Suppose that $z_0 \in G = \mathbb{C} - \{z : z \le 0\}$ and $z_n = r_n e^{i\theta_n} \to z_0 = re^{i\theta}$ where $-\pi < \theta < \pi$. Prove that if $z_n \to z_0$ then $\theta_n \to \theta$ and $r_n \to r$.
+  \item Prove the following generalization of Proposition \ref{prop:3.2.20}. Let $G$ and $\Omega$ be open in $\mathbb{C}$ and suppose $f$ and $h$ are functions defined on $\Omega$ and $G$, and suppose that $f(G) \subset \Omega$. Suppose that $g$ and $h$ are analytic, $g'(z) \ne 0$ for any $z$, that $f$ is continuous, $h$ is one-one, and that they satisfy $h(z) = g(f(z))$ for $z$ in $G$. Show that $f$ is analytic. Give a formula for $f'(z)$.
+  \item Suppose that $f: G \to \mathbb{C}$ is a branch of the logarithm and that $b$ is an integer. Prove that $z^b = \exp (b f(z))$ for all $z$ in $G$.
+  \item Show that the real part of the function $z^b$ is always positive.
+  \item Let $G = \mathbb{C} - \{z : z \le 0\}$ and let $n$ be a positive integer. Find all analytic functions $f: G \to \mathbb{C}$ such that $z = (f(z))^n$ for all $z \in G$.
+  \item Suppose $f: G \to \mathbb{C}$ is analytic and that $G$ is connected. Show that if $f(z)$ is real for all $z$ in $G$ then $f$ is constant.
+  \item For $r > 0$ let $A_r = \{z : z = \exp (t) \text{ where } 0 \le |z| \le r\}$; determine the set $A_r'$.
+  \item Find an open connected set $G \subset \mathbb{C}$ and two continuous functions $f$ and $g$ defined on $G$ such that $f(z)^2 + g(z)^2 = 1 - z^2$ for all $z$ in $G$. Can you make $G$ maximal? Are $f$ and $g$ analytic?
+  \item Give the principal branch of $(1-z)^{1/2}$.
+  \item Let $f: G \to \mathbb{C}$ and $g: G \to \mathbb{C}$ be branches of $z^a$ and $z^b$ respectively. Show that $fg$ is a branch of $z^{a+b}$ and $f/g$ is a branch of $z^{a-b}$. Suppose that $f(G) \subset G$ and $g(G) \subset G$ and prove that both $f \circ g$ and $g \circ f$ are branches of $z^{ab}$.
+  \item Let $G$ be a region and define $G^* = \{z : z \in G\}$. If $f: G \to \mathbb{C}$ is analytic prove that $f^*: G^* \to \mathbb{C}$, defined by $f^*(z) = f(1/z)$, is also analytic.
+  \item Let $z_1, z_2, \ldots, z_n$ be complex numbers such that $\operatorname{Re} z_k > 0$ and $\operatorname{Im} z_k > 0$ for $1 \le k \le n$. Show that $\log (z_1 \cdots z_n) = \log z_1 + \cdots + \log z_n$ where $\log z$ is the principal branch of the logarithm. If the restrictions on the $z_k$ are removed, does the formula remain valid?
+  \item Prove that there is no branch of the logarithm defined on $G = \mathbb{C} - \{0\}$. (Hint: Suppose such a branch exists and compare this with the principal branch.)
+\end{exercises}
+
+% ------------------------------------------------------------------------------
+% Section 3: Analytic functions as mappings. Mobius transformations
+% ------------------------------------------------------------------------------
+\section{Analytic functions as mappings. M\"obius transformations}
+\label{sec:3.3}
+
+Consider the function defined by $f(z) = z^2$. If $z = x + iy$ and $\mu + i\nu = f(z)$ then $\mu = x^2 - y^2$, $\nu = 2xy$. Hence, the hyperbolas $x^2 - y^2 = c$ and $2xy = d$ are mapped by $f$ into the straight lines $\mu = c$, $\nu = d$. One interesting fact is that for $c$ and $d$ not zero, these hyperbolas intersect at right angles, just as their images do. This is not an isolated phenomenon and this property will be explored in general later in this section.
+
+Now examine what happens to the lines $x = c$ and $y = d$. First consider $x = c$ ($y$ arbitrary); $f$ maps this line into $\mu = c^2 - y^2$ and $\nu = 2cy$. Eliminating $y$ we get that $x = c$ is mapped onto the parabola $\nu^2 = -4c^2(\mu - c^2)$. Similarly, $f$ takes the line $y = d$ onto the parabola $\nu^2 = 4d^2(\mu - d^2)$. These parabolas intersect at $(c^2 - d^2, \pm 2|cd|)$. It is relevant to point out that as $c \to 0$ the parabola $\nu^2 = -4c^2(\mu - c^2)$ gets closer and closer to the negative real axis. This corresponds to the fact that the function $z^2$ maps $G = \mathbb{C} - \{z : z \le 0\}$ onto $\{z : \operatorname{Re} z > 0\}$. Notice also that $x = c$ and $x = -c$ (and $y = d$, $y = -d$) are mapped onto the same parabolas.
+
+What happens to a circle centered at the origin? If $z = re^{i\theta}$ then $f(z) = r^2 e^{2i\theta}$, thus, the circle of radius $r$ about the origin is mapped onto the circle of radius $r^2$ in a two to one fashion.
+
+Finally, what happens to the sector $S(\alpha, \beta) = \{z : \alpha < \arg z < \beta\}$, for $\alpha < \beta$? It is easily seen that the image of $S(\alpha, \beta)$ is the sector $S(2\alpha, 2\beta)$. The restriction of $f$ to $S(\alpha, \beta)$ will be one-one exactly when $\beta - \alpha < \pi$.
+
+The above discussion sheds some light on the nature of $f(z) = z^2$ and, likewise, it is useful to study the mapping properties of other analytic functions. In the theory of analytic functions the following problem holds a paramount position: given two open connected sets $G$ and $\Omega$, is there an analytic function $f$ defined on $G$ such that $f(G) = \Omega$? Besides being intrinsically interesting, the solution (or rather, the information about the existence of a solution) of this problem is very useful.
+
+\begin{definition}\label{def:3.3.1}
+A \emph{path} in a region $G \subset \mathbb{C}$ is a continuous function $\gamma: [a,b] \to G$ for some interval $[a,b]$ in $\mathbb{R}$. If $\gamma'(t)$ exists for each $t$ in $[a,b]$ and $\gamma': [a,b] \to \mathbb{C}$ is continuous then $\gamma$ is a \emph{smooth path}. Also $\gamma$ is \emph{piecewise smooth} if there is a partition of $[a,b]$, $a = t_0 < t_1 < \ldots < t_n = b$, such that $\gamma$ is smooth on each subinterval $[t_{j-1}, t_j]$, $1 \le j \le n$.
+\end{definition}
+
+To say that a function $\gamma: [a,b] \to \mathbb{C}$ has a derivative $\gamma'(t)$ for each point $t$ in $[a,b]$ means that
+\[
+  \lim_{h\to 0} \frac{\gamma(t+h)-\gamma(t)}{h} = \gamma'(t)
+\]
+exists for $a < t < b$ and that the right and left sided limits exist for $t = a$ and $t = b$, respectively. This is, of course, equivalent to saying that $\operatorname{Re} \gamma$ and $\operatorname{Im} \gamma$ have a derivative (see Appendix A).
+
+Suppose $\gamma: [a,b] \to G$ is a smooth path and that for some $t_0$ in $(a,b)$, $\gamma'(t_0) \ne 0$. Then $\gamma$ has a \emph{tangent line} at the point $z_0 = \gamma(t_0)$. This line goes through the point $z_0$ in the direction of (the vector) $\gamma'(t_0)$; or, the slope of the line is $\tan(\arg \gamma'(t_0))$.
+
+If $\gamma_1$ and $\gamma_2$ are two smooth paths with $\gamma_1(t_1) = \gamma_2(t_2) = z_0$ and $\gamma_1'(t_1) \ne 0 \ne \gamma_2'(t_2)$, then define the \emph{angle between the paths} $\gamma_1$ and $\gamma_2$ at $z_0$ to be
+\[
+  \arg \gamma_2'(t_2) - \arg \gamma_1'(t_1).
+\]
+
+Suppose $\gamma$ is a smooth path in $G$ and $f: G \to \mathbb{C}$ is analytic. Then $\sigma = f \circ \gamma$ is also a smooth path and
+\[
+  \sigma'(t) = f'(\gamma(t))\,\gamma'(t).
+\]
+Let $z_0 = \gamma(t_0)$, and suppose that $\gamma'(t_0) \ne 0$ and $f'(z_0) \ne 0$; then $\sigma'(t_0) \ne 0$ and
+\[
+  \arg \sigma'(t_0) = \arg f'(z_0) + \arg \gamma'(t_0).
+\]
+That is,
+\begin{gtmeq}\label{eq:3.3.2}
+\arg \sigma'(t_0) - \arg \gamma'(t_0) = \arg f'(z_0).
+\end{gtmeq}
+Now let $\gamma_1$ and $\gamma_2$ be smooth paths with $\gamma_1(t_1) = \gamma_2(t_2) = z_0$ and $\gamma_1'(t_1) \ne 0 \ne \gamma_2'(t_2)$; let $\sigma_1 = f \circ \gamma_1$ and $\sigma_2 = f \circ \gamma_2$. Also, suppose that the paths $\gamma_1$ and $\gamma_2$ are not tangent to each other at $z_0$; that is, suppose $\gamma_1'(t_1) \ne \gamma_2'(t_2)$. Equation \eqref{eq:3.3.2} gives
+\begin{gtmeq}\label{eq:3.3.3}
+\arg \gamma_2'(t_2) - \arg \gamma_1'(t_1) = \arg \sigma_2'(t_2) - \arg \sigma_1'(t_1).
+\end{gtmeq}
+This says that given any two paths through $z_0$, $f$ maps these paths onto two paths through $\omega_0 = f(z_0)$ and, when $f'(z_0) \ne 0$, the angles between the curves are preserved both in magnitude and direction. This summarizes as follows.
+
+\begin{theorem}\label{thm:3.3.4}
+If $f: G \to \mathbb{C}$ is analytic then $f$ preserves angles at each point $z_0$ of $G$ where $f'(z_0) \ne 0$.
+\end{theorem}
+
+A function $f: G \to \mathbb{C}$ which has the angle preserving property and also has
+\[
+  \lim_{z\to a} \frac{|f(z)-f(a)|}{|z-a|}
+\]
+existing is called a \emph{conformal map}. If $f$ is analytic and $f'(z) \ne 0$ for any $z$ then $f$ is conformal. The converse of this statement is also true.
+
+If $f(z) = e^z$ then $f$ is conformal throughout $\mathbb{C}$; let us look at the exponential function more closely. If $z = c + iy$ where $c$ is fixed then $f(z) = re^{iy}$ for $r = e^c$. That is, $f$ maps the line $x = c$ onto the circle with center at the origin and of radius $e^c$; also, $f$ maps the line $y = d$ onto the infinite ray $\{re^{id} : 0 < r < \infty\}$.
+
+\begin{center}
+\figexpmapping
+\end{center}
+
+We have already seen that $e^z$ is one-one on any horizontal strip of width $< 2\pi$. Let $G = \{z : -\pi < \operatorname{Im} z < \pi\}$. Then $f(G) = \Omega = \mathbb{C} - \{z : z \le 0\}$; also $f$ maps the vertical segments $\{z = c+iy, -\pi < y < \pi\}$ onto the part of the circle $\{re^{i\theta} : r = e^c, -\pi < \theta < \pi\}$, and the horizontal line $y = d$, $-\pi < d < \pi$, goes onto the ray making an angle $d$ with the positive real axis.
+
+Notice that $\log z$, the principal branch of the logarithm, does the opposite. It maps $\Omega$ onto the strip $G$, circles onto vertical segments in $G$, rays onto horizontal lines in $G$.
+
+The exploration of the mapping properties of $\cos z$, $\sin z$, and other analytic functions will be done in the exercises. We now proceed to an amazing class of mappings, the M\"obius transformations.
+
+\begin{definition}\label{def:3.3.5}
+A mapping of the form
+\[
+  S(z) = \frac{az+b}{cz+d};
+\]
+is called a \emph{linear fractional transformation}. If $a$, $b$, $c$ and $d$ also satisfy $ad - bc \ne 0$ then $S(z)$ is called a \emph{M\"obius transformation}.
+\end{definition}
+
+If $S$ is a M\"obius transformation then
+\[
+  S^{-1}(z) = \frac{-dz+b}{cz-a}
+\]
+satisfies
+\[
+  S\bigl(S^{-1}(z)\bigr) = S^{-1}\bigl(S(z)\bigr) = z;
+\]
+that is, $S^{-1}$ is the inverse mapping of $S$. If $S$ and $T$ are both linear fractional transformations then it follows that $S \circ T$ is also. Hence, the set of M\"obius maps forms a group under composition. Unless otherwise stated, the only linear fractional transformations we will consider are M\"obius transformations.
+
+Let $S(z) = \frac{az+b}{cz+d}$. If $\lambda$ is any non-zero complex number, then
+\[
+  S(z) = \frac{\lambda az + \lambda b}{\lambda cz + \lambda d}
+       = \frac{(\lambda a)z + (\lambda b)}{(\lambda c)z + (\lambda d)}.
+\]
+That is, the coefficients $a$, $b$, $c$, $d$ are not unique (see Exercise 20). We may also consider $S$ as defined on $\mathbb{C}_\infty$ with $S(\infty) = a/c$ and $S(-d/c) = \infty$. (Notice that we cannot have $a = 0 = c$ or $d = 0 = c$ since either situation would contradict $ad - bc \ne 0$.) Since $S$ has an inverse it maps $\mathbb{C}_\infty$ onto $\mathbb{C}_\infty$.
+
+If $S(z) = z + a$ then $S$ is called a \emph{translation}; if $S(z) = az$ with $a \ne 0$ then $S$ is a \emph{dilation}; if $S(z) = e^{i\theta} z$ then it is a \emph{rotation}; finally, if $S(z) = 1/z$ it is the \emph{inversion}.
+
+\begin{proposition}\label{prop:3.3.6}
+If $S$ is a M\"obius transformation then $S$ is the composition of translations, dilations, and the inversion. (Of course, some of these may be missing.)
+\end{proposition}
+
+\begin{proof}
+First, suppose $c = 0$. Hence $S(z) = (a/d)z + (b/d)$ so if $S_1(z) = S_2(z) = z + (b/d)$, then $S_2 \circ S_1 = S$ and we are done.
+
+Now let $c \ne 0$ and put
+\[
+  S_1(z) = z + \frac{d}{c}, \qquad
+  S_2(z) = \frac{1}{z}, \qquad
+  S_3(z) = \frac{bc - ad}{c} z, \qquad
+  S_4(z) = z + \frac{a}{c}.
+\]
+Then $S = S_4 \circ S_3 \circ S_2 \circ S_1$.
+\end{proof}
+
+What are the fixed points of $S$? That is, what are the points $z$ satisfying $S(z) = z$. If $z$ satisfies this condition then
+\[
+  cz^2 + (d-a)z - b = 0.
+\]
+Hence, a M\"obius transformation can have at most two fixed points unless $S(z) = z$ for all $z$.
+
+Now let $S$ be a M\"obius transformation and let $z_1, z_2, z_3$ be distinct points in $\mathbb{C}_\infty$ with $\omega_i = S(z_i)$, $i = 1,2,3$. Suppose that $T$ is another map with this property. Then $T^{-1} S$ has $z_1$, $z_2$, and $z_3$ as fixed points and, therefore, $T^{-1}S = I$, the identity. That is, $S = T$. Hence, a M\"obius map is uniquely determined by its action on any three given points in $\mathbb{C}_\infty$.
+
+Let $z_2, z_3, z_4$ be points in $\mathbb{C}_\infty$. Define $S: \mathbb{C}_\infty \to \mathbb{C}_\infty$ by
+\[
+  S(z) = \frac{z - z_3}{z - z_4}
+\]
+if $z_3 = \infty$, and
+\[
+  S(z) = \frac{z_2 - z_3}{z_2 - z_4}\cdot\frac{z - z_4}{z - z_3}
+\]
+if $z_4 = \infty$. In any case $S(z_2) = 1$, $S(z_3) = 0$, $S(z_4) = \infty$ and $S$ is the only transformation having this property.
+
+\begin{definition}\label{def:3.3.7}
+If $z_1 \in \mathbb{C}_\infty$ then
+\[
+  (z_1, z_2, z_3, z_4)
+  = \frac{z_1 - z_3}{z_1 - z_4}\cdot\frac{z_2 - z_4}{z_2 - z_3}
+\]
+is called the \emph{cross ratio} of $z_1, z_2, z_3$, and $z_4$. (The cross ratio of $z_1, z_2, z_3, z_4$ is the image of $z_1$ under the unique M\"obius transformation which takes $z_2$ to $1$, $z_3$ to $0$, and $z_4$ to $\infty$.)
+
+For example: $(z_2, z_2, z_3, z_4) = 1$ and $(z, 1, 0, \infty) = z$. Also, if $M$ is any M\"obius map and $\omega_2$, $\omega_3$, $\omega_4$ are the points such that $M\omega_2 = 1$, $M\omega_3 = 0$, $M\omega_4 = \infty$ then
+\[
+  Mz = (z, \omega_2, \omega_3, \omega_4).
+\]
+\end{definition}
+
+\begin{proposition}\label{prop:3.3.8}
+If $z_2, z_3, z_4$ are distinct points and $T$ is any M\"obius transformation then
+\[
+  (z_1, z_2, z_3, z_4) = (Tz_1, Tz_2, Tz_3, Tz_4)
+\]
+for any point $z_1$.
+\end{proposition}
+
+\begin{proof}
+Let $Sz = (z, z_2, z_3, z_4)$; then $S$ is a M\"obius map. If $M = ST^{-1}$ then $Mz_2 = 1$, $Mz_3 = 0$, $Mz_4 = \infty$; hence,
+\[
+  ST^{-1}z = (z, Tz_2, Tz_3, Tz_4)
+\]
+for all $z$ in $\mathbb{C}_\infty$. In particular, if $z = Tz_1$ the desired result follows.
+\end{proof}
+
+\begin{proposition}\label{prop:3.3.9}
+If $z_2, z_3, z_4$ are distinct points in $\mathbb{C}_\infty$ and $\omega_2, \omega_3, \omega_4$ are also distinct points of $\mathbb{C}_\infty$, then there is one and only one M\"obius transformation $S$ such that
+\[
+  Sz_2 = \omega_2, \quad Sz_3 = \omega_3, \quad Sz_4 = \omega_4.
+\]
+\end{proposition}
+
+\begin{proof}
+Let $Tz = (z, z_2, z_3, z_4)$, $Mz = (z, \omega_2, \omega_3, \omega_4)$ and put $S = M^{-1}T$. Clearly $S$ has the desired property. If $R$ is another M\"obius map with $Rz_j = \omega_j$ for $j = 2, 3, 4$ then $R^{-1} \circ S$ has three fixed points $z_2, z_3,$ and $z_4$. Hence $R^{-1} \circ S = I$, or $S = R$.
+\end{proof}
+
+It is well known from high school geometry that three points in the plane determine a circle. (Recall that a circle in $\mathbb{C}_\infty$ passing through $\infty$ corresponds to a straight line in $\mathbb{C}$. Hence there is no need to inject the previous statement.) A straight line in the plane will be called a circle. The next result explains when four points lie on a circle.
+
+\begin{proposition}\label{prop:3.3.10}
+Let $z_1, z_2, z_3, z_4$ be four distinct points in $\mathbb{C}_\infty$. Then the cross ratio $(z_1, z_2, z_3, z_4)$ is a real number iff four points lie on a circle.
+\end{proposition}
+\begin{proof}
+Let $S: \mathbb{C}_\infty \to \mathbb{C}_\infty$ be defined by $Sz = (z, z_2, z_3, z_4)$; then $S^{-1}(\mathbb{R}_\infty)$ is the set of $z$ such that $(z, z_2, z_3, z_4)$ is real. Hence, we will be finished if we can show that the image of $\mathbb{R}_\infty$ under a M\"obius transformation is a circle.
+
+Let $S(z) = \dfrac{az+b}{cz+d}$; if $z = x \in \mathbb{R}$ and $\omega = S^{-1}(x)$ then $x = S\omega$ implies that
+\[
+  x = \frac{a\omega + b}{c\omega + d} = \frac{\bar a \bar\omega + \bar b}{\bar c \bar\omega + \bar d}.
+\]
+Cross multiplying this gives
+\begin{gtmeq}\label{eq:3.3.11}
+(a\bar c - \bar a c)|\omega|^2 + (a\bar d - \bar b c)\omega + (b\bar c - d\bar a)\bar\omega + (b\bar d - \bar b d) = 0.
+\end{gtmeq}
+If $a\bar c$ is real then $a\bar c - \bar a c = 0$; putting $\alpha = 2(a\bar d - \bar b c)$, $\beta = i(b\bar d - \bar b d)$ and multiplying \eqref{eq:3.3.11} by $i$ gives
+\begin{gtmeq}\label{eq:3.3.12}
+0 = \operatorname{Im}(\alpha\omega) - \beta = \operatorname{Im}(\alpha\omega - \beta)
+\end{gtmeq}
+since $\beta$ is real. That is, $\omega$ lies on the line determined by \eqref{eq:3.3.12} for fixed $\alpha$ and $\beta$.
+
+If $a\bar c$ is not real then \eqref{eq:3.3.11} becomes
+\[
+  |\omega|^2 + \bar\gamma\omega + \gamma\bar\omega - \delta = 0
+\]
+for some constants $\gamma$ in $\mathbb{C}$, $\delta$ in $\mathbb{R}$. Hence,
+\begin{gtmeq}\label{eq:3.3.13}
+|\omega + \gamma| = \lambda
+\end{gtmeq}
+where
+\[
+  \lambda = (|\gamma|^2 + \delta)^{\frac{1}{2}} = \biggl|\frac{ad-bc}{\bar a c - a\bar c}\biggr| > 0.
+\]
+Since $\gamma$ and $\lambda$ are independent of $x$ and since \eqref{eq:3.3.13} is the equation of a circle, the proof is finished.
+\end{proof}
+
+\begin{theorem}\label{thm:3.3.14}
+A M\"obius transformation takes circles onto circles.
+\end{theorem}
+
+\begin{proof}
+Let $\Gamma$ be any circle in $\mathbb{C}_\infty$ and let $S$ be any M\"obius transformation. Let $z_2, z_3, z_4$ be three distinct points on $\Gamma$ and put $\omega_j = Sz_j$ for $j = 2, 3, 4$. Then $\omega_2, \omega_3, \omega_4$ determine a circle $\Gamma'$. We claim that $S(\Gamma) = \Gamma'$. In fact, for any $z$ in $\mathbb{C}_\infty$
+\begin{gtmeq}\label{eq:3.3.15}
+(z, z_2, z_3, z_4) = (Sz, \omega_2, \omega_3, \omega_4)
+\end{gtmeq}
+by Proposition \ref{prop:3.3.8}. By the preceding proposition, if $z$ is on $\Gamma$ then both sides of \eqref{eq:3.3.15} are real. But this says that $Sz \in \Gamma'$.
+
+Now let $\Gamma$ and $\Gamma'$ be two circles in $\mathbb{C}_\infty$ and let $z_2, z_3, z_4 \in \Gamma$; $\omega_2, \omega_3, \omega_4 \in \Gamma'$. Put $Rz = (z, z_2, z_3, z_4)$, $Sz = (z, \omega_2, \omega_3, \omega_4)$. Then $T = S^{-1} \circ R$ maps $\Gamma$ onto $\Gamma'$. In fact, $Tz_j = \omega_j$ for $j = 2, 3, 4$ and, as in the above proof it follows that $T(\Gamma) = \Gamma'$.
+\end{proof}
+
+\begin{proposition}\label{prop:3.3.16}
+For any given circles $\Gamma$ and $\Gamma'$ in $\mathbb{C}_\infty$ there is a M\"obius transformation $T$ such that $T(\Gamma) = \Gamma'$. Furthermore we can specify that $T$ take any three points on $\Gamma$ onto any three points of $\Gamma'$. If we do specify $Tz_j = \omega_j$ for $j = 2, 3, 4$ (distinct $z_j$ in $\Gamma$) then $T$ is unique.
+\end{proposition}
+
+\begin{proof}
+The proof, except for the uniqueness statement, is given in the previous paragraph. The uniqueness part is a trivial exercise for the reader.
+\end{proof}
+
+Now that we know that a M\"obius map takes circles to circles, the next question is: What happens to the inside and the outside of these circles? To answer this we introduce some new concepts.
+
+\begin{definition}\label{def:3.3.17}
+Let $\Gamma$ be a circle through points $z_2, z_3, z_4$. The points $z$, $z^*$ in $\mathbb{C}_\infty$ are said to be \emph{symmetric} with respect to $\Gamma$ if
+\begin{gtmeq}\label{eq:3.3.18}
+(z^*, z_2, z_3, z_4) = \overline{(z, z_2, z_3, z_4)}.
+\end{gtmeq}
+\end{definition}
+
+As it stands, this definition not only depends on the circle but also on the points $z_2, z_3, z_4$. It is left as an exercise for the reader to show that symmetry is independent of the points chosen (Exercise 11). Also, by Proposition \ref{prop:3.3.10} $z$ is symmetric to itself with respect to $\Gamma$ if and only if $z \in \Gamma$.
+
+Let us investigate what it means for $z$ and $z^*$ to be symmetric. If $\Gamma$ is a straight line then our linguistic prejudices lead us to believe that $z$ and $z^*$ are symmetric with respect to $\Gamma$ if the line through $z$ and $z^*$ is perpendicular to $\Gamma$ and $z$ and $z^*$ are the same distance from $\Gamma$ but on opposite sides of $\Gamma$. This is indeed the case.
+
+If $\Gamma$ is a straight line then, choosing $z_4 = \infty$, equation \eqref{eq:3.3.18} becomes
+\[
+  \frac{z^* - z_3}{z^* - z_2} = \overline{\frac{z - z_3}{z - z_2}}.
+\]
+This gives $|z^* - z_3| = |z - z_3|$ and $|z^* - z_2| = |z - z_2|$; since $z_2, z_3$ were not specified, we have that $z$ and $z^*$ are equidistant from each point on $\Gamma$. Also
+\[
+  \operatorname{Im}\frac{z - z_2}{z_2 - z_3} = -\operatorname{Im}\frac{z - z_2}{z^* - z_3}.
+\]
+Hence, we have (unless $z \in \Gamma$) that $z$ and $z^*$ lie in different half planes determined by $\Gamma$. It now follows that $[z, z^*]$ is perpendicular to $\Gamma$.
+
+Now suppose that $\Gamma = \{z : |z - a| = R\}$ ($0 < R < \infty$). Let $z_2, z_3, z_4$ be points in $\Gamma$; using \eqref{eq:3.3.18} and Proposition \ref{prop:3.3.8} for a number of M\"obius transformations gives
+\begin{align*}
+  (z^*, z_2, z_3, z_4)
+  = {}& \overline{(z, z_2, z_3, z_4)}
+  = \overline{\bigl(z-a, z_2-a, z_3-a, z_4-a\bigr)}
+  \nonumber\\[-2pt]
+  = {}& \bigl(\overline{z-a}, \overline{z_2-a},
+              \overline{z_3-a}, \overline{z_4-a}\bigr).
+\end{align*}
+Hence,
+\[
+  z^* - a = R^2 \frac{1}{\overline{z-a}} - a
+  \qquad\text{or}\qquad
+  (z^* - a)(\overline{z} - a) = R^2.
+\]
+From this it follows that
+\[
+  \frac{z^* - a}{z - a} = \frac{R^2}{|z-a|^2} > 0,
+\]
+so that $z^*$ lies on the ray $\{a + t(z-a) : 0 < t < \infty\}$ from $a$ through $z$. Using the fact that $|z-a| \cdot |z^* - a| = R^2$ we can obtain $z^*$ from $z$ (if $z$ lies inside $\Gamma$) as in the figure below.
+
+\begin{center}
+\figcircleinversion
+\end{center}
+
+That is: Let $L$ be the ray from $a$ through $z$. Construct a line $P$ perpendicular to $L$ at $z$ and at the point where $P$ intersects $\Gamma$ construct the tangent to $\Gamma$. The point of intersection of this tangent with $L$ is the point $z^*$. Thus, the points $a$ and $\infty$ are symmetric with respect to $\Gamma$.
+
+\begin{theorem}[Symmetry Principle]\label{thm:3.3.19}
+If a M\"obius transformation $T$ takes a circle $\Gamma$ onto a circle $\Gamma_2$ then any pair of points symmetric with respect to $\Gamma$ are mapped by $T$ onto a pair of points symmetric with respect to $\Gamma_2$.
+\end{theorem}
+
+\begin{proof}
+Let $z_2, z_3, z_4 \in \Gamma$; it follows that if $z$ and $z^*$ are symmetric with respect to $\Gamma$ then
+\begin{align*}
+  (Tz^*, Tz_2, Tz_3, Tz_4)
+  = {}& (z^*, z_2, z_3, z_4)
+  = \overline{(z, z_2, z_3, z_4)}
+  \nonumber\\[-2pt]
+  = {}& (Tz, Tz_2, Tz_3, Tz_4)
+\end{align*}
+by Proposition \ref{prop:3.3.8}. Hence $Tz^*$ and $Tz$ are symmetric with respect to $\Gamma_2$.
+\end{proof}
+
+Now we will discuss \emph{orientation} for circles in $\mathbb{C}_\infty$; this will enable us to distinguish between the ``inside'' and ``outside'' of a circle in $\mathbb{C}_\infty$. Notice that on $\mathbb{C}_\infty \setminus \{\infty\}$ (the sphere) there is no obvious choice for the inside and outside of a circle.
+
+\begin{definition}\label{def:3.3.20}
+If $\Gamma$ is a circle then an \emph{orientation} for $\Gamma$ is an ordered triple of points $(z_1, z_2, z_3)$ such that each $z_j$ is in $\Gamma$.
+\end{definition}
+
+Intuitively, these three points give a direction to $\Gamma$. That is we ``go'' from $z_1$ to $z_2$ to $z_3$. If only two points were given, this would, of course, be ambiguous.
+
+Let $\Gamma = \mathbb{R}_\infty$ and let
+\[
+  T(z) = (z, z_1, z_2, z_3) = \frac{az+b}{cz+d}
+\]
+with $z_1, z_2, z_3 \in \mathbb{R}_\infty$; also, put $Tz = \overline{(z, z_1, z_2, z_3)}$. Since $T(\bar z) = \bar z$ it follows that $a, b, c, d$ can be chosen to be real numbers (see Exercise 8). Hence,
+\[
+  \operatorname{Im}\biggl(\overline{Tz}\biggr)
+  = \operatorname{Im}\frac{az+b}{cz+d}
+  = \operatorname{Im}\frac{(az+b)(\bar c\bar z + \bar d)}{|cz+d|^2}
+  = \frac{(ad-bc)\operatorname{Im} z}{|cz+d|^2}.
+\]
+Thus, $\{z : \operatorname{Im} Tz < 0\}$ is either the upper or lower half plane depending on whether $(ad-bc) > 0$ or $(ad-bc) < 0$. (Note that $ad - bc$ is the ``determinant'' of $T$.)
+
+Now let $\Gamma$ be arbitrary, and suppose that $z_1, z_2, z_3$ are on $\Gamma$; for any M\"obius transformation $S$ we have (by Proposition \ref{prop:3.3.8})
+\begin{align*}
+  \{z : \operatorname{Im}(z, z_1, z_2, z_3) > 0\}
+  = {}& \{z : \operatorname{Im}(Sz, Sz_1, Sz_2, Sz_3) > 0\}
+  \nonumber\\[-2pt]
+  = {}& \{z : \operatorname{Im}(z, Sz_1, Sz_2, Sz_3) > 0\}.
+\end{align*}
+In particular, if $S$ is chosen so that $S$ maps $\Gamma$ onto $\mathbb{R}_\infty$ then $\{z : \operatorname{Im}(z, z_1, z_2, z_3) > 0\}$ is equal to the inside or the outside of either the upper or lower half plane.
+
+If $(z_1, z_2, z_3)$ is an orientation of $\Gamma$ then we define the \emph{right side} of $\Gamma$ (with respect to $(z_1, z_2, z_3)$) to be
+\[
+  \{z : \operatorname{Im}(z, z_1, z_2, z_3) > 0\}.
+\]
+Similarly, we define the \emph{left side} $L_\Gamma$ to be
+\[
+  \{z : \operatorname{Im}(z, z_1, z_2, z_3) < 0\}.
+\]
+The proof of the following theorem is left as an exercise.
+
+\begin{theorem}[Orientation Principle]\label{thm:3.3.21}
+Let $\Gamma_1$ and $\Gamma_2$ be two circles in $\mathbb{C}_\infty$ and let $T$ be a M\"obius transformation such that $T(\Gamma_1) = \Gamma_2$. Let $(z_1, z_2, z_3)$ be an orientation for $\Gamma_1$. Then $T$ takes the right side and the left side of $\Gamma_1$ onto the right side and left side of $\Gamma_2$ with respect to the orientation $(Tz_1, Tz_2, Tz_3)$.
+\end{theorem}
+
+Consider the orientation $(1, 0, \infty)$ of $\mathbb{R}_\infty$. By the definition of the cross ratio, $(z, 1, 0, \infty) = z$. Hence, the right side of $\mathbb{R}_\infty$ with respect to $(1, 0, \infty)$ is the upper half plane. This fits our intuition that the right side lies on our right as we walk along $\mathbb{R}_\infty$ from $1$ to $0$ to $\infty$.
+
+As an example consider the following problem: Find an analytic function $f: G \to \mathbb{C}$, where $G = \{z : \operatorname{Re} z > 0\}$, such that $f(G) = D = \{z : |z| < 1\}$. We solve this problem by finding a M\"obius transformation which takes the imaginary axis onto the unit circle and, by the Orientation Principle, takes $G$ onto $D$ (that is, we must choose this map carefully in order that it does not send $G$ onto $\{z : |z| > 1\}$).
+
+If we give the imaginary axis the orientation $(-i, 0, i)$ then $\{z : \operatorname{Re} z > 0\}$ is on the right of this axis. In fact,
+\[
+  (z, -i, 0, i) = \frac{2z}{z-i} \quad\text{and}\quad T = \frac{w+i}{w-i}.
+\]
+If $S(z) = \frac{2z}{z+i}$ then $T = R^{-1} S$ maps $G$ onto $D$ (and the imaginary axis onto $\mathbb{R}_\infty$). By algebraic manipulations we have
+\[
+  S(z) = \frac{2z}{z+i} \qquad\text{and}\qquad T(z) = \frac{z-i}{z+i}
+  = \frac{e^z - 1}{e^z + 1}.
+\]
+Combining this with previous results we have that
+\[
+  g(z) = \frac{e^z - 1}{e^z + 1}
+\]
+maps the infinite strip $\{z : |\operatorname{Im} z| < \frac{\pi}{2}\}$ onto the open unit disk $D$. (It is worth mentioning that $\frac{e^z-1}{e^z+1} = \tanh (z/2)$.)
+
+Now
+\[
+  (z, -i, 0, i) = \frac{2z}{z-i} = \frac{2iz}{iz+1}
+\]
+so
+\[
+  \{z : \operatorname{Im}(z, -i, 0, i) > 0\} = \{z : \operatorname{Im}(iz) > 0\} = \{z : \operatorname{Re} z > 0\}.
+\]
+Giving $\Gamma$ the orientation $(-i, -1, i)$ we have that $D$ lies on the right of $\Gamma$. Also,
+\[
+  \left(z, -i, -1, i\right) = \frac{2i}{z+1}
+\]
+maps $G$ onto $D$ as claimed.
+
+More generally, let $G_1, G_2$ be open connected sets; to try to find an analytic function $f$ such that $f(G_1) = G_2$ we try to map both $G_1$ and $G_2$ onto the open unit disk. If this can be done, $f$ can be obtained by taking the composition of one function with the inverse of the other.
+
+As an example, let $G$ be the open set inside two circles $\Gamma_1$ and $\Gamma_2$, intersecting at points $a$ and $b$ ($a \ne b$). Let $L$ be the line passing through $a$ and $b$.
+
+\begin{center}
+\figintersectingcircles
+\end{center}
+
+Give $L$ the orientation $(\infty, a, b)$. Then
+\[
+  T(z) = (z, \infty, a, b) = \frac{z - a}{z - b}
+\]
+maps $L$ onto the real axis ($T\infty = 1$, $Ta = 0$, $Tb = \infty$). Since $T$ must map circles onto circles, $T$ maps $\Gamma_1$ and $\Gamma_2$ onto circles through $0$ and $\infty$. That is, $T(\Gamma_1)$ and $T(\Gamma_2)$ are straight lines. By the use of orientation we have that $T(G)$ is a sector $\{a : -\alpha < \arg w < \alpha\}$ for some $\alpha > 0$, or the complement of some such closed sector. By the use of an appropriate power of $z$ and possibly a rotation we can map this wedge onto the right half plane. Now, composing with the map $\frac{z-1}{z+1}$ gives a map of $G$ onto $D = \{z : |z| < 1\}$.
+
+\begin{exercises}
+  \item Find the image of $\{z : \operatorname{Re} z \ge 0, |\operatorname{Im} z| < \pi\}$ under the exponential function.
+  \item Do Exercise 1 for the set $\{z : |\operatorname{Im} z| < \frac{\pi}{2}\}$.
+  \item Discuss the mapping properties of $\cos z$ and $\sin z$.
+  \item Discuss the mapping properties of $z^n$ and $z^{1/n}$ for $n \ge 2$. (Hint: use polar coordinates.)
+  \item Find the fixed points of a dilation, a translation and the inversion on $\mathbb{C}_\infty$.
+  \item Evaluate the following cross ratios:
+  \begin{enumerate}[(a)]
+    \item $(7+i, 1, 0, \infty)$;
+    \item $(2, 1-z, 1, 1+i)$;
+    \item $(0, 1, i, -1)$;
+    \item $(z-1, \infty, 1+z, 0)$.
+  \end{enumerate}
+  \item If $Tz = \dfrac{az+b}{cz+d}$ find $z_2, z_3, z_4$ (in terms of $a, b, c, d$) such that
+  \[
+    Tz = (z, z_2, z_3, z_4).
+  \]
+  \item If $Tz = \dfrac{az+b}{cz+d}$ show that $T(\mathbb{R}_\infty) = \mathbb{R}_\infty$ iff we can choose $a, b, c, d$ to be real numbers.
+  \item If $Tz = \dfrac{az+b}{cz+d}$, find necessary and sufficient conditions that $T(\Gamma) = \Gamma$ where $\Gamma$ is the unit circle $\{z : |z| = 1\}$.
+  \item Let $D = \{z : |z| < 1\}$ and find all M\"obius transformations $T$ such that $T(D) = D$.
+  \item Show that the definition of symmetry (\ref{def:3.3.17}) does not depend on the choice of points $z_2, z_3, z_4$. That is, show that if $\omega_2, \omega_3, \omega_4$ are also in $\Gamma$ then equation \eqref{eq:3.3.18} is satisfied iff
+  \[
+    (z^*, \omega_2, \omega_3, \omega_4) = \overline{(z, \omega_2, \omega_3, \omega_4)}.
+  \]
+  (Hint: Use Exercise 8.)
+  \item Prove Theorem \ref{thm:3.3.4}.
+  \item Give a discussion of the mapping $f(z) = \frac{1}{2}(z + 1/z)$.
+  \item Suppose that one circle is contained inside another and that they are tangent at the point $a$. Let $G$ be the region between the two circles and map $G$ conformally onto the open unit disk. (Hint: first try $(z-a)^{-1}$.)
+  \item Can you map the open unit disk conformally onto $\{z : 0 < |z| < 1\}$?
+  \item Map $G = \mathbb{C} - \{z : -1 \le z \le 1\}$ onto the open unit disk by an analytic function $f$. Can $f$ be one-one?
+  \item Let $G$ be a region and suppose that $f: G \to \mathbb{C}$ is analytic such that $f(G)$ is a subset of a circle. Show that $f$ is constant.
+  \item Let $-\infty < a < b < \infty$ and put
+  \[
+    Mz = \frac{z-ia}{z-ib}.
+  \]
+  Define the lines $L_1 = \{z : \operatorname{Im} z = b\}$, $L_2 = \{z : \operatorname{Im} z = a\}$ and $L_3 = \{z : \operatorname{Re} z = 0\}$. Determine which of the regions $A, B, C, D, E, F$ in Figure 1, are mapped by $M$ onto the regions $U, V, W, X, Y, Z$ in Figure 2.
+
+\begin{center}
+\figmobiusregions
+\end{center}
+
+  \item\label{ex:3.3.19} Let $a, b$, and $M$ be as in Exercise 18 and let $\log$ be the principal branch of the logarithm.
+  \begin{enumerate}[(a)]
+    \item Show that $\log(Mz)$ is defined for all $z$ except $z = ic$, $a \le c \le b$; and if $h(z) = \operatorname{Im}[\log Mz]$ then $0 < h(z) < \pi$ for $\operatorname{Re} z > 0$.
+    \item Show that $\log (z - ic)$ is defined for $\operatorname{Re} z > 0$ and any real number $c$; also prove that $|\operatorname{Im}\log(z-ic)| < \frac{\pi}{2}$ if $\operatorname{Re} z > 0$.
+    \item Let $h$ be as in (a) and prove that $h(z) = \operatorname{Im}[\log(z-ia) - \log(z-ib)]$.
+    \item Show that
+    \[
+      \int_a^b \frac{dt}{z-it} = i\bigl[\log(z-ib) - \log(z-ia)\bigr].
+    \]
+    (Hint: Use the Fundamental Theorem of Calculus.)
+    \item Combine (c) and (d) to get that
+    \[
+      h(x+iy) = \int_a^b \frac{x}{x^2+(y-t)^2}\,dt
+    \]
+    \[
+      = \arctan\left(\frac{y-a}{x}\right)
+        - \arctan\left(\frac{y-b}{x}\right).
+    \]
+    \item Interpret part (e) geometrically and show that for $\operatorname{Re} z > 0$, $h(z)$ is the angle depicted in the figure.
+  \end{enumerate}
+
+\begin{center}
+\figanglehz
+\end{center}
+
+  \item Let $Sz = \dfrac{az+b}{cz+d}$ and $Tz = \dfrac{\alpha z + \beta}{\gamma z + \delta}$; show that $S = T$ iff there is a non-zero complex number $\lambda$ such that $\alpha = \lambda a$, $\beta = \lambda b$, $\gamma = \lambda c$, $\delta = \lambda d$.
+  \item Let $T$ be a M\"obius transformation with fixed points $z_1$ and $z_2$. If $S$ is a M\"obius transformation show that $S^{-1}TS$ has fixed points $S^{-1}z_1$ and $S^{-1}z_2$.
+  \item
+  \begin{enumerate}[(a)]
+    \item Show that a M\"obius transformation has $0$ and $\infty$ as its only fixed points iff it is a dilation.
+    \item Show that a M\"obius transformation has $\infty$ as its only fixed point iff it is a translation.
+  \end{enumerate}
+  \item Show that a M\"obius transformation $T$ satisfies $T(0) = \infty$ and $T(\infty) = 0$ iff $Tz = az^{-1}$ for some $a$ in $\mathbb{C}$.
+  \item Let $T$ be a M\"obius transformation, $T \ne$ the identity. Show that a M\"obius transformation $S$ commutes with $T$ if $S$ and $T$ have the same fixed points. (Hint: Use Exercises 21 and 22.)
+  \item Find all the abelian subgroups of the group of M\"obius transformations.
+  \item
+  \begin{enumerate}[(a)]
+    \item Let $GL_2(\mathbb{C})$ be all invertible $2\times 2$ matrices with entries in $\mathbb{C}$ and let $\mathcal{M}$ be the group of M\"obius transformations. Define
+    \[
+      \varphi: GL_2(\mathbb{C}) \to \mathcal{M}
+      \quad\text{by}\quad
+      \varphi\begin{pmatrix} a & b \\ c & d \end{pmatrix} = \frac{az+b}{cz+d}.
+    \]
+    Show that $\varphi$ is a group homomorphism of $GL_2(\mathbb{C})$ onto $\mathcal{M}$. Find the kernel of $\varphi$.
+    \item Let $SL_2(\mathbb{C})$ be the subgroup of $GL_2(\mathbb{C})$ consisting of all matrices of determinant 1. Show that the image of $SL_2(\mathbb{C})$ under $\varphi$ is all of $\mathcal{M}$. What part of the kernel of $\varphi$ is in $SL_2(\mathbb{C})$?
+  \end{enumerate}
+  \item If $\mathcal{G}$ is a group and $\mathcal{N}$ is a subgroup then $\mathcal{N}$ is said to be a \emph{normal subgroup} of $\mathcal{G}$ if $S^{-1}TS \in \mathcal{N}$ whenever $T \in \mathcal{N}$ and $S \in \mathcal{G}$. $\mathcal{G}$ is a \emph{simple group} if the only normal subgroups of $\mathcal{G}$ are $\{I\}$ ($I$ = the identity of $\mathcal{G}$) and $\mathcal{G}$ itself. Prove that the group $\mathcal{M}$ of M\"obius transformations is a simple group.
+  \item Discuss the mapping properties of $(1-z)^i$.
+  \item For complex numbers $\alpha$ and $\beta$ with $|\alpha|^2 + |\beta|^2 = 1$ put
+  \[
+    u_{\alpha,\beta}(z) = \frac{\alpha z - \bar\beta}{\beta z - \bar\alpha}
+    \quad\text{and let}\quad
+    U = \bigl\{u_{\alpha,\beta} : |\alpha|^2 + |\beta|^2 = 1\bigr\}.
+  \]
+  \begin{enumerate}[(a)]
+    \item Show that $U$ is a group under composition.
+    \item If $SU_2$ is the set of all unitary matrices with determinant 1, show that $SU_2$ is a group under matrix multiplication and that for each $A$ in $SU_2$ there are unique complex numbers $\alpha$ and $\beta$ with $|\alpha|^2 + |\beta|^2 = 1$ and
+    \[
+      A = \begin{pmatrix} \alpha & \beta \\ -\bar\beta & \bar\alpha \end{pmatrix}.
+    \]
+    \item Show that $\begin{pmatrix} \alpha & \beta \\ -\bar\beta & \bar\alpha \end{pmatrix} \mapsto U_{\alpha,\beta}$ is an isomorphism of the group $SU_2$ onto $U$.
+    \item If $l \in \{0, \frac{1}{2}, 1, \frac{3}{2}, \ldots\}$ let $H_l$ be all the polynomials of degree $\le 2l$. For $u_{\alpha,\beta} = u$ in $U$ define $T_u^{(l)}: H_l \to H_l$ by
+    \[
+      (T_u^{(l)} f)(z) = (\beta z + \bar\alpha)^2 f(u(z)).
+    \]
+    Show that $T_u^{(l)}$ is an invertible linear transformation on $H_l$ and $u \mapsto T_u^{(l)}$ is an injective homomorphism of $U$ into the group of invertible linear transformations of $H_l$ onto $H_l$.
+  \end{enumerate}
+  \item For $|z| < 1$ define $f(z)$ by
+  \[
+    f(z) = \exp\left\{-i \log\left[i\left(\frac{1+z}{1-z}\right)\right]^{1/2}\right\}.
+  \]
+  \begin{enumerate}[(a)]
+    \item Show that $f$ maps $D = \{z : |z| < 1\}$ conformally onto an annulus $G$.
+    \item Find all M\"obius transformations $S(z)$ that map $D$ onto $D$ and such that $f(S(z)) = f(z)$ when $|z| < 1$.
+  \end{enumerate}
+\end{exercises}

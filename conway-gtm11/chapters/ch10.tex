@@ -1,0 +1,1017 @@
+\chapter{Harmonic Functions}\label{ch:10}
+
+In this chapter harmonic functions will be studied and the Dirichlet Problem will be solved. The Dirichlet Problem consists in determining all regions $G$ such that for any continuous function $f\colon \partial G \to \mathbb{R}$ there is a continuous function $u\colon G^- \to \mathbb{R}$ such that $u(z) = f(z)$ for $z$ in $\partial G$ and $u$ is harmonic in $G$. Alternately, we are asked to determine all regions $G$ such that Laplace's Equation is solvable with arbitrary boundary values.
+
+% ------------------------------------------------------------------------------
+% Section 1: Basic properties of harmonic functions
+% ------------------------------------------------------------------------------
+\section{Basic properties of harmonic functions}\label{sec:10.1}
+
+We begin by recalling the following definition and giving some examples of harmonic functions.
+
+\begin{definition}\label{def:10.1.1}
+If $G$ is an open subset of $\mathbb{C}$ then a function $u\colon G\to\mathbb{R}$ is \emph{harmonic} if $u$ has continuous second partial derivatives and
+\[
+  \frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2} = 0.
+\]
+This equation is called \textsc{Laplace's equation}.
+\end{definition}
+
+We also review the following facts about harmonic functions.
+
+(1) (Theorem \ref{thm:3.2.29}) A function $f$ on a region $G$ is analytic iff $\operatorname{Re} f = u$ and $\operatorname{Im} f = v$ are harmonic functions which satisfy the Cauchy-Riemann equations.
+
+(2) (Theorem \ref{thm:8.2.2}(j)) A region $G$ is simply connected iff for each harmonic function $u$ on $G$ there is a harmonic function $v$ on $G$ such that $f = u+iv$ is analytic on $G$.
+
+\begin{definition}\label{def:10.1.2}
+If $f\colon G\to\mathbb{C}$ is an analytic function then $u=\operatorname{Re} f$ and $v=\operatorname{Im} f$ are called \emph{harmonic conjugates}.
+\end{definition}
+
+With this terminology, Theorem \ref{thm:8.2.2}(j) becomes the statement that every harmonic function on a simply connected region has a harmonic conjugate. If $u$ is a harmonic function on $G$ and $D$ is a disk that is contained in $G$ then there is a harmonic function $v$ on $D$ such that $u+iv$ is analytic on $D$. In other words, each harmonic function has a harmonic conjugate locally. Finally note that if $v_1$ and $v_2$ are both harmonic conjugates of $u$ then $i(v_1-v_2)=(u+iv_1)-(u+iv_2)$ is an analytic function whose range is contained in the imaginary axis; hence $v_1=v_2+c$, for some constant $c$.
+
+\begin{proposition}\label{prop:10.1.3}
+If $u\colon G\to\mathbb{C}$ is harmonic then $u$ is infinitely differentiable.
+\end{proposition}
+
+\begin{proof}
+Fix $z_0=x_0+iy_0$ in $G$ and let $\delta$ be chosen such that $B(z_0;\delta)\subset G$. Then $u$ has a harmonic conjugate $v$ on $B(z_0;\delta)$. That is, $f=u+iv$ is analytic and hence infinitely differentiable on $B(z_0;\delta)$. It now follows that $u$ is infinitely differentiable.
+\end{proof}
+
+The preceding proposition gives a property that harmonic functions share with analytic functions. The next result is the analogue of the Cauchy Integral Formula.
+
+\begin{theorem}[Mean Value Theorem]\label{thm:10.1.4}
+Let $u\colon G\to\mathbb{R}$ be a harmonic function and let $\bar{B}(a;r)$ be a closed disk contained in $G$. If $\gamma$ is the circle $|z-a|=r$ then
+\[
+  u(a) = \frac{1}{2\pi} \int_0^{2\pi} u(a+re^{i\theta})\,d\theta.
+\]
+\end{theorem}
+
+\begin{proof}
+Let $D$ be a disk such that $\bar{B}(a;r)\subset D\subset G$ and let $f$ be an analytic function on $D$ such that $u=\operatorname{Re} f$. It is easy to deduce from Cauchy's Integral Formula that
+\[
+  f(a) = \frac{1}{2\pi} \int_0^{2\pi} f(a+re^{i\theta})\,d\theta.
+\]
+By taking the real part of each side of this equation we complete the proof.
+\end{proof}
+
+In order to study this property of harmonic functions we isolate it.
+
+\begin{definition}\label{def:10.1.5}
+A continuous function $u\colon G\to\mathbb{R}$ has the \emph{Mean Value Property} (MVP) if whenever $\bar{B}(a;r)\subset G$
+\[
+  u(a) = \frac{1}{2\pi} \int_0^{2\pi} u(a+re^{i\theta})\,d\theta.
+\]
+\end{definition}
+
+In the following section it will be shown that any continuous function defined on a region that has the MVP must be a harmonic function. One of the main tools used in showing this is the following analogue of the Maximum Modulus Theorem for harmonic functions.
+
+\begin{theorem}[Maximum Principle (First Version)]\label{thm:10.1.6}
+Let $G$ be a region and suppose that $u$ is a continuous real valued function on $G$ with the MVP. If there is a point $a$ in $G$ such that $u(a)\ge u(z)$ for all $z$ in $G$ then $u$ is a constant function.
+\end{theorem}
+
+\begin{proof}
+Let the set $A$ be defined by
+\[
+  A = \{z\in G\colon u(z)=u(a)\}.
+\]
+Since $u$ is continuous the set $A$ is closed in $G$. If $z_0\in A$ let $r$ be chosen such that $\bar{B}(z_0;r)\subset G$. Suppose there is a point $b$ in $B(z_0;r)$ such that $u(b)\neq u(a)$; then, $u(b)<u(a)$. By continuity, $u(z)<u(a)=u(z_0)$ for all $z$ in a neighborhood of $b$. In particular, if $\rho=|z_0-b|$ and $b=z_0+\rho e^{i\beta}$, $0\le \beta < 2\pi$ then there is a proper interval $I$ of $[0,2\pi]$ such that $\beta\in I$ and $u(z_0+\rho e^{i\theta})<u(z_0)$ for all $\theta$ in $I$. Hence, by the MVP
+\[
+  u(z_0) = \frac{1}{2\pi} \int_0^{2\pi} u(z_0+\rho e^{i\theta})\,d\theta < u(z_0),
+\]
+a contradiction. So $B(z_0;r)\subset A$ and $A$ is also open. By the connectedness of $G$, $A=G$.
+\end{proof}
+
+\begin{theorem}[Maximum Principle (Second Version)]\label{thm:10.1.7}
+Let $G$ be a region and let $u$ and $v$ be two continuous real valued functions on $G$ that have the MVP. If for each point $a$ in the extended boundary $\partial_\infty G$,
+\[
+  \limsup_{z\to a} u(z) \le \liminf_{z\to a} v(z)
+\]
+then either $u(z) < v(z)$ for all $z$ in $G$ or $u \equiv v$.
+\end{theorem}
+
+\begin{proof}
+Fix $a$ in $\partial_\infty G$ and for each $\delta > 0$ let $G_\delta = G\cap B(a;\delta)$. Then according to the hypothesis,
+\begin{align*}
+  0 &\ge \lim_{\delta\to 0} \left[\sup\{u(z)\colon z\in G_\delta\} - \inf\{v(z)\colon z\in G_\delta\}\right] \\
+  &= \lim_{\delta\to 0} \left[\sup\{u(z)\colon z\in G_\delta\} + \sup\{-v(z)\colon z\in G_\delta\}\right] \\
+  &\ge \limsup_{\delta\to 0} \{u(z)-v(z)\colon z\in G_\delta\}.
+\end{align*}
+So $\limsup_{z\to a} [u(z)-v(z)] \le 0$ for each $a$ in $\partial_\infty G$. So it is sufficient to prove the theorem under the assumption that $v(z)=0$ for all $z$ in $G$. That is, assume
+\begin{gtmeq}\label{eq:10.1.8}
+  \limsup_{z\to a} u(z) \le 0
+\end{gtmeq}
+for all $a$ in $\partial_\infty G$ and show that either $u(z)<0$ for all $z$ in $G$ or $u\equiv 0$. By virtue of the first version of the Maximum Principle, it suffices to show that $u(z)\le 0$ for all $z$ in $G$.
+
+Suppose that $u$ satisfies \eqref{eq:10.1.8} and there is a point $b$ in $G$ with $u(b)>0$. Let $\epsilon>0$ be chosen so that $u(b)>\epsilon$ and let $B=\{z\in G\colon u(z)\ge \epsilon\}$. If $a\in \partial_\infty G$ then \eqref{eq:10.1.8} implies there is a $\delta=\delta(a)$ such that $u(z)<\epsilon$ for all $z$ in $G\cap B(a;\delta)$. Using the Lebesgue Covering Lemma, a $\delta$ can be found that is independent of $a$. That is, there is a $\delta>0$ such that if $z\in G$ and $d(z,\partial_\infty G)<\delta$ then $u(z)<\epsilon$. Thus,
+\[
+  B \subset \{z\in G\colon d(z,\partial_\infty G) \ge \delta\}.
+\]
+This gives that $B$ is bounded in the plane; since $B$ is clearly closed, it is compact. So if $B\neq \eset$, there is a point $z_0$ in $B$ such that $u(z_0)\ge u(z)$ for all $z$ in $B$. Since $u(z)<\epsilon$ for $z$ in $G-B$, this gives that $u$ assumes a maximum value at a point in $G$. So $u$ must be constant. But this constant must be $u(z_0)$ which is positive and this contradicts \eqref{eq:10.1.8}.
+\end{proof}
+
+The following corollary is a useful special case of the Maximum Principle.
+
+\begin{corollary}\label{cor:10.1.9}
+Let $G$ be a bounded region and suppose that $w\colon G^-\to\mathbb{R}$ is a continuous function that satisfies the MVP on $G$. If $w(z)=0$ for all $z$ in $\partial G$ then $w(z)=0$ for all $z$ in $G$.
+\end{corollary}
+
+\begin{proof}
+First take $w=u$ and $v=0$ in Theorem \ref{thm:10.1.7}. So $w(z)<0$ for all $z$ or $w(z)\equiv 0$. Now take $w=v$ and $u=0$ in \eqref{thm:10.1.7}; so either $w(z)>0$ for all $z$ or $w(z)\equiv 0$. Since both of these hold, $w\equiv 0$.
+\end{proof}
+
+Even though Theorem \ref{thm:10.1.7} is called the Maximum Principle, it is also a Minimum Principle. For the sake of completeness, a Minimum Principle corresponding to Theorem \ref{thm:10.1.6} is stated below. It can be proved either by appealing to \eqref{thm:10.1.7} or by considering the function $-u$ and appealing to \eqref{thm:10.1.6}.
+
+\begin{theorem}[Minimum Principle]\label{thm:10.1.10}
+Let $G$ be a region and suppose that $u$ is a continuous real valued function on $G$ with the MVP. If there is a point $a$ in $G$ such that $u(a)\le u(z)$ for all $z$ in $G$ then $u$ is a constant function.
+\end{theorem}
+
+% ------------------------------------------------------------------------------
+% Exercises §1
+% ------------------------------------------------------------------------------
+\subsection*{Exercises}
+\begin{enumerate}[label=\arabic*., ref=\arabic*]
+  \item\label{ex:10.1.1} Show that if $u$ is harmonic then so are $u_x = \frac{\partial u}{\partial x}$ and $u_y = \frac{\partial u}{\partial y}$.
+
+  \item\label{ex:10.1.2} If $u$ is harmonic, show that $f = u_x - iu_y$ is analytic.
+
+  \item\label{ex:10.1.3} Let $p(x,y) = \sum_{k,l=0}^{n} a_{kl} x^k y^l$ for all $x,y$ in $\mathbb{R}$. Show that $p$ is harmonic iff:
+  \begin{enumerate}[label=\upshape(\alph*), leftmargin=*]
+    \item $k(k-1)a_{k,l-2} + l(l-1)a_{k-2,l} = 0$ for $2\le k,l \le n$;
+    \item $a_{n-1,l} = a_{n,l} = 0$ for $2\le l \le n$;
+    \item $a_{k,n-1} = a_{k,n} = 0$ for $2\le k \le n$.
+  \end{enumerate}
+
+  \item\label{ex:10.1.4} Prove that a harmonic function is an open map. (Hint: Use the fact that the connected subsets of $\mathbb{R}$ are intervals.)
+
+  \item\label{ex:10.1.5} If $f$ is analytic on $G$ and $f(z)\neq 0$ for any $z$ show that $u=\log|f|$ is harmonic on $G$.
+
+  \item\label{ex:10.1.6} Let $u$ be harmonic in $G$ and suppose $\bar{B}(a;R)\subset G$. Show that
+  \[
+  u(a) = \frac{1}{\pi R^2} \iint_{\bar{B}(a;R)} u(x,y)\,dx\,dy.
+\]
+
+  \item\label{ex:10.1.7} For $|z|<1$ let
+  \[
+  u(z) = \operatorname{Im} \left[\left(\frac{1+z}{1-z}\right)^2\right].
+\]
+  Show that $u$ is harmonic and $\lim_{r\to 1-} u(re^{i\theta}) = 0$ for all $\theta$. Does this violate Theorem \ref{thm:10.1.7}? Why?
+
+  \item\label{ex:10.1.8} Let $u\colon G\to\mathbb{R}$ be a function with continuous second partial derivatives and define $U(r,\theta) = u(r\cos\theta, r\sin\theta)$.
+  \begin{enumerate}[label=\upshape(\alph*), leftmargin=*]
+    \item Show that
+    \begin{align*}
+  r^2 \left[\frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2}\right] &= r^2 \frac{\partial^2 U}{\partial r^2} + r \frac{\partial U}{\partial r} + \frac{\partial^2 U}{\partial \theta^2} \\
+  &= r \frac{\partial}{\partial r} \left(r \frac{\partial U}{\partial r}\right) + \frac{\partial^2 U}{\partial \theta^2}.
+\end{align*}
+    Hence, if $0\notin G$ then $u$ is harmonic iff
+    \[
+  r \frac{\partial}{\partial r} \left(r \frac{\partial U}{\partial r}\right) + \frac{\partial^2 U}{\partial \theta^2} = 0.
+\]
+    \item Let $u$ have the property that it depends only on $|z|$ and not $\arg z$. That is, $u(z)=\varphi(|z|)$. Show that $u$ is harmonic iff $u(z)=a\log|z|+b$ for some constants $a$ and $b$.
+  \end{enumerate}
+
+  \item\label{ex:10.1.9} Let $u\colon G\to\mathbb{R}$ be harmonic and let $A=\{z\in G\colon u_x(z)=u_y(z)=0\}$; that is, $A$ is the set of zeros of the gradient of $u$. Can $A$ have a limit point in $G$?
+
+  \item\label{ex:10.1.10} State and prove a Schwarz Reflection Principle for harmonic functions.
+
+  \item\label{ex:10.1.11} Deduce the Maximum Principle for analytic functions from Theorem \ref{thm:10.1.6}.
+\end{enumerate}
+
+% ------------------------------------------------------------------------------
+% Section 2: Harmonic functions on a disk
+% ------------------------------------------------------------------------------
+\section{Harmonic functions on a disk}\label{sec:10.2}
+
+Before studying harmonic functions in the large it is necessary to study them locally. That is, we must study these functions on disks. The plan is to study harmonic functions on the open unit disk $\{z\colon |z|<1\}$ and then interpret the results for arbitrary disks. Of basic importance is the Poisson kernel.
+
+\begin{definition}\label{def:10.2.1}
+The function
+\[
+  P_r(\theta) = \sum_{n=-\infty}^{\infty} r^{|n|} e^{in\theta},
+\]
+for $0\le r < 1$ and $-\infty < \theta < \infty$, is called the \emph{Poisson kernel}.
+\end{definition}
+
+Let $z=re^{i\theta}$, $0\le r < 1$; then
+\begin{align*}
+  \frac{1+re^{i\theta}}{1-re^{i\theta}} &= (1+z)(1+z+z^2+\cdots) \\
+  &= 1+2\sum_{n=1}^{\infty} z^n \\
+  &= 1+2\sum_{n=1}^{\infty} r^n e^{in\theta}.
+\end{align*}
+Hence,
+\begin{align*}
+  \operatorname{Re} \left(\frac{1+re^{i\theta}}{1-re^{i\theta}}\right) &= 1+2\sum_{n=1}^{\infty} r^n \cos n\theta \\
+  &= 1+\sum_{n=1}^{\infty} r^n(e^{in\theta}+e^{-in\theta}) \\
+  &= P_r(\theta).
+\end{align*}
+Also
+\[
+  \frac{1+re^{i\theta}}{1-re^{i\theta}} = \frac{1+re^{i\theta}-re^{-i\theta}-r^2}{|1-re^{i\theta}|^2}
+\]
+so that
+\begin{gtmeq}\label{eq:10.2.2}
+  P_r(\theta) = \frac{1-r^2}{1-2r\cos\theta+r^2} = \operatorname{Re}\left(\frac{1+re^{i\theta}}{1-re^{i\theta}}\right).
+\end{gtmeq}
+
+\begin{proposition}\label{prop:10.2.3}
+The Poisson kernel satisfies the following:
+\begin{enumerate}[label=\upshape(\alph*), leftmargin=*]
+  \item $\frac{1}{2\pi}\int_{-\pi}^{\pi} P_r(\theta)\,d\theta = 1$;
+  \item $P_r(\theta)>0$ for all $\theta$, $P_r(-\theta)=P_r(\theta)$, and $P_r$ is periodic in $\theta$ with period $2\pi$;
+  \item $P_r(\theta)<P_r(\delta)$ if $0<\delta<|\theta|\le\pi$;
+  \item for each $\delta>0$, $\lim_{r\to 1-} P_r(\theta)=0$ uniformly in $\theta$ for $\pi\ge|\theta|\ge\delta$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) For a fixed value of $r$, $0\le r < 1$, the series in Definition \ref{def:10.2.1} converges uniformly in $\theta$. So
+\[
+  \frac{1}{2\pi} \int_{-\pi}^{\pi} P_r(\theta)\,d\theta = \sum_{n=-\infty}^{\infty} r^{|n|} \frac{1}{2\pi} \int_{-\pi}^{\pi} e^{in\theta}\,d\theta = 1.
+\]
+
+(b) From equation \eqref{eq:10.2.2}, $P_r(\theta)=(1-r^2)|1-re^{i\theta}|^{-2}>0$ since $r<1$. The rest of (b) is an equally trivial consequence of \eqref{eq:10.2.2}.
+
+(c) Let $0<\delta<\theta\le\pi$ and define $f\colon[\delta,\pi]\to\mathbb{R}$ by $f(t)=P_r(t)$. Using \eqref{eq:10.2.2}, a routine calculation shows that $f'(t)<0$ so that $f(\theta)<f(\delta)$.
+
+(d) We must show that
+\[
+  \lim_{r\to 1-} \left[\sup\{P_r(\theta)\colon \delta\le|\theta|\le\pi\}\right] = 0.
+\]
+But according to part (c), $P_r(\theta)\le P_r(\delta)$ if $\delta\le|\theta|\le\pi$, so it suffices to show that $\lim_{r\to 1-} P_r(\delta)=0$. But, again, this is a trivial consequence of equation \eqref{eq:10.2.2}.
+\end{proof}
+
+Before going to the applications of the Poisson kernel, the reader should take time to consider the significance of Proposition \ref{prop:10.2.3}. Think of $P_r(\theta)$ not as a function of $r$ and $\theta$ but as a family of functions of $\theta$, indexed by $r$. As $r$ approaches $1$ these functions converge to zero uniformly on any closed subinterval of $[-\pi,\pi]$ which does not contain $\theta=0$ (part d). Nevertheless, part (a) is still valid. So as $r$ approaches $1$, the graph of $P_r$ becomes closer to the $\theta$ axis for $\theta$ away from zero but rises sharply near zero so that \ref{prop:10.2.3}(a) is maintained.
+
+The next theorem states that the Dirichlet Problem can be solved for the unit disk.
+
+\begin{theorem}\label{thm:10.2.4}
+Let $D=\{z\colon |z|<1\}$ and suppose that $f\colon\partial D\to\mathbb{R}$ is a continuous function. Then there is a unique continuous function $u\colon D^-\to\mathbb{R}$ such that:
+\begin{enumerate}[label=\upshape(\alph*), leftmargin=*]
+  \item $u(z)=f(z)$ for $z\in\partial D$;
+  \item $u$ is harmonic in $D$.
+\end{enumerate}
+Moreover $u$ is unique and is defined by the formula
+\begin{gtmeq}\label{eq:10.2.5}
+  u(re^{i\theta}) = \frac{1}{2\pi} \int_{-\pi}^{\pi} P_r(\theta-t) f(e^{it})\,dt
+\end{gtmeq}
+for $0\le r < 1$, $0\le\theta\le 2\pi$.
+\end{theorem}
+
+\begin{proof}
+Define $u\colon D^-\to\mathbb{R}$ by letting $u(re^{i\theta})$ be as in \eqref{eq:10.2.5} if $0\le r < 1$ and letting $u(e^{i\theta})=f(e^{i\theta})$. Clearly $u$ satisfies part (a); it remains to show that $u$ is continuous on $D^-$ and harmonic in $D$.
+
+(i) $u$ is harmonic in $D$. If $0\le r < 1$ then
+\begin{align*}
+  u(re^{i\theta}) &= \frac{1}{2\pi} \int_{-\pi}^{\pi} \operatorname{Re}\left[\frac{1+re^{i(\theta-t)}}{1-re^{i(\theta-t)}}\right] f(e^{it})\,dt \\
+  &= \operatorname{Re} \left\{\frac{1}{2\pi} \int_{-\pi}^{\pi} f(e^{it})\left[\frac{1+re^{i(\theta-t)}}{1-re^{i(\theta-t)}}\right]\,dt\right\}.
+\end{align*}
+So define $g\colon D\to\mathbb{C}$ by
+\[
+  g(z) = \frac{1}{2\pi} \int_{-\pi}^{\pi} \left[\frac{e^{it}+z}{e^{it}-z}\right] f(e^{it})\,dt.
+\]
+Since $u=\operatorname{Re} g$ we need only show that $g$ is analytic. But this is an easy consequence of Exercise IV.2.2.
+
+(ii) $u$ is continuous on $D^-$. Since $u$ is harmonic on $D$ it only remains to show that $u$ is continuous at each point of the boundary of $D$. To accomplish this we make the following
+
+\begin{claim}\label{claim:10.2.6}
+Given $\alpha$ in $[-\pi,\pi]$ and $\epsilon>0$ there is a $\rho$, $0<\rho<1$, and an arc $A$ of $\partial D$ about $e^{i\alpha}$ such that for $\rho<r<1$ and $e^{i\theta}$ in $A$,
+\[
+  |u(re^{i\theta})-f(e^{i\alpha})| < \epsilon.
+\]
+\end{claim}
+
+Once Claim \ref{claim:10.2.6} is proved the continuity of $u$ at $e^{i\alpha}$ is immediate since $f$ is a continuous function.
+
+To avoid certain notational difficulties, the claim will only be proved for $\alpha=0$. (The general case can be obtained from this one by an argument which involves a rotation of the variables.) Since $f$ is continuous at $z=1$ there is a $\delta>0$ such that
+\begin{gtmeq}\label{eq:10.2.7}
+  |f(e^{i\theta})-f(1)| < \frac{1}{3}\epsilon
+\end{gtmeq}
+if $|\theta|<\delta$. Let $M=\max\{|f(e^{it})|\colon |t|\le\pi\}$; from Proposition \ref{prop:10.2.3}(d) there is a number $\rho$, $0<\rho<1$, such that
+\begin{gtmeq}\label{eq:10.2.8}
+  P_r(\theta) < \frac{\epsilon}{3M}
+\end{gtmeq}
+for $\rho<r<1$ and $|\theta|\ge\frac{1}{2}\delta$. Let $A$ be the arc $\{e^{i\theta}\colon |\theta|<\frac{1}{2}\delta\}$. Then if $e^{i\theta}\in A$ and $\rho<r<1$,
+\begin{align*}
+  u(re^{i\theta})-f(1) &= \frac{1}{2\pi} \int_{-\pi}^{\pi} P_r(\theta-t) f(e^{it})\,dt - f(1) \\
+  &= \frac{1}{2\pi} \int_{|t|<\delta} P_r(\theta-t)[f(e^{it})-f(1)]\,dt \\
+  &\qquad + \frac{1}{2\pi} \int_{|t|\ge\delta} P_r(\theta-t)[f(e^{it})-f(1)]\,dt.
+\end{align*}
+If $|t|\ge\delta$ and $|\theta|\le\frac{1}{2}\delta$ then $|t-\theta|\ge\frac{1}{2}\delta$; so from \eqref{eq:10.2.7} and \eqref{eq:10.2.8} it follows that
+\[
+  |u(re^{i\theta})-f(1)| \le \frac{1}{3}\epsilon + 2M\left(\frac{\epsilon}{3M}\right) = \epsilon.
+\]
+This proves Claim \ref{claim:10.2.6}.
+
+Finally, to show that $u$ is unique, suppose that $v$ is a continuous function on $D^-$ which is harmonic on $D$ and $v(e^{i\theta})=f(e^{i\theta})$ for all $\theta$. Then $u-v$ is harmonic in $D$ and $(u-v)(z)=0$ for all $z$ in $\partial D$. It follows from Corollary \ref{cor:10.1.9} that $u-v\equiv 0$.
+\end{proof}
+
+\begin{corollary}\label{cor:10.2.9}
+If $u\colon D^-\to\mathbb{R}$ is a continuous function that is harmonic in $D$ then
+\[
+  u(re^{i\theta}) = \frac{1}{2\pi} \int_{-\pi}^{\pi} P_r(\theta-t) u(e^{it})\,dt
+\]
+for $0\le r < 1$ and all $\theta$.
+\end{corollary}
+
+\begin{corollary}\label{cor:10.2.10}
+Let $a\in\mathbb{C}$, $\rho>0$, and suppose $h$ is a continuous real valued function on $\partial B(a;\rho)$. Then there is a unique continuous function $w\colon \bar{B}(a;\rho)\to\mathbb{R}$ such that $w(z)=h(z)$ for $z\in\partial B(a;\rho)$ and $w$ is harmonic in $B(a;\rho)$.
+\end{corollary}
+
+\begin{proof}
+Consider $f(\theta)=h(a+\rho e^{i\theta})$ and apply Theorem \ref{thm:10.2.4} to find a function $u\colon D^-\to\mathbb{R}$. If $z\in B(a;\rho)$ let $z=a+re^{i\theta}$, $0\le r < \rho$. It is an easy matter to show that $w(z)=u(\rho^{-1}(z-a))$ is the desired function on $\bar{B}(a;\rho)$.
+\end{proof}
+
+It is now possible to give the promised converse to the Mean Value Theorem.
+
+\begin{theorem}\label{thm:10.2.11}
+If $u\colon G\to\mathbb{R}$ is a continuous function which has the MVP then $u$ is harmonic.
+\end{theorem}
+
+\begin{proof}
+Let $a\in G$ and choose $\rho$ such that $\bar{B}(a;\rho)\subset G$; it is sufficient to show that $u$ is harmonic on $B(a;\rho)$. But according to Corollary \ref{cor:10.2.10} there is a continuous function $w\colon \bar{B}(a;\rho)\to\mathbb{R}$ which is harmonic in $B(a;\rho)$ and $w(a+\rho e^{i\theta})=u(a+\rho e^{i\theta})$ for all $\theta$. Since $u-w$ satisfies the MVP and $(u-w)(z)=0$ for $|z-a|=\rho$, it follows from Corollary \ref{cor:10.1.9} that $u=w$ in $B(a;\rho)$; in particular, $u$ must be harmonic.
+\end{proof}
+
+To prove the above theorem we used Corollary \ref{cor:10.2.10}, which concerns functions harmonic in an arbitrary disk. It is desirable to derive a formula for the Poisson kernel of an arbitrary disk; to do this one need only make a change of variables in the formula \eqref{eq:10.2.2}.
+
+If $R>0$ then substituting $r/R$ for $r$ in the middle of \eqref{eq:10.2.2} gives
+\begin{gtmeq}\label{eq:10.2.12}
+  \frac{R^2-r^2}{R^2-2rR\cos\theta+r^2}
+\end{gtmeq}
+for $0\le r < R$ and all $\theta$. So if $u$ is continuous on $\bar{B}(a;R)$ and harmonic in $B(a;R)$ then
+\begin{gtmeq}\label{eq:10.2.13}
+  u(a+re^{i\theta}) = \frac{1}{2\pi} \int_{-\pi}^{\pi} \left[\frac{R^2-r^2}{R^2-2rR\cos(\theta-t)+r^2}\right] u(a+Re^{it})\,dt.
+\end{gtmeq}
+Now \eqref{eq:10.2.12} can also be written
+\[
+  \frac{R^2-r^2}{|Re^{it}-re^{i\theta}|^2}
+\]
+and $R-r\le |Re^{it}-re^{i\theta}|\le R+r$. Therefore
+\[
+  \frac{R-r}{R+r} \le \frac{R^2-r^2}{R^2-2rR\cos(\theta-t)+r^2} \le \frac{R+r}{R-r}.
+\]
+If $u\ge 0$ then equation \eqref{eq:10.2.13} yields the following.
+
+\begin{theorem}[Harnack's Inequality]\label{thm:10.2.14}
+If $u\colon B(a;R)\to\mathbb{R}$ is continuous, harmonic in\linebreak $B(a;R)$, and $u\ge 0$ then for $0\le r < R$ and all $\theta$
+\[
+  \frac{R-r}{R+r} u(a) \le u(a+re^{i\theta}) \le \frac{R+r}{R-r} u(a).
+\]
+\end{theorem}
+
+Before proceeding, the reader is advised to review the relevant definitions and properties of the metric space $C(G,\mathbb{R})$ (Section VII.1).
+
+\begin{definition}\label{def:10.2.15}
+If $G$ is an open subset of $\mathbb{C}$ then $\operatorname{Har}(G)$ is the space of harmonic functions on $G$. We consider $\operatorname{Har}(G)$ as a metric space with the metric of $C(G,\mathbb{R})$.
+\end{definition}
+
+\begin{theorem}[Harnack's Theorem]\label{thm:10.2.16}
+Let $G$ be a region.
+\begin{enumerate}[label=\upshape(\alph*), leftmargin=*]
+  \item The metric space $\operatorname{Har}(G)$ is complete.
+  \item If $\{u_n\}$ is a sequence in $\operatorname{Har}(G)$ such that $u_1\le u_2\le\cdots$, then either $u_n(z)\to\infty$ uniformly on compact subsets of $G$ or $\{u_n\}$ converges in $\operatorname{Har}(G)$ to a harmonic function.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Let $\{u_n\}$ be a Cauchy sequence in $\operatorname{Har}(G)$. Then there is a function $u$ in $C(G,\mathbb{R})$ such that $u_n\to u$ in $C(G,\mathbb{R})$. Then (Lemma IV.2.7) it follows that $u$ has the MVP and so, by Theorem \ref{thm:10.2.11}, $u$ must be harmonic.
+
+(b) We may suppose that $u_1\ge 0$ (if not replace $u_n$ by $u_n-u_1$). Let $u(z)=\sup\{u_n(z)\colon n\ge 1\}$ for each $z$ in $G$. So $u(z)$ is either a real number or $u(z)=\infty$. Define
+\begin{align*}
+  A &= \{z\in G\colon u(z)=\infty\}, \\
+  B &= \{z\in G\colon u(z)<\infty\};
+\end{align*}
+then $G=A\cup B$ and $A\cap B=\eset$. We will show that both $A$ and $B$ are open.
+
+If $a\in G$, let $R$ be chosen such that $\bar{B}(a;R)\subset G$. By Harnack's inequality
+\begin{gtmeq}\label{eq:10.2.17}
+  \frac{R-|z-a|}{R+|z-a|} u_n(a) \le u_n(z) \le \frac{R+|z-a|}{R-|z-a|} u_n(a)
+\end{gtmeq}
+for all $z$ in $B(a;R)$ and all $n\ge 1$. If $a\in A$ then $u_n(a)\to\infty$ so that the left half of \eqref{eq:10.2.17} gives that $u_n(z)\to\infty$ for all $z$ in $B(a;R)$. That is, $B(a;R)\subset A$ and so $A$ is open. In a similar fashion, if $a\in B$ then the right half of \eqref{eq:10.2.17} gives that $u(z)<\infty$ for $|z-a|<R$. That is $B$ is open.
+
+Since $G$ is connected, either $A=G$ or $B=G$. Suppose $A=G$; that is $u\equiv\infty$. Again if $\bar{B}(a;R)\subset G$ and $0<\rho<R$ then $M=(R-\rho)(R+\rho)^{-1}>0$ and \eqref{eq:10.2.17} gives that $M u_n(a)\le u_n(z)$ for $|z-a|\le\rho$. Hence $u_n(z)\to\infty$ uniformly for $z$ in $\bar{B}(a;\rho)$. In other words, we have shown that for each $a$ in $G$ there is a $\rho>0$ such that $u_n(z)\to\infty$ uniformly for $|z-a|\le\rho$. From this it is easy to deduce that $u_n(z)\to\infty$ uniformly for $z$ in any compact set.
+
+Now suppose $B=G$, or that $u(z)<\infty$ for all $z$ in $G$. If $\rho<R$ then, as above,
+\[
+  u_n(z)-u_m(z) \le \left(\frac{R+\rho}{R-\rho}\right)[u_n(a)-u_m(a)]
+\]
+for $|z-a|\le\rho$ and $n\ge m$. Since $\{u_n(a)\}$ is a Cauchy sequence, $\{u_n(z)\}$ is a Cauchy sequence uniformly on $\bar{B}(a;\rho)$. By a standard argument (as in part a), $\{u_n\}$ must converge to a harmonic function. Since $u_n(z)\uparrow u(z)$, $u$ is this harmonic function.
+\end{proof}
+
+It is possible to give alternate proofs of Harnack's Theorem. One involves applying Dini's Theorem (Exercise VII.1.6). Another involves using the Monotone Convergence Theorem from measure theory to obtain that $u$ has the MVP. Both of these alternate proofs, however, must first show that the function $u$ is continuous. This is rather easy to accomplish by appealing to \eqref{eq:10.2.17} and the fact that $u_n(z)\uparrow u(z)$ for all $z$; these facts imply that
+\[
+  \frac{R-|z-a|}{R+|z-a|} u(a) \le u(z) \le \frac{R+|z-a|}{R-|z-a|} u(a).
+\]
+Hence
+\[
+  \frac{-2|z-a|}{R+|z-a|} u(a) \le u(z)-u(a) \le \frac{2|z-a|}{R-|z-a|} u(a),
+\]
+or
+\[
+  |u(z)-u(a)| \le \left[\frac{2|z-a|}{R-|z-a|}\right] u(a).
+\]
+So as $z\to a$ it is clear that $u(z)\to u(a)$.
+
+% ------------------------------------------------------------------------------
+% Exercises §2
+% ------------------------------------------------------------------------------
+\subsection*{Exercises}
+\begin{enumerate}[label=\arabic*., ref=\arabic*]
+  \item\label{ex:10.2.1} Let $D=\{z\colon |z|<1\}$ and suppose that $f\colon D^-\to\mathbb{C}$ is a continuous function such that both $\operatorname{Re} f$ and $\operatorname{Im} f$ are harmonic. Show that
+  \[
+  f(re^{i\theta}) = \frac{1}{2\pi} \int_{-\pi}^{\pi} P_r(\theta-t) f(e^{it})\,dt
+\]
+  for all $re^{i\theta}$ in $D$. Using Definition \ref{def:10.2.1} show that $f$ is analytic on $D$ iff
+  \[
+  \int_{-\pi}^{\pi} f(e^{it}) e^{int}\,dt = 0
+\]
+  for all $n\ge 1$.
+
+  \item\label{ex:10.2.2} In the statement of Theorem \ref{thm:10.2.4} suppose that $f$ is piecewise continuous on $\partial D$. Is the conclusion of the theorem still valid? If not, what parts of the conclusion remain true?
+
+  \item\label{ex:10.2.3} Let $D=\{z\colon |z|<1\}$, $T=\partial D=\{z\colon |z|=1\}$.
+  \begin{enumerate}[label=\upshape(\alph*), leftmargin=*]
+    \item Show that if $g\colon D^-\to\mathbb{C}$ is a continuous function and $g_r\colon T\to\mathbb{C}$ is defined by $g_r(z)=g(rz)$ then $g_r(z)\to g(z)$ uniformly for $z$ in $T$ as $r\to 1-$.
+    \item If $f\colon T\to\mathbb{C}$ is a continuous function define $f\colon D^-\to\mathbb{C}$ by $f(z)=f(z)$ for $z$ in $T$ and
+    \[
+  f(re^{i\theta}) = \frac{1}{2\pi} \int_{-\pi}^{\pi} f(e^{it}) P_r(\theta-t)\,dt
+\]
+    (So $\operatorname{Re} f$ and $\operatorname{Im} f$ are harmonic in $D$). Define $f_r$ on $T$ by $f_r(z)=f(rz)$. Show that for each $r<1$ there is a sequence $\{p_n(z,\bar{z})\}$ of polynomials in $z$ and $\bar{z}$ such that $p_n(z,\bar{z})\to f_r(z)$ uniformly for $z$ in $T$. (Hint: Use Definition \ref{def:10.2.1}.)
+    \item \emph{Weierstrass approximation theorem for $T$}. If $f\colon T\to\mathbb{C}$ is a continuous function then there is a sequence $\{p_n(z,\bar{z})\}$ of polynomials in $z$ and $\bar{z}$ such that $p_n(z,\bar{z})\to f(z)$ uniformly for $z$ in $T$.
+    \item Suppose $g\colon[0,1]\to\mathbb{C}$ is a continuous function such that $g(0)=g(1)$. Use part (c) to show that there is a sequence $\{p_n\}$ of polynomials such that $p_n(t)\to g(t)$ uniformly for $t$ in $[0,1]$.
+    \item \emph{Weierstrass approximation theorem for $[0,1]$}. If $g\colon[0,1]\to\mathbb{C}$ is a continuous function then there is a sequence $\{p_n\}$ of polynomials such that $p_n(t)\to g(t)$ uniformly for $t$ in $[0,1]$. (Hint: Apply part (d) to the function $g(t)+t[1-t][g(1)-g(0)]$.)
+    \item Show that if the function $g$ in part (e) is real valued then the polynomials can be chosen with real coefficients.
+  \end{enumerate}
+
+  \item\label{ex:10.2.4} Let $G$ be a simply connected region and let $\Gamma$ be its closure in $\mathbb{C}_\infty$; $\partial_\infty G=\Gamma-G$. Suppose there is a homeomorphism $\varphi$ of $\Gamma$ onto $D^-$ ($D=\{z\colon |z|<1\}$) such that $\varphi$ is analytic on $G$.
+  \begin{enumerate}[label=\upshape(\alph*), leftmargin=*]
+    \item Show that $\varphi(G)=D$ and $\varphi(\partial_\infty G)=\partial D$.
+    \item Show that if $f\colon\partial_\infty G\to\mathbb{R}$ is a continuous function then there is a continuous function $u\colon\Gamma\to\mathbb{R}$ such that $u(z)=f(z)$ for $z$ in $\partial_\infty G$ and $u$ is harmonic in $G$.
+    \item Suppose that the function $f$ in part (b) is not assumed to be continuous at $\infty$. Show that there is a continuous function $u\colon G^-\to\mathbb{R}$ such that $u(z)=f(z)$ for $z$ in $\partial G$ and $u$ is harmonic in $G$ (see Exercise \ref{ex:10.2.2}).
+  \end{enumerate}
+
+  \item\label{ex:10.2.5} Let $G$ be an open set, $a\in G$, and $G_0=G-\{a\}$. Suppose that $u$ is a harmonic function on $G_0$ such that $\lim_{z\to a} u(z)$ exists and is equal to $A$. Show that if $U\colon G\to\mathbb{R}$ is defined by $U(z)=u(z)$ for $z\neq a$ and $U(a)=A$ then $U$ is harmonic on $G$.
+
+  \item\label{ex:10.2.6} Let $f\colon\{z\colon \operatorname{Re} z = 0\}\to\mathbb{R}$ be a bounded continuous function and define $u\colon\{z\colon \operatorname{Re} z > 0\}\to\mathbb{R}$ by
+  \[
+  u(x+iy) = \frac{x}{\pi} \int_{-\infty}^{\infty} \frac{f(it)}{x^2+(y-t)^2}\,dt.
+\]
+  Show that $u$ is a bounded harmonic function on the right half plane such that for $c$ in $\mathbb{R}$, $f(ic)=\lim_{z\to ic} u(z)$.
+
+  \item\label{ex:10.2.7} Let $D=\{z\colon |z|<1\}$ and suppose $f\colon\partial D\to\mathbb{R}$ is continuous except for a jump discontinuity at $z=1$. Define $u\colon D\to\mathbb{R}$ by \eqref{eq:10.2.5}. Show that $u$ is harmonic. Let $v$ be a harmonic conjugate of $u$. What can you say about the behavior of $v(r)$ as $r\to 1-$? What about $v(re^{i\theta})$ as $r\to 1-$ and $\theta\to 0$?
+\end{enumerate}
+
+% ------------------------------------------------------------------------------
+% Section 3: Subharmonic and superharmonic functions
+% ------------------------------------------------------------------------------
+\section{Subharmonic and superharmonic functions}\label{sec:10.3}
+
+In order to solve the Dirichlet Problem generalizations of harmonic functions are introduced. According to Theorem \ref{thm:10.2.11}, a function is harmonic exactly when it has the MVP. With this in mind, the choice of terminology in the next definition becomes appropriate.
+
+\begin{definition}\label{def:10.3.1}
+Let $G$ be a region and let $\varphi\colon G\to\mathbb{R}$ be a continuous function. $\varphi$ is a \emph{subharmonic function} if whenever $\bar{B}(a;r)\subset G$,
+\[
+  \varphi(a) \le \frac{1}{2\pi} \int_0^{2\pi} \varphi(a+re^{i\theta})\,d\theta.
+\]
+$\varphi$ is a \emph{superharmonic function} if whenever $\bar{B}(a;r)\subset G$,
+\[
+  \varphi(a) \ge \frac{1}{2\pi} \int_0^{2\pi} \varphi(a+re^{i\theta})\,d\theta.
+\]
+\end{definition}
+
+The first comment that should be made is that $\varphi$ is superharmonic iff $-\varphi$ is subharmonic. Because of this, only the results on subharmonic functions will be given and it will be left to the reader to state the analogous result for superharmonic functions. Nevertheless, we will often quote results on superharmonic functions as though they had been stated in detail.
+
+In the definition of a subharmonic function $\varphi$ it is possible to assume only that $\varphi$ is upper semi-continuous. However this would make it necessary to use the Lebesgue Integral in the definition instead of the Riemann Integral. So it is assumed that $\varphi$ is continuous when $\varphi$ is subharmonic even though there are certain technical advantages that accrue if only upper semi-continuity is assumed.
+
+Clearly every harmonic function is subharmonic as well as superharmonic. In fact, according to Theorem \ref{thm:10.2.11}, $u$ is harmonic iff $u$ is both subharmonic and superharmonic. If $\varphi_1$ and $\varphi_2$ are subharmonic then so is $a_1\varphi_1+a_2\varphi_2$ if $a_1, a_2 \ge 0$.
+
+It is interesting to see which of the results on harmonic functions also hold for subharmonic functions. One of the most important of these is the Maximum Principle.
+
+\begin{theorem}[Maximum Principle (Third Version)]\label{thm:10.3.2}
+Let $G$ be a region and let $\varphi\colon G\to\mathbb{R}$ be a subharmonic function. If there is a point $a$ in $G$ with $\varphi(a)\ge \varphi(z)$ for all $z$ in $G$ then $\varphi$ is a constant function.
+\end{theorem}
+
+The proof is the same as the proof of the first version of the Maximum Principle. (Notice that only the Minimum Principle holds for superharmonic functions.)
+
+The second version of the Maximum Principle can also be extended, but here both subharmonic and superharmonic functions must be used.
+
+\begin{theorem}[Maximum Principle (Fourth Version)]\label{thm:10.3.3}
+Let $G$ be a region and let $\varphi$ and $\psi$ be real valued functions defined on $G$ such that $\varphi$ is subharmonic and $\psi$ is superharmonic. If for each point $a$ in $\partial_\infty G$
+\[
+  \limsup_{z\to a} \varphi(z) \le \liminf_{z\to a} \psi(z),
+\]
+then either $\varphi(z)<\psi(z)$ for all $z$ in $G$ or $\varphi\equiv\psi$ and $\varphi$ is harmonic.
+\end{theorem}
+
+Again, the proof is identical to that of Theorem \ref{thm:10.1.7} and will not be repeated here.
+
+Notice that we have not excluded the possibility that a subharmonic function may assume a minimum value. Indeed, this does happen. For example, $\varphi(x,y)=x^2+y^2$ is a subharmonic function and it assumes a minimum at the origin. This failure of the Minimum Principle is due to the fact that if $u$ has the MVP then so does $-u$; however, if $\varphi$ is subharmonic then $-\varphi$ is never subharmonic unless it is harmonic.
+
+When we say that a function satisfies the Maximum Principle, we refer to the third version. That is, we suppose that it does not assume a maximum value in $G$ unless it is constant.
+
+\begin{theorem}\label{thm:10.3.4}
+Let $G$ be a region and $\varphi\colon G\to\mathbb{R}$ a continuous function. Then $\varphi$ is subharmonic iff for every region $G_1$ contained in $G$ and every harmonic function $u_1$ on $G_1$, $\varphi-u_1$ satisfies the Maximum Principle on $G_1$.
+\end{theorem}
+
+\begin{proof}
+Suppose that $\varphi$ is subharmonic and $G_1$ and $u_1$ are as in the statement of the theorem. Then $\varphi-u_1$ is clearly subharmonic and must satisfy the Maximum Principle.
+
+Now suppose $\varphi$ is continuous and has the stated property; let $\bar{B}(a;r)\subset G$. According to Theorem \ref{thm:10.2.4} there is a continuous function $u\colon\bar{B}(a;r)\to\mathbb{R}$ which is harmonic in $B(a;r)$ and $u(z)=\varphi(z)$ for $|z-a|=r$. By hypothesis, $\varphi-u$ satisfies the Maximum Principle. But $(\varphi-u)(z)\equiv 0$ for $|z-a|=r$. So $\varphi\le u$ and
+\begin{align*}
+  \varphi(a) \le u(a) &= \frac{1}{2\pi} \int_{-\pi}^{\pi} u(a+re^{i\theta})\,d\theta \\
+  &= \frac{1}{2\pi} \int_{-\pi}^{\pi} \varphi(a+re^{i\theta})\,d\theta.
+\end{align*}
+Therefore $\varphi$ is subharmonic.
+\end{proof}
+
+\begin{corollary}\label{cor:10.3.5}
+Let $G$ be a region and $\varphi\colon G\to\mathbb{R}$ a continuous function; then $\varphi$ is subharmonic iff for every bounded region $G_1$ such that $G_1^-\subset G$ and for every continuous function $u_1\colon G_1^-\to\mathbb{R}$ that is harmonic in $G_1$ and satisfies $\varphi(z)\le u_1(z)$ for $z$ on $\partial G_1$, $\varphi(z)\le u_1(z)$ for $z$ in $G_1$.
+\end{corollary}
+
+\begin{corollary}\label{cor:10.3.6}
+Let $G$ be a region and $\varphi_1$ and $\varphi_2$ subharmonic functions on $G$; if $\varphi(z)=\max\{\varphi_1(z),\varphi_2(z)\}$ for each $z$ in $G$ then $\varphi$ is a subharmonic function.
+\end{corollary}
+
+\begin{proof}
+Let $G_1$ be a region such that $G_1^-\subset G$ and let $u_1$ be a continuous function on $G_1^-$ which is harmonic on $G_1$ with $\varphi(z)\le u_1(z)$ for all $z$ in $\partial G_1$. Then both $\varphi_1(z)$ and $\varphi_2(z)\le u_1(z)$ on $\partial G_1$. From Corollary \ref{cor:10.3.5} we get that $\varphi_1(z)$ and $\varphi_2(z)\le u_1(z)$ for all $z$ in $G_1$. So $\varphi(z)\le u_1(z)$ for $z$ in $G_1$, and, again by Corollary \ref{cor:10.3.5}, $\varphi$ is subharmonic.
+\end{proof}
+
+\begin{corollary}\label{cor:10.3.7}
+Let $\varphi$ be a subharmonic function on a region $G$ and let $\bar{B}(a;r)\subset G$. Let $\varphi'$ be the function defined on $G$ by:
+\begin{enumerate}[label=\upshape(\roman*), leftmargin=*]
+  \item $\varphi'(z)=\varphi(z)$ if $z\in G-B(a;r)$;
+  \item $\varphi'$ is the continuous function on $\bar{B}(a;r)$ which is harmonic in $B(a;r)$ and agrees with $\varphi(z)$ for $|z-a|=r$.
+\end{enumerate}
+Then $\varphi'$ is subharmonic.
+\end{corollary}
+
+The proof is left to the reader.
+
+As was mentioned at the beginning of this section, one of the purposes in studying subharmonic functions is that they enter into the solution of the Dirichlet Problem. Indeed, the fourth version of the Maximum Principle gives an insight into how this occurs. If $G$ is a region and $u\colon G^-\to\mathbb{R}$ is a continuous function ($G^-=$ the closure in $\mathbb{C}_\infty$) which is harmonic in $G$, then $\varphi(z)\le u(z)$ for all $z$ in $G$ and for all subharmonic functions $\varphi$ which satisfy $\limsup_{z\to a}\varphi(z)\le u(a)$ for all $a$ in $\partial_\infty G$. Since $u$ is itself such a subharmonic function we arrive at the trivial result that
+\begin{gtmeq}\label{eq:10.3.8}
+  u(z) = \sup\{\varphi(z)\colon \varphi \text{ is subharmonic and } \limsup_{z\to a} \varphi(z) \le u(a) \text{ for all } a \text{ in } \partial_\infty G\}.
+\end{gtmeq}
+Although this is a trivial statement, it is nevertheless a beacon that points the way to a solution of the Dirichlet Problem. Equation \eqref{eq:10.3.8} says that if $f\colon\partial_\infty G\to\mathbb{R}$ is a continuous function and if $f$ can be extended to a function $u$ that is harmonic on $G$, then $u$ can be obtained from a set of subharmonic functions which are defined solely in terms of the boundary values $f$. This leads to the following definition.
+
+\begin{definition}\label{def:10.3.9}
+If $G$ is a region and $f\colon\partial_\infty G\to\mathbb{R}$ is a continuous function then the \emph{Perron Family}, $\mathscr{P}(f,G)$, consists of all subharmonic functions $\varphi\colon G\to\mathbb{R}$ such that
+\[
+  \limsup_{z\to a} \varphi(z) \le f(a)
+\]
+for all $a$ in $\partial_\infty G$.
+\end{definition}
+
+Since $f$ is continuous, there is a constant $M$ such that $|f(a)|\le M$ for all $a$ in $\partial_\infty G$. So the constant function $-M$ is in $\mathscr{P}(f,G)$ and the Perron Family is never empty.
+
+If $u\colon G^-\to\mathbb{R}$ is a continuous function which is harmonic in $G$ and $f=u|\partial_\infty G$ then \eqref{eq:10.3.8} becomes
+\begin{gtmeq}\label{eq:10.3.10}
+  u(z) = \sup\{\varphi(z)\colon \varphi\in\mathscr{P}(f,G)\}
+\end{gtmeq}
+for each $z$ in $G$. Conversely, if $f$ is given and $u$ is defined by \eqref{eq:10.3.10} then $u$ must be the solution of the Dirichlet Problem with boundary values $f$; that is, provided the Dirichlet Problem can be solved. In order to show that \eqref{eq:10.3.10} is a solution two questions must be answered affirmatively.
+\begin{enumerate}[label=\upshape(\alph*), leftmargin=*]
+  \item Is $u$ harmonic in $G$?
+  \item Does $\lim_{z\to a} u(z) = f(a)$ for each $a$ in $\partial_\infty G$?
+\end{enumerate}
+
+The first question can always be answered ``Yes'' and this is shown in the next theorem. The second question sometimes has a negative answer and an example will be given which demonstrates this. However, it is possible to impose geometrical restrictions on $G$ which guarantee that the answer to (b) is always yes for any continuous function $f$. This will be done in the next section.
+
+\begin{theorem}\label{thm:10.3.11}
+Let $G$ be a region and $f\colon\partial_\infty G\to\mathbb{R}$ a continuous function; then $u(z)=\sup\{\varphi(z)\colon \varphi\in\mathscr{P}(f,G)\}$ defines a harmonic function $u$ on $G$.
+\end{theorem}
+
+\begin{proof}
+Let $|f(a)|\le M$ for all $a\in\partial_\infty G$. The proof begins by noting that
+\begin{gtmeq}\label{eq:10.3.12}
+  \varphi(z) \le M \quad\text{for all } z \text{ in } G,\ \varphi \text{ in } \mathscr{P}(f,G)
+\end{gtmeq}
+This follows because, by definition, $\limsup\limits_{z\to a}\varphi(z)\le M$ whenever $\varphi\in\mathscr{P}(f,G)$; so \eqref{eq:10.3.12} is a direct consequence of the Maximum Principle.
+
+Fix $a$ in $G$ and let $\bar{B}(a;r)\subset G$. Then $u(a)=\sup\{\varphi(a)\colon \varphi\in\mathscr{P}(f,G)\}$; so there is a sequence $\{\varphi_n\}$ in $\mathscr{P}(f,G)$ such that $u(a)=\lim \varphi_n(a)$. Let $\Phi_n = \max\{\varphi_1,\ldots,\varphi_n\}$; by Corollary \ref{cor:10.3.6} $\Phi_n$ is subharmonic. Let $\Phi_n'$ be the subharmonic function on $G$ such that $\Phi_n'(z)=\Phi_n(z)$ for $z$ in $G-B(a;r)$ and $\Phi_n'$ is harmonic on $B(a;r)$ (Corollary \ref{cor:10.3.7}). It is left to the reader to verify the following statements:
+\begin{gather}
+  \Phi_n' \le \Phi_{n+1}' \gtmtag\label{eq:10.3.13} \\
+  \varphi_n \le \Phi_n \le \Phi_n' \gtmtag\label{eq:10.3.14} \\
+  \Phi_n' \in \mathscr{P}(f,G). \gtmtag\label{eq:10.3.15}
+\end{gather}
+Because of \eqref{eq:10.3.15}, $\Phi_n'(a)\le u(a)$; from \eqref{eq:10.3.14} and the choice of $\{\varphi_n\}$, this gives that
+\begin{gtmeq}\label{eq:10.3.16}
+  u(a) = \lim \Phi_n'(a).
+\end{gtmeq}
+Moreover, statement \eqref{eq:10.3.12} gives that $\Phi_n'\le M$ for all $n$; so using \eqref{eq:10.3.13}, Harnack's Theorem implies that there is a harmonic function $U$ on $B(a;r)$ such that $U(z)=\lim \Phi_n'(z)$ uniformly for $z$ in any proper subdisk of $B(a;r)$. It follows from \eqref{eq:10.3.15} and \eqref{eq:10.3.16} that $U\le u$ and $U(a)=u(a)$, respectively.
+
+Now let $z_0\in B(a;r)$ and let $\{\psi_n\}$ be a sequence in $\mathscr{P}(f,G)$ such that $u(z_0)=\lim \psi_n(z_0)$.
+
+Let $\chi_n = \max\{\varphi_n,\psi_n\}$, $X_n=\max\{\chi_1,\ldots,\chi_n\}$, and let $X_n'$ be the subharmonic function which agrees with $X_n$ off $B(a;r)$ and is harmonic in $B(a;r)$. As above, this leads to a harmonic function $U_0$ on $B(a;r)$ such that $U_0\le u$ and $U_0(z_0)=u(z_0)$. But $\Phi_n\le X_n$ so that $\Phi_n'\le X_n'$. Hence $U\le U_0\le u$ and $U(a)=U_0(a)=u(a)$. Therefore $U-U_0$ is a negative harmonic function on $B(a;r)$ and $(U-U_0)(a)=0$. By the Maximum Principle, $U\equiv U_0$; so $U(z_0)=u(z_0)$. Since $z_0$ was arbitrary, $u=U$ in $B(a;r)$. That is, $u$ is harmonic on every disk contained in $G$.
+\end{proof}
+
+\begin{definition}\label{def:10.3.17}
+Let $G$ be a region and let $f\colon\partial_\infty G\to\mathbb{R}$ be a continuous function. The harmonic function $u$ obtained in the preceding theorem is called the \emph{Perron Function associated with $f$}.
+\end{definition}
+
+The next step in solving the Dirichlet Problem is to prove that for each point $a$ in $\partial_\infty G$, $\lim_{z\to a} u(z)$ exists and equals $f(a)$. As was mentioned earlier, this does not always hold. The following example illustrates this phenomenon.
+
+Let $G=\{z\colon 0<|z|<1\}$, $T=\{z\colon |z|=1\}$; so $\partial G = T\cup\{0\}$. Define $f\colon\partial G\to\mathbb{R}$ by $f(z)=0$ if $z\in T$ and $f(0)=1$. For $0<\epsilon<1$ let $u_\epsilon(z)=(\log|z|)(\log\epsilon)^{-1}$; then $u_\epsilon$ is harmonic in $G$, $u_\epsilon(z)>0$ for $z$ in $G$, $u_\epsilon(z)=0$ for $z$ in $T$, and $u_\epsilon(z)=1$ if $|z|=\epsilon$. Suppose that $v\in\mathscr{P}(f,G)$; since $|f|\le 1$, $|v(z)|\le 1$ for all $z$ in $G$. If $R_\epsilon=\{z\colon \epsilon<|z|<1\}$ then $\limsup_{z\to a} v(z)\le u_\epsilon(a)$ for all $a$ in $\partial R_\epsilon$; by the Maximum Principle, $v(z)\le u_\epsilon(z)$ for all $z$ in $R_\epsilon$. Since $\epsilon$ was arbitrary this gives that for each $z$ in $G$, $v(z)\le \lim_{\epsilon\to 0} u_\epsilon(z)=0$. Hence the Perron function associated with $f$ is the identically zero function, and the Dirichlet Problem cannot be solved for the punctured disk. (Another proof of this is available by using Exercise \ref{ex:10.2.5} and the Maximum Principle.)
+
+% ------------------------------------------------------------------------------
+% Exercises §3
+% ------------------------------------------------------------------------------
+\subsection*{Exercises}
+\begin{enumerate}[label=\arabic*., ref=\arabic*]
+  \item\label{ex:10.3.1} Which of the following functions are subharmonic? superharmonic? harmonic? neither subharmonic nor superharmonic?
+  \begin{enumerate}[label=\upshape(\alph*), leftmargin=*]
+    \item $\varphi(x,y)=x^2+y^2$;
+    \item $\varphi(x,y)=x^2-y^2$;
+    \item $\varphi(x,y)=x^2+y$;
+    \item $\varphi(x,y)=x^2-y$;
+    \item $\varphi(x,y)=x+y^2$;
+    \item $\varphi(x,y)=x-y^2$.
+  \end{enumerate}
+
+  \item\label{ex:10.3.2} Let $\operatorname{Subhar}(G)$ and $\operatorname{Superhar}(G)$ denote, respectively, the sets of subharmonic and superharmonic functions on $G$.
+  \begin{enumerate}[label=\upshape(\alph*), leftmargin=*]
+    \item Show that $\operatorname{Subhar}(G)$ and $\operatorname{Superhar}(G)$ are closed subsets of $C(G,\mathbb{R})$.
+    \item Does a version of Harnack's Theorem hold for subharmonic and superharmonic functions?
+  \end{enumerate}
+
+  \item\label{ex:10.3.3} If $G$ is a region and if $f\colon\partial_\infty G\to\mathbb{R}$ is a continuous function let $u_f$ be the Perron Function associated with $f$. This defines a map $T\colon C(\partial_\infty G,\mathbb{R})\to\operatorname{Har}(G)$ by $T(f)=u_f$. Prove:
+  \begin{enumerate}[label=\upshape(\alph*), leftmargin=*]
+    \item $T$ is linear (i.e., $T(a_1 f_1 + a_2 f_2) = a_1 T(f_1) + a_2 T(f_2)$).
+    \item $T$ is positive (i.e., if $f(a)\ge 0$ for all $a$ in $\partial_\infty G$ then $T(f)(z)\ge 0$ for all $z$ in $G$).
+    \item $T$ is continuous. Moreover, if $\{f_n\}$ is a sequence in $C(\partial_\infty G,\mathbb{R})$ such that $f_n\to f$ uniformly then $T(f_n)\to T(f)$ uniformly on $G$.
+    \item If the Dirichlet Problem can be solved for $G$ then $T$ is one-one. Is the converse true?
+  \end{enumerate}
+
+  \item\label{ex:10.3.4} In the hypothesis of Theorem \ref{thm:10.3.11}, suppose only that $f$ is a bounded function on $\partial_\infty G$; prove that the conclusion remains valid. (This is useful if $G$ is an unbounded region and $g$ is a bounded continuous function on $\partial G$. If we define $f\colon\partial_\infty G\to\mathbb{R}$ by $f(z)=g(z)$ for $z$ in $\partial G$ and $f(\infty)=0$ then the conclusion of Theorem \ref{thm:10.3.11} remains valid. Of course there is no reason to expect that the harmonic function will have predictable behavior near $\infty$---we could have assigned any value to $f(\infty)$. However, the behavior near points of $\partial G$ can be studied with hope of success.)
+
+  \item\label{ex:10.3.5} Let $G$ be a region and $f\colon\partial_\infty G\to\mathbb{R}$ a continuous function. Define $\mathscr{U}(f,G)$ to be the family of all superharmonic functions $\psi$ on $G$ such that $\liminf\limits_{z\to a}\linebreak\psi(z)\ge f(a)$. If $v\colon G\to\mathbb{R}$ is defined by $v(z)=\inf\{\psi(z)\colon \psi\in\mathscr{U}(f,G)\}$, prove that $v$ is harmonic on $G$. If $u$ is the Perron Function associated with $f$, show that $u(z)\le v(z)$. Prove that $\lim_{z\to a} u(z) = f(a)$ for all $a$ in $\partial_\infty G$ iff $u(z)=v(z)$ for all $z$. Can you give a condition in terms of $u$ and $v$ which is necessary and sufficient that $\lim_{z\to a} u(z)=f(a)$ for an individual point $a$ in $\partial_\infty G$?
+
+  \item\label{ex:10.3.6} Show that the requirement that $G_1$ is bounded in Corollary \ref{cor:10.3.5} is necessary.
+
+  \item\label{ex:10.3.7} If $f\colon G\to\Omega$ is analytic and $\varphi\colon\Omega\to\mathbb{R}$ is subharmonic, show that $\varphi\circ f$ is subharmonic if $f$ is one-one. What happens if $f'(z)\neq 0$ for all $z$ in $G$?
+\end{enumerate}
+
+% ==============================================================================
+% §4. The Dirichlet Problem
+% ==============================================================================
+\section{The Dirichlet Problem}\label{sec:10.4}
+
+\begin{definition}\label{def:10.4.1}
+A region $G$ is called a \emph{Dirichlet Region} if the Dirichlet Problem can be solved for $G$. That is, $G$ is a Dirichlet Region if for each continuous function $f\colon\partial_\infty G\to\mathbb{R}$ there is a continuous function $u\colon G^-\to\mathbb{R}$ such that $u$ is harmonic in $G$ and $u(z)=f(z)$ for all $z$ in $\partial_\infty G$.
+\end{definition}
+
+We have already seen that a disk is a Dirichlet Region, but the punctured disk is not. In this section, we will see conditions that are sufficient for a region to be a Dirichlet Region. The first step in this direction is to suppose that there are functions which can be used to restrict the behavior of the Perron Functions near the boundary.
+
+For a set $G$ and a point $a$ in $\mathbb{C}_\infty$ let $G(a;r) = G\cap B(a;r)$ for all $r>0$.
+
+\begin{definition}\label{def:10.4.2}
+Let $G$ be a region and let $a\in\partial_\infty G$. A \emph{barrier} for $G$ at $a$ is a family $\{\psi_r\colon r>0\}$ of functions such that:
+\begin{enumerate}[label=\upshape(\alph*), leftmargin=*]
+  \item $\psi_r$ is defined and superharmonic on $G(a;r)$ with $0\le\psi_r(z)\le 1$;
+  \item $\lim\limits_{z\to a}\psi_r(z)=0$;
+  \item $\lim\limits_{z\to w}\psi_r(z)=1$ for $w$ in $G\cap\{w\colon |w-a|=r\}$.
+\end{enumerate}
+\end{definition}
+
+The following observation is useful: if $\Psi_r$ is defined by letting $\Psi_r(z)=\psi_r(z)$ on $G(a;r)$ and $\Psi_r(z)=1$ for $z$ in $G-B(a;r)$, then $\Psi_r$ is superharmonic. (Verify!) So the functions $\Psi_r$ ``approach'' the function which is one everywhere but $z=a$, where it is zero. The second observation which must be made is that if $G$ is a Dirichlet Region then there is a barrier for $G$ at each point of $\partial_\infty G$. In fact, if $a\in\partial_\infty G$ ($a\neq\infty$) and $f(z)=|z-a|(1+|z-a|)^{-1}$ for $z\neq\infty$ with $f(\infty)=1$, then $f$ is continuous on $\partial_\infty G$. So there is a continuous function $u\colon G^-\to\mathbb{R}$ such that $u$ is harmonic on $G$ and $u(z)=f(z)$ for $z$ in $\partial_\infty G$. In particular, $u(a)=0$ and $a$ is the only zero of $u$ in $G^-$ (Why?). Let $c = \inf\{u(z)\colon |z-a|=r, z\in G\} = \min\{u(z)\colon |z-a|=r, z\in G^-\} > 0$. Define $\psi_r\colon G(a;r)\to\mathbb{R}$ by $\psi_r(z) = c^{-1}\min\{u(z),c\}$. It is left to the reader to check that $\{\psi_r\}$ is a barrier.
+
+The next result provides a converse to the above facts.
+
+\begin{theorem}\label{thm:10.4.3}
+Let $G$ be a region and let $a\in\partial_\infty G$ such that there is a barrier for $G$ at $a$. If $f\colon\partial_\infty G\to\mathbb{R}$ is continuous and $u$ is the Perron Function associated with $f$ then
+\[
+  \lim_{z\to a} u(z) = f(a).
+\]
+\end{theorem}
+
+\begin{proof}
+Let $\{\psi_r\colon r>0\}$ be a barrier for $G$ at $a$ and for convenience assume $a\neq\infty$; also assume that $f(a)=0$ (otherwise consider the function $f-f(a)$). Let $\epsilon>0$ and choose $\delta>0$ such that $|f(w)|<\epsilon$ whenever $w\in\partial_\infty G$ and $|w-a|<2\delta$; let $\psi=\psi_\delta$. Let $\psi_0\colon G\to\mathbb{R}$ be defined by $\psi_0(z)=\psi(z)$ for $z$ in $G(a;\delta)$ and $\psi_0(z)=1$ for $z$ in $G-B(a;\delta)$. Then $\psi_0$ is superharmonic. If $|f(w)|\le M$ for all $w$ in $\partial_\infty G$ then $-M\psi_0-\epsilon$ is subharmonic.
+
+\begin{claim}\label{clm:10.4.4}
+$-M\psi_0-\epsilon$ is in $\mathscr{P}(f,G)$.
+\end{claim}
+
+If $w\in\partial_\infty G - B(a;\delta)$ then $\limsup_{z\to w}[-M\psi_0(z)-\epsilon] = -M-\epsilon < f(w)$. Because $\psi_0(z)\ge 0$, it follows that $\limsup_{z\to w}[-M\psi_0(z)-\epsilon] \le -\epsilon$ for all $w$ in $\partial_\infty G$. In particular, if $w\in\partial_\infty G\cap B(a;\delta)$ then $\limsup_{z\to w}[-M\psi_0(z)-\epsilon] \le -\epsilon < f(w)$ by the choice of $\delta$. This substantiates Claim \ref{clm:10.4.4}. Hence
+\begin{gtmeq}\label{eq:10.4.5}
+  -M\psi_0(z)-\epsilon \le u(z)
+\end{gtmeq}
+for all $z$ in $G$.
+
+A similar analysis yields
+\[
+  \liminf_{z\to w}[M\psi_0(z)+\epsilon] \ge \limsup_{z\to w} \varphi(z)
+\]
+for all $\varphi$ in $\mathscr{P}(f,G)$ and $w$ in $\partial_\infty G$. By the fourth version of the Maximum Principle, $\varphi(z)\le M\psi_0(z)+\epsilon$ for $\varphi$ in $\mathscr{P}(f,G)$ and $z$ in $G$. Hence
+\[
+  u(z) \le M\psi_0(z)+\epsilon;
+\]
+or, combining this with \eqref{eq:10.4.5},
+\begin{gtmeq}\label{eq:10.4.6}
+  -M\psi_0(z)-\epsilon \le u(z) \le M\psi_0(z)+\epsilon
+\end{gtmeq}
+for all $z$ in $G$. But $\lim_{z\to a}\psi_0(z)=\lim_{z\to a}\psi(z)=0$; since $\epsilon$ was arbitrary, \eqref{eq:10.4.6} gives that
+\[
+  \lim_{z\to a} u(z) = 0 = f(a).
+\]
+This completes the proof.
+\end{proof}
+
+Notice that the purpose of the barrier was to construct the function $\psi_0$ which ``squeezed'' $u$ down to zero.
+
+\begin{corollary}\label{cor:10.4.7}
+A region $G$ is a Dirichlet Region iff there is a barrier for $G$ at each point of $\partial_\infty G$.
+\end{corollary}
+
+The above corollary is not the solution to the problem of characterizing Dirichlet Regions. True, it gives a necessary and sufficient condition that a region be a Dirichlet Region and this condition is formally weaker than the definition. However, there are aesthetic and practical difficulties with Corollary \ref{cor:10.4.7}. One difficulty is that the condition in \ref{cor:10.4.7} is not easily verified. Another difficulty is that it is essentially the same type of condition as the definition; both hypothesize the existence of functions with prescribed boundary behavior.
+
+What is desired? Both tradition and aesthetics dictate that we strive for a topological-geometric condition on $G$ which is necessary and sufficient that $G$ be a Dirichlet Region. Such conditions are usually easy to verify for a given region, and the equivalence of a geometric property and an analytic one is the type of beauty after which most mathematicians strive. At the present time no such equivalence is known and we must be content with sufficient conditions.
+
+\begin{lemma}\label{lem:10.4.8}
+Let $G$ be a region in $\mathbb{C}$ and let $S$ be a closed connected subset of $\mathbb{C}_\infty$ such that $\infty\in S$ and $S\cap\partial_\infty G=\{a\}$. If $G_0$ is the component of $\mathbb{C}_\infty - S$ which contains $G$ then $G_0$ is a simply connected region in the plane.
+\end{lemma}
+
+\begin{proof}
+Let $G_0, G_1, \ldots$ be the components of $\mathbb{C}_\infty - S$ with $G\subset G_0$; note that each $G_n$ is a region in $\mathbb{C}$. If $z\in\partial_\infty G_n$ then $G_n\cup\{z\}$ is connected (Exercise II.2.1). Since $G_n$ is a component it follows that $\partial_\infty G_n \subset S$. By Lemma \ref{lem:2.2.6} $G_n\cup S$ ($=G_n^-\cup S$) is connected and, consequently, so is $\bigcup_{n=1}^\infty (G_n\cup S) = \mathbb{C}_\infty - G_0$. In virtue of Theorem \ref{thm:8.3.2}(c), $G_0$ is simply connected.
+\end{proof}
+
+\begin{theorem}\label{thm:10.4.9}
+Let $G$ be a region in $\mathbb{C}$ and suppose that $a\in\partial_\infty G$ such that the component of $\mathbb{C}_\infty - G$ which contains $a$ does not reduce to a point. Then $G$ has a barrier at $a$.
+\end{theorem}
+
+\begin{proof}
+Let $S$ be the component of $\mathbb{C}_\infty - G$ such that $a\in S$. By considering an appropriate M\"obius transformation if necessary, we may assume that $a=0$ and $\infty\in S$. Let $G_0$ be the component of $\mathbb{C}_\infty - S$ which contains $G$. The preceding lemma gives that $G_0$ is simply connected; since $0\notin G_0$ there is a branch $\ell$ of $\log z$ defined on $G_0$. In particular $\ell$ is defined on $G$. For $r>0$, let $\theta(z) = \ell(z/r) = \ell(z) - \log r$ for $z$ in $G(0;r)$. So $-\theta(G(0;r))$ is a subset of the right half plane. Now let $C_r = G\cap\{z\colon |z|=r\}$; then $C_r$ is the union of at most a countable number of pairwise disjoint open arcs $\gamma_k$ in $\{z\colon |z|=r\}$. But $-\theta(\gamma_k) = (i\alpha_k, i\beta_k) = \{it\colon \alpha_k < t < \beta_k\}$ for $k\ge 1$. Hence
+\[
+  -\theta(C_r) = \bigcup_{k=1}^\infty (i\alpha_k, i\beta_k)
+\]
+and these intervals are pairwise disjoint. Furthermore, the length of $\gamma_k$ is $r(\beta_k - \alpha_k)$; so
+\begin{gtmeq}\label{eq:10.4.10}
+  \sum_{k=1}^\infty (\beta_k - \alpha_k) \le 2\pi.
+\end{gtmeq}
+Now if $\operatorname{Log}$ is the principal branch of the logarithm then
+\[
+  h_k(z) = \operatorname{Im}\operatorname{Log}\left(\frac{z-i\beta_k}{z-i\alpha_k}\right)
+\]
+is harmonic in the right half plane and $0<h_k(z)<\pi$ for $\operatorname{Re} z>0$ (see Exercise \ref{ex:3.3.19}). Moreover
+\begin{gtmeq}\label{eq:10.4.11}
+  h_k(x+iy) = \int_{\alpha_k}^{\beta_k} \frac{x}{x^2+(y-t)^2}\,dt
+\end{gtmeq}
+if $x>0$. From \eqref{eq:10.4.11} it follows that
+\[
+  \sum_{k=1}^\infty h_k(x+iy) \le \int_{-\infty}^\infty \frac{x}{x^2+(y-t)^2}\,dt = \pi.
+\]
+Since each $h_k\ge 0$, Harnack's Theorem gives that $h=\sum_{k=1}^\infty h_k$ is harmonic in the right half plane. Hence
+\[
+  \psi_r(z) = \frac{1}{\pi} h(-\theta(z))
+\]
+is harmonic in $G(0;r)$. It will be shown that $\{\psi_r\}$ is a barrier at $0$.
+
+Fix $r>0$; then $\lim_{z\to 0}\operatorname{Re}[-\theta(z)]=+\infty$. So it suffices to show that $h(z)\to 0$ as $\operatorname{Re} z\to +\infty$. Using \eqref{eq:10.4.11} and \eqref{eq:10.4.10} it follows that for $x>0$,
+\[
+  h(x+iy) = \sum_{k=1}^\infty h_k(x+iy) \le \sum_{k=1}^\infty \int_{\alpha_k}^{\beta_k} \frac{1}{x}\,dt = \frac{1}{x}\sum_{k=1}^\infty (\beta_k-\alpha_k) \le \frac{2\pi}{x}.
+\]
+So, indeed, $\lim_{x\to +\infty} h(x+iy) = 0$ uniformly in $y$;\linebreak this gives that $\lim_{z\to 0}\psi_r(z)=0$.
+
+To prove that $\lim_{z\to w}\psi_r(z)=1$ for $w$ in $G$ with $|w|=r$, it is sufficient to prove that
+\begin{gtmeq}\label{eq:10.4.12}
+  \lim_{z\to ic} h(z) = \pi \quad\text{if } \alpha_k < c < \beta_k \text{ for some } k.
+\end{gtmeq}
+So fix $k\ge 1$ and fix $c$ in $(\alpha_k, \beta_k)$. The following will be proved.
+
+\begin{claim}\label{clm:10.4.13}
+There are numbers $\alpha$ and $\beta$ such that $\alpha < \alpha_k < \beta_k < \beta$ and if
+\begin{gather*}
+  u(z) = \operatorname{Im}\operatorname{Log}\left(\frac{z-i\alpha_k}{z-i\alpha}\right), \\
+  v(z) = \operatorname{Im}\operatorname{Log}\left(\frac{z-i\beta}{z-i\beta_k}\right),
+\end{gather*}
+then $x>0$ and $\alpha_k < y < \beta_k$ implies $0\le h(x+iy)-h_k(x+iy)\le u(x+iy)+v(x+iy)$.
+\end{claim}
+
+Once \ref{clm:10.4.13} is established, Equation \eqref{eq:10.4.12} is proved as follows. From Exercise \ref{ex:3.3.19},
+\[
+  v(x+iy) = \arctan\left(\frac{\beta-y}{x}\right) - \arctan\left(\frac{\beta_k-y}{x}\right)
+\]
+so if $x+iy\to ic$, $c<\beta_k<\beta$ then $v(x+iy)\to 0$. Similarly $u(x+iy)\to 0$ as $x+iy\to ic$, with $\alpha<\alpha_k<c$. Hence, Claim \ref{clm:10.4.13} yields
+\begin{gtmeq}\label{eq:10.4.14}
+  \lim_{z\to ic} [h(z)-h_k(z)] = 0.
+\end{gtmeq}
+But
+\[
+  h_k(x+iy) = \arctan\left(\frac{\beta_k-y}{x}\right) - \arctan\left(\frac{\alpha_k-y}{x}\right)
+\]
+so $\lim_{z\to ic} h_k(z)=\pi$; this combined with \eqref{eq:10.4.14} implies Equation \eqref{eq:10.4.12}.
+
+It remains to substantiate Claim \ref{clm:10.4.13}; we argue geometrically. Recall (Exercise \ref{ex:3.3.19}) that $h_j(z)$ is the angle in the figure. Consider all the intervals $(i\alpha_j, i\beta_j)$ lying above $(i\alpha_k, i\beta_k)$ and translate them downward along the imaginary axis, keeping them above $(i\alpha_k, i\beta_k)$ until their endpoints coincide and such that one of the endpoints coincides with $i\beta_k$. Since $\sum(\beta_j-\alpha_j)\le 2\pi$ there is a number $\beta\le (\beta_k+2\pi)$ such that each of the translated intervals lies in $(i\beta_k, i\beta)$. Now if $z=x+iy$, $x>0$ and $\alpha_k < y < \beta_k$, then the angle $h_j(z)$ increases as the interval $(i\alpha_j, i\beta_j)$ is translated downward. Hence $\alpha_k < \operatorname{Im} z < \beta_k$ implies
+\begin{gtmeq}\label{eq:10.4.15}
+  \sum_j h_j(z) \le v(z),
+\end{gtmeq}
+where $v$ is as in the statement of the claim and the sum is over all $j$ such that $\alpha_j\ge \beta_k$. By performing a similar upward translation of the intervals $(i\alpha_j, i\beta_j)$ with $\beta_j\le \alpha_k$, there is a number $\alpha\ge (\alpha_k-2\pi)$ such that the translates lie in the interval $(i\alpha, i\alpha_k)$. So if $u$ is as in the claim and $\alpha_k < \operatorname{Im} z < \beta_k$,
+\begin{gtmeq}\label{eq:10.4.16}
+  \sum_j h_j(z) \le u(z),
+\end{gtmeq}
+where the sum is over all $j$ with $\beta_j\le \alpha_k$. By combining \eqref{eq:10.4.15} and \eqref{eq:10.4.16} the claim is established.
+\end{proof}
+
+\begin{corollary}\label{cor:10.4.17}
+Let $G$ be a region such that no component of $\mathbb{C}_\infty - G$ reduces to a point; then $G$ is a Dirichlet Region.
+\end{corollary}
+
+\begin{corollary}\label{cor:10.4.18}
+A simply connected region is a Dirichlet Region.
+\end{corollary}
+
+\begin{proof}
+If $G\neq\mathbb{C}$ the result is clear since $\mathbb{C}_\infty - G$ has only one component. If $G=\mathbb{C}$ then the result is trivial.
+\end{proof}
+
+Theorem \ref{thm:10.4.9} has no converse as the following example illustrates. Let $1 > r_1 > r_2 > \cdots$ with $r_n\to 0$; for each $n$ let $\gamma_n$ be a proper closed arc of the circle $|z|=r_n$ with length $\ell(\gamma_n)$. Put $G = B(0;1) - [\bigcup_{n=1}^\infty \{\gamma_n\} \cup \{0\}]$ and suppose that $\lim \ell(\gamma_n)/r_n = 2\pi$. So $\mathbb{C}_\infty - G = \{0\}\cup \bigcup_{n=1}^\infty \{\gamma_n\} \cup \{z\colon |z|\ge 1\}$. According to Theorem \ref{thm:10.4.9} there is a barrier at each point of $\partial_\infty G = \partial G$ with the possible exception of zero. We will show that there is also a barrier at zero.
+
+If $r_1 > r > r_n$ and if $m>n$, let $B_m = B(0;r) - \bigcup_{k=1}^m \{\gamma_k\}$. Let $h_m$ be the continuous function on $B_m^-$ which is harmonic on $B_m$ with $h_m(z)=1$ for $|z|=r$ and $h_m(z)=0$ for $z$ in $\bigcup_{k=1}^m \{\gamma_k\}$. Then $\{h_m\}$ is a decreasing sequence of positive harmonic functions on $G(0;r)$; by Harnack's Theorem $\{h_m\}$ converges to a harmonic function $h$ on $G(0;r)$ which is also positive (Why?). Since $\lim_{z\to w} h(z)=1$ for $|w|=r$, we need only show that $\lim_{z\to 0} h(z)=0$. Let $k_m$ be the harmonic function on $B(0;r_m)$ which is $0$ on $\{\gamma_m\}$ and $1$ on $\{z\colon |z|=r_m\} - \{\gamma_m\}$ (this does not have continuous boundary values, only piecewise continuous boundary values which are sufficient---see Exercise \ref{ex:10.2.2}). Then $0 < h \le k_m$ on $B(0;r_m)$ and
+\[
+  k_m(0) = \frac{1}{2\pi}\int_0^{2\pi} k_m(r_m e^{i\theta})\,d\theta = 1 - \frac{\ell(\gamma_m)}{2\pi r_m}.
+\]
+Since $\ell(\gamma_m)/r_m \to 2\pi$, $k_m(0)\to 0$; it follows that $h(z)\to 0$ as $z\to 0$. Thus, $G$ has a barrier at zero.
+
+% ------------------------------------------------------------------------------
+% Exercises §4
+% ------------------------------------------------------------------------------
+\subsection*{Exercises}
+\begin{enumerate}[label=\arabic*., ref=\arabic*]
+  \item\label{ex:10.4.1} Let $G=B(0;1)$ and find a barrier for $G$ at each point of the boundary.
+
+  \item\label{ex:10.4.2} Let $G=\mathbb{C}-(-\infty, 0]$ and construct a barrier for each point of $\partial_\infty G$.
+
+  \item\label{ex:10.4.3} Let $G$ be a region and $a$ a point in $\partial_\infty G$ such that there is a harmonic function $u\colon G\to\mathbb{R}$ with $\lim_{z\to a} u(z)=0$ and $\liminf_{z\to w} u(z)>0$ for all $w$ in $\partial_\infty G$, $w\neq a$. Show that there is a barrier for $G$ at $a$.
+
+  \item\label{ex:10.4.4} This exercise asks for an easier proof of a special case of Theorem \ref{thm:10.4.9}. Let $G$ be a bounded region and let $a\in\partial G$ such that there is a point $b$ with $[a,b]\cap G^- = \{a\}$. Show that $G$ has a barrier at $a$. (Hint: Consider the transformation $(z-a)(z-b)^{-1}$.)
+\end{enumerate}
+
+% ------------------------------------------------------------------------------
+
+% Section 5: Green's Functions
+
+% ------------------------------------------------------------------------------
+
+\section{Green's Functions}\label{sec:10.5}
+
+In this section Green's Function is introduced and its existence is\linebreak discussed. Green's Function plays a vital role in differential equations and other fields of analysis.
+
+\begin{definition}\label{def:10.5.1}
+
+Let $G$ be a region in the plane and let $a\in G$. A \emph{Green's Function of $G$ with singularity at $a$} is a function $g_a\colon G\to\mathbb{R}$ with the properties:
+
+\begin{enumerate}[label=\upshape(\alph*), leftmargin=*]
+
+  \item $g_a$ is harmonic in $G-\{a\}$;
+
+  \item $G(z) = g_a(z) + \log|z-a|$ is harmonic in a disk about $a$;
+
+  \item $\lim_{z\to w} g_a(z) = 0$ for each $w$ in $\partial_\infty G$.
+
+\end{enumerate}
+
+\end{definition}
+
+For a given region $G$ and a point $a$ in $G$, $g_a$ need not exist. However, if it exists, it is unique. In fact if $h_a$ has the same properties, then, from (b), $h_a-g_a$ is harmonic in $G$. But (c) implies that $\lim_{z\to w}[h_a(z)-g_a(z)]=0$ for every $w$ in $\partial_\infty G$; so $h_a = g_a$ by virtue of the Maximum Principle.
+
+A second observation is that a Green's Function is positive. In fact, $g_a$ is harmonic in $G-\{a\}$ and $\lim_{z\to a} g_a(z)=+\infty$ since $g_a(z)+\log|z-a|$ is harmonic at $z=a$. By the Maximum Principle, $g_a(z)>0$ for all $z$ in $G-\{a\}$.
+
+Given this observation it is easy to see that $\mathbb{C}$ has no Green's Function with a singularity at zero (or a singularity at any point, for that matter). In fact, suppose $g_0$ is the Green's Function with singularity at zero and put $g = -g_0$; so $g(z)<0$ for all $z$. We will show $g$ must be a constant function, which is a contradiction. To do this, it is sufficient to show that if $0\neq z_1 \neq z_2 \neq 0$ then $g(z_2)\le g(z_1)$. If $\epsilon>0$ then there is a $\delta>0$ such that $|g(z)-g(z_1)|<\epsilon$ if $|z_1-z|<\delta$; so $g(z)<g(z_1)+\epsilon$ if $|z-z_1|<\delta$. Let $r>|z_1-z_2|>\delta$; then
+
+\[
+  h_r(z) = \frac{g(z_1)+\epsilon}{\log(\delta/r)}\log\left|\frac{z-z_1}{r}\right|
+\]
+
+is harmonic in $\mathbb{C}-\{z_1\}$. It is left to the reader to check that $g(z)\le h_r(z)$ for $z$ on the boundary of the annulus $A=\{z\colon \delta<|z-z_1|<r\}$. By the Maximum Principle, $g(z)\le h_r(z)$ for $z$ in $A$; in particular, $h_r(z_2)\ge g(z_2)$. Letting $r\to\infty$ we get
+
+\[
+  g(z_2) \le \lim_{r\to\infty} h_r(z_2) = g(z_1)+\epsilon;
+\]
+
+since $\epsilon$ was arbitrary, $g(z_2)\le g(z_1)$ and $g$ must be a constant function.
+
+When do Green's Functions exist?
+
+\begin{theorem}\label{thm:10.5.2}
+
+If $G$ is a bounded Dirichlet Region then for each $a$ in $G$ there is a Green's Function on $G$ with singularity at $a$.
+
+\end{theorem}
+
+\begin{proof}
+
+Define $f\colon\partial G\to\mathbb{R}$ by $f(z)=\log|z-a|$, and let $u\colon G^-\to\mathbb{R}$ be the unique continuous function which is harmonic on $G$ and such that $u(z)=f(z)$ for $z$ in $\partial G$. Then $g_a(z)=u(z)-\log|z-a|$ is easily seen to be the Green's Function.
+
+\end{proof}
+
+This section will close with one last result which says that Green's Functions are conformal invariants.
+
+\begin{theorem}\label{thm:10.5.3}
+
+Let $G$ and $\Omega$ be regions such that there is a one-one analytic function $f$ of $G$ onto $\Omega$; let $a\in G$ and $\alpha=f(a)$. If $g_a$ and $\gamma_\alpha$ are the Green's Functions for $G$ and $\Omega$ with singularities $a$ and $\alpha$ respectively, then
+
+\[
+  g_a(z) = \gamma_\alpha(f(z)).
+\]
+
+\end{theorem}
+
+\begin{proof}
+
+Let $\varphi\colon G\to\mathbb{R}$ be defined by $\varphi = \gamma_\alpha\circ f$. To show that $\varphi = g_a$ it is sufficient to show that $\varphi$ has the properties of the Green's Function with singularity at $z=a$. Clearly $\varphi$ is harmonic in $G-\{a\}$. If $w\in\partial_\infty G$ then $\lim_{z\to w}\varphi(z)=0$ will follow if it can be shown that $\lim\varphi(z_n)=0$ for any sequence $\{z_n\}$ in $G$ with $z_n\to w$. But $\{f(z_n)\}$ is a sequence in $\Omega$ and so there is a subsequence $\{z_{n_k}\}$ such that $f(z_{n_k})\to\omega$ in $\Omega^-$ (closure in $\mathbb{C}_\infty$). So $\gamma_\alpha(f(z_{n_k}))\to 0$. Since this happens for any convergent subsequence of $\{f(z_n)\}$ it follows that $\lim\varphi(z_n) = \lim\gamma_\alpha(f(z_n)) = 0$. Hence $\lim_{z\to w}\varphi(z)=0$ for every $w$ in $\partial_\infty G$.
+
+Finally, taking the power series expansion of $f$ about $z=a$,
+
+\[
+  f(z) = \alpha + A_1(z-a) + A_2(z-a)^2 + \cdots;
+\]
+
+or
+
+\[
+  f(z)-\alpha = (z-a)[A_1 + A_2(z-a) + \cdots].
+\]
+
+Hence
+
+\begin{gtmeq}\label{eq:10.5.4}
+  \log|f(z)-\alpha| = \log|z-a| + h(z),
+\end{gtmeq}
+
+where $h(z) = \log|A_1 + A_2(z-a) + \cdots|$ is harmonic near $z=a$ since $A_1\neq 0$.
+
+Suppose that $\gamma_\alpha(w) = \Delta(w) - \log|w-\alpha|$ where $\Delta$ is a harmonic function on $\Omega$. Using \eqref{eq:10.5.4}
+
+\begin{align*}
+  \varphi(z) &= \Delta(f(z)) - \log|f(z)-\alpha| \\
+  &= [\Delta(f(z)) - h(z)] - \log|z-a|.
+\end{align*}
+
+Since $\Delta\circ f - h$ is harmonic near $z=a$, $\varphi(z)+\log|z-a|$ is harmonic near $z=a$.
+
+\end{proof}
+
+% ------------------------------------------------------------------------------
+
+% Exercises §5
+
+% ------------------------------------------------------------------------------
+
+\subsection*{Exercises}
+
+\begin{enumerate}[label=\arabic*., ref=\arabic*]
+
+  \item\label{ex:10.5.1}
+
+  \begin{enumerate}[label=\upshape(\alph*), leftmargin=*]
+
+    \item Let $G$ be a simply connected region, let $a\in G$, and let $f\colon G\to D=\{z\colon |z|<1\}$ be a one-one analytic function such that $f(G)=D$ and $f(a)=0$. Show that the Green's Function on $G$ with singularity at $a$ is $g_a(z)=-\log|f(z)|$.
+
+    \item Find the Green's Functions for each of the following regions:
+
+    \begin{enumerate}[label=\upshape(\roman*), leftmargin=*]
+
+      \item $G=\mathbb{C}-(-\infty, 0]$;
+
+      \item $G=\{z\colon \operatorname{Re} z > 0\}$;
+
+      \item $G=\{z\colon 0 < \operatorname{Im} z < 2\pi\}$.
+
+    \end{enumerate}
+
+  \end{enumerate}
+
+  \item\label{ex:10.5.2} Let $g_a$ be the Green's Function on a region $G$ with singularity at $z=a$. Prove that if $\psi$ is a positive superharmonic function on $G-\{a\}$ with $\liminf_{z\to a}[\psi(z)+\log|z-a|]>-\infty$, then $g_a(z)\le\psi(z)$ for $z\neq a$.
+
+  \item\label{ex:10.5.3} This exercise gives a proof of the Riemann Mapping Theorem where it is assumed that if $G$ is a simply connected region, $G\neq\mathbb{C}$, then: (i) $\mathbb{C}_\infty-G$ is connected, (ii) every harmonic function on $G$ has a harmonic conjugate, (iii) if $a\notin G$ then a branch of $\log(z-a)$ can be defined.
+
+  \begin{enumerate}[label=\upshape(\alph*), leftmargin=*]
+
+    \item Let $G$ be a bounded simply connected region and let $a\in G$; prove that there is a Green's Function $g_a$ on $G$ with singularity at $a$. Let $u(z)=g_a(z)+\log|z-a|$ and let $v$ be the harmonic conjugate of $u$. If $\varphi=u+iv$ let $f(z)=e^{i\alpha}(z-a)e^{-\varphi(z)}$ for a real number $\alpha$. (So $f$ is analytic in $G$.) Prove that $|f(z)|=\exp(-g_a(z))$ and that $\lim_{z\to w}|f(z)|=1$ for each $w$ in $\partial G$ (Compare this with Exercise \ref{ex:10.5.1}). Prove that for $0<r<1$, $C_r=\{z\colon |f(z)|=r\}$ consists of a finite number of simple closed curves in $G$ (see Exercise VI.1.3). Let $G_r$ be a component of $\{z\colon |f(z)|<r\}$ and apply Rouch\'e's Theorem to get that $f(z)=0$ and $f(z)-w_0=0$, $|w_0|<r$, have the same number of solutions in $G_r$. Prove that $f$ is one-one on $G_r$. From here conclude that $f(G)=D=\{z\colon |z|<1\}$ and $f'(a)>0$, for a suitable choice of $\alpha$.
+
+    \item Let $G$ be a simply connected region with $G\neq\mathbb{C}$, but assume that $G$ is unbounded and $0,\infty\in\partial_\infty G$. Let $\ell$ be a branch of $\log z$ on $G$, $a\in G$, and $\alpha=\ell(a)$. Show that $\ell$ is one-one on $G$ and $\ell(z)\neq\alpha+2\pi i$ for any $z$ in $G$. Prove that $\varphi(z)=[\ell(z)-\alpha-2\pi i]^{-1}$ is a conformal map of $G$ onto a bounded simply connected region in the plane. (Show that $\ell$ omits all values in a neighborhood of $\alpha+2\pi i$.)
+
+    \item Combine parts (a) and (b) to prove the Riemann Mapping Theorem.
+
+  \end{enumerate}
+
+  \item\label{ex:10.5.4}
+
+  \begin{enumerate}[label=\upshape(\alph*), leftmargin=*]
+
+    \item Let $G$ be a region such that $\partial G=\gamma$ is a simple continuously differentiable closed curve. If $f\colon\partial G\to\mathbb{R}$ is continuous and $g(z,a)=g_a(z)$ is the Green's Function on $G$ with singularity at $a$, show that
+
+    \begin{gtmeq}\label{eq:10.5.5}
+  h(a) = \int_\gamma f(z)\frac{\partial g}{\partial n}(z,a)\,ds
+\end{gtmeq}
+
+    is a formula for the solution of the Dirichlet Problem with boundary values $f$; where $\frac{\partial g}{\partial n}$ is the derivative of $g$ in the direction of the outward normal to $\gamma$ and $ds$ indicates that the integral is with respect to arc length. (Note: these concepts are not discussed in this book but the formula is sufficiently interesting so as to merit presentation.) (Hint: Apply Green's formula
+
+    \[
+  \iint_\Omega [u\Delta v - v\Delta u]\,dx\,dy = \int_{\partial\Omega} \left[u\frac{\partial v}{\partial n} - v\frac{\partial u}{\partial n}\right]\,ds
+\]
+
+    with $\Omega=G-\{z\colon |z-a|\le\delta\}$, $\delta<d(a,\{\gamma\})$, $u=h$, $v=g_a(z)=g(z,a)$.)
+
+    \item Show that if $G=\{z\colon |z|<1\}$ then \eqref{eq:10.5.5} reduces to equation \eqref{eq:10.2.5}.
+
+  \end{enumerate}
+
+\end{enumerate}
+

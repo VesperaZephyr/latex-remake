@@ -1,0 +1,624 @@
+\chapter{Runge's Theorem}\label{ch:8}
+
+In this chapter we will prove Runge's Theorem and investigate simple connectedness. Also proved is a Theorem of Mittag-Leffler on the existence of meromorphic functions with prescribed poles and singular parts.
+
+% ------------------------------------------------------------------------------
+% Section 1: Runge's Theorem
+% ------------------------------------------------------------------------------
+\section{Runge's Theorem}\label{sec:8.1}
+
+In Chapter IV we saw that an analytic function in an open disk is given by a power series. Furthermore, on proper subdisks the power series converges uniformly to the function. As a corollary to this result, an analytic function on a disk $D$ is the limit in $H(D)$ of a sequence of polynomials. We ask the question: Can this be generalized to arbitrary regions $G$? The answer is no. As one might expect the counter-example is furnished by $G = \{z\colon 0 < |z| < 2\}$. If $\{p_n(z)\}$ is a sequence of polynomials which converges to an analytic function $f$ on $G$, and $\gamma$ is the circle $|z| = 1$ then $\int_\gamma f = \lim \int_\gamma p_n = 0$. But $z^{-1}$ is in $H(G)$ and $\int_\gamma z^{-1} \ne 0$.
+
+The fact that functions analytic on a disk are limits of polynomials is due to the fact that disks are simply connected. If $G$ is a punctured disk then the Laurent series development shows that each analytic function on $G$ is the uniform limit of rational functions whose poles lie outside $G$ (in fact at the center of $G$). That is, each $f$ in $H(G)$ is the limit of a sequence of rational functions which also belong to $H(G)$. This is what can be generalized to arbitrary regions, and it is part of the content of Runge's Theorem.
+
+We begin by proving a version of the Cauchy Integral Formula. Unlike the former version, however, the next proposition says that there \emph{exists} curves such that the formula holds; not that the formula holds for every curve.
+
+\begin{proposition}\label{prop:8.1.1}
+Let $K$ be a compact subset of the region $G$; then there are straight line segments $\gamma_1, \ldots, \gamma_n$ in $G - K$ such that for every function $f$ in $H(G)$,
+\[
+f(z) = \sum_{k=1}^{n} \frac{1}{2\pi i} \int_{\gamma_k} \frac{f(w)}{w - z}\,dw
+\]
+for all $z$ in $K$. The line segments form a finite number of closed polygons.
+\end{proposition}
+
+\begin{proof}
+Observe that by enlarging $K$ a little we may assume that $K = \overline{(\operatorname{int} K)}$. Let $0 < \delta < \frac{1}{2} d(K, \mathbb{C} - G)$ and place a `{\em grid}' of horizontal and vertical lines in the plane such that consecutive lines are less than a distance $\delta$ apart. Let $R_1, \ldots, R_m$ be the resulting rectangles that intersect $K$ (there are only a finite number of them because $K$ is compact). Also let $\partial R_j$ be the boundary of $R_j$, $1 \le j \le m$, considered as a polygon with the counter-clockwise direction.
+
+If $z \in R_j$, $1 \le j \le m$, then $d(z, K) < \sqrt{2}\delta$ so that $R_j \subset G$ by the choice of $\delta$. Also, many of the sides of the rectangles $R_1, \ldots, R_m$ will intersect. Suppose $R_j$ and $R_i$ have a common side and let $\sigma_j$ and $\sigma_i$ be the line segments in $\partial R_j$ and $\partial R_i$ respectively, such that $R_j \cap R_i = \{\sigma_i\} = \{\sigma_j\}$. From the direction given $\partial R_j$ and $\partial R_i$, $\sigma_j$ and $\sigma_i$ are directed in the opposite sense. So if $\varphi$ is any continuous function on $\{\sigma_j\}$,
+\[
+\int_{\sigma_j} \varphi + \int_{\sigma_i} \varphi = 0.
+\]
+
+Let $\gamma_1, \ldots, \gamma_n$ be those directed line segments that constitute a side of exactly one of the $R_j$, $1 \le j \le m$. Thus
+\begin{gtmeq}\label{eq:8.1.2}
+\sum_{k=1}^{n} \int_{\gamma_k} \varphi = \sum_{j=1}^{m} \int_{\partial R_j} \varphi
+\end{gtmeq}
+for every continuous function $\varphi$ on $\bigcup_{j=1}^{m} \partial R_j$.
+
+We claim that each $\gamma_k$ is in $G - K$. In fact, if one of the $\gamma_k$ intersects $K$, it is easy to see that there are two rectangles in the grid with $\gamma_k$ as a side and so both meet $K$. That is, $\gamma_k$ is the common side of two of the rectangles $R_1, \ldots, R_m$ and this contradicts the choice of $\gamma_k$.
+
+If $z$ belongs to $K$ and is not on the boundary of any $R_j$ then
+\[
+\varphi(w) = \frac{1}{2\pi i}\left(\frac{f(w)}{w - z}\right)
+\]
+is continuous on $\bigcup_{j=1}^{m} \partial R_j$ for $f$ in $H(G)$. It follows from \eqref{eq:8.1.2} that
+\begin{gtmeq}\label{eq:8.1.3}
+\sum_{j=1}^{m} \frac{1}{2\pi i} \int_{\partial R_j} \frac{f(w)}{w - z}\,dw = \sum_{k=1}^{n} \frac{1}{2\pi i} \int_{\gamma_k} \frac{f(w)}{w - z}\,dw.
+\end{gtmeq}
+But $z$ belongs to the interior of exactly one $R_j$. If $z \notin R_j$,
+\[
+\frac{1}{2\pi i} \int_{\partial R_j} \frac{f(w)}{w - z}\,dw = 0;
+\]
+and if $z$ is in $R_j$, this integral equals $f(z)$ by Cauchy's Formula. Thus \eqref{eq:8.1.3} becomes
+\begin{gtmeq}\label{eq:8.1.4}
+f(z) = \sum_{k=1}^{n} \frac{1}{2\pi i} \int_{\gamma_k} \frac{f(w)}{w - z}\,dw
+\end{gtmeq}
+whenever $z \in K - \bigcup_{j=1}^{m} \partial R_j$. But both sides of \eqref{eq:8.1.4} are continuous functions on $K$ (because each $\gamma_k$ misses $K$) and they agree on a dense subset of $K$. Thus, \eqref{eq:8.1.4} holds for all $z$ in $K$. The remainder of the proof follows.
+\end{proof}
+
+This next lemma provides the first step in obtaining approximation by rational functions.
+
+\begin{lemma}\label{lem:8.1.5}
+Let $\gamma$ be a rectifiable curve and let $K$ be a compact set such that $K \cap \{\gamma\} = \eset$. If $f$ is a continuous function on $\{\gamma\}$ and $\epsilon > 0$ then there is a rational function $R(z)$ having its poles on $\{\gamma\}$ and such that
+\[
+\left| \int_\gamma \frac{f(w)}{w - z}\,dw - R(z) \right| < \epsilon
+\]
+for all $z$ in $K$.
+\end{lemma}
+
+\begin{proof}
+Since $K$ and $\{\gamma\}$ are disjoint there is a number $r$ with $0 < r < d(K, \{\gamma\})$. If $\gamma$ is defined on $[0,1]$ then for $0 \le s, t \le 1$ and $z$ in $K$
+\begin{align*}
+\left| \frac{f(\gamma(t))}{\gamma(t) - z} - \frac{f(\gamma(s))}{\gamma(s) - z} \right|
+  &\le \frac{1}{r^2} \left| f(\gamma(t))(\gamma(s) - \gamma(t)) - f(\gamma(s))(\gamma(t) - \gamma(s)) \right| \\
+  &\le \frac{1}{r^2} |f(\gamma(t))| \, |\gamma(s) - \gamma(t)| + \frac{1}{r^2} |\gamma(t)| \, |f(\gamma(s)) \\
+  &\qquad - f(\gamma(t))| + \frac{|z|}{r^2} |f(\gamma(s)) - f(\gamma(t))|
+\end{align*}
+There is a constant $c > 0$ such that $|z| \le c$ for all $z$ in $K$, $|\gamma(t)| \le c$ and $|f(\gamma(t))| \le c$ for all $t$ in $[0,1]$. This gives that for all $s$ and $t$ in $[0,1]$ and $z$ in $K$,
+\[
+\left| \frac{f(\gamma(t))}{\gamma(t) - z} - \frac{f(\gamma(s))}{\gamma(s) - z} \right|
+  \le \frac{c}{r^2} |\gamma(s) - \gamma(t)| + \frac{2c}{r^2} |f(\gamma(s)) - f(\gamma(t))|
+\]
+Since both $\gamma$ and $f \circ \gamma$ are uniformly continuous on $[0,1]$, there is a partition $\{0 = t_0 < t_1 < \cdots < t_n = 1\}$ such that
+\begin{gtmeq}\label{eq:8.1.6}
+\left| \frac{f(\gamma(t))}{\gamma(t) - z} - \frac{f(\gamma(t_j))}{\gamma(t_j) - z} \right| < \frac{\epsilon}{V(\gamma)}
+\end{gtmeq}
+for $t_{j-1} \le t \le t_j$, $1 \le j \le n$, and $z$ in $K$. Define $R(z)$ to be the rational function
+\[
+R(z) = \sum_{j=1}^{n} f(\gamma(t_{j-1})) \, [\gamma(t_j) - \gamma(t_{j-1})] \, [\gamma(t_{j-1}) - z]^{-1}
+\]
+The poles of $R(z)$ are $\gamma(t_0), \gamma(t_1), \ldots, \gamma(t_{n-1})$. Using \eqref{eq:8.1.6} yields that
+\begin{align*}
+\left| \int_\gamma \frac{f(w)}{w - z}\,dw - R(z) \right|
+  &= \left| \sum_{j=1}^{n} \int_{t_{j-1}}^{t_j} \left[ \frac{f(\gamma(t))}{\gamma(t) - z} - \frac{f(\gamma(t_{j-1}))}{\gamma(t_{j-1}) - z} \right] dy(t) \right| \\
+  &\le \frac{\epsilon}{V(\gamma)} \sum_{j=1}^{n} \int_{t_{j-1}}^{t_j} dy(t) \\
+  &= \epsilon
+\end{align*}
+for all $z$ in $K$.
+\end{proof}
+
+Before stating Runge's Theorem let us agree to say that a polynomial is a rational function with a pole at $\infty$. It is easy to see that a rational function whose only pole is at $\infty$ is a polynomial.
+
+\begin{theorem}[Runge's Theorem]\label{thm:8.1.7}
+Let $K$ be a compact subset of $\mathbb{C}$ and let $E$ be a subset of $\mathbb{C}_\infty - K$ that \emph{meets} each component of $\mathbb{C}_\infty - K$. If $f$ is analytic in an open set containing $K$ and $\epsilon > 0$ then there is a rational function $R(z)$ whose only poles lie in $E$ and such that
+\[
+|f(z) - R(z)| < \epsilon
+\]
+for all $z$ in $K$.
+\end{theorem}
+
+The proof that will be given here was obtained by S.~Grabiner (\emph{Amer. Math. Monthly}, \textbf{83} (1976), 807--808). For this proof we place the result in a different setting. On the space $C(K, \mathbb{C})$ we define a distance function $\rho$ by
+\[
+\rho(f, g) = \sup\{|f(z) - g(z)|\colon z \in K\}
+\]
+for $f$ and $g$ in $C(K, \mathbb{C})$. It is easy to see that $\rho(f_n, f) \to 0$ iff $f = u - \lim f_n$ on $K$. Hence $C(K, \mathbb{C})$ is a complete metric space.
+
+So Runge's Theorem says that if $f$ is analytic on a neighborhood of $K$ and $\epsilon > 0$ then there is a rational function $R(z)$ with poles in $E$ such that $\rho(f, R) < \epsilon$. By taking $\epsilon = 1/n$ it is seen that we want to find a sequence of rational functions $\{R_n(z)\}$ with poles in $E$ such that $\rho(f, R_n) \to 0$; that is, such that $f = u - \lim R_n$ on $K$.
+
+Let $B(E) =$ all functions $f$ in $C(K, \mathbb{C})$ such that there is a sequence $\{R_n\}$ of rational functions with poles in $E$ such that $f = u - \lim R_n$ on $K$. Runge's Theorem states that if $f$ is analytic in a neighborhood of $K$ then the restriction of $f$ to $K$, is in $B(E)$.
+
+\begin{lemma}\label{lem:8.1.8}
+$B(E)$ is a closed subalgebra of $C(K, \mathbb{C})$ that contains every rational function with a pole in $E$.
+\end{lemma}
+
+To say that $B(E)$ is an algebra is to say that if $f$ and $g$ are in $B(E)$ and $\alpha \in \mathbb{C}$ then $\alpha f$, $f + g$, and $fg$ are in $B(E)$. The proof of Lemma \ref{lem:8.1.8} is left to the reader.
+
+\begin{lemma}\label{lem:8.1.9}
+Let $V$ and $U$ be open subsets of $\mathbb{C}$ with $V \subset U$ and $\partial V \cap U = \eset$. If $H$ is a component of $U$ and $H \cap V \ne \eset$ then $H \subset V$.
+\end{lemma}
+
+\begin{proof}
+Let $a \in H \cap V$ and let $G$ be the component of $V$ such that $a \in G$. Then $H \cup G$ is connected (II.2.6) and contained in $U$. Since $H$ is a component of $U$, $G \subset H$. But $\partial G \cap H = \eset$ and so the hypothesis of the lemma says that $\partial G \cap H = \eset$. This implies that
+\begin{align*}
+H - G &= H \cap [(\mathbb{C} - G^{-}) \cup \partial G] \\
+     &= H \cap (\mathbb{C} - G^{-})
+\end{align*}
+so that $G$ is open in $H$. But $G$ open implies that $H - G = H \cap (\mathbb{C} - G)$ is closed in $H$. Since $H$ is connected and $G \ne \eset$, $H - G = \eset$. That is, $H = G \cup V$.
+\end{proof}
+
+\begin{lemma}\label{lem:8.1.10}
+If $a \in \mathbb{C} - K$ then $(z - a)^{-1} \in B(E)$.
+\end{lemma}
+
+\begin{proof}
+\emph{Case 1.} $\infty \notin E$.
+
+Let $U = \mathbb{C} - K$ and let $V = \{a \in \mathbb{C}\colon (z - a)^{-1} \in B(E)\}$; so $E \subset V \subset U$.
+\begin{gtmeq}\label{eq:8.1.11}
+\textup{If } a \in V \text{ and } |b - a| < d(a, K) \text{ then } b \in V.
+\end{gtmeq}
+The condition on $b$ gives the existence of a number $r$, $0 < r < 1$, such that $|b - a| < r|z - a|$ for all $z$ in $K$. But
+\begin{gtmeq}\label{eq:8.1.12}
+(z - b)^{-1} = (z - a)^{-1} \left[1 - \frac{b - a}{z - a}\right]^{-1}.
+\end{gtmeq}
+Hence $|b - a| |z - a|^{-1} < r < 1$ for all $z$ in $K$ gives that
+\begin{gtmeq}\label{eq:8.1.13}
+\left[1 - \frac{b - a}{z - a}\right]^{-1} = \sum_{n=0}^{\infty} \left(\frac{b - a}{z - a}\right)^n
+\end{gtmeq}
+converges uniformly on $K$ by the Weierstrass $M$-test.
+
+If $Q_n(z) = \sum_{k=0}^{n} \left(\frac{b - a}{z - a}\right)^k$ then $(z - a)^{-1} Q_n(z) \in B(E)$ since $a \in V$ and $B(E)$ is an algebra. Since $B(E)$ is closed (\eqref{eq:8.1.12}) and the uniform convergence of \eqref{eq:8.1.13} imply that $(z - b)^{-1} \in B(E)$. That is, $b \in V$.
+
+Note that \eqref{eq:8.1.11} implies that $V$ is open.
+
+If $b \in \partial V$ then let $\{a_n\}$ be a sequence in $V$ with $b = \lim a_n$. Since $b \notin V$ it follows from \eqref{eq:8.1.11} that $|b - a_n| \ge d(a_n, K)$. Letting $n \to \infty$ gives (by II.5.7) that $0 = d(b, K)$, or $b \in K$. Thus $\partial V \cap U = \eset$.
+
+If $H$ is a component of $U = \mathbb{C} - K$ then $H \cap E \ne \eset$, so $H \cap V \ne \eset$. By Lemma \ref{lem:8.1.9}, $H \subset V$. But $H$ was arbitrary so $U \subset V$, or $V = U$.
+
+\emph{Case 2.} $\infty \in E$.
+
+Let $d =$ the metric on $\mathbb{C}_\infty$. Choose $a_0$ in the unbounded component of $\mathbb{C} - K$ such that $d(a_0, \infty) \le \frac{1}{2} d(\infty, K)$ and $|a_0| > 2\max\{|z|\colon z \in K\}$. Let $E_0 = (E - \{\infty\}) \cup \{a_0\}$; so $E_0$ meets each component of $\mathbb{C}_\infty - K$. If $a \in \mathbb{C} - K$ then Case 1 gives that $(z - a)^{-1} \in B(E_0)$. If we can show that $(z - a_0)^{-1} \in B(E)$ then it follows that $B(E_0) \subset B(E)$ and so $(z - a)^{-1} \in B(E)$ for each $a$ in $\mathbb{C} - K$.
+
+Now $|z/a_0| \le \frac{1}{2}$ for all $z$ in $K$ so
+\[
+\frac{1}{z - a_0} = -\frac{1}{a_0(1 - z/a_0)} = -\frac{1}{a_0} \sum_{n=0}^{\infty} (z/a_0)^n
+\]
+converges uniformly on $K$. So $Q_n(z) = -a_0^{-1} \sum_{k=0}^{n} (z/a_0)^k$ is a polynomial and $(z - a_0)^{-1} = u - \lim Q_n$ on $K$. Since $Q_n$ has its only pole at $\infty$, $Q_n \in B(E)$. Thus $(z - a_0)^{-1} \in B(E)$.
+\end{proof}
+
+\noindent\textbf{Proof of Theorem \ref{thm:8.1.7}.} If $f$ is analytic on an open set $G$ and $K \subset G$ then for each $\epsilon > 0$ Proposition \ref{prop:8.1.1} and Lemma \ref{lem:8.1.5} imply the existence of a rational function $R(z)$ with poles in $\mathbb{C} - K$ such that $|f(z) - R(z)| < \epsilon$ for all $z$ in $K$. But Lemma \ref{lem:8.1.10} and the fact that $B(E)$ is an algebra gives that $R \in B(E)$.
+
+\begin{corollary}\label{cor:8.1.14}
+Let $G$ be an open subset of the plane and let $E$ be a subset of $\mathbb{C}_\infty - G$ such that $E$ meets every component of $\mathbb{C}_\infty - G$. Let $R(G, E)$ be the set of rational functions with poles in $E$ and consider $R(G, E)$ as a subspace of $H(G)$. If $f \in H(G)$ then there is a sequence $\{R_n\}$ in $R(G, E)$ such that $f = \lim R_n$. That is, $R(G, E)$ is dense in $H(G)$.
+\end{corollary}
+
+\begin{proof}
+Let $K$ be a compact subset of $G$ and $\epsilon > 0$; it must be shown that there is an $R$ in $R(G, E)$ such that $|f(z) - R(z)| < \epsilon$ for all $z$ in $K$. According to Proposition VII.1.2\footnote{The original text here reads `Proposition VIII.1.2'; this is a misprint for Proposition VII.1.2.} there is a compact set $K_1$ such that $K \subset K_1 \subset G$ and each component of $\mathbb{C}_\infty - K_1$ contains a component of $\mathbb{C}_\infty - G$. Hence, $E$ meets each component of $\mathbb{C}_\infty - K_1$. The corollary now follows from Runge's Theorem.
+\end{proof}
+
+The next corollary follows by letting $E = \{\infty\}$ and using the fact that a rational function whose only pole is at $\infty$ is a polynomial.
+
+\begin{corollary}\label{cor:8.1.15}
+If $G$ is an open subset of $\mathbb{C}$ such that $\mathbb{C}_\infty - G$ is connected then for each analytic function $f$ on $G$ then is a sequence of polynomials $\{p_n\}$ such that $f = \lim p_n$ in $H(G)$.
+\end{corollary}
+
+Corollary \ref{cor:8.1.14} can be strengthened a little by requiring only that $E^{-}$ meets each component of $\mathbb{C}^\infty - G$. The reader is asked to do this (Exercise \ref{ex:8.1.1}).
+
+The condition that $E^{-}$ meet every component of $\mathbb{C}_\infty - G$ cannot be relaxed. This can be seen by considering the punctured plane $\mathbb{C} - \{0\} = G$. So $\mathbb{C}_\infty - G = \{0, \infty\}$. Suppose that for this case we could weaken Runge's Theorem by assuming that $E$ consisted of $\infty$ alone. Then for each integer $n \ge 1$ we could find a polynomial $p_n(z)$ such that
+\begin{gtmeq}\label{eq:8.1.16}
+\left| \frac{1}{z} - p_n(z) \right| < \frac{1}{n}
+\end{gtmeq}
+for $\frac{1}{n} \le |z| \le n$. Then $|1 - z p_n(z)| \le \frac{|z|}{n} \le 1$ for $\frac{1}{n} \le |z| \le n$. But if $|z| = n$ then
+\[
+|p_n(z)| = \frac{1}{n}|z p_n(z)| \le \frac{1}{n}|z p_n(z) - 1| + \frac{1}{n} \le \frac{1}{n} \cdot \frac{2}{n}.
+\]
+By the Maximum Modulus Theorem, $|p_n(z)| \le \frac{2}{n}$ for $|z| \le n$. In particular, $p_n(z) \to 0$ uniformly on $|z| \le 1$. This clearly contradicts \eqref{eq:8.1.16} and shows that $E$ must be the set $\{0, \infty\}$.
+
+Of course, the point in the above paragraph could have been made by appealing to what was said about this same example at the beginning of this section. However, this further exposition gives an introduction to a concept whose connection with Runge's Theorem is quite intimate.
+
+% The original book numbers this Definition 1.21 directly after equation (1.16);
+% items 1.17-1.20 do not exist in print. Advance the shared counter accordingly.
+\addtocounter{gtmitem}{4}
+\begin{definition}\label{def:8.1.21}
+Let $K$ be a compact subset of the plane; the \emph{polynomially convex hull} of $K$, denoted by $\hat{K}$, is defined to be the set of all points $w$ such that for every polynomial $p$
+\[
+|p(w)| \le \max\{|p(z)|\colon z \in K\}.
+\]
+That is, if the right hand side of this inequality is denoted by $\|p\|_K$, then
+\[
+\hat{K} = \{w\colon |p(w)| \le \|p\|_K \text{ for all polynomials } p\}.
+\]
+\end{definition}
+
+If $K$ is an annulus then $\hat{K}$ is the disk obtained by filling in the interior hole. In fact, if $K$ is any compact set the Maximum Modulus Theorem gives that $\hat{K}$ is obtained by filling in any `holes' that may exist in $K$.
+
+\begin{exercises}
+  \item\label{ex:8.1.1} Prove Corollary \ref{cor:8.1.14} if it is only assumed that $E^{-}$ meets each component of $\mathbb{C}_\infty - G$.
+  \item\label{ex:8.1.2} Let $G$ be the open unit disk $B(0; 1)$ and let $K = \{z\colon \frac{1}{4} \le |z| \le \frac{3}{4}\}$. Show that there is a function $f$ analytic on some open subset $G_1$ containing $K$ which cannot be approximated on $K$ by functions in $H(G)$.
+\end{exercises}
+
+\emph{Remarks.} The next two problems are concerned with the following question. Given a compact set $K$ contained in an open set $G_1 \subset G$, can functions in $H(G_1)$ be approximated on $K$ by functions in $H(G)$? Exercise \ref{ex:8.1.2} says that for an arbitrary choice of $K$, $G$, and $G_1$ this is not true. Exercise \ref{ex:8.1.4} below gives criteria for a fixed $K$ and $G$ such that this can be done for any $G_1$. Exercise \ref{ex:8.1.3} is a lemma which is useful in proving Exercise \ref{ex:8.1.4}.
+
+\begin{enumerate}[label=\arabic*., leftmargin=*, start=3]
+  \item\label{ex:8.1.3} Let $K$ be a compact subset of the open set $G$ and suppose that any bounded component $D$ of $G - K$ has $D^{-} \cap \partial G \ne \eset$. Then every component of $\mathbb{C}_\infty - K$ contains a component of $\mathbb{C}_\infty - G$.
+  \item\label{ex:8.1.4} Let $K$ be a compact subset of the open set $G$; then the following are equivalent:
+    \begin{enumerate}[label=\upshape(\alph*), leftmargin=*]
+      \item If $f$ is analytic in a neighborhood of $K$ and $\epsilon > 0$ then there is a $g$ in $H(G)$ with $|f(z) - g(z)| < \epsilon$ for all $z$ in $K$;
+      \item If $D$ is a bounded component of $G - K$ then $D^{-} \cap \partial G \ne \eset$;
+      \item If $z$ is any point in $G - K$ then there is a function $f$ in $H(G)$ with
+      \[
+      |f(z)| > \sup\{|f(w)|\colon w \in K\}.
+      \]
+    \end{enumerate}
+  \item\label{ex:8.1.5} Can you interpret part (c) of Exercise \ref{ex:8.1.4} in terms of $\hat{K}$?
+  \item\label{ex:8.1.6} Let $K$ be a compact subset of the region $G$ and define $K_G = \{z \in G\colon |f(z)| \le \|f\|_K \text{ for all } f \in H(G)\}$.
+    \begin{enumerate}[label=\upshape(\alph*), leftmargin=*]
+      \item Show that if $\mathbb{C}_\infty - G$ is connected then $K_G = \hat{K}$.
+      \item Show that $d(K, \mathbb{C} - G) = d(\hat{K}_G, \mathbb{C} - G)$.
+      \item Show that $\hat{K}_G$ is the convex hull of $K$ = the intersection of all convex subsets of $\mathbb{C}$ which contain $K$.
+      \item If $\hat{K}_G \subset G_1 \subset G$ and $G_1$ is open then for every $g$ in $H(G_1)$ and $\epsilon > 0$ there is a function $f$ in $H(G)$ such that $|f(z) - g(z)| < \epsilon$ for all $z$ in $\hat{K}_G$. (Hint: see Exercise \ref{ex:8.1.4}.)
+      \item $\hat{K}_G =$ the union of $K$ and all bounded components of $G - K$ whose closure does not intersect $\partial G$.
+    \end{enumerate}
+\end{enumerate}
+
+\section{Simple connectedness}\label{sec:8.2}
+
+Recall that an open connected set $G$ is simply connected if and only if
+every closed rectifiable curve in $G$ is homotopic to zero. The purpose of this
+section is to prove some equivalent formulations of simple connectedness.
+
+\begin{definition}\label{def:8.2.1}
+Let $X$ and $\Omega$ be metric spaces; a \emph{homeomorphism} between
+$X$ and $\Omega$ is a continuous map $f\colon X \to \Omega$ which is one-one, onto, and such
+that $f^{-1}\colon \Omega \to X$ is also continuous.
+\end{definition}
+
+Notice that if $f\colon X \to \Omega$ is one-one, onto, and continuous then $f$ is a
+homeomorphism if and only if $f$ is open (or, equivalently, $f$ is closed).
+
+If there is a homeomorphism between $X$ and $\Omega$ then the metric spaces
+$X$ and $\Omega$ are \emph{homeomorphic}.
+
+We claim that $\mathbb{C}$ and $D = \{z\colon |z| < 1\}$ are homeomorphic. In fact
+$f(z) = z(1+|z|)^{-1}$ maps $\mathbb{C}$ onto $D$ in a one-one fashion and its inverse,
+$f^{-1}(\omega) = \omega(1-|\omega|)^{-1}$, is clearly continuous. Also, if $f$ is a one-one analytic
+function on an open set $G$ and $\Omega = f(G)$ then $G$ and $\Omega$ are homeomorphic.
+Finally, all annuli are homeomorphic to the punctured plane.
+
+\begin{theorem}\label{thm:8.2.2}
+Let $G$ be an open connected subset of $\mathbb{C}$. Then the following are
+equivalent:
+\begin{enumerate}[label=\upshape(\alph*), leftmargin=*]
+  \item $G$ is simply connected;
+  \item $n(\gamma; a) = 0$ for every closed rectifiable curve $\gamma$ in $G$ and every point
+        $a$ in $\mathbb{C} - G$;
+  \item $\mathbb{C}_\infty - G$ is connected;
+  \item For any $f$ in $H(G)$ there is a sequence of polynomials that converges
+        to $f$ in $H(G)$;
+  \item For any $f$ in $H(G)$ and any closed rectifiable curve $\gamma$ in $G$, $\int_\gamma f = 0$;
+  \item Every function $f$ in $H(G)$ has a primitive;
+  \item For any $f$ in $H(G)$ such that $f(z) \ne 0$ for all $z$ in $G$ there is a function $g$
+        in $H(G)$ such that $f(z) = \exp g(z)$;
+  \item For any $f$ in $H(G)$ such that $f(z) \ne 0$ for all $z$ in $G$ there is a function
+        $g$ in $H(G)$ such that $f(z) = [g(z)]^2$;
+  \item $G$ is homeomorphic to the unit disk;
+  \item If $u\colon G \to \mathbb{R}$ is harmonic then there is a harmonic function $v\colon G \to \mathbb{R}$
+        such that $f = u+iv$ is analytic on $G$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The plan is to show that (a) $\Rightarrow$ (b) $\Rightarrow$ \dots $\Rightarrow$ (i) $\Rightarrow$ (a) and (h) $\Rightarrow$ (j) $\Rightarrow$ (g).
+Many of these implications have already been done.
+
+\noindent\textbf{(a) $\Rightarrow$ (b)} If $\gamma$ is a closed rectifiable curve in $G$ and $a$ is a point in the
+complement of $G$ then $(z-a)^{-1}$ is analytic in $G$, and part (b) follows by
+Cauchy's Theorem.
+
+\noindent\textbf{(b) $\Rightarrow$ (c)} Suppose $\mathbb{C}_\infty - G$ is not connected; then $\mathbb{C}_\infty - G = A \cup B$ where
+$A$ and $B$ are disjoint, non-empty, closed subsets of $\mathbb{C}_\infty$. Since $\infty$ must be
+either in $A$ or in $B$, suppose that $\infty$ is in $B$; thus, $A$ must be a compact subset
+of $\mathbb{C}$ ($A$ is compact in $\mathbb{C}_\infty$ and doesn't contain $\infty$). But then $G_1 = G \cup A =
+\mathbb{C}_\infty - B$ is an open set in $\mathbb{C}$ and contains $A$. According to Proposition
+\ref{prop:8.1.1}
+there are a finite number of polygons $\gamma_1, \ldots, \gamma_m$ in $G_1 - A = G$ such that
+for every analytic function $f$ on $G_1$
+\[
+  f(z) = \sum_{k=1}^{m} \frac{1}{2\pi i} \int_{\gamma_k} \frac{f(w)}{w-z}\, dw
+\]
+for all $z$ in $A$. In particular, if $f(z) \equiv 1$ then
+\[
+  1 = \sum_{k=1}^{m} n(\gamma_k; z)
+\]
+for all $z$ in $A$. Thus for any $z$ in $A$ there is at least one polygon $\gamma_k$ in $G$ such
+that $n(\gamma_k; z) \ne 0$. This contradicts (b).
+
+\noindent\textbf{(c) $\Rightarrow$ (d)} See Corollary \ref{cor:8.1.15}.
+
+\noindent\textbf{(d) $\Rightarrow$ (e)} Let $\gamma$ be a closed rectifiable curve in $G$, let $f$ be an analytic
+function on $G$, and let $\{p_n\}$ be a sequence of polynomials such that $f = \lim p_n$
+in $H(G)$. Since each polynomial is analytic in $\mathbb{C}$ and $\gamma \sim 0$ in $\mathbb{C}$, $\int_\gamma p_n = 0$
+for every $n$. But $\{p_n\}$ converges to $f$ uniformly on $\{\gamma\}$ so that $\int_\gamma f = \lim
+\int_\gamma p_n = 0$.
+
+\noindent\textbf{(e) $\Rightarrow$ (f)} Fix $a$ in $G$. From condition (e) it follows that there is a function
+$F\colon G \to \mathbb{C}$ defined by letting $F(z) = \int_\gamma f$ where $\gamma$ is any rectifiable curve in $G$
+from $a$ to $z$. It follows that $F' = f$ (see the proof of Corollary IV.\ref{cor:4.6.16}).
+
+\noindent\textbf{(f) $\Rightarrow$ (g)} If $f(z) \ne 0$ for all $z$ in $G$ then $f'/f$ is analytic on $G$. Part (f) implies
+there is a function $F$ such that $F' = f'/f$. It follows (see the proof of Corollary IV.\ref{cor:4.6.17}) that there is an appropriate constant $c$ such that $g = F+c$ satisfies
+$f(z) = \exp g(z)$ for all $z$ in $G$.
+
+\noindent\textbf{(g) $\Rightarrow$ (h)} This is trivial.
+
+\noindent\textbf{(h) $\Rightarrow$ (i)} If $G = \mathbb{C}$ then the function $z(1+|z|)^{-1}$ was shown to be a homeo-
+morphism immediately prior to this theorem. If $G \ne \mathbb{C}$ then Lemma VII.\ref{lem:7.4.3}
+implies that there is an analytic mapping $f$ of $G$ onto $D$ which is one-one.
+Such a map is a homeomorphism.
+
+\noindent\textbf{(i) $\Rightarrow$ (a)} Let $h\colon G \to D = \{z\colon |z| < 1\}$ be a homeomorphism and let $\gamma$
+be a closed curve in $G$ (note that $\gamma$ is not assumed to be rectifiable). Then
+$\alpha(s) = h(\gamma(s))$ is a closed curve in $D$. Thus, there is a continuous function
+$\Lambda\colon I^2 \to D$ such that $\Lambda(s, 0) = \alpha(s)$ for $0 \le s \le 1$, $\Lambda(s, 1) = 0$ for $0 \le s \le 1$
+and $\Lambda(0, t) = \Lambda(1, t)$ for $0 \le t \le 1$. It follows that $\Gamma = h^{-1} \circ \Lambda$ is a con-
+tinuous map of $I^2$ into $G$ and demonstrates that $\gamma$ is homotopic to the curve
+which is constantly equal to $h^{-1}(0)$. The details are left to the reader.
+
+\noindent\textbf{(h) $\Rightarrow$ (j)} Suppose that $G \ne \mathbb{C}$; then the Riemann Mapping Theorem
+implies there is an analytic function $h$ on $G$ such that $h$ is one-one and $h(G)
+= D$. If $u\colon G \to \mathbb{R}$ is harmonic then $u_1 = u \circ h^{-1}$ is a harmonic function on $D$.
+By Theorem III.\ref{thm:3.2.30} there is a harmonic function $v_1\colon D \to \mathbb{R}$ such that
+$f_1 = u_1 + iv_1$ is analytic on $D$. Let $f = f_1 \circ h$. Then $f$ is analytic on $G$ and
+$u$ is the real part of $f$. Thus $v = \operatorname{Im} f = v_1 \circ h$ is the sought after harmonic
+conjugate. Since Theorem III.\ref{thm:3.2.30} also applies to $\mathbb{C}$, (j) follows from (h).
+
+\noindent\textbf{(j) $\Rightarrow$ (g)} Suppose $f\colon G \to \mathbb{C}$ is analytic and never vanishes, and let $u =
+\operatorname{Re} f$, $v = \operatorname{Im} f$. If $U\colon G \to \mathbb{R}$ is defined by $U(x, y) = \log |f(x+iy)| = \log$ $[u(x, y)^2+v(x, y)^2]^{1/2}$ then a computation shows that $U$ is harmonic. Let $V$
+be a harmonic function on $G$ such that $g = U+iV$ is analytic on $G$ and
+let $h(z) = \exp g(z)$. Then $h$ is analytic, never vanishes, and
+$\biggl|\dfrac{f(z)}{h(z)}\biggr| = 1$ for all
+$z$ in $G$. That is, $f/h$ is an analytic function whose range is not open. It follows
+that there is a constant $c$ such that $f(z) = c\, h(z) = c \exp g(z) = \exp\,[g(z)+
+c_1]$. Thus, $g(z)+c_1$ is a branch of $\log f(z)$.
+\end{proof}
+
+This completes the proof of the theorem.
+
+This theorem constitutes an aesthetic peak in Mathematics. Notice that it
+says that a topological condition (simple connectedness) is equivalent to
+analytical conditions (e.g., the existence of harmonic conjugates and Cauchy's
+Theorem) as well as an algebraic condition (the existence of a square root)
+and other topological conditions. This certainly was not expected when
+simple connectedness was first defined. Nevertheless, the value of the theorem
+is somewhat limited to the fact that simple connectedness implies these nine
+properties. Although it is satisfying to have the converse of these implica-
+tions, it is only the fact that the connectedness of $\mathbb{C}_\infty - G$ implies that $G$ is
+simply connected which finds wide application. No one ever verifies one of
+the other properties in order to prove that $G$ is simply connected.
+
+For an example consider the set $G = \mathbb{C} - \{z = re^{ir}\colon 0 \le r < \infty\}$; that
+is, $G$ is the complement of the infinite spiral $r = \theta$, $0 \le \theta < \infty$. Then
+$\mathbb{C}_\infty - G$ is the spiral together with the point at infinity. Since this is connected,
+$G$ is simply connected.
+
+\begin{exercises}[Exercise]
+  \item The set $G = \{re^{it}\colon -\infty < t < 0 \text{ and } 1+e^t < r < 1+2e^t\}$ is called a
+        \emph{cornucopia}. Show that $G$ is simply connected. Let $K = G^{-}$; is $\operatorname{int} \hat{K}$ con-
+        nected?
+\end{exercises}
+
+\section{Mittag-Leffler's Theorem}\label{sec:8.3}
+
+Consider the following problem: Let $G$ be an open subset of $\mathbb{C}$ and let
+$\{a_k\}$ be a sequence of distinct points in $G$ such that $\{a_k\}$ has no limit point
+in $G$. For each integer $k \ge 1$ consider the rational function
+\begin{gtmeq}\label{eq:8.3.1}
+S_k(z) = \sum_{j=1}^{m_k} \frac{A_{jk}}{(z-a_k)^j},
+\end{gtmeq}
+where $m_k$ is some positive integer and $A_{1k}, \ldots, A_{m_k k}$ are arbitrary complex
+coefficients. Is there a meromorphic function $f$ on $G$ whose poles are exactly
+the points $\{a_k\}$ and such that the singular part of $f$ at $z = a_k$ is $S_k(z)$? The
+answer is yes and this is the content of Mittag-Leffler's Theorem.
+
+\begin{theorem}[Mittag-Leffler's Theorem]\label{thm:8.3.2}
+Let $G$ be an open set, $\{a_k\}$ a sequence of
+distinct points in $G$ without a limit point in $G$, and let $\{S_k(z)\}$ be the sequence
+of rational functions given by equation \eqref{eq:8.3.1}. Then there is a meromorphic
+function $f$ on $G$ whose poles are exactly the points $\{a_k\}$ and such that the
+singular part of $f$ at $a_k$ is $S_k(z)$.
+\end{theorem}
+
+\begin{proof}
+Although the details of this proof are somewhat cumbersome, the
+idea is simple. We use Runge's Theorem to find rational functions $\{R_k(z)\}$
+with poles in $\mathbb{C}_\infty - G$ such that $\left\{\sum_{k=1}^{n} S_k(z) - R_k(z)\right\}$ is a Cauchy sequence in
+$M(G)$. The resulting limit is the sought after meromorphic function. (Actually
+we must do a little more than this.)
+
+Use Proposition VII.\ref{prop:7.1.2} to find compact subsets of $G$ such that
+\[
+  G = \bigcup_{n=1}^{\infty} K_n, K_n \subset \operatorname{int} K_{n+1},
+\]
+and each component of $\mathbb{C}_\infty - K_n$ contains a component of $\mathbb{C}_\infty - G$. Since
+each $K_n$ is compact and $\{a_k\}$ has no limit point in $G$, there are only a finite
+number of points $a_k$ in each $K_n$. Define the sets of integers $I_n$ as follows:
+\begin{gather*}
+  I_1 = \{k\colon a_k \in K_1\}, \\
+  I_n = \{k\colon a_k \in K_n - K_{n-1}\}
+\end{gather*}
+for $n \ge 2$. Define functions $f_n$ by
+\[
+  f_n(z) = \sum_{k\in I_n} S_k(z)
+\]
+for $n \ge 1$. Then $f_n$ is rational and its poles are the points $\{a_k\colon k \in I_n\} \subset K_n -
+K_{n-1}$. (If $I_n$ is empty let $f_n = 0$.) Since $f_n$ has no poles in $K_{n-1}$, (for $n \ge 2$) it is
+analytic in a neighborhood of $K_{n-1}$. According to Runge's Theorem there
+is a rational function $R_n(z)$ with its poles in $\mathbb{C}_\infty - G$ and that satisfies
+\[
+  |f_n(z) - R_n(z)| < \left(\tfrac{1}{4}\right)^n
+\]
+for all $z$ in $K_{n-1}$. We claim that
+\begin{gtmeq}\label{eq:8.3.3}
+f(z) = f_1(z) + \sum_{n=2}^{\infty} \left[f_n(z) - R_n(z)\right]
+\end{gtmeq}
+is the desired meromorphic function. It must be shown that $f$ is a mero-
+morphic function and that it has the desired properties. Start by showing
+that the series in \eqref{eq:8.3.3} converges uniformly on every compact subset of
+$G - \{a_k\colon k \ge 1\}$; this will give that $f$ is analytic on $G - \{a_k\colon k \ge 1\}$ and it
+will only remain to show that each $a_k$ is a pole with singular part $S_k(z)$. So
+let $K$ be a compact subset of $G - \{a_k\colon k \ge 1\}$; then $K$ is a compact subset of
+$G$ and, therefore, there is an integer $N$ such that $K \subset K_N$. If $n \ge N$ then
+$|f_n(z) - R_n(z)| < \left(\tfrac{1}{4}\right)^n$ for all $z$ in $K$. That is, the series \eqref{eq:8.3.3} is dominated on $K$
+by a convergent series of numbers; by the Weierstrass M-test (II.\ref{thm:2.6.2}) the
+series \eqref{eq:8.3.3} converges uniformly on $K$. Thus $f$ is analytic on $G - \{a_k\colon k \ge 1\}$.
+
+Now consider a fixed integer $k \ge 1$; there is a number $R > 0$ such that
+$|a_j - a_k| > R$ for $j \ne k$. Thus $f(z) = S_k(z) + g(z)$ for $0 < |z - a_k| < R$, where
+$g$ is analytic in $B(a_k; R)$. Hence, $z = a_k$ is a pole of $f$ and $S_k(z)$ is its singular
+part. This completes the proof of the theorem.
+\end{proof}
+
+Just as there is merit in choosing the integers $p_n$ in Weierstrass's Theorem
+(VII.5.2)\footnote{The original text here reads `(VII.5.2)'; this is a misprint for
+Theorem VII.5.12, where the integers $p_n$ appear.} as small as possible, there is merit in choosing the rational functions
+$R_n(z)$ in \eqref{eq:8.3.3} to be as simple as possible. As an example let us calculate the
+simplest meromorphic function in the plane with a pole at every integer $n$.
+The simplest singular part is $(z-n)^{-1}$ but $\sum^{\infty}(z-n)^{-1}$ does not converge in
+$M(\mathbb{C})$. However $(z-n)^{-1} + (z+n)^{-1} = 2z(z^2-n^2)^{-1}$ and
+\[
+  \frac{1}{z} + \sum_{n=1}^{\infty} \frac{2z}{z^2 - n^2}
+\]
+does converge in $M(\mathbb{C})$. The singular part of this function at $z = n$ is $(z-n)^{-1}$.
+In fact, from Exercise V.2.\ref{ex:5.2.8} we have that this function is $\pi\cot \pi z$.
+
+\begin{exercises}
+  \item\label{ex:8.3.1} Let $G$ be a region and let $\{a_n\}$ and $\{b_m\}$ be two sequences of distinct points
+        in $G$ such that $a_n \ne b_m$ for all $n$, $m$. Let $S_n(z)$ be a singular part at $a_n$ and let
+        $p_m$ be a positive integer. Show that there is a meromorphic function $f$ on $G$
+        whose only poles and zeros are $\{a_n\}$ and $\{b_m\}$ respectively, with the singular part
+        at $z = a_n$ is $S_n(z)$, and $z = b_m$ is a zero of multiplicity $p_m$.
+  \item\label{ex:8.3.2} Let $\{a_n\}$ be a sequence of points in the plane such that $|a_n| \to \infty$, and let
+        $\{b_n\}$ be an arbitrary sequence of complex numbers.
+    \begin{enumerate}[label=\upshape(\alph*), leftmargin=*]
+      \item Show that if integers $\{k_n\}$ can be chosen such that
+      \begin{gtmeq}\label{eq:8.3.4}
+        \sum_{n=1}^{\infty} \left(\frac{r}{|a_n|}\right)^{k_n} \frac{b_n}{a_n}
+      \end{gtmeq}
+        converges absolutely for all $r > 0$ then
+      \begin{gtmeq}\label{eq:8.3.5}
+        \sum_{n=1}^{\infty} \left(\frac{z}{a_n}\right)^{k_n} \frac{b_n}{z-a_n}
+      \end{gtmeq}
+        converges in $M(\mathbb{C})$ to a function $f$ with poles at each point $z = a_n$,
+      \item Show that if $\limsup |b_n| < \infty$ then \eqref{eq:8.3.4} converges absolutely if
+            $k_n = n$ for all $n$.
+      \item Show that if there is an integer $k$ such that the series
+      \begin{gtmeq}\label{eq:8.3.6}
+        \sum_{n=1}^{\infty} \frac{b_n}{a_n^{k+1}}
+      \end{gtmeq}
+            converges absolutely, then \eqref{eq:8.3.4} converges absolutely if $k_n = k$ for all $n$.
+      \item Suppose there is an $r > 0$ such that $|a_n - a_m| \ge r$ for all $n \ne m$. Show
+            that $\sum |a_n|^{-3} < \infty$. In particular, if the sequence $\{b_n\}$ is bounded then the
+            series \eqref{eq:8.3.6} with $k = 2$ converges absolutely. (This is somewhat involved and
+            the reader may prefer to prove part (f) directly since this is the only applica-
+            tion.)
+      \item Show that if the series \eqref{eq:8.3.5} converges in $M(\mathbb{C})$ to a meromorphic
+            function $f$ then
+      \[
+        f(z) = \sum_{n=1}^{\infty} \Bigl[\frac{b_n}{z-a_n} + \frac{b_n}{a_n}\Bigl\{1 + \Bigl(\frac{z}{a_n}\Bigr) + \ldots + \Bigl(\frac{z}{a_n}\Bigr)^{k_n-1}\Bigr\}\Bigr]
+      \]
+      \item Let $\omega$ and $\omega'$ be two complex numbers such that $\operatorname{Im}\, (\omega'/\omega) \ne 0$.
+            Using the previous parts of this exercise show that the series
+      \[
+        \zeta(z) = \frac{1}{z} + \sum\nolimits' \left(\frac{1}{z-w} + \frac{1}{w} + \frac{z}{w^2}\right),
+      \]
+            where the sum is over all $w = 2n\omega + 2n'\omega'$ for $n$, $n' = 0$, $\pm 1$, $\pm 2$, \ldots\ but
+            not $w = 0$, is convergent in $M(\mathbb{C})$ to a meromorphic function $\zeta$ with simple
+            poles at the points $2n\omega + 2n'\omega'$. This function is called the \emph{Weierstrass zeta
+            function}.
+      \item Let $\wp(z) = -\zeta'(z)$; $\wp$ is called the \emph{Weierstrass pe function}. Show that
+      \[
+        \wp(z) = \frac{1}{z^2} + \sum\nolimits' \left(\frac{1}{(z-w)^2} - \frac{1}{w^2}\right)
+      \]
+            where the sum is over the same $w$ as in part (f). Also show that
+      \[
+        \wp(z) = \wp(z + 2n\omega + 2n'\omega')
+      \]
+            for all integers $n$ and $n'$. That is, $\wp$ is doubly periodic with periods $2\omega$ and $2\omega'$.
+    \end{enumerate}
+  \item\label{ex:8.3.3} This exercise shows how to deduce Weierstrass's Theorem for the plane
+        (Theorem VII.\ref{thm:7.5.12}) from Mittag-Leffler's Theorem.
+    \begin{enumerate}[label=\upshape(\alph*), leftmargin=*]
+      \item Deduce from Exercises 2(a) and 2(b) that for any sequence $\{a_n\}$ in $\mathbb{C}$
+            with $\lim a_n = \infty$ and $a_n \ne 0$ there is a sequence of integers $\{k_n\}$ such that
+      \[
+        h(z) = \sum_{n=1}^{\infty} \Bigl[\frac{1}{z-a_n} + \frac{1}{a_n} + \frac{1}{a_n}\Bigl(\frac{z}{a_n}\Bigr) + \ldots + \frac{1}{a_n}\Bigl(\frac{z}{a_n}\Bigr)^{k_n-1}\Bigr]
+      \]
+            is a meromorphic function on $\mathbb{C}$ with simple poles at $a_1, a_2, \ldots$.
+            The remainder of the proof consists of showing that there is a function $f$
+            such that $h = f'/f$. This function $f$ will then have the appropriate zeros.
+      \item Let $z$ be an arbitrary but fixed point in $\mathbb{C} - \{a_1, a_2, \ldots\}$. Show that if
+            $\gamma_1$ and $\gamma_2$ are any rectifiable curves in $\mathbb{C} - \{a_1, a_2, \ldots\}$ from $0$ to $z$ and $h$ is
+            the function obtained in part (a), then there is an integer $m$ such that
+      \[
+        \int_{\gamma_1} h - \int_{\gamma_2} h = 2\pi i m.
+      \]
+      \item Again let $h$ be the meromorphic function from part (a). Prove that
+            for $z \ne a_1, a_2, \ldots$ and $\gamma$ any rectifiable curve in $\mathbb{C} - \{a_1, a_2, \ldots\}$,
+      \[
+        f(z) = \exp\left(\int_\gamma h\right)
+      \]
+            defines an analytic function on $\mathbb{C} - \{a_1, a_2, \ldots\}$ with $f'/f = h$. (That is, the
+            value of $f(z)$ is independent of the curve $\gamma$ and the resulting function $f$ is
+            analytic.)
+      \item Suppose that $z \in \{a_1, a_2, \ldots\}$; show that $z$ is a removable singularity
+            of the function $f$ defined in part (c). Furthermore, show that $f(z) = 0$ and
+            that the multiplicity of this zero equals the number of times that $z$ appears
+            in the sequence $\{a_1, a_2, \ldots\}$.
+      \item Show that
+      \begin{gtmeq}\label{eq:8.3.7}
+        f(z) = \prod_{n=1}^{\infty} \left(1 - \frac{z}{a_n}\right) \exp\Bigl[\frac{z}{a_n} + \frac{1}{2}\Bigl(\frac{z}{a_n}\Bigr)^{2} + \ldots + \frac{1}{k_n}\Bigl(\frac{z}{a_n}\Bigr)^{k_n}\Bigr]
+      \end{gtmeq}
+    \end{enumerate}
+        \emph{Remark.} We could have skipped parts (b), (c), and (d) and gone directly
+        from (a) to (e). However this would have meant that we must show that \eqref{eq:8.3.7}
+        converges in $H(\mathbb{C})$ and it could hardly be classified as a new proof. The steps
+        outlined in parts (a) through (d) give a proof of Weierstrass's Theorem
+        without introducing infinite products.
+  \item\label{ex:8.3.4} This exercise assumes a knowledge of the terminology and results of
+        Exercise VII.5.\ref{ex:7.5.11}.
+    \begin{enumerate}[label=\upshape(\alph*), leftmargin=*]
+      \item Define two functions $f$ and $g$ in $H(G)$ to be \emph{relatively prime} (in symbols,
+            $(f, g) = 1$) if the only common divisors of $f$ and $g$ are non-vanishing functions
+            in $H(G)$. Show that $(f, g) = 1$ iff $\mathcal{Z}(f) \cap \mathcal{Z}(g) = \eset$.
+      \item If $(f, g) = 1$, show that there are functions $f_1$, $g_1$ in $H(G)$ such that
+            $ff_1 + gg_1 = 1$. (Hint: Show that there is a meromorphic function $\varphi$ on $G$
+            such that $f_1 = \varphi g \in H(G)$ and $g|(1 - ff_1)$.)
+      \item Let $f_1$, \ldots, $f_n \in H(G)$ and $g = \text{g.c.d.}\,\{f_1, \ldots, f_n\}$. Show that there
+            are functions $\varphi_1$, \ldots, $\varphi_n$ in $H(G)$ such that $g = \varphi_1 f_1 + \ldots + \varphi_n f_n$. (Hint:
+            Use (b) and induction.)
+      \item If $\{\mathcal{S}_\alpha\}$ is a collection of ideals in $H(G)$, show that $\mathcal{S} = \bigcap_\alpha \mathcal{S}_\alpha$ is
+            also an ideal. If $\mathcal{S} \subset H(G)$ then let $\mathcal{J} = \bigcap \left\{\mathcal{J}\colon \mathcal{J}\ \text{is an ideal of}\ H(G)\ \text{and}\right.$
+            $\left.\mathcal{S} \subset \mathcal{J}\right\}$. Prove that $\mathcal{J}$ is the
+            smallest ideal in $H(G)$ that contains $\mathcal{S}$ and $\mathcal{J} = \left\{\varphi_1 f_1 + \ldots + \varphi_n f_n\colon\right.$ $\left.\varphi_k \in H(G), f_k \in \mathcal{S}\ \text{for}\ 1 \le k \le n\right\}$. $\mathcal{J}$ is called
+            the \emph{ideal generated by} $\mathcal{S}$ and is denoted by $\mathcal{J} = (\mathcal{S})$. If $\mathcal{S}$ is finite then
+            $(\mathcal{S})$ is called a \emph{finitely generated ideal}. If $\mathcal{S} = \{f\}$ for a single function
+            $f$ then $(f)$ is called a \emph{principal ideal}.
+      \item Show that every finitely generated ideal in $H(G)$ is a principal ideal.
+      \item An ideal $\mathcal{S}$ is called a \emph{fixed ideal} if $\mathcal{Z}(\mathcal{S}) \ne \eset$; otherwise it is called
+            a \emph{free ideal}. Prove that if $\mathcal{J} = (\mathcal{S})$ then $\mathcal{Z}(\mathcal{J}) = \mathcal{Z}(\mathcal{S})$ and that a principal
+            ideal is fixed.
+      \item Let $f_n(z) = \sin{(2^{-n}z)}$ for all $n \ge 0$ and let $\mathcal{S} = (\{f_1, f_2, \ldots\})$. Show
+            that $\mathcal{S}$ is a fixed ideal in $H(\mathbb{C})$ which is not a principal ideal.
+      \item Let $\mathcal{S}$ be a fixed ideal and prove that there is an $f$ in $H(G)$ with
+            $\mathcal{Z}(f) = \mathcal{Z}(\mathcal{S})$ and $\mathcal{S} \subset (f)$. Also show that $\mathcal{S} = (f)$ if $\mathcal{S}$ is finitely gener-
+            ated.
+      \item Let $\mathcal{M}$ be a maximal ideal that is fixed. Show that there is a point
+            $a$ in $G$ such that $\mathcal{M} = ((z-a))$.
+      \item Let $\{a_n\}$ be a sequence of distinct points in $G$ with no limit point in $G$.
+            Let $\mathcal{S} = \left\{f \in H(G)\colon f(a_n) = 0\ \text{for all but}\right.$ $\left.\text{a finite number of the}\ a_n\right\}$. Show
+            that $\mathcal{S}$ is a proper free ideal in $H(G)$.
+      \item If $\mathcal{S}$ is a free ideal show that for any finite subset $\mathcal{S}$ of $\mathcal{S}$, $\mathcal{Z}(\mathcal{S})\!
+            \ne \eset$. Use this to show that $\mathcal{S}$ can contain no polynomials.
+      \item Let $\mathcal{S}$ be a free ideal; then $\mathcal{S}$ is a maximal ideal iff whenever $g \in H(G)$
+            and $\mathcal{Z}(g) \cap \mathcal{Z}(f) \ne \eset$ for all $f$ in $\mathcal{S}$ then $g \in \mathcal{S}$.
+    \end{enumerate}
+  \item\label{ex:8.3.5} Let $G$ be a region and let $\{a_n\}$ be a sequence of distinct points in $G$ with
+        no limit point in $G$. For each integer $n \ge 1$ choose integers $k_n \ge 0$ and
+        constants $A_n^{(k)}$, $0 \le k \le k_n$. Show that there is an analytic function $f$ on $G$
+        such that $f^{(k)}(a_n) = k! A_n^{(k)}$. (Hint: Let $g$ be an analytic function on $G$ with a
+        zero at $a_n$ of multiplicity $k_n$. Let $h$ be a meromorphic function on $G$ with
+        poles at each $a_n$ of order $k_n$ and with singular part $S_n(z)$. Choose the $S_n$ so
+        that $f = gh$ has the desired property.)
+  \item\label{ex:8.3.6} Find a meromorphic function with poles of order 2 at $1$, $\sqrt{2}$, $\sqrt{3}$, \ldots
+        such that the residue at each pole is $0$ and $\lim_{z\to\sqrt{n}} (z - \sqrt{n})^2 f(z) = 1$ for all $n$.
+\end{exercises}

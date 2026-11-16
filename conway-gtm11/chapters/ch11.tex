@@ -1,0 +1,487 @@
+\chapter{Entire Functions}\label{ch:11}
+
+To begin this chapter, let us recall the Weierstrass Factorization Theorem for entire functions (VII.\ref{thm:7.5.14}). Let $f$ be an entire function with a zero of multiplicity $m\ge 0$ at $z=0$; let $\{a_n\}$ be the zeros of $f$, $a_n\ne 0$, arranged so that a zero of multiplicity $k$ is repeated in this sequence $k$ times. Also assume that $|a_1|\le |a_2|\le \cdots$. If $\{p_n\}$ is a sequence of integers such that
+\begin{gtmeq}\label{eq:11.0.1}
+  \sum_{n=1}^\infty \left(\frac{r}{|a_n|}\right)^{p_n+1} < \infty
+\end{gtmeq}
+for every $r>0$ then
+\begin{gtmeq}\label{eq:11.0.2}
+  P(z) = \prod_{n=1}^\infty E_{p_n}(z/a_n)
+\end{gtmeq}
+converges uniformly on compact subsets of the plane, where
+\begin{gtmeq}\label{eq:11.0.3}
+  E_p(z) = (1-z)\exp\left(z+\frac{z^2}{2}+\cdots+\frac{z^p}{p}\right)
+\end{gtmeq}
+for $p\ge 1$ and
+\[
+  E_0(z) = 1-z.
+\]
+Consequently
+\begin{gtmeq}\label{eq:11.0.4}
+  f(z) = z^m e^{g(z)} P(z)
+\end{gtmeq}
+where $g$ is an entire function. An interesting line of investigation begins if we ask the questions: What properties of $f$ can be deduced if $g$ and $P$ are assumed to have certain ``nice'' properties? Can restrictions be imposed on $f$ which will imply that $g$ and $P$ have particular properties? The plan that will be adopted in answering these questions is to assume that $g$ and $P$ have certain characteristics, deduce the implied properties of $f$, and then try to prove the converse of this implication.
+
+How to begin? Clearly the first restriction on $g$ in this program is to suppose that it is a polynomial. It is equally clear that such an assumption must impose a growth condition on $e^{g(z)}$. A convenient assumption on $P$ is that all the integers $p_n$ are equal. From equation \eqref{eq:11.0.1}, we see that this is to assume that there is an integer $p\ge 1$ such that
+\[
+  \sum_{n=1}^\infty |a_n|^{-p} < \infty;
+\]
+that is, it is an assumption on the growth rate of the zeros of $f$. In the first section of this chapter Jensen's Formula is deduced. Jensen's Formula says that there is a relation between the growth rate of the zeros of $f$ and the growth of $M(r)=\sup\{|f(re^{i\theta})|\colon 0\le\theta\le 2\pi\}$ as $r$ increases. In succeeding sections we study the growth of the zeros of $f$ and the growth of $M(r)$. Finally, the chapter culminates in the beautiful factorization theorem of Hadamard which shows an intimate relation between the growth rate of $M(r)$ and these assumptions on $g$ and $P$.
+
+\section{Jensen's Formula}\label{sec:11.1}
+
+If $f$ is analytic in an open set containing $\bar{B}(0; r)$ and $f$ doesn't vanish in $\bar{B}(0; r)$ then $\log|f|$ is harmonic there. Hence it has the Mean Value Property (X.\ref{thm:10.1.4}); that is
+\begin{gtmeq}\label{eq:11.1.1}
+  \log|f(0)| = \frac{1}{2\pi} \int_0^{2\pi} \log|f(re^{i\theta})|\,d\theta.
+\end{gtmeq}
+Suppose $f$ has exactly one zero $a=re^{i\alpha}$ on the circle $|z|=r$. If $g(z)=f(z)(z-a)^{-1}$ then \eqref{eq:11.1.1} can be applied to $g$ to obtain
+\[
+  \log|g(0)| = \frac{1}{2\pi} \int_0^{2\pi} [\log|f(re^{i\theta})| - \log|re^{i\theta}-re^{i\alpha}|]\,d\theta.
+\]
+Since $\log|g(0)| = \log|f(0)|-\log r$, it will follow that \eqref{eq:11.1.1} remains valid where $f$ has a single zero on $|z|=r$, if it can be shown that
+\[
+  \frac{1}{2\pi} \int_0^{2\pi} \log|re^{i\theta}-re^{i\alpha}|\,d\theta = \log r;
+\]
+alternately, if it can be shown that
+\[
+  \int_0^{2\pi} \log|1-e^{i\theta}|\,d\theta = 0.
+\]
+But this follows from the fact that
+\[
+  \int_0^{2\pi} \log(\sin^2 2\theta)\,d\theta = -4\pi\log 2
+\]
+(Exercise V.2.\ref{ex:5.2.2}(h)). So \eqref{eq:11.1.1} remains valid if $f$ has a single zero on $|z|=r$; by induction, \eqref{eq:11.1.1} is valid as long as $f$ has no zeros in $B(0; r)$.
+
+The next step is to examine what happens if $f$ has zeros inside $B(0; r)$. In this case, $\log|f(z)|$ is no longer harmonic so that the MVP is not present.
+
+\begin{theorem}[Jensen's Formula]\label{thm:11.1.2}
+Let $f$ be an analytic function on a region containing $\bar{B}(0; r)$ and suppose that $a_1, \ldots, a_n$ are the zeros of $f$ in $B(0; r)$ repeated according to multiplicity. If $f(0)\ne 0$ then
+\[
+  \log|f(0)| = -\sum_{k=1}^n \log\left(\frac{r}{|a_k|}\right) + \frac{1}{2\pi} \int_0^{2\pi} \log|f(re^{i\theta})|\,d\theta.
+\]
+\end{theorem}
+
+\begin{proof}
+If $|b|<1$ then the map $(z-b)(1-\bar{b}z)^{-1}$ takes the disk $B(0; 1)$ onto itself and maps the boundary onto itself. Hence
+\[
+  \frac{r^2(z-a_k)}{r^2-\bar{a}_k z}
+\]
+maps $B(0; r)$ onto itself and takes the boundary to the boundary. Therefore
+\[
+  F(z) = f(z) \prod_{k=1}^n \frac{r^2-\bar{a}_k z}{r(z-a_k)}
+\]
+is analytic in an open set containing $\bar{B}(0; r)$, has no zeros in $B(0; r)$, and $|F(z)|=|f(z)|$ for $|z|=r$. So \eqref{eq:11.1.1} applies to $F$ to give
+\[
+  \log|F(0)| = \frac{1}{2\pi} \int_0^{2\pi} \log|f(re^{i\theta})|\,d\theta.
+\]
+However
+\[
+  F(0) = f(0) \prod_{k=1}^n \left(-\frac{r}{a_k}\right)
+\]
+so that Jensen's Formula results.
+\end{proof}
+
+If the same methods are used but the MVP is replaced by Corollary X.\ref{cor:10.2.9}, $\log|f(z)|$ can be found for $z\ne a_k$, $1\le k\le n$.
+
+\begin{theorem}[Poisson-Jensen Formula]\label{thm:11.1.3}
+Let $f$ be analytic in a region which contains\linebreak $\bar{B}(0; r)$ and let $a_1, \ldots, a_n$ be the zeros of $f$ in $B(0; r)$ repeated according to multiplicity. If $|z|<r$ and $f(z)\ne 0$ then
+\[
+  \log|f(z)| = -\sum_{k=1}^n \log\left|\frac{r^2-\bar{a}_k z}{r(z-a_k)}\right| + \frac{1}{2\pi} \int_0^{2\pi} \operatorname{Re}\left(\frac{re^{i\theta}+z}{re^{i\theta}-z}\right) \log|f(re^{i\theta})|\,d\theta.
+\]
+\end{theorem}
+
+\begin{exercises}
+\item In the hypothesis of Jensen's Formula, do not suppose that $f(0)\ne 0$. Show that if $f$ has a zero at $z=0$ of multiplicity $m$ then
+\[
+  \log\left|\frac{f^{(m)}(0)}{m!}\right| + m\log r = -\sum_{k=1}^n \log\left(\frac{r}{|a_k|}\right) + \frac{1}{2\pi} \int_0^{2\pi} \log|f(re^{i\theta})|\,d\theta.
+\]
+
+\item\label{ex:11.1.2} Let $f$ be an entire function, $M(r)=\sup\{|f(re^{i\theta})|\colon 0\le\theta\le 2\pi\}$, $n(r)=$ the number of zeros of $f$ in $B(0; r)$ counted according to multiplicity. Suppose that $f(0)=1$ and show that $n(r)\log 2\le \log M(2r)$.
+
+\item In Jensen's Formula do not suppose that $f$ is analytic in a region containing $\bar{B}(0; r)$ but only that $f$ is meromorphic with no pole at $z=0$. Evaluate
+\[
+  \frac{1}{2\pi} \int_0^{2\pi} \log|f(re^{i\theta})|\,d\theta.
+\]
+
+\item
+\begin{enumerate}[label=\upshape(\alph*), leftmargin=*]
+  \item Using the notation of Exercise \ref{ex:11.1.2}, prove that
+  \[
+    \int_0^r \frac{n(t)}{t}\,dt = \sum_{k=1}^n \log\left(\frac{r}{|a_k|}\right)
+  \]
+  where $a_1, \ldots, a_n$ are the zeros of $f$ in $B(0; r)$.
+  \item Let $f$ be meromorphic without a pole at $z=0$ and let $n(r)$ be the number of zeros of $f$ in $B(0; r)$ minus the number of poles (each counted according to multiplicity). Evaluate
+  \[
+    \int_0^r \frac{n(t)}{t}\,dt.
+  \]
+\end{enumerate}
+
+\item Let $D=B(0; 1)$ and suppose that $f\colon D\to\mathbb{C}$ is an analytic function which is bounded.
+\begin{enumerate}[label=\upshape(\alph*), leftmargin=*]
+  \item If $\{a_n\}$ are the non-zero zeros of $f$ in $D$ counted according to multiplicity, prove that $\sum (1-|a_n|)<\infty$. (Hint: Use Proposition VII.\ref{prop:7.5.4}.)
+  \item If $f$ has a zero at $z=0$ of multiplicity $m\ge 0$, prove that\linebreak $f(z)=z^m B(z)\exp(-g(z))$ where $B$ is a Blaschke Product (Exercise VII.\ref{ex:7.5.4}) and $g$ is an analytic function on $D$ with $\operatorname{Re} g(z)\ge -\log M$ ($M=\sup\{|f(z)|\colon |z|<1\}$).
+\end{enumerate}
+\end{exercises}
+
+\section{The genus and order of an entire function}\label{sec:11.2}
+
+\begin{definition}\label{def:11.2.1}
+Let $f$ be an entire function with zeros $\{a_1, a_2, \ldots\}$, repeated according to multiplicity and arranged such that $|a_1|\le |a_2|\le \cdots$. Then $f$ is of \emph{finite rank} if there is an integer $p$ such that
+\begin{gtmeq}\label{eq:11.2.2}
+  \sum_{n=1}^\infty |a_n|^{-(p+1)} < \infty.
+\end{gtmeq}
+If $p$ is the smallest integer such that this occurs, then $f$ is said to be of \emph{rank} $p$; a function with only a finite number of zeros has rank $0$. A function is of \emph{infinite rank} if it is not of finite rank.
+\end{definition}
+
+From equation \eqref{eq:11.0.1} it is seen that if $f$ has finite rank $p$ then the canonical product $P$ in \eqref{eq:11.0.4} can be taken to be
+\begin{gtmeq}\label{eq:11.2.3}
+  P(z) = \prod_{n=1}^\infty E_p(z/a_n).
+\end{gtmeq}
+
+Notice that if $f$ is of finite rank and $p$ is any integer larger than the rank of $f$, then \eqref{eq:11.2.2} remains valid. So there is a second canonical product \eqref{eq:11.2.3}, and this shows that the factorization \eqref{eq:11.0.4} of $f$ is not unique. However, if the product $P$ is defined by \eqref{eq:11.2.3} where $p$ is the rank of $f$ then the factorization \eqref{eq:11.0.4} is unique except that $g$ may be replaced by $g+2\pi m i$ for any integer $m$.
+
+\begin{definition}\label{def:11.2.4}
+Let $f$ be an entire function of rank $p$ with zeros $\{a_1, a_2, \ldots\}$. Then the product defined in \eqref{eq:11.2.3} is said to be in \emph{standard form} for $f$. If $f$ is understood then it will be said to be in \emph{standard form}.
+\end{definition}
+
+\begin{definition}\label{def:11.2.5}
+An entire function $f$ has \emph{finite genus} if $f$ has finite rank and if
+\[
+  f(z) = z^m e^{g(z)} P(z),
+\]
+where $P$ is in standard form, and $g$ is a polynomial. If $p$ is the rank of $f$ and $q$ is the degree of the polynomial $g$, then $\mu=\max(p, q)$ is called the \emph{genus} of $f$.
+\end{definition}
+
+Notice that the genus of $f$ is a well defined integer because once $P$ is in standard form, then $g$ is uniquely determined up to adding a multiple of $2\pi i$. In particular, the degree of $g$ is determined.
+
+\begin{theorem}\label{thm:11.2.6}
+Let $f$ be an entire function of genus $\mu$. For each positive number $\alpha$ there is a number $r_0$ such that for $|z|>r_0$
+\[
+  |f(z)| < \exp(\alpha|z|^{\mu+1}).
+\]
+\end{theorem}
+
+\begin{proof}
+Since $f$ is an entire function of genus $\mu$
+\[
+  f(z) = z^m e^{g(z)} \prod_{n=1}^\infty E_\mu(z/a_n),
+\]
+where $g$ is a polynomial of degree $\le \mu$. Notice that if $|z|<\frac{1}{2}$ then
+\begin{gtmeq}\label{eq:11.2.7}
+\begin{aligned}
+  \log|E_\mu(z)| &= \operatorname{Re}\{\log(1-z)+z+\cdots+z^\mu/\mu\} \\
+  &= \operatorname{Re}\left\{-\frac{1}{\mu+1}z^{\mu+1}-\frac{1}{\mu+2}z^{\mu+2}-\cdots\right\} \\
+  &\le |z|^{\mu+1}\left\{\frac{1}{\mu+1}+\frac{|z|}{\mu+2}+\cdots\right\} \\
+  &\le |z|^{\mu+1}(1+\tfrac{1}{2}+(\tfrac{1}{2})^2+\cdots) \\
+  &= 2|z|^{\mu+1}.
+\end{aligned}
+\end{gtmeq}
+Also
+\[
+  |E_\mu(z)| \le (1+|z|)\exp(|z|+\cdots+|z|^\mu/\mu),
+\]
+so that
+\[
+  \log|E_\mu(z)| \le \log(1+|z|) + |z| + \cdots + |z|^\mu/\mu.
+\]
+Hence,
+\[
+  \lim_{z\to\infty} \frac{\log|E_\mu(z)|}{|z|^{\mu+1}} = 0.
+\]
+So if $A>0$ then there is a number $R>0$ such that
+\begin{gtmeq}\label{eq:11.2.8}
+  \log|E_\mu(z)| \le A|z|^{\mu+1},\quad |z|>R.
+\end{gtmeq}
+But on $\{z\colon \frac{1}{2}\le |z|\le R\}$ the function $|z|^{-(\mu+1)}\log|E_\mu(z)|$ is continuous except at $z=+1$, where it tends to $-\infty$. Hence there is a constant $B>0$ such that
+\begin{gtmeq}\label{eq:11.2.9}
+  \log|E_\mu(z)| \le B|z|^{\mu+1},\quad \tfrac{1}{2}\le |z|\le R.
+\end{gtmeq}
+Combining \eqref{eq:11.2.7}, \eqref{eq:11.2.8}, and \eqref{eq:11.2.9} gives that
+\begin{gtmeq}\label{eq:11.2.10}
+  \log|E_\mu(z)| \le M|z|^{\mu+1}
+\end{gtmeq}
+for all $z$ in $\mathbb{C}$, where $M=\max\{2, A, B\}$.
+
+Since $\sum |a_n|^{-(\mu+1)}<\infty$, an integer $N$ can be chosen so that
+\[
+  \sum_{n=N+1}^\infty |a_n|^{-(\mu+1)} < \frac{\alpha}{4M}.
+\]
+But, using \eqref{eq:11.2.10},
+\begin{gtmeq}\label{eq:11.2.11}
+  \sum_{n=N+1}^\infty \log|E_\mu(z/a_n)| \le M\sum_{n=N+1}^\infty \left|\frac{z}{a_n}\right|^{\mu+1} \le \frac{\alpha}{4}|z|^{\mu+1}.
+\end{gtmeq}
+Now notice that in the derivation of \eqref{eq:11.2.8}, $A$ could be chosen as small as desired by taking $R$ sufficiently large. So choose $r_1>0$ such that
+\[
+  \log|E_\mu(z)| \le \frac{\alpha}{4N}|z|^{\mu+1},\quad \text{for } |z|>r_1.
+\]
+If $r_2 = \max\{|a_1|r_1, |a_2|r_1, \ldots, |a_N|r_1\}$ then
+\[
+  \sum_{n=1}^N \log|E_\mu(z/a_n)| \le \frac{\alpha}{4}|z|^{\mu+1}\quad \text{for } |z|>r_2.
+\]
+Combining this with \eqref{eq:11.2.11} gives that
+\begin{gtmeq}\label{eq:11.2.12}
+  \log|P(z)| = \sum_{n=1}^\infty \log|E_\mu(z/a_n)| < \frac{\alpha}{2}|z|^{\mu+1}
+\end{gtmeq}
+for $|z|>r_2$. Since $g$ is a polynomial of degree $\le \mu$,
+\[
+  \lim_{z\to\infty} \frac{m\log|z|+|g(z)|}{|z|^{\mu+1}} = 0.
+\]
+So there is an $r_3>0$ such that $m\log|z|+|g(z)| < \frac{1}{2}\alpha |z|^{\mu+1}$. Together with \eqref{eq:11.2.12} this yields
+\[
+  \log|f(z)| < \alpha |z|^{\mu+1}
+\]
+for $|z|>r_0 = \max\{r_2, r_3\}$. By taking the exponential of both sides, the desired inequality is obtained.
+\end{proof}
+
+The preceding theorem says that by restricting the rate of growth of the zeros of the entire function $f(z)=z^m\exp g(z)P(z)$ and by requiring that $g$ be a polynomial, then the growth of $M(r)=\max\{|f(re^{i\theta})|\colon 0\le\theta\le 2\pi\}$ is dominated by $\exp(\alpha|z|^{\mu+1})$ for some $\mu$ and any $\alpha>0$.
+
+We wish to prove the converse to this result.
+
+\begin{definition}\label{def:11.2.13}
+An entire function $f$ is of \emph{finite order} if there is a positive constant $a$ and an $r_0>0$ such that $|f(z)|<\exp(|z|^a)$ for $|z|>r_0$. If $f$ is not of finite order then $f$ is of \emph{infinite order}.
+
+If $f$ is of finite order then the number $\lambda=\inf\{a\colon |f(z)|<\exp(|z|^a) \text{ for }\linebreak |z| \text{ sufficiently large}\}$ is called the \emph{order} of $f$.
+\end{definition}
+
+Notice that if $|f(z)|<\exp(|z|^a)$ for $|z|>r_a>1$ and $b>a$ then $|f(z)|<\exp(|z|^b)$. The next proposition is an immediate consequence of this observation.
+
+\begin{proposition}\label{prop:11.2.14}
+Let $f$ be an entire function of finite order $\lambda$. If $\epsilon>0$ then $|f(z)|<\exp(|z|^{\lambda+\epsilon})$ for all $z$ with $|z|$ sufficiently large; and a $z$ can be found, with $|z|$ as large as desired, such that $|f(z)|\ge \exp(|z|^{\lambda-\epsilon})$.
+\end{proposition}
+
+Although the definition of order seems a priori weaker than the conclusion of Theorem \ref{thm:11.2.6}, they are, in fact, equivalent. The reader is asked to show this for himself in Exercise \ref{ex:11.2.3}.
+
+So it is desirable to know if every function of finite order has finite genus (a converse of Theorem \ref{thm:11.2.6}). That this is in fact the case is a result of Hadamard's Factorization Theorem, proved in the next section.
+
+The proof of the next proposition is left to the reader.
+
+\begin{proposition}\label{prop:11.2.15}
+Let $f$ be an entire function of order $\lambda$ and let\linebreak $M(r)=\max\{|f(z)|\colon |z|=r\}$; then
+\[
+  \lambda = \limsup_{r\to\infty} \frac{\log\log M(r)}{\log r}.
+\]
+\end{proposition}
+
+Consider the function $f(z)=\exp(e^z)$; then $|f(z)|=\exp(\operatorname{Re} e^z)=\exp\linebreak(e^r\cos\theta)$ if $z=re^{i\theta}$. Hence $M(r)=\exp(e^r)$ and
+\[
+  \frac{\log\log M(r)}{\log r} = \frac{r}{\log r};
+\]
+thus, $f$ is of infinite order. On the other hand if $g(z)=\exp(z^n)$, $n\ge 1$, then $|g(z)|=\exp(\operatorname{Re} z^n)=\exp(r^n\cos n\theta)$. Hence $M(r)=\exp(r^n)$ and so
+\[
+  \frac{\log\log M(r)}{\log r} = n;
+\]
+thus $g$ is of order $n$. For further examples see Exercise \ref{ex:11.2.7}.
+
+Using this terminology, Theorem \ref{thm:11.2.6} can be rephrased as follows
+
+\begin{corollary}\label{cor:11.2.16}
+If $f$ is an entire function of finite genus $\mu$ then $f$ is of finite order $\lambda\le \mu+1$.
+\end{corollary}
+
+\begin{exercises}
+\item Let $f(z)=\sum c_n z^n$ be an entire function of finite genus $\mu$; prove that
+\[
+  \lim_{n\to\infty} c_n(n!)^{1/(\mu+1)} = 0.
+\]
+(Hint: Use Cauchy's Estimate.)
+
+\item Let $f_1$ and $f_2$ be entire functions of finite orders $\lambda_1$ and $\lambda_2$ respectively. Show that $f=f_1+f_2$ has finite order $\lambda$ and $\lambda\le \max(\lambda_1,\lambda_2)$. Show that $\lambda=\max(\lambda_1,\lambda_2)$ if $\lambda_1\ne \lambda_2$ and give an example which shows that $\lambda<\max(\lambda_1,\lambda_2)$ with $f\ne 0$.
+
+\item\label{ex:11.2.3} Suppose $f$ is an entire function and $A, B, \alpha$ are positive constants such that there is a $r_0$ with $|f(z)|\le \exp(A|z|^\alpha+B)$ for $|z|>r_0$. Show that $f$ is of finite order $\le \alpha$.
+
+\item Prove that if $f$ is an entire function of order $\lambda$ then $f'$ also has order $\lambda$.
+
+\item\label{ex:11.2.5} Let $f(z)=\sum c_n z^n$ be an entire function and define the number $\alpha$ by
+\[
+  \alpha = \liminf_{n\to\infty} \frac{-\log|c_n|}{n\log n}.
+\]
+\begin{enumerate}[label=\upshape(\alph*), leftmargin=*]
+  \item Show that if $f$ has finite order then $\alpha>0$. (Hint: If the order of $f$ is $\lambda$ and $\beta>\lambda$ show that $|c_n|\le r^{-n}\exp(r^\beta)$ for sufficiently large $r$, and find the maximum value of this expression.)
+  \item Suppose that $0<\alpha<\infty$ and show that for any $\epsilon>0$, $\epsilon<\alpha$, there is an integer $p$ such that $|c_n|^{1/n} < n^{-(\alpha-\epsilon)}$ for $n>p$. Conclude that for $|z|=r>1$ there is a constant $A$ such that
+  \[
+    |f(z)| < Ar^p + \sum_{n=1}^\infty \left(\frac{r}{n^{\alpha-\epsilon}}\right)^n.
+  \]
+  \item Let $p$ be as in part (b) and let $N$ be the largest integer $\le (2r)^{1/(\alpha-\epsilon)}$. Take $r$ sufficiently large so that $N>p$ and show that
+  \[
+    \sum_{m=N+1}^\infty \left(\frac{r}{n^{\alpha-\epsilon}}\right)^n < 1 \text{ and } \sum_{n=p+1}^N \left(\frac{r}{n^{\alpha-\epsilon}}\right)^n < B\exp\bigl((2r)^{1/(\alpha-\epsilon)}\log r\bigr)
+  \]
+  where $B$ is a constant which does not depend on $r$.
+  \item Use parts (b) and (c) to show that if $0<\alpha<\infty$ then $f$ has finite order $\lambda$ and $\lambda\le \alpha^{-1}$.
+  \item Prove that $f$ is of finite order iff $\alpha>0$, and if $f$ has order $\lambda$ then $\lambda=\alpha^{-1}$.
+\end{enumerate}
+
+% The printed sequence skips Exercise 6.
+\setcounter{enumi}{6}
+\item\label{ex:11.2.7} Find the order of each of the following functions:\linebreak (a) $\sin z$; (b) $\cos z$; (c) $\cosh\sqrt{z}$; (d) $\sum_{n=1}^\infty n^{-an} z^n$ where $a>0$. (Hint: For part (d) use Exercise 6.)%
+\footnote{The printed list jumps from Exercise 5 to Exercise 7.}
+
+\item\label{ex:11.2.8} Let $f_1$ and $f_2$ be entire functions of finite order $\lambda_1, \lambda_2$; show that $f=f_1 f_2$ has finite order $\lambda\le \max(\lambda_1,\lambda_2)$.
+
+\item\label{ex:11.2.9} Let $\{a_n\}$ be a sequence of non-zero complex numbers.\linebreak Let $\rho=\inf\{a\colon \sum |a_n|^{-a}<\infty\}$; the number $\rho$ is called the \emph{exponent of convergence} of $\{a_n\}$.
+\begin{enumerate}[label=\upshape(\alph*), leftmargin=*]
+  \item If $f$ is an entire function of rank $p$ then the exponent of convergence $\rho$ of the non-zero zeros of $f$ satisfies: $p\le \rho\le p+1$.
+  \item If $\rho=$ the exponent of convergence of $\{a_n\}$ then for every $\epsilon>0$,\linebreak $\sum |a_n|^{-(\rho+\epsilon)}<\infty$ and $\sum |a_n|^{-(\rho-\epsilon)}=\infty$.
+  \item Let $f$ be an entire function of order $\lambda$ and let $\{a_1, a_2, \ldots\}$ be the non-zero zeros of $f$ counted according to multiplicity. If $\rho$ is the exponent of convergence of $\{a_n\}$ prove that $\rho\le \lambda$. (Hint: See the proof of \eqref{eq:11.3.5} in the next section.)
+  \item Let $P(z)=\prod_{n=1}^\infty E_p(z/a_n)$ be a canonical product of rank $p$, and let $\rho$ be the exponent of convergence of $\{a_n\}$. Prove that the order of $P$ is $\rho$. (Hint: If $\lambda$ is the order of $P$, $\rho\le \lambda$; assume that $|a_1|\le |a_2|\le \cdots$ and fix $z$, $|z|>1$. Choose $N$ such that $|a_n|\le 2|z|$ if $n\le N$ and $|a_n|>2|z|$ if $n\ge N+1$. Treating the cases $\rho<p+1$ and $\rho=p+1$ separately, use \eqref{eq:11.2.7} to show that for some $\epsilon\ge 0$,
+  \[
+    \sum_{n=N+1}^\infty \log\left|E_p\left(\frac{z}{a_n}\right)\right| < A|z|^{\rho+\epsilon}.
+  \]
+  Prove that for $|z|\ge \frac{1}{2}$, $\log|E_p(z)|<B|z|^p$ where $B$ is a constant independent of $z$. Use this to prove that
+  \[
+    \sum_{n=1}^N \log\left|E_p\left(\frac{z}{a_n}\right)\right| < C|z|^{\rho+\epsilon}
+  \]
+  for some constant $C$ independent of $z$.)
+\end{enumerate}
+
+\item\label{ex:11.2.10} Find the order of the following entire functions:
+\begin{enumerate}[label=\upshape(\alph*), leftmargin=*]
+  \item $f(z) = \prod_{n=1}^\infty (1-a^n z),\quad 0<|a|<1$;
+  \item $f(z) = \prod_{n=1}^\infty \left(1-\frac{z}{n!}\right)$;
+  \item $f(z) = [\Gamma(z)]^{-1}$.
+\end{enumerate}
+\end{exercises}
+
+\section{Hadamard Factorization Theorem}\label{sec:11.3}
+
+In this section the converse of Corollary \ref{cor:11.2.16} is proved; that is each function of finite order has finite genus. Since a function of finite genus can be factored in a particularly pleasing way this gives a factorization theorem.
+
+\begin{lemma}\label{lem:11.3.1}
+Let $f$ be a non-constant entire function of order $\lambda$ with $f(0)=1$, and let $\{a_1, a_2, \ldots\}$ be the zeros of $f$ counted according to multiplicity and arranged so that $|a_1|\le |a_2|\le \cdots$. If an integer $p>\lambda-1$ then
+\[
+  \frac{d^p}{dz^p}\left[\frac{f'(z)}{f(z)}\right] = -p!\sum_{n=1}^\infty \frac{1}{(a_n-z)^{p+1}}
+\]
+for $z\ne a_1, a_2, \ldots$.
+\end{lemma}
+
+\begin{proof}
+Let $n=n(r)=$ the number of zeros of $f$ in $B(0; r)$; according to the Poisson-Jensen formula
+\[
+  \log|f(z)| = -\sum_{k=1}^n \log\left|\frac{r^2-\bar{a}_k z}{r(z-a_k)}\right| + \frac{1}{2\pi}\int_0^{2\pi} \operatorname{Re}\left(\frac{re^{i\theta}+z}{re^{i\theta}-z}\right) \log|f(re^{i\theta})|\,d\theta
+\]
+for $|z|<r$. Using Exercise \ref{ex:11.3.1} and Leibniz's rule for differentiating under an integral sign this gives
+\[
+\begin{aligned}
+  \frac{f'(z)}{f(z)} &= \sum_{k=1}^n (z-a_k)^{-1} + \sum_{k=1}^n \bar{a}_k(r^2-\bar{a}_k z)^{-1} \\
+  &\quad + \frac{1}{2\pi}\int_0^{2\pi} 2re^{i\theta}(re^{i\theta}-z)^{-2} \log|f(re^{i\theta})|\,d\theta
+\end{aligned}
+\]
+for $|z|<r$ and $z\ne a_1, \ldots, a_n$. Differentiating $p$ times yields:
+\begin{gtmeq}\label{eq:11.3.2}
+\begin{aligned}
+  \frac{d^p}{dz^p}\left[\frac{f'(z)}{f(z)}\right] &= -p!\sum_{k=1}^n (a_k-z)^{-p-1} + p!\sum_{k=1}^n \bar{a}_k^{p+1}(r^2-\bar{a}_k z)^{-p-1} \\
+  &\quad + (p+1)!\frac{1}{2\pi}\int_0^{2\pi} 2re^{i\theta}(re^{i\theta}-z)^{-p-2} \log|f(re^{i\theta})|\,d\theta.
+\end{aligned}
+\end{gtmeq}
+Now as $r\to\infty$, $n(r)\to\infty$ so that the result will follow if it can be shown that the last two summands in \eqref{eq:11.3.2} tend to zero as $r\to\infty$.
+
+To see that the second sum converges to zero let $r>2|z|$; then $|a_k|\le r$ gives $|r^2-\bar{a}_k z|\ge \frac{1}{2}r^2$ so that $(|\bar{a}_k|\,|r^2-\bar{a}_k z|^{-1})^{p+1}\le (2/r)^{p+1}$. Hence the second summand is dominated by $n(r)(2/r)^{p+1}$. But it is an easy consequence of Jensen's Formula (see Exercise \ref{ex:11.1.2}) that $\log 2\,n(r)\le \log M(r)$. Since $f$ is of order $\lambda$, for any $\epsilon>0$ and $r$ sufficiently large
+\begin{align*}
+  \log 2\,n(r)r^{-(p+1)} &\le \log[M(r)]r^{-(p+1)} \\
+  &\le r^{(\lambda+\epsilon)-(p+1)}.
+\end{align*}
+But $p+1>\lambda$ so that $\epsilon$ may be chosen with $(\lambda+\epsilon)-(p+1)<0$. Hence $n(r)(2/r)^{p+1}\to 0$ as $r\to\infty$; that is, the second summand in \eqref{eq:11.3.2} converges to zero.
+
+To show that the integral in \eqref{eq:11.3.2} converges to zero notice that
+\[
+  \int_0^{2\pi} re^{i\theta}(re^{i\theta}-z)^{-p-2}\,d\theta = 0
+\]
+since this integral is a multiple of the integral of $(w-z)^{-p-2}$ around the circle $|w|=r$ and this function has a primitive. So the value of the integral in \eqref{eq:11.3.2} remains unchanged if we substitute $\log|f|-\log M(r)$ for $\log|f|$. So for $2|z|<r$, the absolute value of the integral in \eqref{eq:11.3.2} is dominated by
+\begin{gtmeq}\label{eq:11.3.3}
+  (p+1)!\,2^{p+3} r^{-(p+1)} \frac{1}{2\pi}\int_0^{2\pi} [\log M(r)-\log|f(re^{i\theta})|]\,d\theta.
+\end{gtmeq}
+But according to Jensen's Formula,
+\[
+  \frac{1}{2\pi}\int_0^{2\pi} \log|f(re^{i\theta})|\,d\theta \ge 0
+\]
+since $f(0)=1$. Also $\log M(r)\le r^{\lambda+\epsilon}$ for sufficiently large $r$ so that \eqref{eq:11.3.3} is dominated by
+\[
+  (p+1)!\,2^{p+3} r^{\lambda+\epsilon-(p+1)}.
+\]
+As before, $\epsilon$ can be chosen so that $r^{\lambda+\epsilon-(p+1)}\to 0$ as $r\to\infty$.
+\end{proof}
+
+Note that the preceding lemma implicitly assumes that $f$ has infinitely many zeros. However, if $f$ has only a finite number of zeros then the sum in Lemma \ref{lem:11.3.1} becomes a finite sum and the lemma remains valid.
+
+\begin{theorem}[Hadamard's Factorization Theorem]\label{thm:11.3.4}
+If $f$ is an entire function of finite order $\lambda$ then $f$ has finite genus $\mu\le \lambda$.
+\end{theorem}
+
+\begin{proof}
+Let $p$ be the largest integer less than or equal to $\lambda$; so $p\le \lambda < p+1$. The first step in the proof is to show that $f$ has finite rank and that the rank is not larger than $p$. So let $\{a_1, a_2, \ldots\}$ be the zeros of $f$ counted according to multiplicity and arranged such that $|a_1|\le |a_2|\le \cdots$. It must be shown that
+\begin{gtmeq}\label{eq:11.3.5}
+  \sum_{n=1}^\infty |a_n|^{-(p+1)} < \infty.
+\end{gtmeq}
+There is no loss in generality in assuming that $f(0)=1$. Indeed, if $f$ has a zero at the origin of multiplicity $m$ and $M(r)=\max\{|f(z)|\colon |z|=r\}$ then for any $\epsilon>0$ and $|z|=r$
+\begin{align*}
+  \log|f(z)z^{-m}| &\le \log[M(r)r^{-m}] \\
+  &\le r^{\lambda+\epsilon}-m\log r \\
+  &\le r^{\lambda+2\epsilon}
+\end{align*}
+if $r$ is sufficiently large. So $f(z)z^{-m}$ is an entire function of order $\lambda$ with no zero at the origin. Since multiplication by a scalar does not affect the order, the assumption that $f(0)=1$ is justified.
+
+Let $n(r)=$ the number of zeros of $f$ in $B(0; r)$. It follows (Exercise \ref{ex:11.1.2}) that $[\log 2]\,n(r)\le \log M(r)$. Since $f$ has order $\lambda$, $\log M(r)\le r^{\lambda+\epsilon}$ for any $\epsilon>0$ so that $\lim_{r\to\infty} n(r)r^{-(\lambda+\epsilon)}=0$. Hence $n(r)\le r^{\lambda+\epsilon}$ for sufficiently large $r$. Since $|a_1|\le |a_2|\le \cdots$, $k\le n(|a_k|)\le |a_k|^{\lambda+\epsilon}$ for all $k$ larger than some integer $k_0$. Hence,
+\[
+  |a_k|^{-(p+1)} \le k^{-(p+1)/(\lambda+\epsilon)}
+\]
+for $k>k_0$. So if $\epsilon$ is chosen with $\lambda+\epsilon<p+1$ (recall that $\lambda<p+1$) then $\sum |a_k|^{-(p+1)}$ is dominated by a convergent series; \eqref{eq:11.3.5} now follows.
+
+Let $f(z)=P(z)\exp(g(z))$ where $P$ is a canonical product in standard form. Hence for $z\ne a_k$
+\[
+  \frac{f'(z)}{f(z)} = g'(z) + \frac{P'(z)}{P(z)}.
+\]
+Using Lemma \ref{lem:11.3.1} gives that
+\[
+  -p!\sum_{n=1}^\infty (a_n-z)^{-(p+1)} = g^{(p+1)}(z) + \frac{d^p}{dz^p}\left[\frac{P'(z)}{P(z)}\right].
+\]
+However it is easy to show that
+\[
+  \frac{d^p}{dz^p}\left[\frac{P'(z)}{P(z)}\right] = -p!\sum_{n=1}^\infty (a_n-z)^{-(p+1)}
+\]
+for $z\ne a_1, a_2, \ldots$. Hence $g^{(p+1)}\equiv 0$ and $g$ must be a polynomial of degree $\le p$. So the genus of $f\le p\le \lambda$.
+\end{proof}
+
+As an application of Hadamard's Theorem a special case of Picard's Theorem can be proved. This theorem is proved in full generality in the next chapter.
+
+\begin{theorem}\label{thm:11.3.6}
+Let $f$ be an entire function of finite order, then $f$ assumes each complex number with one possible exception.
+\end{theorem}
+
+\begin{proof}
+Suppose there are complex numbers $\alpha$ and $\beta$, $\alpha\ne\beta$, such that $f(z)\ne\alpha$ and $f(z)\ne\beta$ for all $z$ in $\mathbb{C}$. So $f-\alpha$ is an entire function that never vanishes; hence there is an entire function $g$ such that $f(z)-\alpha=\exp g(z)$. Since $f$ has finite order, so does $f-\alpha$; by Hadamard's Theorem $g$ must be a polynomial. But $\exp g(z)$ never assumes the value $\beta-\alpha$ and this means that $g(z)$ never assumes the value $\log(\beta-\alpha)$, a contradiction to the Fundamental Theorem of Algebra.
+\end{proof}
+
+One might ask how many times $f$ assumes a given value $\alpha$. If $g$ is a polynomial of degree $n\ge 1$, then every $\alpha$ is assumed exactly $n$ times. However $f=e^g$ assumes each value (with the exception of zero) an infinite number of times. Since the order of $e^g$ is $n$ (see Exercise \ref{ex:11.2.5}) the next result lends some confusion to this problem; the confusion will be alleviated in the next chapter.
+
+\begin{theorem}\label{thm:11.3.7}
+Let $f$ be an entire function of finite order $\lambda$ where $\lambda$ is not an integer; then $f$ has infinitely many zeros.
+\end{theorem}
+
+\begin{proof}
+Suppose $f$ has only a finite number of zeros $\{a_1, a_2, \ldots, a_n\}$ counted according to multiplicity. Then $f(z)=e^{g(z)}(z-a_1)\cdots(z-a_n)$ for an entire function $g$. By Hadamard's Theorem, $g$ is a polynomial of degree $\le\lambda$. But it is easy to see that $f$ and $e^g$ have the same order. Since the order of $e^g$ is the degree of $g$, $\lambda$ must be an integer. This completes the proof.
+\end{proof}
+
+\begin{corollary}\label{cor:11.3.8}
+If $f$ is an entire function of order $\lambda$ and $\lambda$ is not an integer then $f$ assumes each complex value an infinite number of times.
+\end{corollary}
+
+\begin{proof}
+If $\alpha\in f(\mathbb{C})$, apply the preceding theorem to $f-\alpha$.
+\end{proof}
+
+\begin{exercises}
+\item\label{ex:11.3.1} Let $f$ be analytic in a region $G$ and suppose that $f$ is not identically zero. Let $G_0 = G - \{z\colon f(z)=0\}$ and define $h\colon G_0\to\mathbb{R}$ by $h(z)=\log|f(z)|$. Show that
+\[
+  \frac{\partial h}{\partial x} - i\frac{\partial h}{\partial y} = \frac{f'}{f} \quad\text{on } G_0.
+\]
+
+\item Refer to Exercise \ref{ex:11.2.8} and show that if $\lambda_1\ne \lambda_2$ then $\lambda=\max(\lambda_1,\lambda_2)$.
+
+\item
+\begin{enumerate}[label=\upshape(\alph*), leftmargin=*]
+  \item Let $f$ and $g$ be entire functions of finite order $\lambda$ and suppose that $f(a_n)=g(a_n)$ for a sequence $\{a_n\}$ such that $\sum |a_n|^{-(\lambda+1)} = \infty$. Show that $f=g$.
+  \item Use Exercise \ref{ex:11.2.9} to show that if $f, g$ and $\{a_n\}$ are as in part (a) with\linebreak $\sum |a_n|^{-(\lambda+\epsilon)} = \infty$ for some $\epsilon>0$ then $f=g$.
+  \item Find all entire functions $f$ of finite order such that $f(\log n)=n$.
+  \item Give an example of an entire function with zeros $\{\log 2, \log 3, \ldots\}$.
+\end{enumerate}
+\end{exercises}
+

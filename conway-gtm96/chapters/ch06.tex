@@ -1,0 +1,708 @@
+\chapter{Linear Operators on a Banach Space}
+
+\section{The Adjoint of a Linear Operator}
+\label{sec:6.1}
+
+Suppose $\mathcal{X}$ and $\mathcal{Y}$ are vector spaces and $T\colon \mathcal{X} \to \mathcal{Y}$ is a linear transformation. Let $\mathcal{Y}' = \text{all of the linear functionals of } \mathcal{Y} \to \mathbb{F}$. If $y' \in \mathcal{Y}'$, then $y' \circ T\colon \mathcal{X} \to \mathbb{F}$ is easily seen to be a linear functional on $\mathcal{X}$. That is, $y' \circ T \in \mathcal{X}'$. This defines a map
+\[
+T'\colon \mathcal{Y}' \to \mathcal{X}'
+\]
+by $T'(y') = y' \circ T$. The first result shows that if $\mathcal{X}$ and $\mathcal{Y}$ are Banach spaces, then the map $T'$ can be used to determine when $T$ is bounded. Another equivalent formulation of boundedness is given by means of the weak topology.
+
+\begin{theorem}\label{thm:6.1.1}
+If $\mathcal{X}$ and $\mathcal{Y}$ are Banach spaces and $T\colon \mathcal{X} \to \mathcal{Y}$ is a linear transformation, then the following statements are equivalent.
+\begin{enumerate}
+    \item[\rm(a)] $T$ is bounded.
+    \item[\rm(b)] $T'(\mathcal{Y}^*) \subseteq \mathcal{X}^*$.
+    \item[\rm(c)] $T\colon (\mathcal{X}, \text{weak}) \to (\mathcal{Y}, \text{weak})$ is continuous.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) $\Rightarrow$ (b): If $y^* \in \mathcal{Y}^*$, then $T'(y^*) \in \mathcal{X}'$; it must be shown that $T'(y^*) \in \mathcal{X}^*$.
+But
+\[
+|T'(y^*)(x)| = |y^* \circ T(x)| = |\langle T(x), y^* \rangle| \leq \|T(x)\|\|y^*\| \leq \|T\|\|y^*\|\|x\|.
+\]
+So $T'(y^*) \in \mathcal{X}^*$.
+
+(b) $\Rightarrow$ (c): If $\{x_i\}$ is a net in $\mathcal{X}$ and $x_i \to 0$ weakly, then for $y^*$ in $\mathcal{Y}^*$, $\langle T(x_i), y^* \rangle = T'(y^*)(x_i) \to 0$ since $T'(y^*) \in \mathcal{X}^*$. Hence $T(x_i) \to 0$ weakly in $\mathcal{Y}$.
+
+(c) $\Rightarrow$ (b): If $y^* \in \mathcal{Y}^*$, then $y^* \circ T\colon \mathcal{X} \to \mathbb{F}$ is weakly continuous by (c). Hence $T'(y^*) = y^* \circ T \in \mathcal{X}^*$ by (V.\ref{thm:5.1.2}).
+
+(b) $\Rightarrow$ (a): Let $y^* \in \mathcal{Y}^*$ and put $x^* = T'(y^*)$. So $x^* \in \mathcal{X}^*$ by (b). So if $x \in \operatorname{ball} \mathcal{X}$, $|\langle T(x), y^* \rangle| = |\langle x, x^* \rangle| \leq \|x^*\|$. That is, $\sup \{|\langle T(x), y^* \rangle|\colon x \in \operatorname{ball} \mathcal{X}\} < \infty$. Hence $T(\operatorname{ball} \mathcal{X})$ is weakly bounded; by the PUB, $T(\operatorname{ball} \mathcal{X})$ is norm bounded and so $\|T\| < \infty$.
+\end{proof}
+
+The preceding result is useful, though strictly speaking it is not necessary for the purpose of defining the adjoint of an operator $A$ in $\mathcal{B}(\mathcal{X}, \mathcal{Y})$, which we now turn to. If $A \in \mathcal{B}(\mathcal{X}, \mathcal{Y})$ and $y^* \in \mathcal{Y}^*$, then $y^* \circ A = A'(y^*) \in \mathcal{X}^*$. This defines a map $A^*\colon \mathcal{Y}^* \to \mathcal{X}^*$, where $A^* = A'|\mathcal{Y}^*$. Hence
+\begin{gtmeq}\label{eq:6.1.2}
+\langle x, A^*(y^*) \rangle = \langle A(x), y^* \rangle
+\end{gtmeq}
+for $x$ in $\mathcal{X}$ and $y^*$ in $\mathcal{Y}^*$. $A^*$ is called the \emph{adjoint} of $A$.
+
+Before exploring the concept let's see how this compares with the definition of the adjoint of an operator on Hilbert space given in \S\text{II}.2. There is a difference, but only a small one. When $\mathcal{H}$ is identified with $\mathcal{H}^*$, the dual space of $\mathcal{H}$, the identification is not linear but conjugate linear (if $\mathbb{F} = \mathbb{C}$). The isometry $h \mapsto L_h$ of $\mathcal{H}$ onto $\mathcal{H}^*$, where $L_h(f) = \langle f, h \rangle$, satisfies $L_{\alpha h} = \bar{\alpha} L_h$. Thus the definition of $A^*$ given in (\ref{eq:6.1.2}) above is not the same as the adjoint of an operator on Hilbert space, since in (\ref{eq:6.1.2}) $A^*$ is defined on $\mathcal{Y}^*$ and not some conjugate-linear isomorphic image of it. In particular, if the definition (\ref{eq:6.1.2}) is applied to a matrix $A$ acting on $\mathbb{C}^d$ considered as a Banach space, its adjoint corresponds to the transpose of $A$. If $\mathbb{C}^d$ is considered as a Hilbert space, then the matrix of $A^*$ is the conjugate transpose of the matrix of $A$. This difference will not confuse us but it will serve to explain minor differences that will appear in the treatment of the two types of adjoints. The first of these occurs in the next result.
+
+\begin{proposition}\label{prop:6.1.3}
+If $\mathcal{X}$ and $\mathcal{Y}$ are Banach spaces, $A, B \in \mathcal{B}(\mathcal{X}, \mathcal{Y})$, and $\alpha, \beta \in \mathbb{F}$, then $(\alpha A + \beta B)^* = \alpha A^* + \beta B^*$. Moreover, $A^*\colon (\mathcal{Y}^*, \mathrm{wk}^*) \to (\mathcal{X}^*, \mathrm{wk}^*)$ is continuous.
+\end{proposition}
+
+Note the absence of conjugates. The proof is left to the reader.
+
+If $A \in \mathcal{B}(\mathcal{X}, \mathcal{Y})$, then it is easy to see that $A^* \in \mathcal{B}(\mathcal{Y}^*, \mathcal{X}^*)$. In fact, if $y^* \in \operatorname{ball} \mathcal{Y}^*$ and $x \in \operatorname{ball} \mathcal{X}$, then $|\langle x, A^*y^* \rangle| = |\langle Ax, y^* \rangle| \leq \|Ax\| \leq \|A\|$. Hence $\|A^*y^*\| \leq \|A\|$ if $y^* \in \operatorname{ball} \mathcal{Y}^*$, so that $\|A^*\| \leq \|A\|$. This implies that $(A^*)^* \equiv A^{**}$ can be defined,
+\[
+A^{**}\colon \mathcal{X}^{**} \to \mathcal{Y}^{**},\qquad \langle A^{**}x^{**}, y^* \rangle = \langle x^{**}, A^*y^* \rangle
+\]
+for $x^{**}$ in $\mathcal{X}^{**}$ and $y^*$ in $\mathcal{Y}^*$.
+
+Suppose $x \in \mathcal{X}$ and consider $x$ as an element of $\mathcal{X}^{**}$ via the natural embedding of $\mathcal{X}$ into its double dual. What is $A^{**}(x)$? For $y^*$ in $\mathcal{Y}^*$,
+\[
+\langle A^{**}(x), y^* \rangle = \langle x, A^*y^* \rangle = \langle Ax, y^* \rangle.
+\]
+That is, $A^{**}|\mathcal{X} = A$. This is the first part of the next proposition.
+
+\begin{proposition}\label{prop:6.1.4}
+If $\mathcal{X}$ and $\mathcal{Y}$ are Banach spaces and $A \in \mathcal{B}(\mathcal{X}, \mathcal{Y})$, then:
+\begin{enumerate}
+    \item[\rm(a)] $A^{**}|\mathcal{X} = A$;
+    \item[\rm(b)] $\|A^*\| = \|A\|$;
+    \item[\rm(c)] if $A$ is invertible, then $A^*$ is invertible and $(A^*)^{-1} = (A^{-1})^*$;
+    \item[\rm(d)] if $\mathcal{Z}$ is a Banach space and $B \in \mathcal{B}(\mathcal{Y}, \mathcal{Z})$, then $(BA)^* = A^*B^*$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Part (a) was proved above. It was shown that $\|A^*\| \leq \|A\|$. Thus $\|A^{**}\| \leq \|A^*\|$. So if $x \in \operatorname{ball} \mathcal{X}$, then (a) implies that $\|Ax\| = \|A^{**}x\| \leq \|A^{**}\| \leq \|A^*\|$. Hence $\|A\| \leq \|A^*\|$.
+
+The remainder of the proof is left to the reader.
+\end{proof}
+
+\begin{example}\label{ex:6.1.5}
+Let $(X, \Omega, \mu)$ and $M_\phi\colon L^p(\mu) \to L^p(\mu)$ be as in Example~III.\ref{ex:3.2.2}. If $1 \leq p < \infty$ and $1/p + 1/q = 1$, then $M_\phi^*\colon L^q(\mu) \to L^q(\mu)$ is given by $M_\phi^* f = \phi f$. That is, $M_\phi^* = M_\phi$.
+\end{example}
+
+\begin{example}\label{ex:6.1.6}
+Let $K$ and $k$ be as in Example~III.\ref{ex:3.2.3}. If $1 \leq p < \infty$ and $1/p + 1/q = 1$, then $K^*\colon L^q(\mu) \to L^q(\mu)$ is the integral operator with kernel $k^*(x, y) \equiv k(y, x)$.
+\end{example}
+
+\begin{example}\label{ex:6.1.7}
+Let $X$, $Y$, $\tau$, and $A$ be as in Example~III.\ref{ex:3.2.4}. Then $A^*\colon M(Y) \to M(X)$ is given by
+\[
+(A^*\mu)(\Delta) = \mu(\tau^{-1}(\Delta))
+\]
+for every Borel subset $\Delta$ of $X$ and every $\mu$ in $M(Y)$.
+\end{example}
+
+Compare (\ref{ex:6.1.5}) and (\ref{ex:6.1.6}) with (II.\ref{ex:2.2.8}) and (II.\ref{ex:2.2.9}) to see the contrast between the adjoint of an operator on a Banach space with the adjoint of a Hilbert space operator.
+
+\begin{proposition}\label{prop:6.1.8}
+If $A \in \mathcal{B}(\mathcal{X}, \mathcal{Y})$, then $\ker A^* = (\operatorname{ran} A)^\perp$\linebreak and $\ker A = {}^\perp(\operatorname{ran} A^*)$.
+\end{proposition}
+
+The proof of this useful result is similar to that of Theorem~II.\ref{thm:2.2.19} and is left to the reader.
+
+This enables us to prove the converse of Proposition~\ref{prop:6.1.4}c.
+
+\begin{proposition}\label{prop:6.1.9}
+If $A \in \mathcal{B}(\mathcal{X}, \mathcal{Y})$, then $A$ is invertible if and only if $A^*$ is invertible.
+\end{proposition}
+
+\begin{proof}
+In light of (1.4c) it suffices to assume that $A^*$ is invertible and show that $A$ is invertible. Since $A^*$ is an open mapping, there is a constant $c > 0$ such that $A^*(\operatorname{ball} \mathcal{Y}^*) \supseteq \{x^* \in \mathcal{X}^*\colon \|x^*\| \leq c\}$. So if $x \in \mathcal{X}$, then
+\begin{align*}
+\|Ax\| &= \sup \{|\langle Ax, y^* \rangle|\colon y^* \in \operatorname{ball} \mathcal{Y}^*\} \\
+&= \sup \{|\langle x, A^*y^* \rangle|\colon y^* \in \operatorname{ball} \mathcal{Y}^*\} \\
+&\geq \sup \{|\langle x, x^* \rangle|\colon x^* \in \mathcal{X}^* \text{ and } \|x^*\| \leq c\} \\
+&= c \|x\|.
+\end{align*}
+Thus $\ker A = (0)$ and $\operatorname{ran} A$ is closed. (Why?) On the other hand, $(\operatorname{ran} A)^\perp = \ker A^* = (0)$ since $A^*$ is invertible. Thus $\operatorname{ran} A$ is also dense. This implies that $A$ is surjective and thus invertible.
+\end{proof}
+
+This section concludes with the following useful result that seems to be somewhat unfamiliar to parts of the mathematical community.
+
+\begin{theorem}\label{thm:6.1.10}
+If $\mathcal{X}$ and $\mathcal{Y}$ are Banach spaces and $A \in \mathcal{B}(\mathcal{X}, \mathcal{Y})$, then the following statements are equivalent.
+\begin{enumerate}
+    \item[\rm(a)] $\operatorname{ran} A$ is closed.
+    \item[\rm(b)] $\operatorname{ran} A^*$ is weak$^*$ closed.
+    \item[\rm(c)] $\operatorname{ran} A^*$ is norm closed.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+It is clear that (b) implies (c), so it will be shown that (a) implies (b) and (c) implies (a). Before this is done, it will be shown that it suffices to prove the theorem under the additional hypothesis that $A$ is injective and has dense range.
+
+Let $\mathcal{Z} = \operatorname{cl}(\operatorname{ran} A)$. Thus $A\colon \mathcal{X} \to \mathcal{Z}$ induces a bounded linear map\linebreak $B\colon \mathcal{X}/\ker A \to \mathcal{Z}$ defined by $B(x + \ker A) = Ax$. If $Q\colon \mathcal{X} \to \mathcal{X}/\ker A$ is the natural map, the diagram
+\[
+\begin{tikzcd}[row sep=1.4cm, column sep=1.8cm]
+\mathcal{X} \arrow[r, "A"] \arrow[d, "Q"'] & \mathcal{Z} \arrow[r, hook] & \mathcal{Y} \\
+\mathcal{X}/\ker A \arrow[ur, "B"'] & &
+\end{tikzcd}
+\]
+commutes. (Why is $B$ bounded?) It is easy to see that $B$ is injective and that $B$ has dense range. In fact, $\operatorname{ran} B = \operatorname{ran} A$, so $\operatorname{ran} A$ is closed if and only if $\operatorname{ran} B$ is closed. Let's examine $B^*\colon \mathcal{Z}^* \to (\mathcal{X}/\ker A)^*$. By (V.\ref{thm:5.2.2}), $(\mathcal{X}/\ker A)^* = (\ker A)^\perp = \operatorname{wk}^*\operatorname{cl}(\operatorname{ran} A^*) \subseteq \mathcal{X}^*$ by (\ref{prop:6.1.8}). Also by (V.\ref{thm:5.2.3}), since $\mathcal{Z} \leq \mathcal{Y}$, $\mathcal{Z}^* = \mathcal{Y}^*/\mathcal{Z}^\perp = \mathcal{Y}^*/(\operatorname{ran} A)^\perp = \mathcal{Y}^*/\ker A^*$ by (\ref{prop:6.1.8}). Thus,
+\[
+B^*\colon \mathcal{Y}^*/\ker A^* \to (\ker A)^\perp.
+\]
+
+\begin{claim}\label{clm:6.1.11}
+$B^*(y^* + \ker A^*) = A^*y^*$ for all $y^*$ in $\mathcal{Y}^*$.
+\end{claim}
+
+To see this, let $x \in \mathcal{X}$ and $y^* \in \mathcal{Y}^*$. Making the appropriate identifications as in (V.\ref{thm:5.2.2}) and (V.\ref{thm:5.2.3}) gives $\langle x + \ker A, B^*(y^* + \ker A^*) \rangle = \langle B(x + \ker A), y^* + \ker A^* \rangle = \langle Ax, y^* + (\operatorname{ran} A)^\perp \rangle = \langle Ax, y^* \rangle = \langle x, A^*y^* \rangle = \langle x + \ker A, A^*y^* \rangle$. Since $x$ was arbitrary, (\ref{clm:6.1.11}) is established.
+
+Note that Claim~\ref{clm:6.1.11} implies that $\operatorname{ran} B^* = \operatorname{ran} A^*$. Hence $\operatorname{ran} A^*$ is weak$^*$ (resp., norm) closed if and only if $\operatorname{ran} B^*$ is weak$^*$ (resp., norm) closed.
+
+This discussion shows that the theorem is equivalent to the analogous theorem in which there is the additional hypothesis that $A$ is injective and has dense range. It is assumed, therefore, that $\ker A = (0)$ and $\operatorname{cl}(\operatorname{ran} A) = \mathcal{Y}$.
+
+(a) $\Rightarrow$ (b): Since $\operatorname{ran} A$ is closed, the additional hypothesis implies that $A$ is bijective. By the Inverse Mapping Theorem, $A^{-1} \in \mathcal{B}(\mathcal{Y}, \mathcal{X})$. Hence $A^*$ is invertible (1.4c). Since $A^*$ is invertible, $\operatorname{ran} A^* = \mathcal{X}^*$ and hence is weak$^*$ closed.
+
+(c) $\Rightarrow$ (b): Since $\operatorname{ran} A$ is dense in $\mathcal{Y}$, $\ker A^* = (\operatorname{ran} A)^\perp$ (\ref{prop:6.1.8}) = (0). Thus $A^*\colon \mathcal{Y}^* \to \operatorname{ran} A^*$ is a bijection. Since $\operatorname{ran} A^*$ is norm closed, it is a Banach space. By the Inverse Mapping Theorem, there is a constant $c > 0$ such that $\|A^*y^*\| \geq c \|y^*\|$ for all $y^*$ in $\mathcal{Y}^*$.
+
+To show that $\operatorname{ran} A^*$ is weak$^*$ closed, the Krein--Smulian Theorem (V.\ref{cor:5.12.6}) will be used. Thus suppose $\{A^*y_i^*\}$ is a net in $\operatorname{ran} A^*$ with $\|A^*y_i^*\| \leq 1$ such that $A^*y_i^* \to x^*$ $\sigma(\mathcal{X}^*, \mathcal{X})$ for some $x^*$ in $\mathcal{X}^*$. Thus $\|y_i^*\| \leq c^{-1}$ for all $y_i^*$. By Alaoglu's Theorem there is a $y^*$ in $\mathcal{Y}^*$ such that $y_i^* \xrightarrow[\text{cl}]{} y^*$ $\sigma(\mathcal{Y}^*, \mathcal{Y})$. Thus (\ref{prop:6.1.3}), $A^*y_i^* \xrightarrow[\text{cl}]{} A^*y^*$ $\sigma(\mathcal{X}^*, \mathcal{X})$, and so $x^* = A^*y^* \in \operatorname{ran} A^*$. By (V.\ref{cor:5.12.6}), $\operatorname{ran} A^*$ is weak$^*$ closed.
+
+\gtmtarget{ix064}(b) $\Rightarrow$ (a): Since $\operatorname{ran} A^*$ is weak$^*$ closed, $\operatorname{ran} A^* = (\ker A)^\perp = \mathcal{X}^*$. Also $\ker A^* = (\operatorname{ran} A)^\perp = (0)$ since $A$ has dense range. Thus $A^*$ is a bijection and is thus invertible. By Proposition~\ref{prop:6.1.9}, $A$ is invertible and thus has closed range.
+\end{proof}
+
+A proof that condition (c) in the preceding theorem implies (a) which avoids the weak$^*$ topology can be found in Kaufman [1966].
+
+\begin{exercises}
+\item \label{exercise:6.1.1} Prove Proposition~\ref{prop:6.1.3}.
+
+\item \label{exercise:6.1.2} Complete the proof of Proposition~\ref{prop:6.1.4}.
+
+\item \label{exercise:6.1.3} Verify the statement made in (\ref{ex:6.1.5}).
+
+\item \label{exercise:6.1.4} Verify the statement made in (\ref{ex:6.1.6}).
+
+\item \label{exercise:6.1.5} Verify the statement made in (\ref{ex:6.1.7}).
+
+\item \label{exercise:6.1.6} Let $1 \leq p < \infty$ and define $S\colon l^p \to l^p$ by $S(\alpha_1, \alpha_2, \dots) = (0, \alpha_1, \alpha_2, \dots)$. Compute $S^*$.
+
+\item \label{exercise:6.1.7} Let $A \in \mathcal{B}(c_0)$ and for $n \geq 1$, define $e_n$ in $c_0$ by $e_n(n) = 1$ and $e_n(m) = 0$ for $m \neq n$. Put $\alpha_{mn} = (Ae_n)(m)$ for $m, n \geq 1$.\linebreak Prove:
+(a) $M \equiv \sup_m \sum_{n=1}^\infty |\alpha_{mn}| < \infty$;
+(b) for every $n$, $\alpha_{mn} \to 0$ as $m \to \infty$. Conversely, if $\{\alpha_{mn}\colon m, n \geq 1\}$ are scalars satisfying (a) and (b), then
+\[
+(Ax)(m) = \sum_{n=1}^\infty \alpha_{mn} x(n)
+\]
+defines a bounded operator $A$ on $c_0$ and $\|A\| = M$. Find $A^*$.
+
+\item \label{exercise:6.1.8} Let $A \in \mathcal{B}(l^1)$ and for $n \geq 1$ define $e_n$ in $l^1$ by $e_n(n) = 1$, $e_n(m) = 0$ for $m \neq n$. Put $\alpha_{mn} = (Ae_n)(m)$ for $m, n \geq 1$.\linebreak Prove: (a) $M \equiv \sup_n \sum_{m=1}^\infty |\alpha_{mn}| < \infty$; (b) for every $m$, $\sup_n |\alpha_{mn}| < \infty$. Conversely, if $\{\alpha_{mn}\colon m, n \geq 1\}$ are scalars satisfying (a) and (b), then
+\[
+(Af)(m) = \sum_{n=1}^\infty \alpha_{mn} f(n)
+\]
+defines a bounded operator $A$ on $l^1$ and $\|A\| = M$. Find $A^*$.
+
+\item \label{exercise:6.1.9} (Bonsall~\cite{Bonsall1986}) Let $\mathcal{X}$ be a Banach space, $Z$ a nonempty set, and $u\colon Z \to \mathcal{X}$. If there are positive constants $M_1$ and $M_2$ such that (i) $\|u(z)\| \leq M_1$ for all $z$ in $Z$ and (ii) for every $x^*$ in $\mathcal{X}$, $\sup \{|\langle u(z), x^* \rangle|\colon z \in Z\} \geq M_2 \|x^*\|$; then for every $x$ in $\mathcal{X}$ there is an $f$ in $l^1(Z)$ such that ($*$) $x = \sum \{f(z)u(z)\colon z \in Z\}$ and $M_2 \inf \|f\|_1 \leq \|x\| \leq M_1 \inf \|f\|_1$, where the infimum is taken over all $f$ in $l^1(Z)$ such that ($*$) holds. (Hint: define $T\colon l^1(Z) \to \mathcal{X}$ by $Tf = \sum \{f(z)u(z)\colon z \in Z\}$.)
+
+\gtmtarget{ix291}\item \label{exercise:6.1.10} (Bonsall~\cite{Bonsall1986}) Let $m$ be normalized Lebesgue measure on $\partial\mathbb{D}$ and for $|z| < 1$ and $|w| = 1$ let $p_z(w) = (1 - |z|^2)/|1 - \bar{z}w|^2$. So $p_z$ is the Poisson kernel. Show that if $f \in L^1(m)$, then there is a sequence $\{z_n\} \subseteq \mathbb{D}$ and a sequence $\{\lambda_n\}$ in $l^1$ such that ($*$) $f = \sum_{n=1}^\infty \lambda_n p_{z_n}$. Moreover, $\|f\|_1 = \inf \sum_{n=1}^\infty |\lambda_n|$, where the infimum is taken over all $\{\lambda_n\}$ in $l^1$ such that ($*$) holds. (Hint: use Exercise~\ref{exercise:6.1.9}.)
+
+\item \label{exercise:6.1.11} If $\mathcal{X}$ and $\mathcal{Y}$ are Banach spaces and $B \in \mathcal{B}(\mathcal{Y}^*, \mathcal{X}^*)$, then there is an operator $A$ in $\mathcal{B}(\mathcal{X}, \mathcal{Y})$ such that $B = A^*$ if and only if $B$ is wk$^*$-continuous.
+
+\item \label{exercise:6.1.12} If $\mathcal{X}$ is a Banach space and $\mathcal{M}$ and $\mathcal{N}$ are closed subspaces, show that the following statements are equivalent. (a) $\mathcal{M} + \mathcal{N}$ is closed. (b) the range of the linear transformation $x \mapsto (x + \mathcal{M}) \oplus (x + \mathcal{N})$ from $\mathcal{X}$ into $\mathcal{X}/\mathcal{M} \oplus \mathcal{X}/\mathcal{N}$ is closed. (c) $\mathcal{M}^\perp + \mathcal{N}^\perp$ is norm closed in $\mathcal{X}^*$. (d) $\mathcal{M}^\perp + \mathcal{N}^\perp$ is weak$^*$ closed in $\mathcal{X}^*$.
+\end{exercises}
+
+\gtmtarget{ix027}\section[* The Banach--Stone Theorem]{* The Banach--Stone Theorem}
+\label{sec:6.2}
+
+As an application of the adjoint of a linear map, the isometries between spaces of the form $C(X)$ and $C(Y)$ will be characterized. Note that if $X$ and $Y$ are compact spaces, $\tau\colon Y \to X$ is a continuous map, and $Af = f \circ \tau$ for $f$ in $C(X)$, then (III.\ref{ex:3.2.4}) $A$ is a bounded linear map and $\|A\| = 1$. Moreover, $A$ is an isometry if and only if $\tau$ is surjective. If $A$ is a surjective isometry, then $\tau$ must be a homeomorphism. Indeed, suppose $A$ is a surjective isometry; it must be shown that $\tau$ is injective. If $y_0, y_1 \in Y$ and $y_0 \neq y_1$, then there is a $g$ in $C(Y)$ such that $g(y_0) = 0$ and $g(y_1) = 1$. Let $f \in C(X)$ such that $Af = g$. Thus $f(\tau(y_0)) = g(y_0) = 0$ and $f(\tau(y_1)) = 1$. Hence $\tau(y_0) \neq \tau(y_1)$.
+
+So if $\tau\colon Y \to X$ is a homeomorphism and $\alpha\colon Y \to \mathbb{F}$ is a continuous function, with $|\alpha(y)| \equiv 1$, then $T\colon C(X) \to C(Y)$ defined by $(Tf)(y) = \alpha(y)f(\tau(y))$ is a surjective isometry. The next result gives a converse to this.
+
+\begin{theorem}[The Banach--Stone Theorem]\label{thm:6.2.1}
+If $X$ and $Y$ are compact and $T\colon C(X) \to C(Y)$ is a surjective isometry, then there is a homeomorphism $\tau\colon Y \to X$ and a function $\alpha$ in $C(Y)$ such that $|\alpha(y)| = 1$ for all $y$ and
+\[
+(Tf)(y) = \alpha(y)f(\tau(y))
+\]
+for all $f$ in $C(X)$ and $y$ in $Y$.
+\end{theorem}
+
+\begin{proof}
+Consider $T^*\colon M(Y) \to M(X)$. Because $T$ is a surjective isometry, $T^*$ is also. (Verify.) Thus $T^*$ is a weak$^*$ homeomorphism of $\operatorname{ball} M(Y)$ onto $\operatorname{ball} M(X)$ that distributes over convex combinations. Hence (Why?)
+\[
+T^*(\operatorname{ext}[\operatorname{ball} M(Y)]) = \operatorname{ext}[\operatorname{ball} M(X)].
+\]
+By Theorem~V.\ref{thm:5.8.4} this implies that for every $y$ in $Y$ there is a unique $\tau(y)$ in $X$ and a unique scalar $\alpha(y)$ such that $|\alpha(y)| = 1$ and
+\[
+T^*(\delta_y) = \alpha(y)\delta_{\tau(y)}.
+\]
+By the uniqueness, $\alpha\colon Y \to \mathbb{F}$ and $\tau\colon Y \to X$ are well-defined functions.
+
+\begin{claim}\label{clm:6.2.2}
+$\alpha\colon Y \to \mathbb{F}$ is continuous.
+\end{claim}
+
+If $\{y_i\}$ is a net in $Y$ and $y_i \to y$, then $\delta_{y_i} \to \delta_y$ weak$^*$ in $M(Y)$. Hence $\alpha(y_i)\delta_{\tau(y_i)} = T^*(\delta_{y_i}) \to T^*(\delta_y) = \alpha(y)\delta_{\tau(y)}$ weak$^*$ in $M(X)$. In particular, $\alpha(y_i) = \langle 1, T^*(\delta_{y_i}) \rangle \to \langle 1, T^*(\delta_y) \rangle = \alpha(y)$, proving (\ref{clm:6.2.2}).
+
+\begin{claim}\label{clm:6.2.3}
+$\tau\colon Y \to X$ is a homeomorphism.
+\end{claim}
+
+As in the proof of (\ref{clm:6.2.2}), if $y_i \to y$ in $Y$, then $\alpha(y_i)\delta_{\tau(y_i)} \to \alpha(y)\delta_{\tau(y)}$ weak$^*$ in $M(X)$. Also, $\alpha(y_i) \to \alpha(y)$ in $\mathbb{F}$ by (\ref{clm:6.2.2}). Thus
+\[
+\delta_{\tau(y_i)} = \alpha(y_i)^{-1} [\alpha(y_i)\delta_{\tau(y_i)}] \to \delta_{\tau(y)}.
+\]
+By (V.\ref{prop:5.6.1}) this implies that $\tau(y_i) \to \tau(y)$, so that $\tau\colon Y \to X$ is continuous.
+
+If $y_1, y_2 \in Y$ and $y_1 \neq y_2$, then $\alpha(y_1)\delta_{y_1} \neq \alpha(y_2)\delta_{y_2}$. Since $T^*$ is injective, it is easy to see that $\tau(y_1) \neq \tau(y_2)$ and so $\tau$ is one-to-one. If $x \in X$, then the fact that $T^*$ is surjective implies that there is a $\mu$ in $M(Y)$ such that $T^*\mu = \delta_x$. It must be that $\mu \in \operatorname{ext}[\operatorname{ball} M(Y)]$ (Why?), so that $\mu = \beta \delta_y$ for some $y$ in $Y$ and $\beta$ in $\mathbb{F}$ with $|\beta| = 1$. Thus $\delta_x = T^*(\beta \delta_y) = \beta \alpha(y)\delta_{\tau(y)}$. Hence $\beta = \overline{\alpha(y)}$ and $\tau(y) = x$. Therefore $\tau\colon Y \to X$ is a continuous bijection and hence must be a homeomorphism (A.\ref{prop:A.2.8}). This establishes (\ref{clm:6.2.3}).
+
+If $f \in C(X)$ and $y \in Y$, then $T(f)(y) = \langle Tf, \delta_y \rangle = \langle f, T^*\delta_y \rangle = \langle f, \alpha(y)\delta_{\tau(y)} \rangle = \alpha(y)f(\tau(y))$.
+\end{proof}
+
+\section{Compact Operators}
+\label{sec:6.3}
+
+The following definition generalizes the concept of a compact operator from a Hilbert space to a Banach space.
+
+\begin{definition}\label{def:6.3.1}
+If $\mathcal{X}$ and $\mathcal{Y}$ are Banach spaces and $A\colon \mathcal{X} \to \mathcal{Y}$ is a linear transformation, then $A$ is \emph{compact} if $\operatorname{cl} A(\operatorname{ball} \mathcal{X})$ is compact in $\mathcal{Y}$.
+\end{definition}
+
+The reader should become reacquainted with Section~II.\ref{sec:2.4}.
+
+It is easy to see that compact operators are bounded.
+
+For operators on a Hilbert space the following concept is equivalent to compactness, as will be seen.
+
+\gtmtarget{ix074}\begin{definition}\label{def:6.3.2}
+If $\mathcal{X}$ and $\mathcal{Y}$ are Banach spaces and $A \in \mathcal{B}(\mathcal{X}, \mathcal{Y})$, then $A$ is \emph{completely continuous} if for any sequence $\{x_n\}$ in $\mathcal{X}$ such that $x_n \to x$ weakly it follows that $\|Ax_n - Ax\| \to 0$.
+\end{definition}
+
+\begin{proposition}\label{prop:6.3.3}
+Let $\mathcal{X}$ and $\mathcal{Y}$ be Banach spaces and let $A \in \mathcal{B}(\mathcal{X}, \mathcal{Y})$.
+\begin{enumerate}
+    \item[\rm(a)] If $A$ is a compact operator, then $A$ is completely continuous.
+    \item[\rm(b)] If $\mathcal{X}$ is reflexive and $A$ is completely continuous, then $A$ is compact.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Let $\{x_n\}$ be a sequence in $\mathcal{X}$ such that $x_n \to 0$ weakly. By the PUB, $M = \sup_n \|x_n\| < \infty$. Without loss of generality, it may be assumed that $M \leq 1$. Hence $\{Ax_n\} \subseteq \operatorname{cl} A(\operatorname{ball} \mathcal{X})$. Since $A$ is compact, there is a subsequence $\{x_{n_k}\}$ and a $y$ in $\mathcal{Y}$ such that $\|Ax_{n_k} - y\| \to 0$. But $x_{n_k} \to 0$ (wk) and $A\colon (\mathcal{X}, \text{wk}) \to (\mathcal{Y}, \text{wk})$ is continuous (1.1c). Hence $Ax_{n_k} \to A(0) = 0$ (wk). Thus $y = 0$. Since $0$ is the unique cluster point of $\{Ax_n\}$ and this sequence is contained in a compact set, $\|Ax_n\| \to 0$.
+
+(b) First assume that $\mathcal{X}$ is separable; so $(\operatorname{ball} \mathcal{X}, \text{wk})$ is a compact metric space. So if $\{x_n\}$ is a sequence in $\operatorname{ball} \mathcal{X}$ there is an $x$ in $\mathcal{X}$ and a subsequence $\{x_{n_k}\}$ such that $x_{n_k} \to x$ weakly. Since $A$ is completely continuous, $\|Ax_{n_k} - Ax\| \to 0$. Thus $A(\operatorname{ball} \mathcal{X})$ is sequentially compact; that is, $A$ is a compact operator.
+
+Now let $\mathcal{X}$ be arbitrary and let $\{x_n\} \subseteq \operatorname{ball} \mathcal{X}$. If $\mathcal{X}_1$ is the closed linear span of $\{x_n\}$, then $\mathcal{X}_1$ is separable and reflexive. If $A_1 = A|\mathcal{X}_1$, then $A_1\colon \mathcal{X}_1 \to \mathcal{Y}$ is easily seen to be completely continuous. By the first paragraph, $A_1$ is compact. Thus $\{Ax_n\} = \{A_1 x_n\}$ has a convergent subsequence. Since $\{x_n\}$ was arbitrary, $A$ is a compact operator.
+\end{proof}
+
+In the proof of (3.3b), the fact that $A(\operatorname{ball} \mathcal{X})$ is compact, and hence closed, is a consequence of the reflexivity of $\mathcal{X}$.
+
+By Proposition~V.\ref{prop:5.5.2}, every operator in $\mathcal{B}(l^1)$ is completely continuous. However, there are noncompact operators in $\mathcal{B}(l^1)$ (for example, the identity operator).
+
+There has been relatively little study of completely continuous operators that I am aware of. Most of the effort has been devoted to the study of compact operators and this is the direction we now pursue.
+
+\begin{theorem}[Schauder's Theorem]\label{thm:6.3.4}
+If $A \in \mathcal{B}(\mathcal{X}, \mathcal{Y})$, then $A$ is compact if and only if $A^*$ is compact.
+\end{theorem}
+
+\begin{proof}
+Assume $A$ is a compact operator and let $\{y_n^*\}$ be a sequence in $\operatorname{ball} \mathcal{Y}^*$. It must be shown that $\{A^* y_n^*\}$ has a norm convergent subsequence or, equivalently, a cluster point in the norm topology. By Alaoglu's Theorem, there is a $y^*$ in $\operatorname{ball} \mathcal{Y}^*$ such that $y_n^* \xrightarrow[\text{cl}]{} y^*$ (weak$^*$). It will be shown that $A^* y_n^* \xrightarrow[\text{cl}]{} A^* y^*$ in norm.
+
+Let $\varepsilon > 0$. Because $A(\operatorname{ball} \mathcal{X})$ has compact closure,\linebreak there are vectors $y_1, \dots, y_m$ in $\mathcal{Y}$ such that
+\[
+A(\operatorname{ball} \mathcal{X}) \subseteq \bigcup_{k=1}^m \{y \in \mathcal{Y}\colon \|y - y_k\| < \varepsilon/3\}.
+\] Since $y_n^* \xrightarrow[\text{cl}]{} y^*$ (weak$^*$), there is an $n$ such that $|\langle y_k, y^* - y_n^* \rangle| < \varepsilon/3$ for $1 \leq k \leq m$. Let $x$ be an arbitrary element in $\operatorname{ball} \mathcal{X}$ and choose $y_k$ such that $\|Ax - y_k\| < \varepsilon/3$. Then
+\begin{align*}
+|\langle x, A^*y^* - A^* y_n^* \rangle| &= |\langle Ax, y^* - y_n^* \rangle| \\
+&\leq |\langle Ax - y_k, y^* - y_n^* \rangle| + |\langle y_k, y^* - y_n^* \rangle| \\
+&\leq 2\|Ax - y_k\| + \varepsilon/3 < \varepsilon.
+\end{align*}
+Thus $\|A^* y^* - A^* y_n^*\| \leq \varepsilon$.
+
+For the converse, assume $A^*$ is compact. By the first half of the proof,\linebreak $A^{**}\colon \mathcal{X}^{**} \to \mathcal{Y}^{**}$ is compact. It is easy to check that $A = A^{**}|\mathcal{X}$ is compact.
+\end{proof}
+
+\gtmtarget{sym067}For Banach spaces $\mathcal{X}$ and $\mathcal{Y}$, $\mathcal{B}_0(\mathcal{X}, \mathcal{Y})$ denotes the set of all compact operators from $\mathcal{X}$ into $\mathcal{Y}$; $\mathcal{B}_0(\mathcal{X}) = \mathcal{B}_0(\mathcal{X}, \mathcal{X})$.
+
+\begin{proposition}\label{prop:6.3.5}
+Let $\mathcal{X}, \mathcal{Y}$, and $\mathcal{Z}$ be Banach spaces.
+\begin{enumerate}
+    \item[\rm(a)] $\mathcal{B}_0(\mathcal{X}, \mathcal{Y})$ is a closed linear subspace of $\mathcal{B}(\mathcal{X}, \mathcal{Y})$.
+    \item[\rm(b)] If $K \in \mathcal{B}_0(\mathcal{X}, \mathcal{Y})$ and $A \in \mathcal{B}(\mathcal{Y}, \mathcal{Z})$, then $AK \in \mathcal{B}_0(\mathcal{X}, \mathcal{Z})$.
+    \item[\rm(c)] If $K \in \mathcal{B}_0(\mathcal{X}, \mathcal{Y})$ and $A \in \mathcal{B}(\mathcal{Z}, \mathcal{X})$, then $KA \in \mathcal{B}_0(\mathcal{Z}, \mathcal{Y})$.
+\end{enumerate}
+\end{proposition}
+
+The proof of (\ref{prop:6.3.5}) is left as an exercise.
+
+\gtmtarget{ix166}\begin{corollary}\label{cor:6.3.6}
+If $\mathcal{X}$ is a Banach space, $\mathcal{B}_0(\mathcal{X})$ is a closed two-sided ideal in the algebra $\mathcal{B}(\mathcal{X})$.
+\end{corollary}
+
+Let $\mathcal{B}_{00}(\mathcal{X}, \mathcal{Y}) =$ the bounded operators $T\colon \mathcal{X} \to \mathcal{Y}$ for which $\operatorname{ran} T$ is finite dimensional. Operators in $\mathcal{B}_{00}(\mathcal{X}, \mathcal{Y})$ are called operators with \emph{finite rank}. It is easy to see that $\mathcal{B}_{00}(\mathcal{X}, \mathcal{Y}) \subseteq \mathcal{B}_0(\mathcal{X}, \mathcal{Y})$ and by (3.5a) the closure of $\mathcal{B}_{00}(\mathcal{X}, \mathcal{Y})$ is contained in $\mathcal{B}_0(\mathcal{X}, \mathcal{Y})$. Is $\mathcal{B}_{00}(\mathcal{X}, \mathcal{Y})$ dense in $\mathcal{B}_0(\mathcal{X}, \mathcal{Y})$?
+
+It was shown in (II.\ref{thm:2.4.4}) that if $\mathcal{H}$ is a Hilbert space, then $\mathcal{B}_0(\mathcal{H})$ is indeed the closure of $\mathcal{B}_{00}(\mathcal{H})$. Note that the availability of an orthonormal basis in a Hilbert space played a significant role in the proof of this theorem. There is a concept of a basis for a Banach space called a \emph{Schauder basis}. Any Banach space $\mathcal{X}$ with a Schauder basis has the property that $\mathcal{B}_{00}(\mathcal{X})$ is dense in $\mathcal{B}_0(\mathcal{X})$. Enflo~\cite{Enflo1973} gave an example of a separable reflexive Banach space $\mathcal{X}$ for which $\mathcal{B}_{00}(\mathcal{X})$ is not dense in $\mathcal{B}_0(\mathcal{X})$, and, hence, $\mathcal{X}$ has no Schauder basis. Davie~\cite{Davie1973} and~\cite{Davie1975} have simplifications of Enflo's proof. For the classical Banach spaces, however, every compact operator is the limit of a sequence of finite-rank operators.
+
+The remainder of this section is devoted to proving that for $X$ compact,\linebreak $\mathcal{B}_{00}(C(X))$ is dense in $\mathcal{B}_0(C(X))$. This begins with material that may be familiar to many readers but will be presented for those who are unacquainted with it.
+
+\gtmtarget{ix117}\begin{definition}\label{def:6.3.7}
+If $X$ is completely regular and $\mathcal{F} \subseteq C(X)$, then $\mathcal{F}$ is \emph{equicontinuous} if for every $\varepsilon > 0$ and for every $x_0$ in $X$ there is a neighborhood $U$ of $x_0$ such that $|f(x) - f(x_0)| < \varepsilon$ for all $x$ in $U$ and for all $f$ in $\mathcal{F}$.
+\end{definition}
+
+Note that for a single function $f$ in $C(X)$, $\mathcal{F} = \{f\}$ is equicontinuous. The concept of equicontinuity states that one neighborhood works for all $f$ in $\mathcal{F}$.
+
+\gtmtarget{ix018}\begin{theorem}[The Arzel\`a--Ascoli Theorem]\label{thm:6.3.8}
+If $X$ is compact and $\mathcal{F} \subseteq C(X)$, then $\mathcal{F}$ is totally bounded if and only if $\mathcal{F}$ is bounded and equicontinuous.
+\end{theorem}
+
+\begin{proof}
+Suppose $\mathcal{F}$ is totally bounded. It is easy to see that $\mathcal{F}$ is bounded. If $\varepsilon > 0$, then there are $f_1, \dots, f_n$ in $\mathcal{F}$ such that $\mathcal{F} \subseteq \bigcup_{k=1}^n \{f \in C(X)\colon \|f - f_k\| < \varepsilon/3\}$. If $x_0 \in X$, let $U$ be an open neighborhood of $x_0$ such that for $1 \leq k \leq n$ and $x$ in $U$, $|f_k(x) - f_k(x_0)| < \varepsilon/3$. If $f \in \mathcal{F}$, let $f_k$ be such that $\|f - f_k\| < \varepsilon/3$. Then for $x$ in $U$,
+\begin{align*}
+|f(x) - f(x_0)| &\leq |f(x) - f_k(x)| + |f_k(x) - f_k(x_0)| + |f_k(x_0) - f(x_0)| \\
+&< \varepsilon.
+\end{align*}
+Hence $\mathcal{F}$ is equicontinuous.
+
+Now assume that $\mathcal{F}$ is equicontinuous and $\mathcal{F} \subseteq \operatorname{ball} C(X)$. Let $\varepsilon > 0$. For each $x$ in $X$, let $U_x$ be an open neighborhood of $x$ such that $|f(x) - f(y)| < \varepsilon/3$ for $f$ in $\mathcal{F}$ and $y$ in $U_x$. Now $\{U_x\colon x \in X\}$ is an open covering of $X$. Since $X$ is compact, there are points $x_1, \dots, x_n$ in $X$ such that $X = \bigcup_{j=1}^n U_{x_j}$.
+
+Let $\{\alpha_1, \dots, \alpha_m\} \subseteq \mathbb{D}$ such that $\operatorname{cl} \mathbb{D} \subseteq \bigcup_{k=1}^m \{\alpha\colon |\alpha - \alpha_k| < \varepsilon/6\}$. Consider the collection $B$ of those ordered $n$-tuples $b = (\beta_1, \dots, \beta_n)$ for which there is a function $f_b$ in $\mathcal{F}$ such that $|f_b(x_j) - \beta_j| < \varepsilon/6$ for $1 \leq j \leq n$. Note that $B$ is not empty since $f(X) \subseteq \operatorname{cl} \mathbb{D}$ for every $f$ in $\mathcal{F}$. In fact, each $f$ in $\mathcal{F}$ gives rise to such a $b$ in $B$. Moreover $B$ is finite. Fix one function $f_b$ in $\mathcal{F}$ associated as above with $b$ in $B$.
+
+\begin{claim}\label{clm:6.3.9}
+$\mathcal{F} \subseteq \bigcup_{b \in B} \{f\colon \|f - f_b\| < \varepsilon\}$.
+\end{claim}
+
+Note that (\ref{clm:6.3.9}) implies that $\mathcal{F}$ is totally bounded.
+
+If $f \in \mathcal{F}$, there is a $b$ in $B$ such that $|f(x_j) - \beta_j| < \varepsilon/6$ for $1 \leq j \leq n$, and $|f_b(x_j) - \beta_j| < \varepsilon/6$ so $|f(x_j) - f_b(x_j)| < \varepsilon/3$ for $1 \leq j \leq n$. Therefore if $x \in X$, let $x_j$ be chosen such that $x \in U_{x_j}$. Thus $|f(x) - f_b(x)| \leq |f(x) - f(x_j)| + |f(x_j) - f_b(x_j)| + |f_b(x_j) - f_b(x)| < \varepsilon$. Since $x$ was arbitrary, $\|f - f_b\| < \varepsilon$.
+\end{proof}
+
+\begin{corollary}\label{cor:6.3.10}
+If $X$ is compact and $\mathcal{F} \subseteq C(X)$, then $\mathcal{F}$ is compact if and only if $\mathcal{F}$ is closed, bounded, and equicontinuous.
+\end{corollary}
+
+\begin{theorem}\label{thm:6.3.11}
+If $X$ is compact, then $\mathcal{B}_{00}(C(X))$ is dense in $\mathcal{B}_0(C(X))$.
+\end{theorem}
+
+\gtmtarget{ix402}\begin{proof}
+Let $T \in \mathcal{B}_0(C(X))$. Thus $T(\operatorname{ball} C(X))$ is bounded and equicontinuous by the Arzel\`a--Ascoli Theorem. If $\varepsilon > 0$ and $x \in X$, let $U_x$ be an open neighborhood of $x$ such that $|(Tf)(x) - (Tf)(y)| < \varepsilon$ for all $f$ in $\operatorname{ball} C(X)$ and $y$ in $U_x$. Let $\{x_1, \dots, x_n\} \subseteq X$ such that $X \subseteq \bigcup_{j=1}^n U_{x_j}$. Let $\{\phi_1, \dots, \phi_n\}$ be a partition of unity subordinate to $\{U_{x_1}, \dots, U_{x_n}\}$. Define $T_\varepsilon\colon C(X) \to C(X)$ by
+\[
+T_\varepsilon f = \sum_{j=1}^n (Tf)(x_j)\phi_j.
+\]
+Since $\operatorname{ran} T_\varepsilon \subseteq \bigvee \{\phi_1, \dots, \phi_n\}$, $T_\varepsilon \in \mathcal{B}_{00}(C(X))$.
+
+If $f \in \operatorname{ball} C(X)$ and $x \in X$, then
+\begin{align*}
+|(T_\varepsilon f)(x) - (Tf)(x)| &= \left|\sum_{j=1}^n [(Tf)(x_j) - (Tf)(x)]\phi_j(x)\right| \\
+&\leq \sum_{j=1}^n |(Tf)(x_j) - (Tf)(x)|\phi_j(x) \\
+&< \varepsilon.
+\end{align*}
+\end{proof}
+
+If $X$ is locally compact, then the operators on $C_0(X)$ of finite rank are dense in $\mathcal{B}_0(C_0(X))$. See Exercise~\ref{exercise:6.3.18}.
+
+\begin{exercises}
+\item \label{exercise:6.3.1} If $\mathcal{X}$ is reflexive and $A \in \mathcal{B}(\mathcal{X}, \mathcal{Y})$, show that $A(\operatorname{ball} \mathcal{X})$ is closed in $\mathcal{Y}$.
+
+\item \label{exercise:6.3.2} Prove Proposition~\ref{prop:6.3.5}.
+
+\item \label{exercise:6.3.3} If $A \in \mathcal{B}_0(\mathcal{X}, \mathcal{Y})$, show that $\operatorname{cl}[\operatorname{ran} A]$ is separable.
+
+\item \label{exercise:6.3.4} If $A \in \mathcal{B}_0(\mathcal{X}, \mathcal{Y})$ and $\operatorname{ran} A$ is closed, show that $\operatorname{ran} A$ is finite dimensional.
+
+\item \label{exercise:6.3.5} If $A \in \mathcal{B}_0(\mathcal{X})$ and $A$ is invertible, show that $\dim \mathcal{X} < \infty$.
+
+\item \label{exercise:6.3.6} Let $(X, \Omega, \mu)$ be a finite measure space, $1 < p < \infty$, and $1/p + 1/q = 1$. If $k\colon X \times X \to \mathbb{F}$ is an $\Omega \times \Omega$-measurable function such that
+\[
+\sup \left\{\int |k(x, y)|^q\, d\mu(y)\colon x \in X\right\} < \infty,
+\]
+then $(Kf)(x) = \int k(x, y) f(y)\, d\mu(y)$ defines a compact operator on $L^p(\mu)$.
+
+\item \label{exercise:6.3.7} Let $(X, \Omega, \mu)$ be an arbitrary measure space, $1 < p < \infty$, and $1/p + 1/q = 1$. If $k\colon X \times X \to \mathbb{F}$ is an $\Omega \times \Omega$-measurable function such that
+\[
+M = \left[\int \left(\int |k(x, y)|^p\, d\mu(x)\right)^{q/p} d\mu(y)\right]^{1/q} < \infty
+\]
+and if $(Kf)(x) = \int k(x, y)f(y)\, d\mu(y)$, then $K \in \mathcal{B}_0(L^p(\mu))$ and $\|K\| \leq M$.
+
+\item \label{exercise:6.3.8} Let $X$ be a compact space and let $\mu$ be a positive Borel measure on $X$. Let $T \in \mathcal{B}(L^p(\mu), C(X))$ where $1 < p < \infty$. Show that if $A\colon L^p(\mu) \to L^p(\mu)$ is defined by $Af = Tf$, then $A$ is compact.
+
+\item \label{exercise:6.3.9} (B.J.~Pettis) If $\mathcal{X}$ is reflexive and $T \in \mathcal{B}(\mathcal{X}, l^1)$, then $T$ is a compact operator. Also, if $\mathcal{Y}$ is reflexive and $T \in \mathcal{B}(c_0, \mathcal{Y})$, $T$ is compact.
+
+\item \label{exercise:6.3.10} If $X$ is compact and $\{f_1, \dots, f_n, g_1, \dots, g_n\} \subseteq C(X)$, define $k(x, y) = \sum_{j=1}^n f_j(x) g_j(y)$ for $x, y \in X$. Let $\mu$ be a regular Borel measure on $X$ and put $Kf(x) = \int k(x, y) f(y)\, d\mu(y)$. Show that $K \in \mathcal{B}(C(X))$ and $K$ has finite rank.
+
+\item \label{exercise:6.3.11} If $X$ is compact, $k \in C(X \times X)$, and $\mu$ is a regular Borel measure on $X$, show that $Kf(x) = \int k(x, y) f(y)\, d\mu(y)$ defines a compact operator on $C(X)$.
+
+\item \label{exercise:6.3.12} Let $(X, \Omega, \mu)$ be a $\sigma$-finite measure space\linebreak and for $\phi$ in $L^\infty(\mu)$ let $M_\phi\colon L^p(\mu) \to L^p(\mu)$ be the multiplication operator defined in Example~III.\ref{ex:3.2.2}. Give necessary and sufficient conditions on $(X, \Omega, \mu)$ and $\phi$ for $M_\phi$ to be compact.
+
+\item \label{exercise:6.3.13} Let $\tau\colon [0,1] \to [0,1]$ be continuous and define $A\colon C[0,1] \to C[0,1]$ by $Af = f \circ \tau$. Give necessary and sufficient conditions on $\tau$ for $A$ to be compact.
+
+\item \label{exercise:6.3.14} Let $A \in \mathcal{B}(c_0)$ and let $(\alpha_{mn})$ be the corresponding matrix as in Exercise~\ref{exercise:6.3.1}.7. Give necessary and sufficient conditions on $(\alpha_{mn})$ for $A$ to be compact.
+
+\item \label{exercise:6.3.15} Let $A \in \mathcal{B}(l^1)$ and let $(\alpha_{mn})$ be the corresponding matrix as in Exercise~\ref{exercise:6.3.1}.8. Give a necessary and sufficient condition on $(\alpha_{mn})$ for $A$ to be compact.
+
+\item \label{exercise:6.3.16} If $(X, d)$ is a compact metric space and $\mathcal{F} \subseteq C(X)$, show that $\mathcal{F}$ is equicontinuous if and only if for every $\varepsilon > 0$ there is a $\delta > 0$ such that $|f(x) - f(y)| < \varepsilon$ whenever $d(x, y) < \delta$ and $f \in \mathcal{F}$.
+
+\item \label{exercise:6.3.17} If $X$ is locally compact and $\mathcal{F} \subseteq C_0(X)$, show that $\mathcal{F}$ is totally bounded if and only if (a) $\mathcal{F}$ is bounded; (b) $\mathcal{F}$ is equicontinuous; (c) for every $\varepsilon > 0$ there is a compact subset $K$ of $X$ such that $|f(x)| < \varepsilon$ for all $f$ in $\mathcal{F}$ and $x$ in $X \setminus K$.
+
+\item \label{exercise:6.3.18} If $X$ is locally compact and $A \in \mathcal{B}_0(C_0(X))$, then there is a sequence $\{A_n\}$ of finite-rank operators such that $\|A_n - A\| \to 0$.
+
+\item \label{exercise:6.3.19} Let $\mathcal{X}$ be a Banach space and suppose there is a net $\{F_i\}$ of finite-rank operators on $\mathcal{X}$ such that (a) $\sup_i \|F_i\| < \infty$; (b) $\|F_i x - x\| \to 0$ for all $x$ in $\mathcal{X}$. Show that if $A \in \mathcal{B}_0(\mathcal{X})$, then $\|F_i A - A\| \to 0$ and hence there is a sequence $\{A_n\}$ of finite-rank operators on $\mathcal{X}$ such that $\|A_n - A\| \to 0$.
+
+\item \label{exercise:6.3.20} Let $1 \leq p \leq \infty$ and let $(X, \Omega, \mu)$ be a $\sigma$-finite measure space. If $A \in \mathcal{B}_0(L^p(\mu))$, show that there is a sequence $\{A_n\}$ of finite-rank operators such that $\|A_n - A\| \to 0$. (Hint: Use Exercise~\ref{exercise:6.3.19}.)
+
+\item \label{exercise:6.3.21} Let $X$ be compact and let $\mathcal{U}$ be the collection of all pairs $(C, F)$ where $C = \{U_1, \dots, U_n\}$ is a finite open cover of $X$ and $F = \{x_1, \dots, x_n\} \subseteq X$ such that $x_j \in U_j$ for $1 \leq j \leq n$. If $(C_1, F_1)$ and $(C_2, F_2) \in \mathcal{U}$, define $(C_1, F_1) \leq (C_2, F_2)$ to mean:
+\begin{enumerate}
+    \item[\rm(a)] $C_2$ is a refinement of $C_1$; that is, each member of $C_2$ is contained in some member of $C_1$.
+    \item[\rm(b)] $F_1 \subseteq F_2$.
+\end{enumerate}
+If $\alpha = (C, F) \in \mathcal{U}$ let $\{\phi_1, \dots, \phi_n\}$ be a partition of unity subordinate to $C$. If $F = \{x_1, \dots, x_n\}$, define $T_\alpha\colon C(X) \to C(X)$ by
+\[
+(T_\alpha f)(x) = \sum_{j=1}^n f(x_j)\phi_j(x).
+\]
+Then: (a) $T_\alpha \in \mathcal{B}_{00}(C(X))$; (b) $\|T_\alpha\| = 1$; (c) $(\mathcal{U}, \leq)$ is a directed set and $\{T_\alpha\colon \alpha \in \mathcal{U}\}$ is a net; (d) $\|T_\alpha f - f\| \to 0$ for each $f$. Now apply Exercise~\ref{exercise:6.3.19} to obtain a new proof of Theorem~\ref{thm:6.3.11}.
+\end{exercises}
+
+\section{Invariant Subspaces}
+\label{sec:6.4}
+
+\begin{definition}\label{def:6.4.1}
+If $\mathcal{X}$ is a Banach space and $T \in \mathcal{B}(\mathcal{X})$, an \emph{invariant subspace} for $T$ is a closed linear subspace $\mathcal{M}$ of $\mathcal{X}$ such that $Tx \in \mathcal{M}$ whenever $x \in \mathcal{M}$. $\mathcal{M}$ is \emph{nontrivial} if $\mathcal{M} \neq (0)$ or $\mathcal{X}$. $\operatorname{Lat} T =$ the collection of all invariant subspaces for $T$. If $\mathcal{A} \subseteq \mathcal{B}(\mathcal{X})$, then $\operatorname{Lat} \mathcal{A} = \bigcap \{\operatorname{Lat} T\colon T \in \mathcal{A}\}$.
+\end{definition}
+
+This generalizes the corresponding concept of invariant subspace for an operator on Hilbert space (II.\ref{def:2.3.5}). Note that the idea of a reducing subspace for an operator on a Hilbert space has no generalization to Banach spaces since there is no concept of an orthogonal complement in Banach spaces.
+
+\begin{proposition}\label{prop:6.4.2}
+\begin{enumerate}
+    \item[\rm(a)] If $\mathcal{M}_1, \mathcal{M}_2 \in \operatorname{Lat} T$, then $\mathcal{M}_1 \vee \mathcal{M}_2 \equiv \operatorname{cl}(\mathcal{M}_1 + \mathcal{M}_2) \in \operatorname{Lat} T$ and $\mathcal{M}_1 \wedge \mathcal{M}_2 \equiv \mathcal{M}_1 \cap \mathcal{M}_2 \in \operatorname{Lat} T$.
+    \item[\rm(b)] If $\{\mathcal{M}_i\colon i \in I\} \subseteq \operatorname{Lat} T$, then $\bigvee \{\mathcal{M}_i\colon i \in I\}$, the closed linear span of $\bigcup_i \mathcal{M}_i$, and $\bigwedge \{\mathcal{M}_i\colon i \in I\} \equiv \bigcap_i \mathcal{M}_i$ belong to $\operatorname{Lat} T$.
+\end{enumerate}
+\end{proposition}
+
+The proof of this proposition is left as an exercise. The proposition, however, does justify the use of the symbol ``$\operatorname{Lat}$'' to denote the collection of invariant subspaces. With the operations $\vee$ and $\wedge$, $\operatorname{Lat} T$ is a lattice (a) that is complete (b). Moreover, $\operatorname{Lat} T$ has a largest element, $\mathcal{X}$, and a smallest element, $(0)$.
+
+The main question is: does $\operatorname{Lat} T$ have any elements besides $(0)$ and $\mathcal{X}$? In other words, does $T$ have a nontrivial invariant subspace? C.J.~Read~\cite{Read1984} showed the existence of a Banach space and an operator on the Banach space having no nontrivial invariant subspaces. This was preceded by some work of P.~Enflo (not published, but circulated) which did the same thing. Later B.~Beauzamy~\cite{Beauzamy1985} sorted out Enflo's ideas and gave an exposition and simplification of Enflo's construction. Enflo's work eventually appeared in Enflo~\cite{Enflo1987}. Read~\cite{Read1986} gave a self contained exposition showing that there is a bounded operator on $l^1$ having no nontrivial invariant subspace. This deep work does not completely settle the matter. Which Banach spaces $\mathcal{X}$ have the property that there is a bounded operator on $\mathcal{X}$ with no nontrivial invariant subspaces? If $\mathcal{X}$ is reflexive, is $\operatorname{Lat} T$ nontrivial for every $T$ in $\mathcal{B}(\mathcal{X})$? The question is unanswered even if $\mathcal{X}$ is a Hilbert space. However, for certain specific operators and classes of operators it has been shown that the lattice of invariant subspaces is not trivial. In this section it will be shown that any compact operator has a nontrivial invariant subspace. This will be obtained as a corollary of a more general result of V.~Lomonosov. But first some examples.
+
+\begin{example}\label{ex:6.4.3}
+If $\mathcal{X}$ is a finite dimensional space over $\mathbb{C}$ and $T \in \mathcal{B}(\mathcal{X})$, then $\operatorname{Lat} T$ is not trivial. In fact, let $\mathcal{X} = \mathbb{C}^d$ and let $T = \text{a matrix}$. Then $p(z) = \det(T - zI)$ is a polynomial of degree $d$. Hence it has a zero, say $\alpha$. If $\det(T - \alpha I) = 0$, then $(T - \alpha I)$ is not invertible. But in finite dimensional spaces this means that $T - \alpha I$ is not injective. Thus $\ker(T - \alpha I) \neq (0)$. Let $\mathcal{M} \leq \ker(T - \alpha I)$ such that $\mathcal{M} \neq (0)$. If $x \in \mathcal{M}$, then $Tx = \alpha x \in \mathcal{M}$, so $\mathcal{M} \in \operatorname{Lat} T$.
+\end{example}
+
+\begin{example}\label{ex:6.4.4}
+If $T = \begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}$ on $\mathbb{R}^2$, then $\operatorname{Lat} T$ is trivial. Indeed, if $\operatorname{Lat} T$ is not trivial, there is a one-dimensional space $\mathcal{M}$ in $\operatorname{Lat} T$. Let $\mathcal{M} = \{\alpha e\colon \alpha \in \mathbb{R}\}$. Since $\mathcal{M} \in \operatorname{Lat} T$, $Te = \lambda e$ for some $\lambda$ in $\mathbb{R}$. Hence $T^2 e = T(Te) = \lambda Te = \lambda^2 e$. But $T^2 = -I$, so $-e = \lambda^2 e$ and it must be that $\lambda^2 = -1$ if $e \neq 0$. But this cannot be if $\lambda$ is real.
+\end{example}
+
+If $d \geq 3$, however, and $T \in \mathcal{B}(\mathbb{R}^d)$, then $\operatorname{Lat} T$ is not trivial (Exercise~\ref{exercise:6.4.6}).
+
+\begin{example}\label{ex:6.4.5}
+If $V\colon L^2[0,1] \to L^2[0,1]$ is the Volterra operator,
+\[
+Vf(x) = \int_0^x f(t)\, dt,
+\]
+and $0 \leq \alpha \leq 1$, put $\mathcal{M}_\alpha = \{f \in L^2[0,1]\colon f(t) = 0 \text{ for } 0 \leq t \leq \alpha\}$. Then $\mathcal{M}_\alpha \in \operatorname{Lat} V$. Moreover, it can be shown $\operatorname{Lat} V = \{\mathcal{M}_\alpha\colon 0 \leq \alpha \leq 1\}$. (See Donoghue~\cite{Donoghue1957}, and Radjavi and Rosenthal~\cite{RadjaviRosenthal1973}, p.~68.)
+\end{example}
+
+\begin{example}\label{ex:6.4.6}
+If $S\colon l^p \to l^p$ is defined by $S(\alpha_1, \alpha_2, \dots) = (0, \alpha_1, \alpha_2, \dots)$, and $\mathcal{M}_n = \{x \in l^p\colon x(k) = 0 \text{ for } 1 \leq k \leq n\}$, then $\mathcal{M}_n \in \operatorname{Lat} S$.
+\end{example}
+
+\begin{example}\label{ex:6.4.7}
+Let $(X, \Omega, \mu)$ be a $\sigma$-finite measure space and for $\phi$ in $L^\infty(\mu)$ let $M_\phi$ denote the multiplication operator on $L^p(\mu)$, $1 \leq p \leq \infty$. If $\Delta \in \Omega$, let $\mathcal{M}_\Delta = \{f \in L^p(\mu)\colon f = 0 \text{ a.e. } [\mu] \text{ off } \Delta\}$. Then for each $\phi$ in $L^\infty(\mu)$, $\mathcal{M}_\Delta \in \operatorname{Lat} M_\phi$.
+\end{example}
+
+It is a difficult if not impossible task to determine all the invariant subspaces of a specific operator. The Volterra operator and the shift operator are examples where all the invariant subspaces have been determined. But there are multiplication operators $M_\phi$ for which there is no characterization of $\operatorname{Lat} M_\phi$ as well as some $M_\phi$ for which such a characterization has been achieved. One such example follows: let $\mu = \text{Lebesgue area measure on } \mathbb{D}$ and let $(Af)(z) = zf(z)$ for $f$ in $L^2(\mu)$. There is no known characterization of $\operatorname{Lat} A$.
+
+It is necessary at this point to return to the geometry of Banach spaces to prove the following classical theorem, which appeared as Exercise~V.13.\ref{exercise:5.13.2}.
+
+\gtmtarget{ix240}\begin{theorem}[Mazur's Theorem]\label{thm:6.4.8}
+If $\mathcal{X}$ is a Banach space and $K$ is a compact subset of $\mathcal{X}$, then $\overline{\operatorname{co}}(K)$ is compact.
+\end{theorem}
+
+\begin{proof}
+It suffices to show that $\overline{\operatorname{co}}(K)$ is totally bounded. Let $\varepsilon > 0$ and choose $x_1, \dots, x_n$ in $K$ such that $K \subseteq \bigcup_{j=1}^n B(x_j; \varepsilon/4)$. Put $C = \operatorname{co}\{x_1, \dots, x_n\}$. It is easy to see that $C$ is compact (Exercise~V.7.\ref{exercise:5.7.8}). Hence there are vectors $y_1, \dots, y_m$ in $C$ such that $C \subseteq \bigcup_{i=1}^m B(y_i; \varepsilon/4)$. If $w \in \overline{\operatorname{co}}(K)$, there is a $z$ in $\operatorname{co}(K)$ with $\|w - z\| < \varepsilon/4$. Thus $z = \sum_{p=1}^l \alpha_p k_p$, where $k_p \in K$, $\alpha_p \geq 0$, and $\sum \alpha_p = 1$. Now for each $k_p$ there is an $x_{j(p)}$ with $\|k_p - x_{j(p)}\| < \varepsilon/4$. Therefore
+\begin{align*}
+\left\| z - \sum_{p=1}^l \alpha_p x_{j(p)} \right\| &= \left\| \sum_{p=1}^l \alpha_p (k_p - x_{j(p)}) \right\| \\
+&\leq \sum_{p=1}^l \alpha_p \|k_p - x_{j(p)}\| \\
+&< \varepsilon/4.
+\end{align*}
+But $\sum_p \alpha_p x_{j(p)} \in C$ so there is a $y_i$ with $\|\sum_p \alpha_p x_{j(p)} - y_i\| < \varepsilon/4$. The triangle inequality now shows that $\overline{\operatorname{co}}(K) \subseteq \bigcup_{i=1}^m B(y_i; \varepsilon)$ and so $\overline{\operatorname{co}}(K)$ is totally bounded.
+\end{proof}
+
+The next result is from Lomonosov~\cite{Lomonosov1973}. When it appeared it caused great excitement, both for the strength of its conclusion and for the simplicity of its proof. The proof uses Schauder's Fixed-Point Theorem (V.\ref{thm:5.9.5}).
+
+\gtmtarget{ix231}\begin{lemma}[Lomonosov's Lemma]\label{lem:6.4.9}
+If $\mathcal{A}$ is a subalgebra of $\mathcal{B}(\mathcal{X})$ such that $1 \in \mathcal{A}$ and $\operatorname{Lat} \mathcal{A} = \{(0), \mathcal{X}\}$ and if $K$ is a nonzero compact operator on $\mathcal{X}$, then there is an $A$ in $\mathcal{A}$ such that $\ker(AK - 1) \neq (0)$.
+\end{lemma}
+
+\begin{proof}
+It may be assumed that $\|K\| = 1$. Fix $x_0$ in $\mathcal{X}$ such that $\|Kx_0\| > 1$ and put $S = \{x \in \mathcal{X}\colon \|x - x_0\| \leq 1\}$. It is easy to check that
+\begin{gtmeq}\label{eq:6.4.10}
+0 \notin S \quad\text{and}\quad 0 \notin \operatorname{cl} K(S).
+\end{gtmeq}
+Now if $x \in \mathcal{X}$ and $x \neq 0$, $\operatorname{cl}\{Tx\colon T \in \mathcal{A}\}$ is an invariant subspace for $\mathcal{A}$ (because $\mathcal{A}$ is an algebra) that contains the nonzero vector $x$ (because $1 \in \mathcal{A}$). By hypothesis, $\operatorname{cl}\{Tx\colon T \in \mathcal{A}\} = \mathcal{X}$. By (\ref{eq:6.4.10}) this says that for every $y$ in $\operatorname{cl} K(S)$ there is a $T$ in $\mathcal{A}$ with $\|Ty - x_0\| < 1$. Equivalently,
+\[
+\operatorname{cl} K(S) \subseteq \bigcup_{T \in \mathcal{A}} \{y\colon \|Ty - x_0\| < 1\}.
+\]
+Because $\operatorname{cl} K(S)$ is compact, there are $T_1, \dots, T_n$ in $\mathcal{A}$ such that
+\begin{gtmeq}\label{eq:6.4.11}
+\operatorname{cl} K(S) \subseteq \bigcup_{j=1}^n \{y\colon \|T_j y - x_0\| < 1\}.
+\end{gtmeq}
+For $y$ in $\operatorname{cl} K(S)$ and $1 \leq j \leq n$, let $a_j(y) = \max \{0, 1 - \|T_j y - x_0\|\}$. By (\ref{eq:6.4.11}), $\sum_{j=1}^n a_j(y) > 0$ for all $y$ in $\operatorname{cl} K(S)$. Define $b_j\colon \operatorname{cl} K(S) \to \mathbb{R}$ by
+\[
+b_j(y) = \frac{a_j(y)}{\sum_{i=1}^n a_i(y)},
+\]
+and define $\psi\colon S \to \mathcal{X}$ by
+\[
+\psi(x) = \sum_{j=1}^n b_j(Kx) T_j Kx.
+\]
+It is easy to see that $a_j\colon \operatorname{cl} K(S) \to [0,1]$ is a continuous function. Hence $b_j$ and $\psi$ are continuous.
+
+If $x \in S$, then $Kx \in K(S)$. If $b_j(Kx) > 0$, then $a_j(Kx) > 0$ and so $\|T_j Kx - x_0\| < 1$. That is, $T_j Kx \in S$ whenever $b_j(Kx) > 0$. Since $S$ is a convex set and $\sum_{j=1}^n b_j(Kx) = 1$ for $x$ in $S$,
+\[
+\psi(S) \subseteq S.
+\]
+Note that $T_j K \in \mathcal{B}_0(\mathcal{X})$ for each $j$ so that $\bigcup_{j=1}^n T_j K(S)$ has compact closure. By Mazur's Theorem, $\overline{\operatorname{co}}(\bigcup_{j=1}^n T_j K(S))$ is compact. But this convex set contains $\psi(S)$ so that $\operatorname{cl}\psi(S)$ is compact. That is, $\psi$ is a compact map. By the Schauder Fixed-Point Theorem, there is a vector $x_1$ in $S$ such that $\psi(x_1) = x_1$.
+
+Let $\beta_j = b_j(Kx_1)$ and put $A = \sum_{j=1}^n \beta_j T_j$. So $A \in \mathcal{A}$ and $AKx_1 = \psi(x_1) = x_1$. Since $x_1 \neq 0$ (Why?), $\ker(AK - 1) \neq (0)$.
+\end{proof}
+
+\gtmtarget{ix068}\gtmtarget{ix164}\begin{definition}\label{def:6.4.12}
+If $T \in \mathcal{B}(\mathcal{X})$, then a \emph{hyperinvariant subspace} for $T$ is a subspace $\mathcal{M}$ of $\mathcal{X}$ such that $A\mathcal{M} \subseteq \mathcal{M}$ for every operator $A$ in the commutant of $T$, $\{T\}'$; that is, $A\mathcal{M} \subseteq \mathcal{M}$ whenever $AT = TA$.
+\end{definition}
+
+Note that every hyperinvariant subspace for $T$ is invariant.
+
+\gtmtarget{ix232}\begin{theorem}[Lomonosov's Theorem]\label{thm:6.4.13}
+If $\mathcal{X}$ is a Banach space over $\mathbb{C}$, $T \in \mathcal{B}(\mathcal{X})$, $T$ is not a multiple of the identity, and $TK = KT$ for some nonzero compact operator $K$, then $T$ has a nontrivial hyperinvariant subspace.
+\end{theorem}
+
+\begin{proof}
+Let $\mathcal{A} = \{T\}'$. We want to show that $\operatorname{Lat} \mathcal{A} \neq \{(0), \mathcal{X}\}$. If this is not the case, then Lomonosov's Lemma implies that there is an operator $A$ in $\mathcal{A}$ such that $\mathcal{N} = \ker(AK - 1) \neq (0)$. But $\mathcal{N} \in \operatorname{Lat}(AK)$ and $AK|\mathcal{N}$ is the identity operator. Since $AK \in \mathcal{B}_0(\mathcal{X})$, $AK|\mathcal{N} \in \mathcal{B}_0(\mathcal{N})$. Thus $\dim \mathcal{N} < \infty$. Since $AK \in \mathcal{A} = \{T\}'$, for any $x$ in $\mathcal{N}$, $AK(Tx) = T(AKx) = Tx$; hence $T\mathcal{N} \subseteq \mathcal{N}$. But $\dim \mathcal{N} < \infty$ so that $T|\mathcal{N}$ must have an eigenvalue $\lambda$. Thus $\ker(T - \lambda) = \mathcal{M} \neq (0)$. But $\mathcal{M} \neq \mathcal{X}$ since $T$ is not a multiple of the identity. It is easy to check that $\mathcal{M}$ is hyperinvariant for $T$.
+\end{proof}
+
+\gtmtarget{ix431}A proof of a slightly weaker version of Lomonosov's Theorem that avoids Schauder's Fixed Point Theorem can be found in Michaels~\cite{Michaels1977}.
+
+\begin{corollary}[Aronszajn--Smith~\cite{AronszajnSmith1954}]\label{cor:6.4.14}
+If $K \in \mathcal{B}_0(\mathcal{X})$, then $\operatorname{Lat} K$ is nontrivial.
+\end{corollary}
+
+The next result appeared in Bernstein and Robinson~\cite{BernsteinRobinson1966}, where it is proved using nonstandard analysis. Halmos~\cite{Halmos1966} gave a proof using standard analysis. Now it is an easy consequence of Lomonosov's Theorem.
+
+\begin{corollary}\label{cor:6.4.15}
+If $\mathcal{X}$ is infinite dimensional, $A \in \mathcal{B}(\mathcal{X})$, and there is a polynomial in one variable, $p$, such that $p(A) \in \mathcal{B}_0(\mathcal{X})$, then $\operatorname{Lat} A$ is nontrivial.
+\end{corollary}
+
+\begin{proof}
+If $p(A) \neq 0$, then Lomonosov's Theorem applies. If $p(A) = 0$, let $p(z) = \alpha_0 + \alpha_1 z + \dots + \alpha_n z^n$, $\alpha_n \neq 0$. For $x \neq 0$, let $\mathcal{M} = \bigvee \{x, Ax, \dots, A^{n-1}x\}$. Since $A^n = -\alpha_n^{-1}[\alpha_0 + \alpha_1 A + \dots + \alpha_{n-1}A^{n-1}]$, $\mathcal{M} \in \operatorname{Lat} A$. Since $x \in \mathcal{M}$, $\mathcal{M} \neq (0)$; since $\dim \mathcal{M} < \infty$, $\mathcal{M} \neq \mathcal{X}$.
+\end{proof}
+
+\begin{corollary}\label{cor:6.4.16}
+If $K_1, K_2 \in \mathcal{B}_0(\mathcal{X})$ and $K_1 K_2 = K_2 K_1$, then $K_1$ and $K_2$ have a common nontrivial invariant subspace.
+\end{corollary}
+
+\begin{exercises}
+\item \label{exercise:6.4.1} Let $A, B, T \in \mathcal{B}(\mathcal{X})$ such that $TA = BT$. Show that $\operatorname{graph}(T) \in \operatorname{Lat}(A \oplus B)$.
+
+\item \label{exercise:6.4.2} Prove that $\mathcal{M} \in \operatorname{Lat} T$ if and only if $\mathcal{M}^\perp \in \operatorname{Lat} T^*$. What does the map $\mathcal{M} \mapsto \mathcal{M}^\perp$ of $\operatorname{Lat} T$ into $\operatorname{Lat} T^*$ do to the lattice operations?
+
+\item \label{exercise:6.4.3} Let $\{e_1, e_2, e_3\}$ be the usual basis for $\mathbb{F}^3$ and let $\alpha_1, \alpha_2, \alpha_3 \in \mathbb{F}$.\linebreak Define $T\colon \mathbb{F}^3 \to \mathbb{F}^3$ by $Te_j = \alpha_j e_j$, $1 \leq j \leq 3$. (a) If $\alpha_1, \alpha_2, \alpha_3$ are all distinct, show that $\mathcal{M} \in \operatorname{Lat} T$ if and only if $\mathcal{M} = \bigvee E$, where $E \subseteq \{e_1, e_2, e_3\}$. (b) If $\alpha_1 = \alpha_2 \neq \alpha_3$, show that $\mathcal{M} \in \operatorname{Lat} T$ if and only if $\mathcal{M} = \mathcal{N} + \mathcal{L}$, where $\mathcal{N} \leq \bigvee \{e_1, e_2\}$ and $\mathcal{L} \leq \{\alpha e_3\colon \alpha \in \mathbb{F}\}$.
+
+\item \label{exercise:6.4.4} Generalize Exercise~\ref{exercise:6.4.3} by characterizing $\operatorname{Lat} T$, where $T$ is defined by $Te_j = \alpha_j e_j$, $1 \leq j \leq d$, for any choice of scalars $\alpha_1, \dots, \alpha_d$ and where $\{e_1, \dots, e_d\}$ is the usual basis for $\mathbb{F}^d$.
+
+\item \label{exercise:6.4.5} Let $\{e_1, \dots, e_d\}$ be the usual basis for $\mathbb{F}^d$, let $\{\alpha_1, \dots, \alpha_{d-1}\} \subseteq \mathbb{F}$ with no $\alpha_j = 0$. If $Te_j = \alpha_j e_{j+1}$ for $1 \leq j \leq d - 1$ and $Te_d = 0$, find $\operatorname{Lat} T$.
+
+\item \label{exercise:6.4.6} If $T \in \mathcal{B}(\mathbb{R}^d)$ and $d \geq 3$, show that $T$ has a nontrivial invariant subspace.
+
+\item \label{exercise:6.4.7} Show that if $T \in \mathcal{B}(\mathcal{X})$ and $\mathcal{X}$ is not separable, then $T$ has a nontrivial invariant subspace.
+
+\item \label{exercise:6.4.8} Give an example of an invertible operator $T$ on a Banach space $\mathcal{X}$ and an invariant subspace $\mathcal{M}$ for $T$ such that $\mathcal{M}$ is not invariant for $T^{-1}$.
+
+\item \label{exercise:6.4.9} Let $\mathcal{X}$ be a Banach space over $\mathbb{C}$, let $K \in \mathcal{B}_0(\mathcal{X})$ and show that if $\mathcal{K}$ is a maximal chain in $\operatorname{Lat} K$, then $\mathcal{K}$ is a maximal chain in the lattice of all subspaces of $\mathcal{X}$.
+\end{exercises}
+
+\gtmtarget{ix433}\section{Weakly Compact Operators}
+\label{sec:6.5}
+
+\begin{definition}\label{def:6.5.1}
+If $\mathcal{X}$ and $\mathcal{Y}$ are Banach spaces, an operator $T$ in $\mathcal{B}(\mathcal{X}, \mathcal{Y})$ is \emph{weakly compact} if the closure of $T(\operatorname{ball} \mathcal{X})$ is weakly compact.
+\end{definition}
+
+Weakly compact operators are generalizations of compact operators, but the hypothesis is not sufficiently strong to yield good information about their structure.
+
+Recall that in a reflexive Banach space the weak closure of any bounded set is weakly compact. Also, a bounded operator $T\colon \mathcal{X} \to \mathcal{Y}$ is continuous if both $\mathcal{X}$ and $\mathcal{Y}$ have their weak topologies (\ref{thm:6.1.1}). With these facts in mind, the proof of the next result becomes an easy exercise for the reader.
+
+\begin{proposition}\label{prop:6.5.2}
+\begin{enumerate}
+    \item[\rm(a)] If either $\mathcal{X}$ or $\mathcal{Y}$ is reflexive,\linebreak then every operator in $\mathcal{B}(\mathcal{X}, \mathcal{Y})$ is weakly compact.
+    \item[\rm(b)] If $T\colon \mathcal{X} \to \mathcal{Y}$ is weakly compact and $A \in \mathcal{B}(\mathcal{Y}, \mathcal{Z})$, then $AT$ is weakly compact.
+    \item[\rm(c)] If $T\colon \mathcal{X} \to \mathcal{Y}$ is weakly compact and $B \in \mathcal{B}(\mathcal{Z}, \mathcal{X})$, then $TB$ is weakly compact.
+\end{enumerate}
+\end{proposition}
+
+This proposition shows that assuming that an operator is weakly compact is not that strong an assumption. For example, if $\mathcal{X}$ is reflexive, every operator in $\mathcal{B}(\mathcal{X})$ is weakly compact. In particular, every operator on a Hilbert space is weakly compact. So any theorem about weakly compact operators is a theorem about all operators on a reflexive space.
+
+In fact, there is a degree of validity for the converse of this statement. In a certain sense, theorems about operators on reflexive spaces are also theorems about weakly compact operators. The precise meaning of this statement is the content of Theorem~\ref{thm:6.5.4} below. But before we begin to prove this, a lemma is needed.
+
+Let $\mathcal{Y}$ be a Banach space and let $W$ be a bounded convex balanced subset of $\mathcal{Y}$. For $n \geq 1$ put $U_n = 2^n W + 2^{-n} \operatorname{int}[\operatorname{ball} \mathcal{Y}]$. Let $p_n = \text{the gauge of } U_n$ (IV.\ref{prop:4.1.14}). Because $U_n \supseteq 2^{-n} \operatorname{int}[\operatorname{ball} \mathcal{Y}]$, it is easy to check that $p_n$ is a norm on $\mathcal{Y}$. In fact, $p_n$ and $\|\cdot\|$ are equivalent norms. To see this note that if $\|y\| < 1$, then $2^{-n} y \in U_n$ so that $p_n(y) < 2^n$. Hence $p_n(y) \leq 2^n \|y\|$. Also, because $W$ is bounded, $U_n$ must be bounded; let $M > \sup \{\|y\|\colon y \in U_n\}$. So if $p_n(y) < 1$, $\|y\| < M$. Thus $\|y\| \leq M p_n(y)$, and $\|\cdot\|$ and $p_n$ are equivalent norms.
+
+\begin{lemma}\label{lem:6.5.3}
+For a Banach space $\mathcal{Y}$ let $W, U_n$, and $p_n$ be as above. Let $\mathcal{R}$ be the set of all $y$ in $\mathcal{Y}$ such that $\|y\| \equiv [\sum_{n=1}^\infty p_n(y)^2]^{1/2} < \infty$. Then
+\begin{enumerate}
+    \item[\rm(a)] $W \subseteq \{y\colon \|y\| < 1\}$;
+    \item[\rm(b)] $(\mathcal{R}, \|\cdot\|)$ is a Banach space and the inclusion map $A\colon \mathcal{R} \to \mathcal{Y}$ is continuous;
+    \item[\rm(c)] $A^{**}\colon \mathcal{R}^{**} \to \mathcal{Y}^{**}$ is injective and $(A^{**})^{-1}(\mathcal{Y}) = \mathcal{R}$;
+    \item[\rm(d)] $\mathcal{R}$ is reflexive if and only if $\operatorname{cl} W$ is weakly compact.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) If $w \in W$, then $2^n w \in U_n$. Hence $1 > p_n(2^n w) = 2^n p_n(w)$, so $p_n(w) < 2^{-n}$. Thus $\|w\|^2 < \sum_n (2^{-n})^2 < 1$.
+
+(b) Let $\mathcal{Y}_n = \mathcal{Y}$ with the norm $p_n$ and put $\mathcal{X} = \bigoplus_2 \mathcal{Y}_n$ (III.\ref{prop:3.4.4}). Define $\Phi\colon \mathcal{R} \to \mathcal{X}$ by $\Phi(y) = (y, y, \dots)$. It is easy to see that $\Phi$ is an isometry though it is clearly not surjective. In fact, $\operatorname{ran} \Phi = \{(y_n) \in \mathcal{X}\colon y_n = y_m \text{ for all } n, m\}$. Thus $\mathcal{R}$ is a Banach space. Let $P_1$ be the projection of $\mathcal{X}$ onto the first coordinate. Then $A = P_1 \circ \Phi$ and hence $A$ is continuous.
+
+(c) With the notation from the proof of (b), it follows that $\mathcal{X}^{**} = \bigoplus_2 \mathcal{Y}_n^{**}$ and $\Phi^{**}\colon \mathcal{R}^{**} \to \mathcal{X}^{**}$ is given by $\Phi^{**}(y^{**}) = (A^{**}y^{**}, A^{**}y^{**}, \dots)$. Now the fact that $\Phi$ is an isometry implies that $\Phi^*$ is surjective. (This follows in two ways. One is by a direct argument (see Exercise~\ref{exercise:6.5.2}). Also, $\operatorname{ran} \Phi^*$ is closed since $\operatorname{ran} \Phi$ is closed (\ref{thm:6.1.10}), and $\operatorname{ran} \Phi^*$ is dense since ${}^\perp(\operatorname{ran} \Phi^*) = \ker \Phi = (0)$.) Hence $\ker \Phi^{**} = (\operatorname{ran} \Phi^*)^\perp = (0)$; that is, $\Phi^{**}$ is injective. Therefore $A^{**}$ is injective.
+
+Now let $y^{**} \in (A^{**})^{-1}(\mathcal{Y})$. It follows that $\Phi^{**} y^{**} = x \in \mathcal{X}$. Let $\{y_i\}$ be a net in $\mathcal{R}$ such that $\|y_i\| \leq \|y^{**}\|$ for all $i$ and $y_i \to y^{**}$ $\sigma(\mathcal{R}^{**}, \mathcal{R}^*)$ (V.\ref{prop:5.4.1}). Thus $\Phi^{**}(y_i) \to \Phi^{**}(y^{**})$ $\sigma(\mathcal{X}^{**}, \mathcal{X}^*)$. But $\Phi^{**}(y_i) = \Phi(y_i) \in \mathcal{X}$ and $\Phi^{**}(y^{**}) = x$. Hence $\Phi(y_i) \to x$ $\sigma(\mathcal{X}, \mathcal{X}^*)$. Since $\operatorname{ran} \Phi$ is closed, $x \in \operatorname{ran} \Phi$; let $\Phi(y) = x$. Then $0 = \Phi^{**}(y^{**} - y)$. Since $\Phi^{**}$ is injective, $y^{**} = y \in \mathcal{R}$.
+
+(d) An argument using Alaoglu's Theorem shows that $A^{**}(\operatorname{ball} \mathcal{R}^{**}) =$ the $\sigma(\mathcal{Y}^{**}, \mathcal{Y}^*)$ closure of $A(\operatorname{ball} \mathcal{R})$. Put $C = A(\operatorname{ball} \mathcal{R})$. Suppose $\operatorname{cl} W$ is weakly compact. Now $C \subseteq 2^n \operatorname{cl} W + 2^{-n} \operatorname{ball} \mathcal{Y}^{**}$ and this set is $\sigma(\mathcal{Y}^{**}, \mathcal{Y}^*)$ compact. From the preceding comments, $A^{**}(\operatorname{ball} \mathcal{R}^{**}) \subseteq 2^n \operatorname{cl} W + 2^{-n} \operatorname{ball} \mathcal{Y}^{**}$. Thus,
+\begin{align*}
+A^{**}(\operatorname{ball} \mathcal{R}^{**}) &\subseteq \bigcap_{n=1}^\infty \left[2^n \operatorname{cl} W + 2^{-n} \operatorname{ball} \mathcal{Y}^{**}\right] \\
+&\subseteq \bigcap_{n=1}^\infty \left[\mathcal{Y} + 2^{-n} \operatorname{ball} \mathcal{Y}^{**}\right] \\
+&= \mathcal{Y}.
+\end{align*}
+By (c), $\mathcal{R}^{**} = \mathcal{R}$ and $\mathcal{R}$ is reflexive.
+
+Now assume $\mathcal{R}$ is reflexive; thus $\operatorname{ball} \mathcal{R}$ is $\sigma(\mathcal{R}, \mathcal{R}^*)$-compact. Therefore $C = A(\operatorname{ball} \mathcal{R})$ is weakly compact in $\mathcal{Y}$. By (a), $\operatorname{cl} W$ is weakly compact.
+\end{proof}
+
+The next theorem, as well as the preceding lemma, are from Davis, Figiel, Johnson, and Pelczynski~\cite{DavisFigielJohnsonPelczynski1974}.
+
+\begin{theorem}\label{thm:6.5.4}
+If $\mathcal{X}, \mathcal{Y}$ are Banach spaces and $T \in \mathcal{B}(\mathcal{X}, \mathcal{Y})$, then $T$ is weakly compact if and only if there is a reflexive space $\mathcal{R}$ and operators $A$ in $\mathcal{B}(\mathcal{R}, \mathcal{Y})$ and $B$ in $\mathcal{B}(\mathcal{X}, \mathcal{R})$ such that $T = AB$.
+\end{theorem}
+
+\begin{proof}
+If $T = AB$, where $A, B$ have the described form, then $T$ is weakly compact by Proposition~\ref{prop:6.5.2}.
+
+Now assume that $T$ is weakly compact and put $W = T(\operatorname{ball} \mathcal{X})$. Define $\mathcal{R}$ as in Lemma~\ref{lem:6.5.3}. By (5.3d), $\mathcal{R}$ is reflexive. Let $A\colon \mathcal{R} \to \mathcal{Y}$ be the inclusion map. Note that if $x \in \operatorname{ball} \mathcal{X}$, then $Tx \in W$. By (5.3a), $\|Tx\| < 1$ whenever $\|x\| \leq 1$. So $B\colon \mathcal{X} \to \mathcal{R}$ defined by $Bx = Tx$ is a bounded operator. Clearly $AB = T$.
+\end{proof}
+
+The preceding result can be used to prove several standard results from antiquity.
+
+\begin{theorem}\label{thm:6.5.5}
+If $\mathcal{X}, \mathcal{Y}$ are Banach spaces and $T \in \mathcal{B}(\mathcal{X}, \mathcal{Y})$, the following statements are equivalent.
+\begin{enumerate}
+    \item[\rm(a)] $T$ is weakly compact.
+    \item[\rm(b)] $T^{**}(\mathcal{X}^{**}) \subseteq \mathcal{Y}$.
+    \item[\rm(c)] $T^*$ is weakly compact.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) $\Rightarrow$ (b): Let $\mathcal{R}$ be a reflexive space, $A \in \mathcal{B}(\mathcal{R}, \mathcal{Y})$, and $B \in \mathcal{B}(\mathcal{X}, \mathcal{R})$ such that $T = AB$. So $T^{**} = A^{**} B^{**}$. But $A^{**}\colon \mathcal{R} \to \mathcal{Y}^{**}$ since $\mathcal{R}^{**} = \mathcal{R}$. Hence $A^{**} = A$. Thus $T^{**} = AB^{**}$, and so $\operatorname{ran} T^{**} \subseteq \operatorname{ran} A \subseteq \mathcal{Y}$.
+
+(b) $\Rightarrow$ (a): $T^{**}(\operatorname{ball} \mathcal{X}^{**})$ is $\sigma(\mathcal{Y}^{**}, \mathcal{Y}^*)$ compact by Alaoglu's Theorem and the weak$^*$ continuity of $T^{**}$. By (b), $T^{**}(\operatorname{ball} \mathcal{X}^{**}) = C$ is $\sigma(\mathcal{Y}, \mathcal{Y}^*)$ compact in $\mathcal{Y}$. Hence $T(\operatorname{ball} \mathcal{X}) \subseteq C$ and must have weakly compact closure.
+
+(c) $\Rightarrow$ (a): Let $\mathcal{S}$ be a reflexive space, $C \in \mathcal{B}(\mathcal{Y}^*, \mathcal{S})$, $D \in \mathcal{B}(\mathcal{S}, \mathcal{X}^*)$ such that $T^* = DC$. So $T^{**} = C^* D^*$, $D^*\colon \mathcal{X}^{**} \to \mathcal{S}^*$, and $C^*\colon \mathcal{S}^* \to \mathcal{Y}^{**}$. Put $\mathcal{R} = \operatorname{cl} D^*(\mathcal{X})$ and $B = D^*|\mathcal{X}$; then $B\colon \mathcal{X} \to \mathcal{R}$ and $\mathcal{R}$ is reflexive. Let $A = C^*|\mathcal{R}$; so $A\colon \mathcal{R} \to \mathcal{Y}^{**}$. But if $x \in \mathcal{X}$, $ABx = C^* D^* x = T^{**} x = Tx \in \mathcal{Y}$. Thus $A\colon \mathcal{R} \to \mathcal{Y}$. Clearly $AB = T$.
+
+(a) $\Rightarrow$ (c): Exercise.
+\end{proof}
+
+\begin{exercises}
+\item \label{exercise:6.5.1} Prove Proposition~\ref{prop:6.5.2}.
+
+\item \label{exercise:6.5.2} If $\mathcal{R}$ and $\mathcal{X}$ are Banach spaces and $\Phi\colon \mathcal{R} \to \mathcal{X}$ is an isometry, give an elementary proof that $\Phi^*$ is surjective.
+
+\item \label{exercise:6.5.3} Let $\mathcal{X}$ be a Banach space and recall the definition of a weakly Cauchy sequence (V.\ref{cor:5.4.4}). (a) Show that every bounded sequence in $c_0$ has a weakly Cauchy subsequence, but not every weakly Cauchy sequence in $c_0$ converges. (b) Show that if $T \in \mathcal{B}(c_0)$ and $T$ is weakly compact, then $T$ is compact.
+
+\gtmtarget{ix434}\gtmtarget{sym136}\item \label{exercise:6.5.4} Say that a Banach space $\mathcal{X}$ is \emph{weakly compactly generated} (WCG) if there is a weakly compact subset $K$ of $\mathcal{X}$ such that $\mathcal{X}$ is the closed linear span of $K$. Prove (Davis, Figiel, Johnson, and Pelczynski~\cite{DavisFigielJohnsonPelczynski1974}) that $\mathcal{X}$ is WCG if and only if there is a reflexive space and an injective bounded operator $T\colon \mathcal{R} \to \mathcal{X}$ such that $\operatorname{ran} T$ is dense. (Hint: The Krein--Smulian Theorem (V.\ref{thm:5.13.4}) may be useful.)
+
+\item \label{exercise:6.5.5} If $(X, \Omega, \mu)$ is a finite measure space, $k \in L^\infty(X \times X, \Omega \times \Omega, \mu \times \mu)$, and $K\colon L^1(\mu) \to L^1(\mu)$ is defined by $(Kf)(x) = \int k(x, y) f(y)\, d\mu(y)$, show that $K$ is weakly compact and $K^2$ is compact.
+
+\item \label{exercise:6.5.6} Let $\mathcal{Y}$ be a weakly sequentially complete Banach space. That is, if $\{y_n\}$ is a sequence in $\mathcal{Y}$ such that $\{\langle y_n, y^* \rangle\}$ is a Cauchy sequence in $\mathbb{F}$ for every $y^*$ in $\mathcal{Y}^*$, then there is a $y$ in $\mathcal{Y}$ such that $y_n \to y$ weakly [see (V.\ref{cor:5.4.4})]. (a) If $T \in \mathcal{B}(\mathcal{X}, \mathcal{Y})$ and $x^{**} \in \mathcal{X}^{**}$ such that $x^{**}$ is the $\sigma(\mathcal{X}^{**}, \mathcal{X}^*)$ limit of a sequence $\{x_n^{**}\}$ from $\mathcal{X}^{**}$ such that $T^{**}(x_n^{**}) \in \mathcal{Y}$ for every $n$, show that $T^{**}(x^{**}) \in \mathcal{Y}$. Let $X$ be a compact space and put $\mathcal{F} = \text{all subsets of } X$ that are the union of a countable number of compact $G_\delta$ sets. Let $\mathcal{L} = \text{the linear span of } \{\chi_F\colon F \in \mathcal{F}\}$ considered as a subset of $M(X)^* = C(X)^{**}$. (b) Show that if $T \in \mathcal{B}(C(X), \mathcal{Y})$,\linebreak then $T^{**}(\mathcal{L}) \subseteq \mathcal{Y}$.
+(c) (Grothendieck~\cite{Grothendieck1953}.) If $T \in \mathcal{B}(C(X), \mathcal{Y})$, then $T$ is weakly compact. [Hint (Spain~\cite{Spain1976}): Use James's Theorem~V.\ref{thm:5.13.3}.]
+\end{exercises}

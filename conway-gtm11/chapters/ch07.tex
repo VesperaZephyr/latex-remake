@@ -1,0 +1,1834 @@
+\chapter{Compactness and Convergence in the Space of Analytic Functions}\label{ch:7}
+
+In this chapter a metric is put on the set of all analytic functions on a fixed region $G$, and compactness and convergence in this metric space is discussed. Among the applications obtained is a proof of the Riemann Mapping Theorem.
+
+Actually some more general results are obtained which enable us to also study spaces of meromorphic functions.
+
+% ------------------------------------------------------------------------------
+% Section 1: The space of continuous functions C(G, Omega)
+% ------------------------------------------------------------------------------
+\section{The space of continuous functions \texorpdfstring{$C(G, \Omega)$}{C(G, \Omega)}}
+\label{sec:7.1}
+
+In this chapter $(\Omega, d)$ will always denote a complete metric space. Although much of what is said does not need the completeness of $\Omega$, those results which hold the most interest are not true if $(\Omega, d)$ is not assumed to be complete.
+
+\begin{definition}\label{def:7.1.1}
+If $G$ is an open set in $\mathbb{C}$ and $(\Omega, d)$ is a complete metric space then designate by $C(G, \Omega)$ the set of all continuous functions from $G$ to $\Omega$.
+\end{definition}
+
+The set $C(G, \Omega)$ is never empty since it always contains the constant functions. However, it is possible that $C(G, \Omega)$ contains only the constant functions. For example, suppose that $G$ is connected and $\Omega = \mathbb{N} = \{1, 2, \ldots\}$. If $f$ is in $C(G, \Omega)$ then $f(G)$ must be connected in $\Omega$ and, hence, must reduce to a point.
+
+However, our principal concern will be when $\Omega$ is either $\mathbb{C}$ or $\mathbb{C}_\infty$. For these two choices of $\Omega$, $C(G, \Omega)$ has many non constant elements. In fact, each analytic function on $G$ is in $C(G, \mathbb{C})$ and each meromorphic function on $G$ is in $C(G, \mathbb{C}_\infty)$ (see Exercise V.3.\ref{ex:5.3.4}).
+
+To put a metric on $C(G, \Omega)$ we must first prove a fact about open subsets of $\mathbb{C}$. The third part of the next proposition will not be used until Chapter VIII.
+
+\begin{proposition}\label{prop:7.1.2}
+If $G$ is open in $\mathbb{C}$ then there is a sequence $\{K_n\}$ of compact subsets of $G$ such that $G = \bigcup_{n=1}^{\infty} K_n$. Moreover, the sets $K_n$ can be chosen to satisfy the following conditions:
+\begin{enumerate}[label=\upshape(\alph*), leftmargin=*]
+  \item $K_n \subset \operatorname{int} K_{n+1}$;
+  \item $K \subset G$ and $K$ compact implies $K \subset K_n$ for some $n$;
+  \item Every component of $\mathbb{C}_\infty - K_n$ contains a component of $\mathbb{C}_\infty - G$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For each positive integer $n$ let
+\[
+K_n = \{z \colon |z| \le n\} \cap \left\{z \colon d(z, \mathbb{C} - G) \ge \frac{1}{n}\right\};
+\]
+since $K_n$ is clearly bounded and it is the intersection of two closed subsets of $\mathbb{C}$, $K_n$ is compact. Also, the set
+\[
+\{z \colon |z| < n + 1\} \cap \left\{z \colon d(z, \mathbb{C} - G) > \frac{1}{n+1}\right\}
+\]
+is open, contains $K_n$, and is contained in $K_{n+1}$. This gives that (a) is satisfied. Since it easily follows that $G = \bigcup_{n=1}^{\infty} K_n$ we also get that $G = \bigcup_{n=1}^{\infty} \operatorname{int} K_n$; so if $K$ is a compact subset of $G$ the sets $\{\operatorname{int} K_n\}$ form an open cover of $K$. This gives part (b).
+
+To see part (c) note that the unbounded component of $\mathbb{C}_\infty - K_n$ ($\supset \mathbb{C}_\infty - G$) must contain $\infty$ and must therefore contain the component of $\mathbb{C}_\infty - G$ which contains $\infty$. Also the unbounded component contains $\{z \colon |z| > n\}$. So if $D$ is a bounded component of $\mathbb{C}_\infty - K_n$ it contains a point $z$ with $d(z, \mathbb{C} - G) < \frac{1}{n}$. But by definition this gives a point $w$ in $\mathbb{C} - G$ with $|w - z| < \frac{1}{n}$. But then $z \in B\left(w; \frac{1}{n}\right) \subset \mathbb{C}_\infty - K_n$; since disks are connected and $z$ is in the component $D$ of $\mathbb{C}_\infty - K_n$, $B\left(w; \frac{1}{n}\right) \subset D$. If $D_1$ is the component of $\mathbb{C}_\infty - G$ that contains $w$ it follows that $D_1 \subset D$.
+\end{proof}
+
+If $G = \bigcup_{n=1}^{\infty} K_n$ where each $K_n$ is compact and $K_n \subset \operatorname{int} K_{n+1}$, define
+\begin{gtmeq}\label{eq:7.1.3}
+\rho_n(f, g) = \sup \{d(f(z), g(z)) \colon z \in K_n\}
+\end{gtmeq}
+for all functions $f$ and $g$ in $C(G, \Omega)$. Also define
+\begin{gtmeq}\label{eq:7.1.4}
+\rho(f, g) = \sum_{n=1}^{\infty} \left(\tfrac{1}{2}\right)^n \frac{\rho_n(f, g)}{1 + \rho_n(f, g)};
+\end{gtmeq}
+since $t(1 + t)^{-1} \le 1$ for all $t \ge 0$, the series in \eqref{eq:7.1.4} is dominated by $\sum \left(\frac{1}{2}\right)^n$ and must converge. It will be shown that $\rho$ is a metric for $C(G, \Omega)$. To do this the following lemma, whose proof is left as an exercise, is needed.
+
+\begin{lemma}\label{lem:7.1.5}
+If $(S, d)$ is a metric space then
+\[
+\mu(s, t) = \frac{d(s, t)}{1 + d(s, t)}
+\]
+is also a metric on $S$. A set is open in $(S, d)$ iff it is open in $(S, \mu)$; a sequence is a Cauchy sequence in $(S, d)$ iff it is a Cauchy sequence in $(S, \mu)$.
+\end{lemma}
+
+\begin{proposition}\label{prop:7.1.6}
+$(C(G, \Omega), \rho)$ is a metric space.
+\end{proposition}
+
+\begin{proof}
+It is clear that $\rho(f, g) = \rho(g, f)$. Also, since each $\rho_n$ satisfies the triangle inequality, the preceding lemma can be used to show that $\rho$ satisfies the triangle inequality. Finally, the fact that $G = \bigcup_{n=1}^{\infty} K_n$ gives that $f = g$ whenever $\rho(f, g) = 0$.
+\end{proof}
+
+The next lemma concerns subsets of $C(G, \Omega) \times C(G, \Omega)$ and is very useful because it gives insight into the behavior of the metric $\rho$. Those who know the appropriate definitions will recognize that this lemma says that two uniformities are equivalent.
+
+\begin{lemma}\label{lem:7.1.7}
+Let the metric $\rho$ be defined as in \eqref{eq:7.1.4}. If $\epsilon > 0$ is given then there is a $\delta > 0$ and a compact set $K \subset G$ such that for $f$ and $g$ in $C(G, \Omega)$,
+\begin{gtmeq}\label{eq:7.1.8}
+\sup \{d(f(z), g(z)) \colon z \in K\} < \delta \Rightarrow \rho(f, g) < \epsilon.
+\end{gtmeq}
+Conversely, if $\delta > 0$ and a compact set $K$ are given, there is an $\epsilon > 0$ such that for $f$ and $g$ in $C(G, \Omega)$,
+\begin{gtmeq}\label{eq:7.1.9}
+\rho(f, g) < \epsilon \Rightarrow \sup \{d(f(z), g(z)) \colon z \in K\} < \delta.
+\end{gtmeq}
+\end{lemma}
+
+\begin{proof}
+If $\epsilon > 0$ is fixed let $p$ be a positive integer such that $\sum_{n=p+1}^{\infty} \left(\frac{1}{2}\right)^n < \frac{1}{2}\epsilon$ and put $K = K_p$. Choose $\delta > 0$ such that $0 \le t < \delta$ gives $\frac{t}{1+t} < \frac{1}{2}\epsilon$. Suppose $f$ and $g$ are functions in $C(G, \Omega)$ that satisfy $\sup \{d(f(z), g(z)) \colon z \in K\} < \delta$. Since $K_n \subset K_p = K$ for $1 \le n \le p$, $\rho_n(f, g) < \delta$ for $1 \le n \le p$. This gives
+\[
+\frac{\rho_n(f, g)}{1 + \rho_n(f, g)} < \tfrac{1}{2}\epsilon
+\]
+for $1 \le n \le p$. Therefore
+\begin{align*}
+\rho(f, g) &< \sum_{n=1}^{p} \left(\tfrac{1}{2}\right)^n \left(\tfrac{1}{2}\epsilon\right) + \sum_{n=p+1}^{\infty} \left(\tfrac{1}{2}\right)^n \\
+&< \epsilon.
+\end{align*}
+That is, \eqref{eq:7.1.8} is satisfied.
+
+Now suppose $K$ and $\delta$ are given. Since $G = \bigcup_{n=1}^{\infty} K_n = \bigcup_{n=1}^{\infty} \operatorname{int} K_n$ and $K$ is compact there is an integer $p \ge 1$ such that $K \subset K_p$; this gives
+\[
+\rho_p(f, g) \ge \sup \{d(f(z), g(z)) \colon z \in K\}.
+\]
+Let $\epsilon > 0$ be chosen so that $0 \le s < 2^p \epsilon$ implies $\frac{s}{1-s} < \delta$; then $\frac{t}{1+t} < 2^p \epsilon$ implies $t < \delta$. So if $\rho(f, g) < \epsilon$ then $\frac{\rho_p(f, g)}{1 + \rho_p(f, g)} < 2^p \epsilon$ and this gives $\rho_p(f, g) < \delta$. But this is exactly the statement contained in \eqref{eq:7.1.9}.
+\end{proof}
+
+\begin{proposition}\label{prop:7.1.10}
+(a) A set $\mathcal{O} \subset (C(G, \Omega), \rho)$ is open iff for each $f$ in $\mathcal{O}$ there is a compact set $K$ and a $\delta > 0$ such that
+\[
+\mathcal{O} \supset \{g \colon d(f(z), g(z)) < \delta, z \in K\}.
+\]
+(b) A sequence $\{f_n\}$ in $(C(G, \Omega), \rho)$ converges to $f$ iff $\{f_n\}$ converges to $f$ uniformly on all compact subsets of $G$.
+\end{proposition}
+
+\begin{proof}
+If $\mathcal{O}$ is open and $f \in \mathcal{O}$ then for some $\epsilon > 0$, $\mathcal{O} \supset \{g \colon \rho(f, g) < \epsilon\}$. But now the first part of the preceding lemma says that there is a $\delta > 0$ and a compact set $K$ with the desired properties. Conversely, if $\mathcal{O}$ has the stated property and $f \in \mathcal{O}$ then the second part of the lemma gives an $\epsilon > 0$ such that $\mathcal{O} \supset \{g \colon \rho(f, g) < \epsilon\}$; this means that $\mathcal{O}$ is open.
+
+The proof of part (b) will be left to the reader.
+\end{proof}
+
+\begin{corollary}\label{cor:7.1.11}
+The collection of open sets is independent of the choice of the sets $\{K_n\}$. That is, if $G = \bigcup_{n=1}^{\infty} K_n'$ where each $K_n'$ is compact and $K_n' \subset \operatorname{int} K_{n+1}'$ and if $\mu$ is the metric defined by the sets $\{K_n'\}$ then a set is open in $(C(G, \Omega), \mu)$ iff it is open in $(C(G, \Omega), \rho)$.
+\end{corollary}
+
+\begin{proof}
+This is a direct consequence of part (a) of the preceding proposition since the characterization of open sets does not depend on the choice of the sets $\{K_n\}$.
+\end{proof}
+
+Henceforward, whenever we consider $C(G, \Omega)$ as a metric space it will be assumed that the metric $\rho$ is given by formula \eqref{eq:7.1.4} for some sequence $\{K_n\}$ of compact sets such that $K_n \subset \operatorname{int} K_{n+1}$ and $G = \bigcup_{n=1}^{\infty} K_n$. Actually, the requirement that $K_n \subset \operatorname{int} K_{n+1}$ can be dropped and the above results will remain valid. However, to show this requires some extra effort (e.g., the Baire Category Theorem) which, though interesting, would be a detour.
+
+Nothing done so far has used the assumption that $\Omega$ is complete. However, if $\Omega$ is not complete then $C(G, \Omega)$ is not complete. In fact, if $\{\omega_n\}$ is a non-convergent Cauchy sequence in $\Omega$ and $f_n(z) = \omega_n$ for all $z$ in $G$, then $\{f_n\}$ is a non-convergent Cauchy sequence in $C(G, \Omega)$. However, we are assuming that $\Omega$ is complete and this gives the following.
+
+\begin{proposition}\label{prop:7.1.12}
+$C(G, \Omega)$ is a complete metric space.
+\end{proposition}
+
+\begin{proof}
+Again utilize Lemma \ref{lem:7.1.7}. Suppose $\{f_n\}$ is a Cauchy sequence in $C(G, \Omega)$. Then for each compact set $K \subset G$ the restrictions of the functions $f_n$ to $K$ gives a Cauchy sequence in $C(K, \Omega)$. That is, for every $\delta > 0$ there is an integer $N$ such that
+\begin{gtmeq}\label{eq:7.1.13}
+\sup \{d(f_n(z), f_m(z)) \colon z \in K\} < \delta
+\end{gtmeq}
+for $n, m \ge N$. In particular $\{f_n(z)\}$ is a Cauchy sequence in $\Omega$; so there is a point $f(z)$ in $\Omega$ such that $f(z) = \lim f_n(z)$. This gives a function $f \colon G \to \Omega$; it must be shown that $f$ is continuous and $\rho(f_n, f) \to 0$.
+
+Let $K$ be compact and fix $\delta > 0$; choose $N$ so that \eqref{eq:7.1.13} holds for $n, m \ge N$. If $z$ is arbitrary in $K$ but fixed then there is an integer $m \ge N$ so that $d(f(z), f_m(z)) < \delta$. But then
+\[
+d(f(z), f_n(z)) < 2\delta
+\]
+for all $n \ge N$. Since $N$ does not depend on $z$ this gives
+\[
+\sup \{d(f(z), f_n(z)) \colon z \in K\} \to 0
+\]
+as $n \to \infty$. That is, $\{f_n\}$ converges to $f$ uniformly on every compact set in $G$. In particular, the convergence is uniform on all closed balls contained in $G$. This gives (Theorem II.\ref{thm:2.6.1}) that $f$ is continuous at each point of $G$. Also, Proposition \ref{prop:7.1.10}(b) gives that $\rho(f_n, f) \to 0$.
+\end{proof}
+
+The next definition is derived from the classical origins of this subject. Actually it could have been omitted without interfering with the development of the chapter. However, even though there is virtue in maintaining a low ratio of definitions to theorems, the classical term is widely used and should be known by the reader.
+
+\begin{definition}\label{def:7.1.14}
+A set $\mathcal{F} \subset C(G, \Omega)$ is \emph{normal} if each sequence in $\mathcal{F}$ has a subsequence which converges to a function $f$ in $C(G, \Omega)$.
+\end{definition}
+
+This of course looks like the definition of sequentially compact subsets, but the limit of the subsequence is not required to be in the set $\mathcal{F}$. The next proof is left to the reader.
+
+\begin{proposition}\label{prop:7.1.15}
+A set $\mathcal{F} \subset C(G, \Omega)$ is normal iff its closure is compact.
+\end{proposition}
+
+\begin{proposition}\label{prop:7.1.16}
+A set $\mathcal{F} \subset C(G, \Omega)$ is normal iff for every compact set $K \subset G$ and $\delta > 0$ there are functions $f_1, \ldots, f_n$ in $\mathcal{F}$ such that for $f$ in $\mathcal{F}$ there is at least one $k$, $1 \le k \le n$, with
+\[
+\sup \{d(f(z), f_k(z)) \colon z \in K\} < \delta.
+\]
+\end{proposition}
+
+\begin{proof}
+Suppose $\mathcal{F}$ is normal and let $K$ and $\delta > 0$ be given. By Lemma \ref{lem:7.1.7} there is an $\epsilon > 0$ such that \eqref{eq:7.1.9} holds. But since $\mathcal{F}^-$ is compact, $\mathcal{F}$ is totally bounded (actually there are a few details to fill in here). So there are $f_1, \ldots, f_n$ in $\mathcal{F}$ such that
+\[
+\mathcal{F} \subset \bigcup_{k=1}^{n} \{f \colon \rho(f, f_k) < \epsilon\}
+\]
+But from the choice of $\epsilon$ this gives
+\[
+\mathcal{F} \subset \bigcup_{k=1}^{n} \{f \colon d(f(z), f_k(z)) < \delta, z \in K\};
+\]
+that is, $\mathcal{F}$ satisfies the condition of the proposition.
+
+For the converse, suppose $\mathcal{F}$ has the stated property. Since it readily follows that $\mathcal{F}^-$ also satisfies this condition, assume that $\mathcal{F}$ is closed. But since $C(G, \Omega)$ is complete, $\mathcal{F}$ must be complete. And, again using Lemma \ref{lem:7.1.7}, it readily follows that $\mathcal{F}$ is totally bounded. From Theorem II.\ref{thm:2.4.9} $\mathcal{F}$ is compact and therefore normal.
+\end{proof}
+
+This section concludes by presenting the Arzela-Ascoli Theorem. Although its proof is not overly complicated it is a deep result which has proved extremely useful in many areas of analysis. Before stating the theorem a few results of a more general nature are needed.
+
+Let $(X_n, d_n)$ be a metric space for each $n \ge 1$ and let $X = \prod_{n=1}^{\infty} X_n$ be their cartesian product. That is, $X = \{\xi = \{x_n\} \colon x_n \in X_n$ for each $n \ge 1\}$. For $\xi = \{x_n\}$ and $\eta = \{y_n\}$ in $X$ define
+\begin{gtmeq}\label{eq:7.1.17}
+d(\xi, \eta) = \sum_{n=1}^{\infty} \left(\tfrac{1}{2}\right)^n \frac{d_n(x_n, y_n)}{1 + d_n(x_n, y_n)}.
+\end{gtmeq}
+
+\begin{proposition}\label{prop:7.1.18}
+$\left(\prod_{n=1}^{\infty} X_n, d\right)$, where $d$ is defined by \eqref{eq:7.1.17}, is a metric space. If $\xi^k = \{x_n^k\}_{n=1}^{\infty}$ is in $X = \prod_{n=1}^{\infty} X_n$ then $\xi^k \to \xi = \{x_n\}$ iff $x_n^k \to x_n$ for each $n$. Also, if each $(X_n, d_n)$ is compact then $X$ is compact.
+\end{proposition}
+
+\begin{proof}
+The proof that $d$ is a metric is left to the reader. Suppose $d(\xi^k, \xi) \to 0$; since
+\[
+\frac{d_n(x_n^k, x_n)}{1 + d_n(x_n^k, x_n)} \le 2^n d(\xi^k, \xi)
+\]
+we have that
+\[
+\lim_{k \to \infty} \frac{d_n(x_n^k, x_n)}{1 + d_n(x_n^k, x_n)} = 0.
+\]
+This gives that $x_n^k \to x_n$ for each $n \ge 1$. The proof of the converse is left to the reader.
+
+Now suppose that each $(X_n, d_n)$ is compact. To show that $(X, d)$ is compact it suffices to show that every sequence in $X$ has a convergent subsequence; this is accomplished by the Cantor diagonalization process. Let $\xi^k = \{x_n^k\} \in X$ for each $k \ge 1$ and consider the sequence of the first entries of the $\xi^k$; that is, consider $\{x_1^k\}_{k=1}^{\infty} \subset X_1$. Since $X_1$ is compact there is a point $x_1$ in $X_1$ and a subsequence of $\{x_1^k\}$ which converges to it. We are now faced with a problem in notation. If this subsequence of $\{x_1^k\}_{k=1}^{\infty}$ is denoted by $\{x_1^{k_j}\}_{j=1}^{\infty}$ there is little confusion at this stage. However, the next step in the proof is to consider the corresponding subsequence of second entries $\{x_2^{k_j}\}_{j=1}^{\infty}$ and take a subsequence of this. Furthermore, it is necessary to continue this process for all the entries. It is easy to see that this is opening up a notational Pandora's Box. However, there is an alternative. Denote the convergent subsequence of $\{x_1^k\}$ by $\{x_1^k \colon k \in \mathbb{N}_1\}$, where $\mathbb{N}_1$ is an infinite subset of the positive integers $\mathbb{N}$. Consider the sequence of second entries of $\{\xi^k \colon k \in \mathbb{N}_1\}$. Then there is a point $x_2$ in $X_2$ and an infinite subset $\mathbb{N}_2 \subset \mathbb{N}_1$ such that $\lim \{x_2^k \colon k \in \mathbb{N}_2\} = x_2$. (Notice that we still have $\lim \{x_1^k \colon k \in \mathbb{N}_2\} = x_1$.) Continuing this process gives a decreasing sequence of infinite subsets of $\mathbb{N}$, $\mathbb{N}_1 \supset \mathbb{N}_2 \supset \cdots$; and points $x_n$ in $X_n$ such that
+\begin{gtmeq}\label{eq:7.1.19}
+\lim \{x_n^k \colon k \in \mathbb{N}_n\} = x_n
+\end{gtmeq}
+Let $k_j$ be the $j$th integer in $\mathbb{N}_j$ and consider $\{\xi^{k_j}\}$; we claim that $\xi^{k_j} \to \xi = \{x_n\}$ as $k \to \infty$. To show this it suffices to show that
+\begin{gtmeq}\label{eq:7.1.20}
+x_n = \lim_{k_j \to \infty} x_n^{k_j}
+\end{gtmeq}
+for each $n \ge 1$. But since $\mathbb{N}_j \subset \mathbb{N}_n$ for $j \ge n$, $\{x_n^{k_j} \colon j \ge n\}$ is a subsequence of $\{x_n^k \colon k \in \mathbb{N}_n\}$. So \eqref{eq:7.1.20} follows from \eqref{eq:7.1.19}.
+\end{proof}
+
+The following definition plays a central role in the Arzela-Ascoli Theorem.
+
+\begin{definition}\label{def:7.1.21}
+A set $\mathcal{F} \subset C(G, \Omega)$ is \emph{equicontinuous at a point} $z_0$ in $G$ if for every $\epsilon > 0$ there is a $\delta > 0$ such that for $|z - z_0| < \delta$,
+\[
+d(f(z), f(z_0)) < \epsilon
+\]
+for every $f$ in $\mathcal{F}$. $\mathcal{F}$ is \emph{equicontinuous over a set} $E \subset G$ if for every $\epsilon > 0$ there is a $\delta > 0$ such that for $z$ and $z'$ in $E$ and $|z - z'| < \delta$,
+\[
+d(f(z), f(z')) < \epsilon
+\]
+for all $f$ in $\mathcal{F}$.
+\end{definition}
+
+Notice that if $\mathcal{F}$ consists of a single function $f$ then the statement that $\mathcal{F}$ is equicontinuous at $z_0$ is only the statement that $f$ is continuous at $z_0$. The important thing about equicontinuity is that the same $\delta$ will work for all the functions in $\mathcal{F}$. Also, for $\mathcal{F} = \{f\}$ to be equicontinuous over $E$ is to require that $f$ is uniformly continuous on $E$. For a larger family $\mathcal{F}$ to be equicontinuous there must be uniform uniform continuity.
+
+Because of this analogy with continuity and uniform continuity the following proposition should not come as a surprise.
+
+\begin{proposition}\label{prop:7.1.22}
+Suppose $\mathcal{F} \subset C(G, \Omega)$ is equicontinuous at each point of $G$; then $\mathcal{F}$ is equicontinuous over each compact subset of $G$.
+\end{proposition}
+
+\begin{proof}
+Let $K \subset G$ be compact and fix $\epsilon > 0$. Then for each $w$ in $K$ there is a $\delta_w > 0$ such that
+\[
+d(f(w'), f(w)) < \tfrac{1}{2}\epsilon
+\]
+for all $f$ in $\mathcal{F}$ whenever $|w - w'| < \delta_w$. Now $\{B(w; \delta_w) \colon w \in K\}$ forms an open cover of $K$; by Lebesgue's Covering Lemma (II.\ref{lem:2.4.8}) there is a $\delta > 0$ such that for each $z$ in $K$, $B(z; \delta)$ is contained in one of the sets of this cover. So if $z$ and $z'$ are in $K$ and $|z - z'| < \delta$ there is a $w$ in $K$ with $z' \in B(z; \delta) \subset B(w; \delta_w)$; that is, $|z - w| < \delta_w$ and $|z - z'| < \delta_w$. This gives $d(f(z), f(w)) < \frac{1}{2}\epsilon$ and $d(f(z'), f(w)) < \frac{1}{2}\epsilon$; so that $d(f(z), f(z')) < \epsilon$ and $\mathcal{F}$ is equicontinuous over $K$.
+\end{proof}
+
+\begin{theorem}[Arzela-Ascoli Theorem]\label{thm:7.1.23}
+A set $\mathcal{F} \subset C(G, \Omega)$ is normal iff the following two conditions are satisfied:
+\begin{enumerate}[label=\upshape(\alph*), leftmargin=*]
+  \item for each $z$ in $G$, $\{f(z) \colon f \in \mathcal{F}\}$ has compact closure in $\Omega$;
+  \item $\mathcal{F}$ is equicontinuous at each point of $G$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+First assume that $\mathcal{F}$ is normal. Notice that for each $z$ in $G$ the map of $C(G, \Omega) \to \Omega$ defined by $f \mapsto f(z)$ is continuous; since $\mathcal{F}^-$ is compact its image is compact in $\Omega$ and (a) follows. To show (b) fix a point $z_0$ in $G$ and let $\epsilon > 0$. If $R > 0$ is chosen so that $K = \bar{B}(z_0; R) \subset G$ then $K$ is compact and Proposition \ref{prop:7.1.16} implies there are functions $f_1, \ldots, f_n$ in $\mathcal{F}$ such that for each $f$ in $\mathcal{F}$ there is at least one $f_k$ with
+\begin{gtmeq}\label{eq:7.1.24}
+\sup \{d(f(z), f_k(z)) \colon z \in K\} < \frac{\epsilon}{3}.
+\end{gtmeq}
+But since each $f_k$ is continuous there is a $\delta$, $0 < \delta < R$, such that $|z - z_0| < \delta$ implies that
+\[
+d(f_k(z), f_k(z_0)) < \frac{\epsilon}{3}
+\]
+for $1 \le k \le n$. Therefore, if $|z - z_0| < \delta$, $f \in \mathcal{F}$, and $k$ is chosen so that \eqref{eq:7.1.24} holds, then
+\begin{align*}
+d(f(z), f(z_0)) &\le d(f(z), f_k(z)) + d(f_k(z), f_k(z_0)) + d(f_k(z_0), f(z_0)) \\
+&< \epsilon.
+\end{align*}
+That is, $\mathcal{F}$ is equicontinuous at $z_0$.
+
+Now suppose $\mathcal{F}$ satisfies conditions (a) and (b); it must be shown that $\mathcal{F}$ is normal. Let $\{z_n\}$ be the sequence of all points in $G$ with rational real and imaginary parts (so for $z$ in $G$ and $\delta > 0$ there is a $z_n$ with $|z - z_n| < \delta$). For each $n \ge 1$ let
+\[
+X_n = \{f(z_n) \colon f \in \mathcal{F}\}^- \subset \Omega;
+\]
+from part (a), $(X_n, d)$ is a compact metric space. Thus, by Proposition \ref{prop:7.1.18}, $X = \prod_{n=1}^{\infty} X_n$ is a compact metric space. For $f$ in $\mathcal{F}$ define $\tilde{f}$ in $X$ by
+\[
+\tilde{f} = \{f(z_1), f(z_2), \ldots\}.
+\]
+Let $\{f_k\}$ be a sequence in $\mathcal{F}$; so $\{\tilde{f}_k\}$ is a sequence in the compact metric space $X$. Thus there is a $\xi$ in $X$ and a subsequence of $\{\tilde{f}_k\}$ which converges to $\xi$. For the sake of convenient notation, assume that $\xi = \lim \tilde{f}_k$. Again from Proposition \ref{prop:7.1.18},
+\begin{gtmeq}\label{eq:7.1.25}
+\lim_{k \to \infty} f_k(z_n) = \omega_n
+\end{gtmeq}
+where $\xi = \{\omega_n\}$.
+
+It will be shown that $\{f_k\}$ converges to a function $f$ in $C(G, \Omega)$. By \eqref{eq:7.1.25} this function $f$ will have to satisfy $f(z_n) = \omega_n$. The importance of \eqref{eq:7.1.25} is that it imposes control over the behavior of $\{f_k\}$ on a dense subset of $G$. We will use the fact that $\{f_k\}$ is equicontinuous to spread this control to the rest of $G$.
+
+To find the function $f$ and show that $\{f_k\}$ converges to $f$ it suffices to show that $\{f_k\}$ is a Cauchy sequence. So let $K$ be compact set in $G$ and let $\epsilon > 0$; by Lemma \ref{lem:7.1.7} it suffices to find an integer $J$ such that for $k, j \ge J$,
+\begin{gtmeq}\label{eq:7.1.26}
+\sup \{d(f_j(z), f_k(z)) \colon z \in K\} < \epsilon.
+\end{gtmeq}
+Since $K$ is compact $R = d(K, \partial G) > 0$. Let $K_1 = \{z \colon d(z, K) \le \frac{1}{2}R\}$; then $K_1$ is compact and $K \subset \operatorname{int} K_1 \subset K_1 \subset G$. Since $\mathcal{F}$ is equicontinuous at each point of $G$ it is equicontinuous on $K_1$ by Proposition \ref{prop:7.1.22}. So choose $\delta$, $0 < \delta < \frac{1}{2}R$, such that
+\begin{gtmeq}\label{eq:7.1.27}
+d(f(z), f(z')) < \frac{\epsilon}{3}
+\end{gtmeq}
+for all $f$ in $\mathcal{F}$ whenever $z$ and $z'$ are in $K_1$ with $|z - z'| < \delta$. Now let $D$ be the collection of points in $\{z_n\}$ which are also points in $K_1$; that is
+\[
+D = \{z_n \colon z_n \in K_1\}
+\]
+If $z \in K$ then there is a $z_n$ with $|z - z_n| < \delta$; but $\delta < \frac{1}{2}R$ gives that $d(z_n, K) < \frac{1}{2}R$, or that $z_n \in K_1$. Hence $\{B(w; \delta) \colon w \in D\}$ is an open cover of $K$. Let $w_1, \ldots, w_n \in D$ such that
+\[
+K \subset \bigcup_{i=1}^{n} B(w_i; \delta).
+\]
+Since $\lim_{k \to \infty} f_k(w_i)$ exists for $1 \le i \le n$ (by \eqref{eq:7.1.25}) there is an integer $J$ such that for $j, k \ge J$
+\begin{gtmeq}\label{eq:7.1.28}
+d(f_k(w_i), f_j(w_i)) < \frac{\epsilon}{3}
+\end{gtmeq}
+for $i = 1, \ldots, n$.
+
+Let $z$ be an arbitrary point in $K$ and let $w_i$ be such that $|w_i - z| < \delta$. If $k$ and $j$ are larger than $J$ then \eqref{eq:7.1.27} and \eqref{eq:7.1.28} give
+\begin{align*}
+d(f_k(z), f_j(z)) &\le d(f_k(z), f_k(w_i)) + d(f_k(w_i), f_j(w_i)) + d(f_j(w_i), f_j(z)) \\
+&< \epsilon.
+\end{align*}
+Since $z$ was arbitrary this establishes \eqref{eq:7.1.26}.
+\end{proof}
+
+\begin{exercises}
+  \item Prove Lemma \ref{lem:7.1.5} (Hint: Study the function $f(t) = \frac{t}{1+t}$ for $t > -1$.)
+  \item\label{ex:7.1.2} Find the sets $K_n$ obtained in Proposition \ref{prop:7.1.2} for each of the following choices of $G$: (a) $G$ is an open disk; (b) $G$ is an open annulus; (c) $G$ is the plane with $n$ pairwise disjoint closed disks removed; (d) $G$ is an infinite strip; (e) $G = \mathbb{C} - \mathbb{Z}$.
+  \item Supply the omitted details in the proof of Proposition \ref{prop:7.1.18}.
+  \item Let $F$ be a subset of a metric space $(X, d)$ such that $F^-$ is compact. Show that $F$ is totally bounded.
+  \item\label{ex:7.1.5} Suppose $\{f_n\}$ is a sequence in $C(G, \Omega)$ which converges to $f$ and $\{z_n\}$ is a sequence in $G$ which converges to a point $z$ in $G$. Show $\lim f_n(z_n) = f(z)$.
+  \item (Dini's Theorem) Consider $C(G, \mathbb{R})$ and suppose that $\{f_n\}$ is a sequence in $C(G, \mathbb{R})$ which is monotonically increasing (i.e., $f_n(z) \le f_{n+1}(z)$ for all $z$ in $G$) and $\lim f_n(z) = f(z)$ for all $z$ in $G$ where $f \in C(G, \mathbb{R})$. Show that $f_n \to f$.
+  \item Let $\{f_n\} \subset C(G, \Omega)$ and suppose that $\{f_n\}$ is equicontinuous. If $f \in C(G, \Omega)$ and $f(z) = \lim f_n(z)$ for each $z$ then show that $f_n \to f$.
+  \item
+  \begin{enumerate}[label=\upshape(\alph*), leftmargin=*]
+    \item\label{ex:7.1.8a} Let $f$ be analytic on $B(0; R)$ and let $f(z) = \sum_{n=0}^{\infty} a_n z^n$ for $|z| < R$. If $f_n(z) = \sum_{k=0}^{n} a_k z^k$, show that $f_n \to f$ in $C(G; \mathbb{C})$.
+    \item Let $G = \operatorname{ann}(0; 0, R)$ and let $f$ be analytic on $G$ with Laurent series development $f(z) = \sum_{n=-\infty}^{\infty} a_n z^n$. Put $f_n(z) = \sum_{k=-n}^{n} a_k z^k$ and show that $f_n \to f$ in $C(G; \mathbb{C})$.
+  \end{enumerate}
+\end{exercises}
+
+% ------------------------------------------------------------------------------
+% Section 2: Spaces of analytic functions
+% ------------------------------------------------------------------------------
+\section{Spaces of analytic functions}
+\label{sec:7.2}
+
+Let $G$ be an open subset of the complex plane. If $H(G)$ is the collection of analytic functions on $G$, we can consider $H(G)$ as a subset of $C(G, \mathbb{C})$. We use $H(G)$ to denote the analytic functions on $G$ rather than $A(G)$ because it is a universal practice to let $A(G)$ denote the collection of continuous functions $f \colon G^- \to \mathbb{C}$ that are analytic in $G$. Thus $A(G) \neq H(G)$. The letter $H$ is used in reference to ``analytic'' because the word holomorphic is commonly used for analytic. Another term used in place of analytic is regular.
+
+The first question to ask about $H(G)$ is: Is $H(G)$ closed in $C(G, \mathbb{C})$? The next result answers this question positively and also says that the function $f \to f'$ is continuous from $H(G)$ into $H(G)$.
+
+\begin{theorem}\label{thm:7.2.1}
+If $\{f_n\}$ is a sequence in $H(G)$ and $f$ belongs to $C(G, \mathbb{C})$ such that $f_n \to f$ then $f$ is analytic and $f_n^{(k)} \to f^{(k)}$ for each integer $k \ge 1$.
+\end{theorem}
+
+\begin{proof}
+We will show that $f$ is analytic by applying Morera's Theorem (IV.\ref{thm:4.5.10}). So let $T$ be a triangle contained inside a disk $D \subset G$. Since $T$ is compact, $\{f_n\}$ converges to $f$ uniformly over $T$. Hence $\int_T f = \lim \int_T f_n = 0$ since each $f_n$ is analytic. Thus $f$ must be analytic in every disk $D \subset G$; but this gives that $f$ is analytic in $G$.
+
+To show that $f_n^{(k)} \to f^{(k)}$, let $D = \bar{B}(a; r) \subset G$; then there is a number $R > r$ such that $B(a; R) \subset G$. If $\gamma$ is the circle $|z - a| = R$ then Cauchy's Integral Formula gives
+\[
+f_n^{(k)}(z) - f^{(k)}(z) = \frac{k!}{2\pi i} \int_\gamma \frac{f_n(w) - f(w)}{(w - z)^{k+1}}\, dw.
+\]
+for $z$ in $D$. Using Cauchy's Estimate,
+\begin{gtmeq}\label{eq:7.2.2}
+|f_n^{(k)}(z) - f^{(k)}(z)| \le \frac{k!\, M_n R}{(R - r)^{k+1}} \quad \text{for } |z - a| \le r,
+\end{gtmeq}
+where $M_n = \sup \{|f_n(w) - f(w)| \colon |w - a| = R\}$. But since $f_n \to f$, $\lim M_n = 0$. Hence, it follows from \eqref{eq:7.2.2} that $f_n^{(k)} \to f^{(k)}$ uniformly on $\bar{B}(a; r)$. Now if $K$ is an arbitrary compact subset of $G$ and $0 < r < d(K, \partial G)$ then there are $a_1, \ldots, a_n$ in $K$ such that $K = \bigcup_{j=1}^{n} B(a_j; r)$. Since $f_n^{(k)} \to f^{(k)}$ uniformly on each $B(a_j; r)$, the convergence is uniform on $K$.
+\end{proof}
+
+We will always assume that the metric on $H(G)$ is the metric which it inherits as a subset of $C(G, \mathbb{C})$. The next result follows because $C(G, \mathbb{C})$ is complete.
+
+\begin{corollary}\label{cor:7.2.3}
+$H(G)$ is a complete metric space.
+\end{corollary}
+
+\begin{corollary}\label{cor:7.2.4}
+If $f_n \colon G \to \mathbb{C}$ is analytic and $\sum_{n=1}^{\infty} f_n(z)$ converges uniformly on compact sets to $f(z)$ then
+\[
+f^{(k)}(z) = \sum_{n=1}^{\infty} f_n^{(k)}(z).
+\]
+\end{corollary}
+
+It should be pointed out that the above theorem has no analogue in the theory of functions of a real variable. For example it is easy to convince oneself by drawing pictures that the absolute value function can be obtained as the uniform limit of a sequence of differentiable functions. Also, it can be shown (using a Theorem of Weierstrass) that a continuous nowhere differentiable function on $[0, 1]$ is the limit of a sequence of polynomials. Surely this is the most emphatic contradiction of the corresponding theorem for Real Variables. A contradiction in another direction is furnished by the following. Let $f_n(x) = \frac{1}{n} x^n$ for $0 \le x \le 1$. Then $0 = u - \lim f_n$; however the sequence of derivatives $\{f_n'\}$ does not converge uniformly on $[0, 1]$.
+
+To further illustrate how special analytic functions are, let us examine a result of A. Hurwitz. As a consequence it follows that if $f_n \to f$ and each $f_n$ never vanishes then either $f \equiv 0$ or $f$ never vanishes.
+
+\begin{theorem}[Hurwitz's Theorem]\label{thm:7.2.5}
+Let $G$ be a region and suppose the sequence $\{f_n\}$ in $H(G)$ converges to $f$. If $f \not\equiv 0$, $\bar{B}(a; R) \subset G$, and $f(z) \ne 0$ for $|z - a| = R$ then there is an integer $N$ such that for $n \ge N$, $f$ and $f_n$ have the same number of zeros in $B(a; R)$.
+\end{theorem}
+
+\begin{proof}
+Since $f(z) \ne 0$ for $|z - a| = R$,
+\[
+\delta = \inf \{|f(z)| \colon |z - a| = R\} > 0.
+\]
+But $f_n \to f$ uniformly on $\{z \colon |z - a| = R\}$ so there is an integer $N$ such that if $n \ge N$ and $|z - a| = R$ then
+\[
+|f(z) - f_n(z)| < \tfrac{1}{2}\delta < |f(z)| \le |f(z)| + |f_n(z)|.
+\]
+Hence Rouch\'{e}'s Theorem (V.\ref{thm:5.3.8}) implies that $f$ and $f_n$ have the same number of zeros in $B(a; R)$.
+\end{proof}
+
+\begin{corollary}\label{cor:7.2.6}
+If $\{f_n\} \subset H(G)$ converges to $f$ in $H(G)$ and each $f_n$ never vanishes on $G$ then either $f \equiv 0$ or $f$ never vanishes.
+\end{corollary}
+
+In order to discuss normal families in $H(G)$ the following terminology is needed.
+
+\begin{definition}\label{def:7.2.7}
+A set $\mathcal{F} \subset H(G)$ is \emph{locally bounded} if for each point $a$ in $G$ there are constants $M$ and $r > 0$ such that for all $f$ in $\mathcal{F}$,
+\[
+|f(z)| \le M, \quad \text{for } |z - a| < r.
+\]
+\end{definition}
+
+Alternately, $\mathcal{F}$ is locally bounded if there is an $r > 0$ such that
+\[
+\sup \{|f(z)| \colon |z - a| < r, f \in \mathcal{F}\} < \infty.
+\]
+That is, $\mathcal{F}$ is locally bounded if about each point $a$ in $G$ there is a disk on which $\mathcal{F}$ is uniformly bounded. This immediately extends to the requirement that $\mathcal{F}$ be uniformly bounded on compact sets in $G$.
+
+\begin{lemma}\label{lem:7.2.8}
+A set $\mathcal{F}$ in $H(G)$ is locally bounded iff for each compact set $K \subset G$ there is a constant $M$ such that
+\[
+|f(z)| \le M
+\]
+for all $f$ in $\mathcal{F}$ and $z$ in $K$.
+\end{lemma}
+
+The proof is left to the reader.
+
+\begin{theorem}[Montel's Theorem]\label{thm:7.2.9}
+A family $\mathcal{F}$ in $H(G)$ is normal iff $\mathcal{F}$ is locally bounded.
+\end{theorem}
+
+\begin{proof}
+Suppose $\mathcal{F}$ is normal but fails to be locally bounded; then there is a compact set $K \subset G$ such that $\sup \{|f(z)| \colon z \in K, f \in \mathcal{F}\} = \infty$. That is, there is a sequence $\{f_n\}$ in $\mathcal{F}$ such that $\sup \{|f_n(z)| \colon z \in K\} \ge n$. Since $\mathcal{F}$ is normal there is a function $f$ in $H(G)$ and a subsequence $\{f_{n_k}\}$ such that $f_{n_k} \to f$. But this gives that $\sup \{|f_{n_k}(z) - f(z)| \colon z \in K\} \to 0$ as $k \to \infty$. If $|f(z)| \le M$ for $z$ in $K$,
+\[
+n_k \le \sup \{|f_{n_k}(z) - f(z)| \colon z \in K\} + M;
+\]
+since the right hand side converges to $M$, this is a contradiction.
+
+Now suppose $\mathcal{F}$ is locally bounded; the Arzela-Ascoli Theorem (\ref{thm:7.1.23}) will be used to show that $\mathcal{F}$ is normal. Since condition (a) of Theorem \ref{thm:7.1.23} is clearly satisfied, we must show that $\mathcal{F}$ is equicontinuous at each point of $G$. Fix a point $a$ in $G$ and $\epsilon > 0$; from the hypothesis there is an $r > 0$ and $M > 0$ such that $\bar{B}(a; r) \subset G$ and $|f(z)| \le M$ for all $z$ in $\bar{B}(a; r)$ and for all $f$ in $\mathcal{F}$. Let $|z - a| < \frac{1}{4}r$ and $f \in \mathcal{F}$; then using Cauchy's Formula with $\gamma(t) = a + re^{it}$, $0 \le t \le 2\pi$,
+\begin{align*}
+|f(a) - f(z)| &\le \frac{1}{2\pi}\left|\int_\gamma \frac{f(w)(a - z)}{(w - a)(w - z)}\, dw\right| \\
+&\le \frac{4M}{r}|a - z|
+\end{align*}
+Letting $\delta < \min \left\{\frac{1}{2}r, \frac{r}{4M}\epsilon\right\}$ it follows that $|a - z| < \delta$ gives $|f(a) - f(z)| < \epsilon$ for all $f$ in $\mathcal{F}$.
+\end{proof}
+
+\begin{corollary}\label{cor:7.2.10}
+A set $\mathcal{F} \subset H(G)$ is compact iff it is closed and locally bounded.
+\end{corollary}
+
+\begin{exercises}
+  \item Let $f, f_1, f_2, \ldots$ be elements of $H(G)$ and show that $f_n \to f$ iff for each closed rectifiable curve $\gamma$ in $G$, $f_n(z) \to f(z)$ uniformly for $z$ in $\{\gamma\}$.
+  \item Let $G$ be a region, let $a \in \mathbb{R}$, and suppose that $f \colon [a, \infty) \times G \to \mathbb{C}$ is a continuous function. Define the integral $F(z) = \int_a^\infty f(t, z)\, dt$ to be \emph{uniformly convergent on compact subsets of} $G$ if $\lim_{b \to \infty} \int_a^b f(t, z)\, dt$ exists uniformly for $z$ in any compact subset of $G$. Suppose that this integral does converge uniformly on compact subsets of $G$ and that for each $t$ in $(a, \infty)$, $f(t, \cdot)$ is analytic on $G$. Prove that $F$ is analytic and
+  \[
+  F^{(k)}(z) = \int_a^\infty \frac{\partial^k f(t, z)}{\partial z^k}\, dt
+  \]
+  \item The proof of Montel's Theorem can be broken up into the following sequence of definitions and propositions: (a) A set $\mathcal{F} \subset C(G, \mathbb{C})$ is \emph{locally Lipschitz} if for each $a$ in $G$ there are constants $M$ and $r > 0$ such that $|f(z) - f(a)| \le M|z - a|$ for all $f$ in $\mathcal{F}$ and $|z - a| < r$. (b) If $\mathcal{F} \subset C(G, \mathbb{C})$ is locally Lipschitz then $\mathcal{F}$ is equicontinuous at each point of $G$. (c) If $\mathcal{F} \subset H(G)$ is locally bounded then $\mathcal{F}$ is locally Lipschitz.
+  \item Prove Vitali's Theorem: If $G$ is a region and $\{f_n\} \subset H(G)$ is locally bounded and $f \in H(G)$ that has the property that $A = \{z \in G \colon \lim f_n(z) = f(z)\}$ has a limit point in $G$ then $f_n \to f$.
+  \item Show that for a set $\mathcal{F} \subset H(G)$ the following are equivalent conditions:
+  \begin{enumerate}[label=\upshape(\alph*), leftmargin=*]
+    \item $\mathcal{F}$ is normal;
+    \item For every $\epsilon > 0$ there is a number $c > 0$ such that $\{cf \colon f \in \mathcal{F}\} \subset B(0; \epsilon)$ (here $B(0; \epsilon)$ is the ball in $H(G)$ with center at $0$ and radius $\epsilon$).
+  \end{enumerate}
+  \item Show that if $\mathcal{F} \subset H(G)$ is normal then $\mathcal{F}' = \{f' \colon f \in \mathcal{F}\}$ is also normal. Is the converse true? Can you add something to the hypothesis that $\mathcal{F}'$ is normal to insure that $\mathcal{F}$ is normal?
+  \item Suppose $\mathcal{F}$ is normal in $H(G)$ and $\Omega$ is open in $\mathbb{C}$ such that $f(G) \subset \Omega$ for every $f$ in $\mathcal{F}$. Show that if $g$ is analytic on $\Omega$ and is bounded on bounded sets then $\{g \circ f \colon f \in \mathcal{F}\}$ is normal.
+  \item Let $D = \{z \colon |z| < 1\}$ and show that $\mathcal{F} \subset H(D)$ is normal iff there is a sequence $\{M_n\}$ of positive constants such that $\limsup \sqrt[n]{M_n} \le 1$ and if $f(z) = \sum_{n=0}^{\infty} a_n z^n$ is in $\mathcal{F}$ then $|a_n| \le M_n$ for all $n$.
+  \item Let $D = B(0; 1)$ and for $0 < r < 1$ let $\gamma_r(t) = e^{2\pi i t}$, $0 \le t \le 1$. Show that a sequence $\{f_n\}$ in $H(D)$ converges to $f$ iff $\int_{\gamma_r} |f_n(z) - f(z)|\, |dz| \to 0$ as $n \to \infty$ for each $r$, $0 < r < 1$.
+  \item Let $\{f_n\} \subset H(G)$ be a sequence of one-one functions which converge to $f$. Show that either $f$ is one-one or $f$ is a constant function.
+\end{exercises}
+
+% ------------------------------------------------------------------------------
+% Section 3: Spaces of meromorphic functions
+% ------------------------------------------------------------------------------
+\section{Spaces of meromorphic functions}
+\label{sec:7.3}
+
+If $G$ is a region and $f$ is a meromorphic function on $G$, and if $f(z) = \infty$ whenever $z$ is a pole of $G$ then $f \colon G \to \mathbb{C}_\infty$ is a continuous function (Exercise V.3.\ref{ex:5.3.4}). If $M(G)$ is the set of all meromorphic functions on $G$ then consider $M(G)$ as a subset of $C(G, \mathbb{C}_\infty)$ and endow it with the metric of $C(G, \mathbb{C}_\infty)$. In this section this metric space will be discussed as $H(G)$ was discussed in the previous section.
+
+Recall from Chapter I that the metric $d$ is defined on $\mathbb{C}_\infty$ as follows: for $z_1$ and $z_2$ in $\mathbb{C}$
+\[
+d(z_1, z_2) = \frac{2|z_1 - z_2|}{\left[(1 + |z_1|^2)(1 + |z_2|^2)\right]^{\frac{1}{2}}};
+\]
+and for $z$ in $\mathbb{C}$
+\[
+d(z, \infty) = \frac{2}{(1 + |z|^2)^{\frac{1}{2}}}.
+\]
+Notice that for non zero complex numbers $z_1$ and $z_2$,
+\begin{gtmeq}\label{eq:7.3.1}
+d(z_1, z_2) = d\left(\frac{1}{z_1}, \frac{1}{z_2}\right);
+\end{gtmeq}
+and for $z \ne 0$
+\begin{gtmeq}\label{eq:7.3.2}
+d(z, 0) = d\left(\frac{1}{z}, \infty\right).
+\end{gtmeq}
+Also recall that if $\{z_n\}$ is a sequence in $\mathbb{C}$ and $z \in \mathbb{C}$ that satisfies $d(z, z_n) \to 0$ then $|z - z_n| \to 0$.
+
+Some facts about the relationship between the metric spaces $\mathbb{C}$ and $\mathbb{C}_\infty$ are summarized in the next proposition. In order to avoid confusion $B(a; r)$ will be used to designate a ball in $\mathbb{C}$ and $B_\infty(a; r)$ to designate a ball in $\mathbb{C}_\infty$.
+
+\begin{proposition}\label{prop:7.3.3}
+\begin{enumerate}[label=\upshape(\alph*), leftmargin=*]
+  \item If $a$ is in $\mathbb{C}$ and $r > 0$ then there is a number $\rho > 0$ such that $B_\infty(a; \rho) \subset B(a; r)$.
+  \item Conversely, if $\rho > 0$ is given and $a \in \mathbb{C}$ then there is a number $r > 0$ such that $B(a; r) \subset B_\infty(a; \rho)$.
+  \item If $\rho > 0$ is given then there is a compact set $K \subset \mathbb{C}$ such that $\mathbb{C}_\infty - K \subset B_\infty(\infty; \rho)$.
+  \item Conversely, if a compact set $K \subset \mathbb{C}$ is given, there is a number $\rho > 0$ such that $B_\infty(\infty; \rho) \subset \mathbb{C}_\infty - K$.
+\end{enumerate}
+\end{proposition}
+
+The proof is left to the reader.
+
+The first observation is that $M(G)$ is not complete. In fact if $f_n(z) \equiv n$ then $\{f_n\}$ is a Cauchy sequence in $M(G)$. But $\{f_n\}$ converges to the function which is identically $\infty$ in $C(G, \mathbb{C}_\infty)$ and this is not meromorphic.
+
+However this is the worst that can happen.
+
+\begin{theorem}\label{thm:7.3.4}
+Let $\{f_n\}$ be a sequence in $M(G)$ and suppose\linebreak $f_n \to f$ in $C(G, \mathbb{C}_\infty)$. Then either $f$ is meromorphic or $f \equiv \infty$. If each $f_n$ is analytic then either $f$ is analytic or $f \equiv \infty$.
+\end{theorem}
+
+\begin{proof}
+Suppose there is a point $a$ in $G$ with $f(a) \ne \infty$ and put $M = |f(a)|$.\linebreak Using part (a) of Proposition \ref{prop:7.3.3} we can find a number $\rho > 0$\linebreak such that $B_\infty(f(a); \rho) \subset B(f(a); M)$. But since $f_n \to f$ there is an integer $n_0$ such that $d(f_n(a), f(a)) < \frac{1}{3}\rho$ for all $n \ge n_0$. Also $\{f_1, f_2, \ldots\}$ is compact in $C(G, \mathbb{C}_\infty)$ so that it is equicontinuous. That is, there is an $r > 0$ such that $|z - a| < r$ implies $d(f_n(z), f_n(a)) < \frac{1}{3}\rho$. That gives that $d(f(z), f(a)) \le \rho$ for $|z - a| \le r$ and for $n \ge n_0$. But by the choice of $\rho$, $|f_n(z)| \le |f_n(z) - f(a)| + |f(a)| \le 2M$ for all $z$ in $B(a; r)$ and $n \ge n_0$. But then (from the formula for the metric $d$)
+\[
+\frac{2}{(1 + 4M^2)}|f_n(z) - f(z)| \le d(f_n(z), f(z))
+\]
+for $z$ in $\bar{B}(a; r)$ and $n \ge n_0$. Since $d(f_n(z), f(z)) \to 0$ uniformly for $z$ in $\bar{B}(a; r)$, this gives that $|f_n(z) - f(z)| \to 0$ uniformly for $z$ in $\bar{B}(a; r)$. Since the tail end of the sequence $\{f_n\}$ is bounded on $B(a; r)$, $f_n$ has no poles and must be analytic near $z = a$ for $n \ge n_0$. It follows that $f$ is analytic in a disk about $a$.
+
+Now suppose there is a point $a$ in $G$ with $f(a) = \infty$. For a function $g$ in $C(G, \mathbb{C}_\infty)$ define $\frac{1}{g}$ by $\left(\frac{1}{g}\right)(z) = \frac{1}{g(z)}$ if $g(z) \ne 0$ or $\infty$; $\left(\frac{1}{g}\right)(z) = 0$ if $g(z) = \infty$; and $\left(\frac{1}{g}\right)(z) = \infty$ if $g(z) = 0$. It follows that $\frac{1}{g} \in C(G, \mathbb{C}_\infty)$. Also, since $f_n \to f$ in $C(G, \mathbb{C}_\infty)$ it follows from formulas \eqref{eq:7.3.1} and \eqref{eq:7.3.2} that $\frac{1}{f_n} \to \frac{1}{f}$ in $C(G, \mathbb{C}_\infty)$. Now each function $\frac{1}{f_n}$ is meromorphic on $G$; so the preceding paragraph gives a number $r > 0$ and an integer $n_0$ such that $\frac{1}{f}$ and $\frac{1}{f_n}$ are analytic on $B(a; r)$ for $n \ge n_0$ and $\frac{1}{f_n} \to \frac{1}{f}$ uniformly on $B(a; r)$. From Hurwitz's Theorem (\ref{thm:7.2.5}) either $\frac{1}{f} \equiv 0$ or $\frac{1}{f}$ has isolated zeros in $B(a; r)$. So if $f \not\equiv \infty$ then $\frac{1}{f} \not\equiv 0$ and $f$ must be meromorphic in $B(a; r)$. Combining this with the first part of the proof we have that $f$ is meromorphic in $G$ if $f$ is not identically infinite.
+
+If each $f_n$ is analytic then $\frac{1}{f_n}$ has no zeros in $B(a; r)$. It follows from Corollary \ref{cor:7.2.6} to Hurwitz's Theorem that either $\frac{1}{f} \equiv 0$ or $\frac{1}{f}$ never vanishes. But since $f(a) = \infty$ we have that $\frac{1}{f}$ has at least one zero; thus $f \equiv \infty$ in $B(a; r)$. Combining this with the first part of the proof we see that $f \equiv \infty$ or $f$ is analytic.
+\end{proof}
+
+\begin{corollary}\label{cor:7.3.5}
+$M(G) \cup \{\infty\}$ is a complete metric space.
+\end{corollary}
+
+\begin{corollary}\label{cor:7.3.6}
+$H(G) \cup \{\infty\}$ is closed in $C(G, \mathbb{C}_\infty)$.
+\end{corollary}
+
+To discuss normality in $M(G)$ one must introduce the quantity
+\[
+\frac{2|f'(z)|}{1 + |f(z)|^2},
+\]
+for each meromorphic function $f$. However if $z$ is a pole of $f$ then the above expression is meaningless since $f'(z)$ has no meaning. To rectify this take the limit of the above expression as $z$ approaches the pole. To show that the limit exists let $a$ be a pole of $f$ of order $m \ge 1$; then
+\[
+f(z) = g(z) + \frac{A_m}{(z - a)^m} + \cdots + \frac{A_1}{(z - a)}
+\]
+for $z$ in some disk about $a$ and $g$ analytic in that disk. For $z \ne a$
+\[
+f'(z) = g'(z) - \left[\frac{mA_m}{(z - a)^{m+1}} + \cdots + \frac{A_1}{(z - a)^2}\right]
+\]
+Thus
+\begin{align*}
+\frac{2|f'(z)|}{1 + |f(z)|^2} &= \frac{2\left|\dfrac{mA_m}{(z - a)^{m+1}} + \cdots + \dfrac{A_1}{(z - a)^2} - g'(z)\right|}{1 + \left|\dfrac{A_m}{(z - a)^m} + \cdots + \dfrac{A_1}{(z - a)} + g(z)\right|^2} \\[6pt]
+&= \frac{2|z - a|^{m+1}|mA_m + \cdots + A_1(z - a)^{m-1} - g'(z)(z - a)^{m+1}|}{|z - a|^{2m} + |A_m + \cdots + A_1(z - a)^{m-1} + g(z)(z - a)^m|^2}
+\end{align*}
+So if $m \ge 2$
+\[
+\lim_{z \to a} \frac{2|f'(z)|}{1 + |f(z)|^2} = 0
+\]
+If $m = 1$ then
+\[
+\lim_{z \to a} \frac{2|f'(z)|}{1 + |f(z)|^2} = \frac{2}{|A_1|}.
+\]
+
+\begin{definition}\label{def:7.3.7}
+If $f$ is a meromorphic function on the region $G$ then define\linebreak $\mu(f) \colon G \to \mathbb{R}$ by
+\[
+\mu(f)(z) = \frac{2|f'(z)|}{1 + |f(z)|^2}
+\]
+whenever $z$ is not a pole of $f$, and
+\[
+\mu(f)(a) = \lim_{z \to a} \frac{2|f'(z)|}{1 + |f(z)|^2}
+\]
+if $a$ is a pole of $f$.
+\end{definition}
+
+It follows that $\mu(f) \in C(G, \mathbb{C})$.
+
+The reason for introducing $\mu(f)$ is as follows: If $f \colon G \to \mathbb{C}_\infty$ is meromorphic then for $z$ close to $z'$ we have that $d(f(z), f(z'))$ is approximated by $\mu(f)(z)\,|z - z'|$. So if a bound can be obtained for $\mu(f)$ then $f$ is a Lipschitz function. If $f$ belongs to a family of functions and $\mu(f)$ is uniformly bounded for $f$ in this family, then the family is a uniformly Lipschitz set of functions. This is made precise in the following proof.
+
+\begin{theorem}\label{thm:7.3.8}
+A family $\mathcal{F} \subset M(G)$ is normal in $C(G, \mathbb{C}_\infty)$\linebreak iff $\mu(\mathcal{F}) \equiv \{\mu(f) \colon f \in \mathcal{F}\}$ is locally bounded.
+\end{theorem}
+
+\noindent\emph{Note.} If $f_n(z) = nz$ for $n \ge 1$ then $\mu(f_n)(z) = \dfrac{2n}{1 + n^2|z|^2}$. Thus $\mathcal{F} = \{f_n\}$ is normal in $C(G, \mathbb{C}_\infty)$ and $\mu(\mathcal{F})$ is locally bounded. However, $\mathcal{F}$ is not normal in $M(G)$ since the sequence $\{f_n\}$ converges to the constantly infinite function which does not belong to $M(G)$.
+
+\begin{proof}[Proof of Theorem \ref{thm:7.3.8}]
+We will assume that $\mu(\mathcal{F})$ is locally bounded and prove that $\mathcal{F}$ is normal by applying the Arzela-Ascoli Theorem. Since $\mathbb{C}_\infty$ is compact it suffices to show that $\mathcal{F}$ is equicontinuous at each point of $G$. So let $K$ be an arbitrary closed disk contained in $G$ and let $M$ be a constant with $\mu(f)(z) \le M$ for all $z$ in $K$ and all $f$ in $\mathcal{F}$. Let $z$ and $z'$ be arbitrary points in $K$.
+
+Suppose neither $z$ nor $z'$ are poles of a fixed function $f$ in $\mathcal{F}$ and let $\alpha > 0$ be an arbitrary number. Choose points $w_0 = z$, $w_1, \ldots, w_n = z'$ in $K$ which satisfy the following conditions:
+\begin{gtmeq}\label{eq:7.3.9}
+w \in [w_{k-1}, w_k] \text{ implies } w \text{ is not a pole of } f;
+\end{gtmeq}
+\begin{gtmeq}\label{eq:7.3.10}
+\sum_{k=1}^{n} |w_k - w_{k-1}| \le 2|z - z'|;
+\end{gtmeq}
+\begin{gtmeq}\label{eq:7.3.11}
+\frac{1 + |f(w_k)|^2}{\left\{[1 + |f(w_k)|^2](1 + |f(w_{k-1})|^2)\right\}^{\frac{1}{2}}} - 1 < \alpha, \quad 1 \le k \le n;
+\end{gtmeq}
+\begin{gtmeq}\label{eq:7.3.12}
+\left|\frac{f(w_k) - f(w_{k-1})}{w_k - w_{k-1}} - f'(w_{k-1})\right| < \alpha, \quad 1 \le k \le n.
+\end{gtmeq}
+To see that such points can be found select a polygonal path $P$ in $K$ satisfying \eqref{eq:7.3.9} and \eqref{eq:7.3.10}. Cover $P$ by small disks in which conditions similar to \eqref{eq:7.3.11} and \eqref{eq:7.3.12} hold, choose a finite subcover, and then pick points $w_0, \ldots, w_n$ on $P$ such that each segment $[w_{k-1}, w_k]$ lies in one of these disks. Then $\{w_0, \ldots, w_n\}$ will satisfy all of these conditions. If $\beta_k = [(1 + |f(w_{k-1})|^2)(1 + |f(w_k)|^2)]^{\frac{1}{2}}$ then
+\begin{align*}
+d(f(z), f(z')) &\le \sum_{k=1}^{n} d(f(w_{k-1}), f(w_k)) \\
+&= \sum_{k=1}^{n} \frac{2}{\beta_k}|f(w_k) - f(w_{k-1})| \\
+&\le \sum_{k=1}^{n} \frac{2}{\beta_k}\left|\frac{f(w_k) - f(w_{k-1})}{w_k - w_{k-1}} - f'(w_{k-1})\right| \\
+&\qquad {}\cdot |w_k - w_{k-1}| \\
+&\qquad + \sum_{k=1}^{n} \frac{2}{\beta_k}|f'(w_{k-1})|\,|w_k - w_{k-1}|
+\end{align*}
+Using the fact that $2|f'(w_k)| \le M(1 + |f(w_k)|^2)$\linebreak and the conditions on $w_0, \ldots, w_n$ this becomes
+\begin{align*}
+d(f(z), f(z')) &\le 2\alpha \sum_{k=1}^{n} \frac{1}{\beta_k}|w_k - w_{k-1}| \\
+&\qquad + M \sum_{k=1}^{n} \left(\frac{1 + |f(w_{k-1})|^2}{\beta_k}\right)|w_k - w_{k-1}| \\
+&\le (4\alpha + 2\alpha M)|z - z'| + \sum_{k=1}^{n} M|w_k - w_{k-1}| \\
+&\le (4\alpha + 2\alpha M + 2M)|z - z'|
+\end{align*}
+Since $\alpha > 0$ was arbitrary this gives that if $z$ and $z'$ are not poles of $f$ then
+\begin{gtmeq}\label{eq:7.3.13}
+d(f(z), f(z')) \le 2M|z - z'|.
+\end{gtmeq}
+Now suppose $z'$ is a pole of $f$ but $z$ is not. If $w$ is in $K$ and is not a pole then it follows from \eqref{eq:7.3.13} that
+\begin{align*}
+d(f(z), \infty) &\le d(f(z), f(w)) + d(f(w), \infty) \\
+&\le 2M|z - w| + d(f(w), \infty).
+\end{align*}
+Since it is possible to let $w$ approach $z'$ without $w$ ever being a pole of $f$ (poles are isolated!), this gives that $f(w) \to f(z') \equiv \infty$ and $|z - w| \to |z - z'|$. Thus \eqref{eq:7.3.13} holds if at most one of $z$ and $z'$ is a pole. But a similar procedure gives that \eqref{eq:7.3.13} holds for all $z$ and $z'$ in $K$. So if $K = B(a; r)$ and $\epsilon > 0$ are given then for $\delta < \min \{r, \epsilon/2M\}$ we have that $|z - a| < \delta$ implies $d(f(z), f(a)) < \epsilon$, and $\delta$ is independent of $f$ in $\mathcal{F}$. This gives that $\mathcal{F}$ is equicontinuous at each point $a$ in $G$.
+
+The proof of the converse is left to the reader.
+\end{proof}
+
+\begin{exercises}
+  \item Prove Proposition \ref{prop:7.3.3}.
+  \item Show that if $\mathcal{F} \subset M(G)$ is a normal family in $C(G, \mathbb{C}_\infty)$ then $\mu(\mathcal{F})$ is locally bounded.
+\end{exercises}
+
+% ------------------------------------------------------------------------------
+% Section 4: The Riemann Mapping Theorem
+% ------------------------------------------------------------------------------
+\section{The Riemann Mapping Theorem}
+\label{sec:7.4}
+
+We wish to define an equivalence relation between regions in $\mathbb{C}$. After doing this it will be shown that all proper simply connected regions in $\mathbb{C}$ are equivalent to the open disk $D = \{z \colon |z| < 1\}$, and hence are equivalent to one another.
+
+\begin{definition}\label{def:7.4.1}
+A region $G_1$ is \emph{conformally equivalent} to $G_2$ if there is analytic function $f \colon G_1 \to \mathbb{C}$ such that $f$ is one-one and $f(G_1) = G_2$. Clearly, this is an equivalence relation.
+\end{definition}
+
+It is immediate that $\mathbb{C}$ is not equivalent to any bounded region by Liouville's Theorem. Also it is easy to show from the definitions that if $G_1$ is simply connected and $G_1$ is equivalent to $G_2$ then $G_2$ must be simply connected. If $f$ is the principal branch of the square root then $f$ is one-one and shows that $\mathbb{C} - \{z \colon z \le 0\}$ is equivalent to the right half plane.
+
+\begin{theorem}[Riemann Mapping Theorem]\label{thm:7.4.2}
+Let $G$ be a simply connected region which is not the whole plane and let $a \in G$. Then there is a unique analytic function $f \colon G \to \mathbb{C}$ having the properties:
+\begin{enumerate}[label=\upshape(\alph*), leftmargin=*]
+  \item $f(a) = 0$ and $f'(a) > 0$;
+  \item $f$ is one-one;
+  \item $f(G) = \{z \colon |z| < 1\}$.
+\end{enumerate}
+\end{theorem}
+
+The proof that the function $f$ is unique is rather easy. In fact, if $g$ also has the properties of $f$ and $D = \{z \colon |z| < 1\}$ then $f \circ g^{-1} \colon D \to D$ is analytic, one-one, and onto. Also $f \circ g^{-1}(0) = f(a) = 0$ so Theorem VI.\ref{thm:6.2.5} implies there is a constant $c$ with $|c| = 1$ and $f \circ g^{-1}(z) = cz$ for all $z$. But then $f(z) = cg(z)$ gives that $0 < f'(a) = cg'(a)$; since $g'(a) > 0$ it follows that $c = 1$, or $f = g$.
+
+To motivate the proof of the existence of $f$, consider the family $\mathcal{F}$ of all analytic functions $f$ having properties (a) and (b) and satisfying $|f(z)| < 1$ for $z$ in $G$. The idea is to choose a member of $\mathcal{F}$ having property (c). Suppose $\{K_n\}$ is a sequence of compact subsets of $G$ such that $\bigcup_{n=1}^{\infty} K_n = G$ and $a \in K_n$ for each $n$. Then $\{f(K_n)\}$ is a sequence of compact subsets of $D = \{z \colon |z| < 1\}$. Also, as $n$ becomes larger $f(K_n)$ becomes larger and larger and tries to fill out the disk $D$. By choosing a function $f$ in $\mathcal{F}$ with the largest possible derivative at $a$, we choose the function which ``starts out the fastest'' at $z = a$. It thus has the best possible chance of finishing first; that is, of having $\bigcup_{n=1}^{\infty} f(K_n) = D$.
+
+Before carrying out this proof, it is necessary for future developments to point out that the only property of a simply connected region which will be used is the fact that every non-vanishing analytic function has an analytic square root. (Actually it will be proved in Theorem 
+ef{thm:8.2.2} that this property is equivalent to simple connectedness.) So the Riemann Mapping Theorem will be completely proved by proving the following.
+
+\begin{lemma}\label{lem:7.4.3}
+Let $G$ be a region which is not the whole plane and such that every non-vanishing analytic function on $G$ has an analytic square root. If $a \in G$ then there is an analytic function $f$ on $G$ such that:
+\begin{enumerate}[label=\upshape(\alph*), leftmargin=*]
+  \item $f(a) = 0$ and $f'(a) > 0$;
+  \item $f$ is one-one;
+  \item $f(G) = D = \{z \colon |z| < 1\}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Define $\mathcal{F}$ by letting
+\[
+\mathcal{F} = \{f \in H(G) \colon f \text{ is one-one}, f(a) = 0, f'(a) > 0, f(G) \subset D\}
+\]
+Since $f(G) \subset D$, $\sup \{|f(z)| \colon z \in G\} \le 1$ for $f$ in $\mathcal{F}$; by Montel's Theorem $\mathcal{F}$ is normal if it is non-empty. So the first fact to be proved is
+\begin{gtmeq}\label{eq:7.4.4}
+\mathcal{F} \ne \eset.
+\end{gtmeq}
+It will be shown that
+\begin{gtmeq}\label{eq:7.4.5}
+\mathcal{F}^- = \mathcal{F} \cup \{0\}.
+\end{gtmeq}
+Once these facts are known the proof can be completed. Indeed, suppose \eqref{eq:7.4.4} and \eqref{eq:7.4.5} hold and consider the function $f \to f'(a)$ of $H(G) \to \mathbb{C}$. This is a continuous function (Theorem \ref{thm:7.2.1}) and, since $\mathcal{F}^-$ is compact, there is an $f$ in $\mathcal{F}^-$ with $f'(a) \ge g'(a)$ for all $g$ in $\mathcal{F}$. Because $\mathcal{F} \ne \eset$, \eqref{eq:7.4.5} implies $f \in \mathcal{F}$. It remains to show that $f(G) = D$. Suppose $\omega \in D$ such that $\omega \notin f(G)$. Then the function
+\[
+\frac{f(z) - \omega}{1 - \bar\omega f(z)}
+\]
+is analytic in $G$ and never vanishes. By hypothesis there is an analytic function $h \colon G \to \mathbb{C}$ such that
+\begin{gtmeq}\label{eq:7.4.6}
+[h(z)]^2 = \frac{f(z) - \omega}{1 - \bar\omega f(z)}.
+\end{gtmeq}
+Since the M\"obius transformation $T\zeta = \frac{\zeta - \omega}{1 - \bar\omega\zeta}$ maps $D$ onto $D$, $h(G) \subset D$. Define $g \colon G \to \mathbb{C}$ by
+\[
+g(z) = \frac{|h'(a)|}{h'(a)} \cdot \frac{h(z) - h(a)}{1 - \overline{h(a)}h(z)}.
+\]
+Then $g(G) \subset D$, $g(a) = 0$, and $g$ is one-one (why?). Also
+\begin{align*}
+g'(a) &= \frac{|h'(a)|}{h'(a)} \cdot \frac{h'(a)[1 - |h(a)|^2]}{[1 - |h(a)|^2]^2} \\
+&= \frac{|h'(a)|}{1 - |h(a)|^2}.
+\end{align*}
+But $|h(a)|^2 = |-\omega| = |\omega|$ and differentiating \eqref{eq:7.4.6} gives (since $f(a) = 0$) that
+\[
+2h(a)h'(a) = f'(a)(1 - |\omega|^2).
+\]
+Therefore
+\begin{align*}
+g'(a) &= \frac{f'(a)(1 - |\omega|^2)}{2\sqrt{|\omega|}} \cdot \frac{1}{1 - |\omega|} \\
+&= f'(a)\left(\frac{1 + |\omega|}{2\sqrt{|\omega|}}\right) \\
+&> f'(a)
+\end{align*}
+This gives that $g$ is in $\mathcal{F}$ and contradicts the choice of $f$. Thus it must be that $f(G) = D$.
+
+Now to establish \eqref{eq:7.4.4} and \eqref{eq:7.4.5}. Since $G \ne \mathbb{C}$, let $b \in \mathbb{C} - G$ and let $g$ be a function analytic on $G$ such that $[g(z)]^2 = z - b$. If $z_1$ and $z_2$ are points in $G$ and $g(z_1) = \pm g(z_2)$ then it follows that $z_1 = z_2$. In particular, $g$ is one-one. By the Open Mapping Theorem there is a number $r > 0$ such that
+\begin{gtmeq}\label{eq:7.4.7}
+g(G) \supset B(g(a); r)
+\end{gtmeq}
+So if there is a point $z$ in $G$ such that $g(z) \in B(-g(a); r)$ then $r > |g(z) + g(a)| = |-g(z) - g(a)|$; according to \eqref{eq:7.4.7} there is a $w$ in $G$ with $g(w) = -g(z)$; but the remarks preceding \eqref{eq:7.4.7} show that $w = z$ which gives $g(z) = 0$. But then $z - b = [g(z)]^2 = 0$ implies $b$ is in $G$, a contradiction. Hence
+\begin{gtmeq}\label{eq:7.4.8}
+g(G) \cap \{\zeta \colon |\zeta + g(a)| < r\} = \eset.
+\end{gtmeq}
+Let $U$ be the disk $\{\zeta \colon |\zeta + g(a)| < r\} = B(-g(a); r)$. There is a M\"obius transformation $T$ such that $T(\mathbb{C}_\infty - U^-) = D$. Let $g_1 = T \circ g$; then $g_1$ is analytic and $g_1(G) \subset D$. If $\alpha = g_1(a)$ then let $g_2(z) = \varphi_\alpha \circ g_1(z)$; so we still have that $g_2(G) \subset D$ and $g_2$ is analytic, but we also have that $g_2(a) = 0$. Now it is a simple matter to find a complex number $c$, $|c| = 1$, such that $g_3(z) = cg_2(z)$ has positive derivative at $z = a$ and is, therefore, in $\mathcal{F}$. This establishes \eqref{eq:7.4.4}.
+
+Now suppose $\{f_n\}$ is a sequence in $\mathcal{F}$ and $f_n \to f$ in $H(G)$. Clearly $f(a) = 0$ and since $f_n'(a) \to f'(a)$ it follows that
+\begin{gtmeq}\label{eq:7.4.9}
+f'(a) \ge 0.
+\end{gtmeq}
+Let $z_1$ be an arbitrary element of $G$ and put $\zeta = f(z_1)$; let $\zeta_n = f_n(z_1)$. Let $z_2 \in G$, $z_2 \ne z_1$ and let $K$ be a closed disk centered at $z_2$ such that $z_1 \notin K$. Then $f_\zeta(z) - \zeta_n$ never vanishes on $K$ since $f_n$ is one-one. But $f_\zeta(z) - \zeta_n \to f(z) - \zeta$ uniformly on $K$, so by Hurwitz's Theorem gives that $f(z) - \zeta$ never vanishes on $K$ or $f(z) \equiv \zeta$. If $f(z) \equiv \zeta$ on $K$ then $f$ is the constant function $\zeta$ throughout $G$; since $f(a) = 0$ we have that $f(z) \equiv 0$. Otherwise we get that $f(z_2) \ne f(z_1)$ for $z_2 \ne z_1$; that is, $f$ is one-one. But if $f$ is one-one then $f'$ can never vanish; so \eqref{eq:7.4.9} implies that $f'(a) > 0$ and $f$ is in $\mathcal{F}$. This proves \eqref{eq:7.4.5} and the proof of the lemma is complete.
+\end{proof}
+
+\begin{corollary}\label{cor:7.4.10}
+Among the simply connected regions there are only two equivalence classes; one consisting of $\mathbb{C}$ alone and the other containing all the proper simply connected regions.
+\end{corollary}
+
+\begin{exercises}
+  \item Let $G$ and $\Omega$ be open sets in the plane and let $f \colon G \to \Omega$ be a continuous function which is one-one, onto, and such that $f^{-1} \colon \Omega \to G$ is also continuous (a homeomorphism). Suppose $\{z_n\}$ is a sequence in $G$ which converges to a point $z$ in $\partial G$; also suppose that $w = \lim f(z_n)$ exists. Prove that $w \in \partial\Omega$.
+  \item
+  \begin{enumerate}[label=\upshape(\alph*), leftmargin=*]
+    \item Let $G$ be a region, let $a \in G$ and suppose that $f \colon (G - \{a\}) \to \mathbb{C}$ is an analytic function such that $f(G - \{a\}) = \Omega$ is bounded. Show that $f$ has a removable singularity at $z = a$. If $f$ is one-one, show that $f(a) \in \partial\Omega$.
+    \item Show that there is no one-one analytic function which maps $G = \{z \colon 0 < |z| < 1\}$ onto an annulus $\Omega = \{z \colon r < |z| < R\}$ where $r > 0$.
+  \end{enumerate}
+  \item Let $G$ be a simply connected region which is not the whole plane and suppose that $\bar{z} \in G$ whenever $z \in G$. Let $a \in G \cap \mathbb{R}$ and suppose that $f \colon G \to D = \{z \colon |z| < 1\}$ is a one-one analytic function with $f(a) = 0$, $f'(a) > 0$ and $f(G) = D$. Let $G_+ = \{z \in G \colon \operatorname{Im} z > 0\}$. Show that $f(G_+)$ must lie entirely above or entirely below the real axis.
+  \item Find an analytic function $f$ which maps $\{z \colon |z| < 1,\ \operatorname{Re} z > 0\}$ onto $B(0; 1)$ in a one-one fashion.
+  \item Let $f$ be analytic on $G = \{z \colon \operatorname{Re} z > 0\}$, one-one, with $\operatorname{Re} f(z) > 0$ for all $z$ in $G$, and $f(a) = a$ for some real number $a$. Show that $|f'(a)| \le 1$.
+  \item Let $G_1$ and $G_2$ be simply connected regions neither of which is the whole plane. Let $f$ be a one-one analytic mapping of $G_1$ onto $G_2$. Let $a \in G_1$ and put $\alpha = f(a)$. Prove that for any one-one analytic map $h$ of $G_1$ into $G_2$ with $h(a) = \alpha$ it follows that $|h'(a)| \le |f'(a)|$. Suppose $h$ is not assumed to be one-one; what can be said?
+  \item Let $G$ be a simply connected region and suppose that $G$ is not the whole plane. Let $\Delta = \{\zeta \colon |\zeta| < 1\}$ and suppose that $f$ is an analytic, one-one map of $G$ onto $\Delta$ with $f(a) = 0$ and $f'(a) > 0$ for some point $a$ in $G$. Let $g$ be any other analytic, one-one map of $G$ onto $\Delta$ and express $g$ in terms of $f$.
+  \item Let $r_1, r_2, R_1, R_2$, be positive numbers such that $R_1/r_1 = R_2/r_2$; show that $\operatorname{ann}(0; r_1, R_1)$ and $\operatorname{ann}(0; r_2, R_2)$ are conformally equivalent. (The converse of this is presented in Exercise X.4.)
+  \item Show that there is an analytic function $f$ defined on $G = \operatorname{ann}(0; 0, 1)$ such that $f'$ never vanishes and $f(G) = B(0; 1)$.
+\end{exercises}
+
+% ------------------------------------------------------------------------------
+% Section 5: The Weierstrass Factorization Theorem
+% ------------------------------------------------------------------------------
+\section{The Weierstrass Factorization Theorem}
+\label{sec:7.5}
+
+The notion of convergence in $H(G)$ can be used to solve the following problem. Given a sequence $\{a_k\}$ in $G$ which has no limit point in $G$ and a sequence of integers $\{m_k\}$, is there a function $f$ which is analytic on $G$ and such that the only zeros of $f$ are at the points $a_k$, with the multiplicity of the zero at $a_k$ equal to $m_k$? The answer to the question is yes and the result is due to Weierstrass.
+
+If there were only a finite number of points, $a_1, \ldots, a_n$ then\linebreak $f(z) = (z - a_1)^{m_1} \cdots (z - a_n)^{m_n}$ would be the desired function. What happens if there are infinitely many points in this sequence? To answer this we must discuss the convergence of infinite products of numbers and functions.
+
+Clearly one should define an infinite product of numbers $z_n$\linebreak (denoted by $\prod_{n=1}^{\infty} z_n$) as the limit of the finite products. Observe, however, that if one of the numbers $z_n$ is zero, then the limit is zero, regardless of the behavior of the remaining terms of the sequence. This does not present a difficulty, but it shows that when zeros appear, the existence of an infinite product is trivial.
+
+\begin{definition}\label{def:7.5.1}
+If $\{z_n\}$ is a sequence of complex numbers\linebreak and if $z = \lim_{n \to \infty} \prod_{k=1}^{n} z_k$ exists, then $z$ is the \emph{infinite product} of the numbers $z_n$ and it is denoted by
+\[
+z = \prod_{n=1}^{\infty} z_n.
+\]
+\end{definition}
+
+Suppose that no one of the numbers $z_n$ is zero, and that $z = \prod_{n=1}^{\infty} z_n$ exists and is also not zero. Let $p_n = \prod_{k=1}^{n} z_k$ for $n \ge 1$; then no $p_n$ is zero and $\frac{p_n}{p_{n-1}} = z_n$. Since $z \ne 0$ and $p_n \to z$ we have that $\lim z_n = 1$. So that except for the cases where zero appears, a necessary condition for the convergence of an infinite product is that the $n$-th term must go to $1$. On the other hand, note that for $z_n = a$ for all $n$ and $|a| < 1$, $\prod z_n = 0$ although $\lim z_n = a \ne 0$.
+
+Because of the fact that the exponential of a sum is the product of the exponentials of the individual terms, it is possible to discuss the convergence of an infinite product (when zero is not involved) by discussing the convergence of the series $\sum \log z_n$, where $\log$ is the principal branch of the logarithm. However, before this can be made meaningful the $z_n$ must be restricted so that $\log z_n$ is meaningful. If the product is to be non-zero, then $z_n \to 1$. So it is no restriction to suppose that $\operatorname{Re} z_n > 0$ for all $n$. Now suppose that the series $\sum \log z_n$ converges. If $s_n = \sum_{k=1}^{n} \log z_k$ and $s_n \to s$ then $\exp s_n \to \exp s$. But $\exp s_n = \prod_{k=1}^{n} z_k$ so that $\prod_{n=1}^{\infty} z_n$ is convergent to $z = e^s \ne 0$.
+
+\begin{proposition}\label{prop:7.5.2}
+Let $\operatorname{Re} z_n > 0$ for all $n \ge 1$. Then $\prod_{n=1}^{\infty} z_n$ converges to a non zero number iff the series $\sum_{n=1}^{\infty} \log z_n$ converges.
+\end{proposition}
+
+\begin{proof}
+Let $p_n = (z_1 \cdots z_n)$, $z = re^{i\theta}$, $-\pi < \theta \le \pi$, and $\ell(p_n) = \log |p_n| + i\theta_n$ where $-\pi < \theta_n \le \pi$. If $s_n = \log z_1 + \cdots + \log z_n$ then $\exp(s_n) = p_n$ so that $s_n = \ell(p_n) + 2\pi i k_n$ for some integer $k_n$. Now suppose that $p_n \to z$. Then $s_n - s_{n-1} = \log z_n \to 0$; also $\ell(p_n) - \ell(p_{n-1}) \to 0$. Hence, $(k_n - k_{n-1}) \to 0$ as $n \to \infty$. Since each $k_n$ is an integer this gives that there is an $n_0$ and a $k$ such that $k_m = k_n = k$ for $m, n \ge n_0$. So $s_n \to \ell(z) + 2\pi i k$; that is, the series $\sum \log z_n$ converges. Since the converse was proved above, this completes the proof.
+\end{proof}
+
+Consider the power series expansion of $\log(1 + z)$ about $z = 0$:
+\[
+\log(1 + z) = \sum_{n=1}^{\infty} (-1)^{n-1}\frac{z^n}{n} = z - \frac{z^2}{2} + \cdots,
+\]
+which has radius of convergence $1$. If $|z| < 1$ then
+\begin{align*}
+\left|1 - \frac{\log(1 + z)}{z}\right| &= \left|\tfrac{1}{2}z - \tfrac{1}{3}z^2 + \cdots\right| \\
+&\le \tfrac{1}{2}(|z| + |z|^2 + \cdots) \\
+&= \tfrac{1}{2}\frac{|z|}{1 - |z|}.
+\end{align*}
+If we further require $|z| < \frac{1}{2}$ then
+\[
+\left|1 - \frac{\log(1 + z)}{z}\right| \le \tfrac{1}{2}.
+\]
+This gives that for $|z| < \frac{1}{2}$
+\begin{gtmeq}\label{eq:7.5.3}
+\tfrac{1}{2}|z| \le |\log(1 + z)| \le \tfrac{3}{2}|z|.
+\end{gtmeq}
+This will be used to prove the following result.
+
+\begin{proposition}\label{prop:7.5.4}
+Let $\operatorname{Re} z_n > -1$; then the series $\sum \log(1 + z_n)$ converges absolutely iff the series $\sum z_n$ converges absolutely.
+\end{proposition}
+
+\begin{proof}
+If $\sum |z_n|$ converges then $z_n \to 0$; so eventually $|z_n| < \frac{1}{2}$. By \eqref{eq:7.5.3} $\sum |\log(1 + z_n)|$ is dominated by a convergent series, and it must converge also. If, conversely, $\sum |\log(1 + z_n)|$ converges, then it follows that $|z_n| < \frac{1}{2}$ for sufficiently large $n$ (why?). Again \eqref{eq:7.5.3} allows us to conclude that $\sum |z_n|$ converges.
+\end{proof}
+
+We wish to define the absolute convergence of an infinite product. The first temptation should be avoided. That is, we do not want to say that $\prod |z_n|$ converges. Why? If $\prod |z_n|$ converges it does not follow that $\prod z_n$ converges. In fact, let $z_n = -1$ for all $n$; then $|z_n| = 1$ for all $n$ so that $\prod |z_n|$ converges to $1$. However $\prod_{k=1}^{n} z_k$ is $\pm 1$ depending on whether $n$ is even or odd, so that $\prod z_n$ does not converge. Thus, if absolute convergence is to imply convergence, we must seek a different definition.
+
+On the basis of Proposition \ref{prop:7.5.2} the following definition is justified.
+
+\begin{definition}\label{def:7.5.5}
+If $\operatorname{Re} z_n > 0$ for all $n$ then the infinite product $\prod z_n$ is said to \emph{converge absolutely} if the series $\sum \log z_n$ converges absolutely.
+\end{definition}
+
+According to Proposition \ref{prop:7.5.2} and the fact that absolute convergence of a series implies convergence, we have that absolute convergence of a product implies the convergence of the product. Similarly, if a product converges absolutely then any rearrangement of the terms of the product results in a product which is still absolutely convergent. If we combine Propositions \ref{prop:7.5.2} and \ref{prop:7.5.4} with the definition, the following fundamental criterion for convergence of a infinite product is obtained.
+
+\begin{corollary}\label{cor:7.5.6}
+If $\operatorname{Re} z_n > 0$ then the product $\prod z_n$ converges absolutely iff the series $\sum (z_n - 1)$ converges absolutely.
+\end{corollary}
+
+Although the preceding corollary gives a necessary and sufficient condition for the absolute convergence of an infinite product phrased in terms with which we are familiar, it does not give a method for evaluating infinite products in terms of the corresponding infinite series. To evaluate a particular product one must often resort to trickery.
+
+We now apply these results to the convergence of products of functions. A fundamental question to be answered is the following. Suppose $\{f_n\}$ is a sequence of functions on a set $X$ and $f_n(x) \to f(x)$ uniformly for $x$ in $X$; when will $\exp(f_n(x)) \to \exp(f(x))$ uniformly for $x$ in $X$? Below is a partial answer which is sufficient to meet our needs.
+
+\begin{lemma}\label{lem:7.5.7}
+Let $X$ be a set and let $f, f_1, f_2, \ldots$ be functions from $X$ into $\mathbb{C}$ such that $f_n(x) \to f(x)$ uniformly for $x$ in $X$. If there is a constant $a$ such that $\operatorname{Re} f(x) \le a$ for all $x$ in $X$ then $\exp f_n(x) \to \exp f(x)$ uniformly for $x$ in $X$.
+\end{lemma}
+
+\begin{proof}
+If $\epsilon > 0$ is given then choose $\delta > 0$ such that $|e^z - 1| < \epsilon e^{-a}$ whenever $|z| < \delta$. Now choose $n_0$ such that $|f_n(x) - f(x)| < \delta$ for all $x$ in $X$ whenever $n \ge n_0$. Thus
+\begin{align*}
+\epsilon e^{-a} &> |\exp[f_n(x) - f(x)] - 1| \\
+&= \left|\frac{\exp f_n(x)}{\exp f(x)} - 1\right|
+\end{align*}
+It follows that for any $x$ in $X$ and for $n \ge n_0$,
+\[
+|\exp f_n(x) - \exp f(x)| < \epsilon\, e^{-a}|\exp f(x)| \le \epsilon.
+\]
+\end{proof}
+
+\begin{lemma}\label{lem:7.5.8}
+Let $(X, d)$ be a compact metric space and let $\{g_n\}$ be a sequence of continuous functions from $X$ into $\mathbb{C}$ such that $\sum g_n(x)$ converges absolutely and uniformly for $x$ in $X$. Then the product
+\[
+f(x) = \prod_{n=1}^{\infty} (1 + g_n(x))
+\]
+converges absolutely and uniformly for $x$ in $X$. Also there is an integer $n_0$ such that $f(x) = 0$ iff $g_n(x) = -1$ for some $n$, $1 \le n \le n_0$.
+\end{lemma}
+
+\begin{proof}
+Since $\sum g_n(x)$ converges uniformly for $x$ in $X$ there is an integer $n_0$ such that $|g_n(x)| < \frac{1}{2}$ for all $x$ in $X$ and $n > n_0$. This implies that $\operatorname{Re}[1 + g_n(x)] > 0$ and also, according to inequality \eqref{eq:7.5.3}, $|\log(1 + g_n(x))| \le \frac{3}{2}|g_n(x)|$ for all $n > n_0$ and $x$ in $X$. Thus
+\[
+h(x) = \sum_{n=n_0+1}^{\infty} \log(1 + g_n(x))
+\]
+converges uniformly for $x$ in $X$. Since $h$ is continuous and $X$ is compact it follows that $h$ must be bounded; in particular, there is a constant $a$ such that $\operatorname{Re} h(x) < a$ for all $x$ in $X$. Thus, Lemma \ref{lem:7.5.7} applies and gives that
+\[
+\exp h(x) = \prod_{n=n_0+1}^{\infty} (1 + g_n(x))
+\]
+converges uniformly for $x$ in $X$.
+
+Finally,
+\[
+f(x) = [1 + g_1(x)] \cdots [1 + g_{n_0}(x)]\exp h(x)
+\]
+and $\exp h(x) \ne 0$ for any $x$ in $X$. So if $f(x) = 0$ it must be that $g_n(x) = -1$ for some $n$ with $1 \le n \le n_0$.
+\end{proof}
+
+We now leave this general situation to discuss analytic functions.
+
+\begin{theorem}\label{thm:7.5.9}
+Let $G$ be a region in $\mathbb{C}$ and let $\{f_n\}$ be a sequence in $H(G)$ such that no $f_n$ is identically zero. If $\sum [f_n(z) - 1]$ converges absolutely and uniformly on compact subsets of $G$ then $\prod_{n=1}^{\infty} f_n(z)$ converges in $H(G)$ to an analytic function $f(z)$. If $a$ is a zero of $f$ then $a$ is a zero of only a finite number of the functions $f_n$, and the multiplicity of the zero of $f$ at $a$ is the sum of the multiplicities of the zeros of the functions $f_n$ at $a$.
+\end{theorem}
+
+\begin{proof}
+Since $\sum [f_n(z) - 1]$ converges uniformly and absolutely on compact subsets of $G$, it follows from the preceding theorem that $f(z) = \prod f_n(z)$ converges uniformly and absolutely on compact subsets of $G$. That is, the infinite product converges in $H(G)$.
+
+Suppose $f(a) = 0$ and let $r > 0$ be chosen such that $\bar{B}(a; r) \subset G$. By hypothesis, $\sum [f_n(z) - 1]$ converges uniformly on $\bar{B}(a; r)$. According to Lemma \ref{lem:7.5.8} there is an integer $n$ such that $f(z) = f_1(z) \cdots f_n(z)g(z)$ where $g$ does not vanish in $\bar{B}(a; r)$. The proof of the remainder of the theorem now follows.
+\end{proof}
+
+Let us return now to a discussion of the original problem. If $\{a_n\}$ is a sequence in a region $G$ with no limit point in $G$ (but possibly some point may be repeated in the sequence a finite number of times), consider the functions $(z - a_n)$. According to Theorem \ref{thm:7.5.9} if we can find functions $g_n(z)$ which are analytic on $G$, have no zeros in $G$, and are such that $\sum [(z - a_n)g_n(z) - 1]$ converges uniformly on compact subsets of $G$; then $f(z) = \prod (z - a_n)g_n(z)$ is analytic and has its zeros only at the points $z = a_n$. The safest way to guarantee that $g_n(z)$ never vanishes is to express it as $g_n(z) = \exp h_n(z)$ for some analytic function $h_n(z)$. In fact, if $G$ is simply connected it follows that $g_n(z)$ must be of this form. The functions we are looking for were introduced by Weierstrass.
+
+\begin{definition}\label{def:7.5.10}
+An \emph{elementary factor} is one of the following functions $E_p(z)$ for $p = 0, 1, \ldots$:
+\begin{align*}
+E_0(z) &= 1 - z, \\
+E_p(z) &= (1 - z)\exp\left(z + \frac{z^2}{2} + \cdots + \frac{z^p}{p}\right), \quad p \ge 1.
+\end{align*}
+\end{definition}
+
+The function $E_p(z/a)$ has a simple zero at $z = a$ and no other zero. Also if $b$ is a point in $\mathbb{C} - G$ then $E_p\!\left(\frac{a - b}{z - b}\right)$ has a simple zero at $z = a$ and is analytic in $G$. These functions will be used to manufacture analytic functions with prescribed zeros of prescribed multiplicity, but first an inequality must be proved which will enable us to apply Theorem \ref{thm:7.5.9} and obtain a convergent infinite product.
+
+\begin{lemma}\label{lem:7.5.11}
+If $|z| \le 1$ and $p \ge 0$ then $|1 - E_p(z)| \le |z|^{p+1}$.
+\end{lemma}
+
+\begin{proof}
+We may restrict our attention to the case where $p \ge 1$. For a fixed $p$ let
+\[
+E_p(z) = 1 + \sum_{k=1}^{\infty} a_k z^k
+\]
+be its power series expansion about $z = 0$. By differentiating the power series as well as the original expression for $E_p(z)$ we obtain
+\begin{align*}
+E_p'(z) &= \sum_{k=1}^{\infty} ka_k z^{k-1} \\
+&= -z^p \exp\left(z + \cdots + \frac{z^p}{p}\right)
+\end{align*}
+Comparing the two expressions gives two pieces of information about the coefficients $a_k$. First, $a_1 = a_2 = \cdots = a_p = 0$; second, since the coefficients of the expansion of $\exp\left(z + \cdots + \frac{z^p}{p}\right)$ are all positive, $a_k \le 0$ for $k \ge p + 1$. Thus, $|a_k| = -a_k$ for $k \ge p + 1$; this gives
+\[
+0 = E_p(1) = 1 + \sum_{k=p+1}^{\infty} a_k,
+\]
+or
+\[
+\sum_{k=p+1}^{\infty} |a_k| = -\sum_{k=p+1}^{\infty} a_k = 1.
+\]
+Hence, for $|z| \le 1$,
+\begin{align*}
+|E_p(z) - 1| &= \left|\sum_{k=p+1}^{\infty} a_k z^k\right| \\
+&= |z|^{p+1}\left|\sum_{k=p+1}^{\infty} a_k z^{k-p-1}\right| \\
+&\le |z|^{p+1}\sum_{k=p+1}^{\infty} |a_k| \\
+&= |z|^{p+1}
+\end{align*}
+which is the desired inequality.
+\end{proof}
+
+Before solving the general problem of finding a function with prescribed zeros, the problem for the case where $G = \mathbb{C}$ will be solved. This is done for several reasons. In a later chapter on entire functions the specific information obtained when $G$ is the whole plane is needed. Moreover, the proof of the general case, although similar to the proof for $\mathbb{C}$, tends to obscure the rather simple idea behind the proof.
+
+\begin{theorem}\label{thm:7.5.12}
+Let $\{a_n\}$ be a sequence in $\mathbb{C}$ such that $\lim |a_n| = \infty$ and $a_n \ne 0$ for all $n \ge 1$. (This is not a sequence of distinct points; but, by hypothesis, no point is repeated an infinite number of times.) If $\{p_n\}$ is any sequence of integers such that
+\begin{gtmeq}\label{eq:7.5.13}
+\sum_{n=1}^{\infty} \left(\frac{r}{|a_n|}\right)^{p_n+1} < \infty
+\end{gtmeq}
+for all $r > 0$ then
+\[
+f(z) = \prod_{n=1}^{\infty} E_{p_n}(z/a_n)
+\]
+converges in $H(\mathbb{C})$. The function $f$ is an entire function with zeros only at the points $a_n$. If $z_0$ occurs in the sequence $\{a_n\}$ exactly $m$ times then $f$ has a zero at $z = z_0$ of multiplicity $m$. Furthermore, if $p_n = n - 1$ then \eqref{eq:7.5.13} will be satisfied.
+\end{theorem}
+
+\begin{proof}
+Suppose there are integers $p_n$ such that \eqref{eq:7.5.13} is satisfied. Then, according to Lemma \ref{lem:7.5.11},
+\[
+|1 - E_{p_n}(z/a_n)| \le \left|\frac{z}{a_n}\right|^{p_n+1} \le \left(\frac{r}{|a_n|}\right)^{p_n+1}
+\]
+whenever $|z| \le r$ and $r \le |a_n|$. For a fixed $r > 0$ there is an integer $N$ such that $|a_n| \ge r$ for all $n \ge N$ (because $\lim |a_n| = \infty$). Thus for each $r > 0$ the series $\sum |1 - E_{p_n}(z/a_n)| \to$ is dominated by the convergent series \eqref{eq:7.5.13} on the disk $\bar{B}(0; r)$. This gives that $\sum [1 - E_{p_n}(z/a_n)]$ converges absolutely in $H(\mathbb{C})$. By Theorem \ref{thm:7.5.9}, the infinite product $\prod_{n=1}^{\infty} E_{p_n}(z/a_n)$ converges in $H(\mathbb{C})$.
+
+To show that $\{p_n\}$ can be found so that \eqref{eq:7.5.13} holds for all $r$ is a trivial matter. For any $r$ there is an integer $N$ such that $|a_n| > 2r$ for all $n \ge N$. This gives that $\left(\frac{r}{|a_n|}\right) < \frac{1}{2}$ for all $n \ge N$; so if $p_n = n - 1$ for all $n$, the tail end of the series \eqref{eq:7.5.13} is dominated by $\sum \left(\frac{1}{2}\right)^n$. Thus, \eqref{eq:7.5.13} converges.
+\end{proof}
+
+There is, of course, a great latitude in picking the integers $p_n$. If $p_n$ were bigger than $n - 1$ we would have the same conclusion. However, there is an advantage in choosing the $p_n$ as small as possible. After all, the smaller the integer $p_n$ the more elementary the elementary factor $E_{p_n}(z/a_n)$. As is evident in considering the series \eqref{eq:7.5.13}, the size of the integers $p_n$ depends on the rate at which $\{|a_n|\}$ converges to infinity. This will be explored later in Chapter XI.
+
+\begin{theorem}[The Weierstrass Factorization Theorem]\label{thm:7.5.14}
+Let $f$ be an entire function and let $\{a_n\}$ be the non-zero zeros of $f$ repeated according to multiplicity; suppose $f$ has a zero at $z = 0$ of order $m \ge 0$ (a zero of order $m = 0$ at $z = 0$ means $f(0) \ne 0$). Then there is an entire function $g$ and a sequence of integers $\{p_n\}$ such that
+\[
+f(z) = z^m e^{g(z)} \prod_{n=1}^{\infty} E_{p_n}\!\left(\frac{z}{a_n}\right).
+\]
+\end{theorem}
+
+\begin{proof}
+According to the preceding theorem integers $\{p_n\}$ can be chosen such that
+\[
+h(z) = z^m \prod_{n=1}^{\infty} E_{p_n}\!\left(\frac{z}{a_n}\right)
+\]
+has the same zeros as $f$ with the same multiplicities. It follows that $f(z)/h(z)$ has removable singularities at $z = 0, a_1, a_2, \ldots$. Thus $f/h$ is an entire function and, furthermore, has no zeros. Since $\mathbb{C}$ is simply connected there is an entire function $g$ such that
+\[
+\frac{f(z)}{h(z)} = e^{g(z)}
+\]
+The result now follows.
+\end{proof}
+
+\begin{theorem}\label{thm:7.5.15}
+Let $G$ be a region and let $\{a_j\}$ be a sequence of distinct points in $G$ with no limit point in $G$; and let $\{m_j\}$ be a sequence of integers. Then there is an analytic function $f$ defined on $G$ whose only zeros are at the points $a_j$; furthermore, $a_j$ is a zero of $f$ of multiplicity $m_j$.
+\end{theorem}
+
+\begin{proof}
+We begin by showing that it suffices to prove this theorem for the special case where there is a number $R > 0$ such that
+\begin{gtmeq}\label{eq:7.5.16}
+\{z \colon |z| > R\} \subset G \text{ and } |a_j| \le R \text{ for all } j \ge 1.
+\end{gtmeq}
+It must be shown that with this hypothesis there is a function $f$ in $H(G)$ with the $a_j$'s as its only zeros and $m_j = $ the multiplicity of the zero at $z = a_j$; and with the further property that
+\begin{gtmeq}\label{eq:7.5.17}
+\lim_{z \to \infty} f(z) = 1.
+\end{gtmeq}
+In fact, if such an $f$ can always be found for a set satisfying \eqref{eq:7.5.16}, let $G_1$ be an arbitrary open set in $\mathbb{C}$ with $\{\alpha_j\}$ a sequence of distinct points in $G_1$ with no limit point, and let $\{m_j\}$ be a sequence of integers. Now if $\bar{B}(a; r)$ is a disk in $G_1$ such that $\alpha_j \notin \bar{B}(a; r)$ for all $j \ge 1$, consider the M\"obius transformation $Tz = (z - a)^{-1}$. Put $G = T(G_1)$; it is easy to see that $G$ satisfies condition \eqref{eq:7.5.16} where $a_j = T\alpha_j = (\alpha_j - a)^{-1}$. If there is a function $f$ in $H(G)$ with a zero at each $a_j$ of multiplicity $m_j$, with no other zeros, and such that $f$ satisfies \eqref{eq:7.5.17}; then $g(z) = f(Tz)$ is analytic in $G_1 - \{a\}$ with a removable singularity at $z = a$. Furthermore, $g$ has the prescribed zero at each $\alpha_j$ of multiplicity $m_j$.
+
+So assume that $G$ satisfies \eqref{eq:7.5.16}. Define a second sequence $\{z_n\}$ consisting of the points in $\{a_j\}$, but such that each $a_j$ is repeated according to its multiplicity $m_j$. Now, for each $n \ge 1$ there is a point $w_n$ in $\mathbb{C} - G$ such that
+\[
+|w_n - z_n| = d(z_n, \mathbb{C} - G).
+\]
+Notice that the hypothesis \eqref{eq:7.5.16} excludes the possibility that $G = \mathbb{C}$ unless the sequence $\{a_j\}$ were finite. In fact, if $\{a_j\}$ were finite the theorem could be easily proved so it suffices to assume that $\{a_j\}$ is infinite. Since $|a_j| \le R$ for all $j$ and $\{a_j\}$ has no limit point in $G$ it follows that $\mathbb{C} - G$ is non-empty as well as compact. Also,
+\[
+\lim |z_n - w_n| = 0.
+\]
+Consider the functions
+\[
+E_n\!\left(\frac{z_n - w_n}{z - w_n}\right);
+\]
+each has a simple zero at $z = z_n$. It must be shown that the infinite product of these functions converges in $H(G)$.
+
+To do this let $K$ be a compact subset of $G$ so that $d(\mathbb{C} - G, K) > 0$. For any point $z$ in $K$
+\begin{align*}
+\left|\frac{z_n - w_n}{z - w_n}\right| &\le |z_n - w_n|\,[d(w_n, K)]^{-1} \\
+&\le |z_n - w_n|\,[d(\mathbb{C} - G, K)]^{-1}
+\end{align*}
+It follows that for any $\delta$, $0 < \delta < 1$, there is an integer $N$ such that
+\[
+\left|\frac{z_n - w_n}{z - w_n}\right| < \delta
+\]
+for all $z$ in $K$ and $n \ge N$. But then Lemma \ref{lem:7.5.11} gives that
+\begin{gtmeq}\label{eq:7.5.18}
+\left|E_n\!\left(\frac{z_n - w_n}{z - w_n}\right) - 1\right| \le \delta^{n+1}
+\end{gtmeq}
+for all $z$ in $K$ and $n \ge N$. But this gives that the series
+\[
+\sum_{n=1}^{\infty} \left[E_n\!\left(\frac{z_n - w_n}{z - w_n}\right) - 1\right]
+\]
+converges uniformly and absolutely on $K$. According to Theorem \ref{thm:7.5.9}
+\[
+f(z) = \prod_{n=1}^{\infty} E_n\!\left(\frac{z_n - w_n}{z - w_n}\right)
+\]
+converges in $H(G)$, so that $f$ is an analytic function on $G$. Also, Theorem \ref{thm:7.5.9} implies that the points $\{a_j\}$ are the only zeros of $f$ and $m_j$ is the order of the zero at $z = a_j$ (because $a_j$ occurs $m_j$ times in the sequence $\{z_n\}$). To show that $\lim_{z \to \infty} f(z) = 1$, let $\epsilon > 0$ be an arbitrary number and let $R_1 > R$ ($R_1$ will be further specified shortly). If $|z| \ge R_1$ then, because $|z_n| \le R$ and $w_n \in \mathbb{C} - G \subset B(0; R)$,
+\[
+\left|\frac{z_n - w_n}{z - w_n}\right| \le \frac{2R}{R_1 - R}.
+\]
+So, if we choose $R_1 > R$ so that $2R < \delta(R_1 - R)$ for some $\delta$, $0 < \delta < 1$, \eqref{eq:7.5.18} holds for $|z| \ge R_1$ and for all $n \ge 1$. In particular, $\operatorname{Re} E_n\!\left(\frac{z_n - w_n}{z - w_n}\right) > 0$ for all $n$ and $|z| \ge R_1$; so that
+\begin{gtmeq}\label{eq:7.5.19}
+|f(z) - 1| = \left|\exp\left(\sum_{n=1}^{\infty} \log E_n\!\left(\frac{z_n - w_n}{z - w_n}\right)\right) - 1\right|
+\end{gtmeq}
+is a meaningful equation. On the other hand \eqref{eq:7.5.3} and \eqref{eq:7.5.18} give that
+\begin{align*}
+\left|\sum_{n=1}^{\infty} \log E_n\!\left(\frac{z_n - w_n}{z - w_n}\right)\right| &\le \sum_{n=1}^{\infty} \left|\log E_n\!\left(\frac{z_n - w_n}{z - w_n}\right)\right| \\
+&\le \sum_{n=1}^{\infty} \frac{3}{2}\left|E_n\!\left(\frac{z_n - w_n}{z - w_n}\right) - 1\right| \\
+&\le \sum_{n=1}^{\infty} \frac{3}{2}\delta^{n+1} \\
+&= \frac{3}{2}\frac{\delta^2}{1 - \delta}
+\end{align*}
+for $|z| \ge R_1$. If we further restrict $\delta$ so that $|e^w - 1| < \epsilon$ whenever
+\[
+|w| < \frac{3}{2}\left(\frac{\delta^2}{1 - \delta}\right),
+\]
+then equation \eqref{eq:7.5.19} gives that $|f(z) - 1| < \epsilon$ whenever $|z| \ge R_1$. That is, $\lim_{z \to \infty} f(z) = 1$.
+\end{proof}
+
+One of the more interesting results that follows from the above theorem says (in algebraic terms) that $M(G)$ is the quotient field of the integral domain $H(G)$. Avoiding this language the result is as follows.
+
+\begin{corollary}\label{cor:7.5.20}
+If $f$ is a meromorphic function on an open set $G$ then there are analytic functions $g$ and $h$ on $G$ such that $f = g/h$.
+\end{corollary}
+
+\begin{proof}
+Let $\{a_j\}$ be the poles of $f$ and let $m_j$ be the order of the pole at $a_j$. According to the preceding theorem there is an analytic function $h$ with a zero of multiplicity $m_j$ at each $z = a_j$ and with no other zeros. Thus $hf$ has removable singularities at each point $a_j$. It follows that $g = hf$ is analytic in $G$.
+\end{proof}
+
+\begin{exercises}
+  \item Show that $\prod (1 + z_n)$ converges absolutely iff $\prod (1 + |z_n|)$ converges.
+  \item Prove that $\lim_{z \to 0} \frac{\log(1 + z)}{z} = 1$.
+  \item Let $f$ and $g$ be analytic functions on a region $G$ and show that there are analytic functions $f_1, g_1$, and $h$ on $G$ such that $f(z) = h(z)f_1(z)$ and $g(z) = h(z)g_1(z)$ for all $z$ in $G$; and $f_1$ and $g_1$ have no common zeros.
+  \item\label{ex:7.5.4}
+  \begin{enumerate}[label=\upshape(\alph*), leftmargin=*]
+    \item Let $0 < |a| < 1$ and $|z| \le r < 1$; show that
+    \[
+    \left|\frac{a + |a|z}{(1 - \bar{a}z)a}\right| \le \frac{1 + r}{1 - r}.
+    \]
+    \item Let $\{a_n\}$ be a sequence of complex numbers with $0 < |a_n| < 1$ and $\sum (1 - |a_n|) < \infty$. Show that the infinite product
+    \[
+    B(z) = \prod_{n=1}^{\infty} \frac{|a_n|}{a_n}\left(\frac{a_n - z}{1 - \bar{a}_n z}\right)
+    \]
+    converges in $H(B(0; 1))$ and that $|B(z)| \le 1$. What are the zeros of $B$? ($B(z)$ is called a \emph{Blaschke Product}.)
+    \item Find a sequence $\{a_n\}$ in $B(0; 1)$ such that $\sum (1 - |a_n|) < \infty$ and every number $e^{i\theta}$ is a limit point of $\{a_n\}$.
+  \end{enumerate}
+  \item Discuss the convergence of the infinite product $\prod_{n=1}^{\infty} \frac{1}{n^p}$ for $p > 0$.
+  \item Discuss the convergence of the infinite products $\prod\left[1 + \frac{i}{n}\right]$ and $\prod\left|1 + \frac{i}{n}\right|$.
+  \item Show that $\prod_{n=2}^{\infty}\left(1 - \frac{1}{n^2}\right) = \frac{1}{2}$.
+  \item For which values of $z$ do the products $\prod (1 - z^n)$ and $\prod (1 + z^{2n})$ converge? Is there an open set $G$ such that the product converges uniformly on each compact subset of $G$? If so, give the largest such open set.
+  \item Use Theorem \ref{thm:7.5.15} to show there is an analytic function $f$ on $D = \{z \colon |z| < 1\}$ which is not analytic on any open set $G$ which properly contains $D$.
+  \item Suppose $G$ is an open set and $\{f_n\}$ is a sequence in $H(G)$ such that $f(z) = \prod f_n(z)$ converges in $H(G)$. (a) Show that
+  \[
+  \sum_{k=1}^{\infty} \left[f_k'(z) \prod_{n \ne k} f_n(z)\right]
+  \]
+  converges in $H(G)$ and equals $f'(z)$. (b) Assume that $f$ is not the identically zero function and let $K$ be a compact subset of $G$ such that $f(z) \ne 0$ for all $z$ in $K$. Show that
+  \[
+  \frac{f'(z)}{f(z)} = \sum_{n=1}^{\infty} \frac{f_n'(z)}{f_n(z)}
+  \]
+  and the convergence is uniform over $K$.
+  \item\label{ex:7.5.11} A subset $\mathcal{I}$ of $H(G)$, $G$ a region, is an \emph{ideal} iff: (i) $f$ and $g$ in $\mathcal{I}$ implies $af + bg$ is in $\mathcal{I}$ for all complex numbers $a$ and $b$; (ii) $f$ in $\mathcal{I}$ and $g$ any function in $H(G)$ implies $fg$ is in $\mathcal{I}$. $\mathcal{I}$ is called a \emph{proper ideal} if $\mathcal{I} \ne (0)$ and $\mathcal{I} \ne H(G)$; $\mathcal{I}$ is a \emph{maximal ideal} if $\mathcal{I}$ is a proper ideal and whenever $\mathcal{J}$ is an ideal with $\mathcal{I} \subset \mathcal{J}$ then either $\mathcal{J} = \mathcal{I}$ or $\mathcal{J} = H(G)$; $\mathcal{I}$ is a \emph{prime ideal} if whenever $f$ and $g \in H(G)$ and $fg \in \mathcal{I}$ then either $f \in \mathcal{I}$ or $g \in \mathcal{I}$. If $f \in H(G)$ let $\mathcal{Z}(f)$ be the set of zeros of $f$ counted according to their multiplicity. So $\mathcal{Z}((z - a)^3) = \{a, a, a\}$. If $\mathcal{I} \subset H(G)$ then $\mathcal{Z}(\mathcal{I}) = \bigcap \{\mathcal{Z}(f) \colon f \in \mathcal{I}\}$, where the zeros are again counted according to their multiplicity. So if $\mathcal{I} = \{(z - a)^3(z - b), (z - a)^2\}$ then $\mathcal{Z}(\mathcal{I}) = \{a, a\}$.
+  \begin{enumerate}[label=\upshape(\alph*), leftmargin=*]
+    \item If $f$ and $g \in H(G)$ then $f$ divides $g$ (in symbols, $f|g$) if there is an $h$ in $H(G)$ such that $g = fh$. Show that $f|g$ iff $\mathcal{Z}(f) \subset \mathcal{Z}(g)$.
+    \item If $\mathcal{S} \subset H(G)$ and $\mathcal{S} \ne \eset$ then $f$ is a \emph{greatest common divisor} of $\mathcal{S}$ if: (i) $f|g$ for each $g$ in $H(G)$ and (ii) whenever $h|g$ for each $g$ in $H(G)$, $h|f$. In symbols, $f = \text{g.c.d.}\,\mathcal{S}$. Prove that $f = \text{g.c.d.}\,\mathcal{S}$ iff $\mathcal{Z}(f) = \mathcal{Z}(\mathcal{S})$ and show that each non-empty subset of $H(G)$ has a g.c.d.
+    \item If $A \subset G$ let $\mathcal{I}(A) = \{f \in H(G) \colon \mathcal{Z}(f) \supset A\}$. Show that $\mathcal{I}(A)$ is a closed ideal in $H(G)$ and $\mathcal{I}(A) = (0)$ iff $A$ has a limit point in $G$.
+    \item Let $a \in G$ and $\mathcal{I} = \mathcal{I}(\{a\})$. Show that $\mathcal{I}$ is a maximal ideal.
+    \item Show that every maximal ideal in $H(G)$ is a prime ideal.
+    \item Give an example of an ideal which is not a prime ideal.
+  \end{enumerate}
+  \item Find an entire function $f$ such that $f(n + in) = 0$ for every integer $n$ (positive, negative or zero). Give the most elementary example possible (i.e., choose the $p_n$ to be as small as possible).
+  \item Find an entire function $f$ such that $f(m + in) = 0$ for all possible integers $m, n$. Find the most elementary solution possible.
+\end{exercises}
+
+% ------------------------------------------------------------------------------
+% Section 6: Factorization of the sine function
+% ------------------------------------------------------------------------------
+\section{Factorization of the sine function}
+\label{sec:7.6}
+
+In this section an application of the Weierstrass Factorization Theorem to $\sin \pi z$ is given. If an infinite sum or product is followed by a prime (apostrophe) (i.e., $\sum'$ or $\prod'$), then the sum or product is to be taken over all the indicated indices $n$ except $n = 0$. For example,
+\[
+\sum_{n=-\infty}^{\infty}{}' a_n = \sum_{n=1}^{\infty} a_{-n} + \sum_{n=1}^{\infty} a_n
+\]
+The zeros of $\sin \pi z = \frac{1}{2i}\left(e^{i\pi z} - e^{-i\pi z}\right)$ are precisely the integers; moreover, each zero is simple. Since
+\[
+\sum_{n=-\infty}^{\infty}{}'\left(\frac{r}{n}\right)^2 < \infty
+\]
+for all $r > 0$, one can (5.13) choose $p_n = 1$ for all $n$ in the Weierstrass Factorization Theorem. Thus
+\[
+\sin \pi z = [\exp g(z)]\, z \prod_{n=-\infty}^{\infty}{}'\left(1 - \frac{z}{n}\right)e^{z/n};
+\]
+or, because the terms of the infinite product can be rearranged,
+\begin{gtmeq}\label{eq:7.6.1}
+\sin \pi z = [\exp g(z)]\, z \prod_{n=1}^{\infty}\left(1 - \frac{z^2}{n^2}\right)
+\end{gtmeq}
+for some entire function $g(z)$. If $f(z) = \sin \pi z$ then, according to Theorem \ref{thm:7.2.1},
+\[
+\pi\cot \pi z = \frac{f'(z)}{f(z)} = g'(z) + \frac{1}{z} + \sum_{n=1}^{\infty} \frac{2z}{z^2 - n^2}
+\]
+and the convergence is uniform over compact subsets of the plane that contain no integers (actually, a small additional argument is necessary to justify this---see Exercise 5.10). But according to Exercise V.2.\ref{ex:5.2.8},
+\[
+\pi\cot \pi z = \frac{1}{z} + \sum_{n=1}^{\infty} \frac{2z}{z^2 - n^2}
+\]
+for $z$ not an integer. So it must be that $g$ is a constant, say $g(z) = a$ for all $z$. It follows from \eqref{eq:7.6.1} that for $0 < |z| < 1$
+\[
+\frac{\sin \pi z}{\pi z} = \frac{e^{a}}{\pi}\prod_{n=1}^{\infty}\left(1 - \frac{z^2}{n^2}\right).
+\]
+Letting $z$ approach zero gives that $e^{a} = \pi$. This gives the following:
+\begin{gtmeq}\label{eq:7.6.2}
+\sin \pi z = \pi z \prod_{n=1}^{\infty}\left(1 - \frac{z^2}{n^2}\right)
+\end{gtmeq}
+and the convergence is uniform over compact subsets of $\mathbb{C}$.
+
+\begin{exercises}
+  \item Show that $\cos \pi z = \prod_{n=1}^{\infty}\left[1 - \frac{4z^2}{(2n - 1)^2}\right]$.
+  \item Find a factorization for $\sinh z$ and $\cosh z$.
+  \item Show that $\cos\left(\frac{\pi z}{4}\right) - \sin\left(\frac{\pi z}{4}\right) = \prod_{n=1}^{\infty}\left(\frac{1 + (-1)^n z}{2n - 1}\right)$.
+  \item Prove Wallis's formula: $\frac{\pi}{2} = \prod_{n=1}^{\infty} \frac{(2n)^2}{(2n - 1)(2n + 1)}$.
+\end{exercises}
+
+% ------------------------------------------------------------------------------
+% Section 7: The gamma function
+% ------------------------------------------------------------------------------
+\section{The gamma function}
+\label{sec:7.7}
+
+In this section we factor a particular meromorphic function; namely, the one which is obtained from the integral of a very simple function over the positive real axis. The result is not as simple as the sine function factorization of the previous section. However, the Weierstrass Factorization Theorem can be used to give a complete answer to the question.
+
+Let $G$ be an open set in the plane and let $\{f_n\}$ be a sequence of analytic functions on $G$. If $\{f_n\}$ converges in $H(G)$ to $f$ and $f$ is not identically zero, then it easily follows that $\{f_n\}$ converges to $f$ in $M(G)$. Since $d(z_1, z_2) = d\left(\frac{1}{z_1}, \frac{1}{z_2}\right)$, where $d$ is the spherical metric on $\mathbb{C}_\infty$ (see (3.1)), it follows that $\left\{\frac{1}{f_n}\right\}$ converges to $\frac{1}{f}$ in $M(G)$. It is an easy exercise to show that $\left\{\frac{1}{f_n}\right\}$ converges uniformly to $\frac{1}{f}$ on any compact set $K$ on which no $f_n$ vanishes. (What does Hurwitz's Theorem have to say about this situation). Since, according to Theorem 5.12, the infinite product
+\[
+\prod_{n=1}^{\infty}\left(1 + \frac{z}{n}\right)e^{z/n}
+\]
+converges in $H(\mathbb{C})$ to an entire function which only has simple zeros at $z = -1, -2, \ldots$, the above discussion yields that
+\begin{gtmeq}\label{eq:7.7.1}
+\prod_{n=1}^{\infty}\left(1 + \frac{z}{n}\right)^{-1}e^{z/n}
+\end{gtmeq}
+converges on compact subsets of $\mathbb{C} - \{-1, -2, \ldots\}$ to a function with simple poles at $z = -1, -2, \ldots$.
+
+\begin{definition}\label{def:7.7.2}
+The \emph{gamma function}, $\Gamma(z)$, is the meromorphic function on $\mathbb{C}$ with simple poles at $z = 0, -1, \ldots$ defined by
+\begin{gtmeq}\label{eq:7.7.3}
+\Gamma(z) = \frac{e^{-\gamma z}}{z}\prod_{n=1}^{\infty}\left(1 + \frac{z}{n}\right)^{-1}e^{z/n},
+\end{gtmeq}
+where $\gamma$ is a constant chosen so that $\Gamma(1) = 1$.
+\end{definition}
+
+The first thing that must be done is to show that the constant $\gamma$ exists; this is an easy matter. Substituting $z = 1$ in \eqref{eq:7.7.1} yields a finite number
+\[
+c = \prod_{n=1}^{\infty}\left(1 + \frac{1}{n}\right)^{-1}e^{1/n}
+\]
+which is clearly positive. Let $\gamma = \log c$; it follows that with this choice of $\gamma$, equation \eqref{eq:7.7.3} for $z = 1$ gives $\Gamma(1) = 1$. This constant $\gamma$ is called \emph{Euler's constant} and it satisfies
+\begin{gtmeq}\label{eq:7.7.4}
+e^{\gamma} = \prod_{n=1}^{\infty}\left(1 + \frac{1}{n}\right)^{-1}e^{1/n}
+\end{gtmeq}
+Since both sides of \eqref{eq:7.7.4} involve only real positive numbers and the real logarithm is continuous, we may apply the logarithm function to both sides of \eqref{eq:7.7.4} and obtain
+\begin{align*}
+\gamma &= \sum_{k=1}^{\infty} \log\left[\left(1 + \frac{1}{k}\right)^{-1}e^{1/k}\right] \\
+&= \sum_{k=1}^{\infty}\left[\frac{1}{k} - \log(k + 1) + \log k\right] \\
+&= \lim_{n \to \infty} \sum_{k=1}^{n}\left[\frac{1}{k} - \log(k + 1) + \log k\right] \\
+&= \lim_{n \to \infty}\left[\left(1 + \frac{1}{2} + \ldots + \frac{1}{n}\right) - \log(n + 1)\right].
+\end{align*}
+Adding and subtracting $\log n$ to each term of this sequence and using the fact that $\lim \log\left(\frac{n+1}{n}\right) = 0$ yields
+\begin{gtmeq}\label{eq:7.7.5}
+\gamma = \lim_{n \to \infty}\left[\left(1 + \frac{1}{2} + \ldots + \frac{1}{n}\right) - \log n\right].
+\end{gtmeq}
+This last formula can be used to approximate $\gamma$. Equation \eqref{eq:7.7.5} is also used to derive another expression for $\Gamma(z)$. From the definition of $\Gamma(z)$ it follows that
+\begin{align*}
+\Gamma(z) &= \frac{e^{-\gamma z}}{z}\lim_{n \to \infty} \prod_{k=1}^{n}\left(1 + \frac{z}{k}\right)^{-1}e^{z/k} \\
+&= \frac{e^{-\gamma z}}{z}\lim_{n \to \infty} \prod_{k=1}^{n}\frac{k\, e^{z/k}}{z + k} \\
+&= \lim_{n \to \infty}\frac{e^{-\gamma z}\, n!}{z(z + 1) \ldots (z + n)}\exp\left[z\left(1 + \frac{1}{2} + \ldots + \frac{1}{n}\right)\right]
+\end{align*}
+However
+\[
+e^{-\gamma z}\exp\left[(1 + \tfrac{1}{2} + \ldots + \tfrac{1}{n})z\right] = n^{z}\exp\left[z\left(-\gamma + 1 + \tfrac{1}{2} + \ldots + \tfrac{1}{n} - \log n\right)\right].
+\]
+So that the following is obtained
+
+\begin{theorem}[Gauss's Formula]\label{thm:7.7.6}
+For $z \ne 0, -1, \ldots$
+\begin{align*}
+\Gamma(z) &= \lim_{n \to \infty} \frac{n!\, n^{z}}{z(z+1) \ldots (z+n)}.
+\end{align*}
+\end{theorem}
+
+The formula of Gauss yields a simple derivation of the functional equation satisfied by the gamma function.
+
+\begin{theorem}[Functional Equation]\label{thm:7.7.7}
+For $z \ne 0, -1, \ldots$
+\begin{align*}
+\Gamma(z + 1) = z\Gamma(z)
+\end{align*}
+\end{theorem}
+
+To obtain this important equation substitute $z + 1$ for $z$ in (7.6); this gives
+\begin{align*}
+\Gamma(z + 1) &= \lim_{n \to \infty} \frac{n!\, n^{z+1}}{(z + 1) \ldots (z + n + 1)} \\
+&= z \lim_{n \to \infty} \frac{n!\, n^{z}}{z(z + 1) \ldots (z + n)}\left[\frac{n}{z + n + 1}\right] \\
+&= z\Gamma(z)
+\end{align*}
+since $\lim\left(\frac{n}{z + n + 1}\right) = 1$.
+
+Now consider $\Gamma(z + 2)$; we have $\Gamma(z + 2) = \Gamma((z + 1) + 1) = (z + 1)\Gamma(z + 1)$ by the functional equation. A second application of (7.7) gives $\Gamma(z + 2) = z(z + 1)\Gamma(z)$. In fact, by reiterating this procedure
+\begin{gtmeq}\label{eq:7.7.8}
+\Gamma(z + n) = z(z + 1) \ldots (z + n - 1)\Gamma(z)
+\end{gtmeq}
+for $n$ a non negative integer and $z \ne 0, -1, \ldots$. In particular setting $z = 1$ gives that
+\begin{gtmeq}\label{eq:7.7.9}
+\Gamma(n + 1) = n!
+\end{gtmeq}
+That is, the $\Gamma$ function is analytic in the right half plane and agrees with the factorial function at the integers. We may therefore consider the gamma function as an extension of the factorial function to the complex plane; alternately, if $z \ne -1, -2, \ldots$ then letting $z! = \Gamma(z + 1)$ is a justifiable definition of $z!$.
+
+As has been pointed out, $\Gamma$ has simple poles at $z = 0, -1, \ldots$; we wish to find the residue of $\Gamma$ at each of its poles. To do this recall from Proposition V.\ref{prop:5.2.4} that
+\[
+\operatorname{Res}(\Gamma; -n) = \lim_{z \to -n}(z + n)\Gamma(z)
+\]
+for each non-negative integer $n$. But from \eqref{eq:7.7.8}
+\[
+(z + n)\Gamma(z) = \frac{\Gamma(z + n + 1)}{z(z + 1) \ldots (z + n - 1)}.
+\]
+So letting $z$ approach $-n$ gives that
+\begin{gtmeq}\label{eq:7.7.10}
+\operatorname{Res}(\Gamma; -n) = \frac{(-1)^{n}}{n!}, \quad n \ge 0.
+\end{gtmeq}
+According to Exercise 5.10 we can calculate $\Gamma'/\Gamma$ by
+\begin{gtmeq}\label{eq:7.7.11}
+\frac{\Gamma'(z)}{\Gamma(z)} = -\gamma - \frac{1}{z} + \sum_{n=1}^{\infty} \frac{z}{n(n + z)}
+\end{gtmeq}
+for $z \ne 0, -1, \ldots$ and convergence is uniform on every compact subset of $\mathbb{C} - \{0, -1, \ldots\}$. It follows from Theorem \ref{thm:7.2.1} that to calculate the derivative of $\Gamma'/\Gamma$ we may differentiate the series \eqref{eq:7.7.11} term by term. Thus when $z$ is not a negative integer
+\begin{gtmeq}\label{eq:7.7.12}
+\left(\frac{\Gamma'(z)}{\Gamma(z)}\right)' = \frac{1}{z^2} + \sum_{n=1}^{\infty} \frac{1}{(n + z)^2}.
+\end{gtmeq}
+At this time the reader may well be asking when this process will stop. Will we calculate the second derivative of $\Gamma'/\Gamma$? The answer to this question is no. The answer to the implied question of why anyone would want to derive formulas \eqref{eq:7.7.11} and \eqref{eq:7.7.12} is that they allow us to characterize the gamma function in a particularly beautiful way.
+
+Notice that the definition of $\Gamma(z)$ gives that $\Gamma(x) > 0$ if $x > 0$. Thus, $\log \Gamma(x)$ is well defined for $x > 0$ and, according to formula \eqref{eq:7.7.12}, the second derivative of $\log \Gamma(x)$ is always positive. According to Proposition VI.\ref{prop:6.3.4} this implies that the gamma function is logarithmically convex on $(0, \infty)$; that is, $\log \Gamma(x)$ is convex there. It turns out that this property together with the functional equation and the fact that $\Gamma(1) = 1$ completely characterize the gamma function.
+
+\begin{theorem}[Bohr-Mollerup Theorem]\label{thm:7.7.13}
+Let $f$ be a function defined on $(0, \infty)$ such that $f(x) > 0$ for all $x > 0$. Suppose that $f$ has the following properties:
+\begin{enumerate}[label=\upshape(\alph*), leftmargin=*]
+  \item $\log f(x)$ is a convex function;
+  \item $f(x + 1) = xf(x)$ for all $x$;
+  \item $f(1) = 1$.
+\end{enumerate}
+Then $f(x) = \Gamma(x)$ for all $x$.
+\end{theorem}
+
+\begin{proof}
+Begin by noting that since $f$ has properties (b) and (c), the function also satisfies
+\begin{gtmeq}\label{eq:7.7.14}
+f(x + n) = x(x + 1) \ldots (x + n - 1)f(x)
+\end{gtmeq}
+for every non-negative integer $n$. So if $f(x) = \Gamma(x)$ for $0 < x \le 1$, this equation will give that $f$ and $\Gamma$ are everywhere identical. Let $0 < x \le 1$ and let $n$ be an integer larger than 2. From Exercise VI.3.\ref{ex:6.3.3}
+\[
+\begin{aligned}
+&\frac{\log f(n - 1) - \log f(n)}{(n - 1) - n} \le \frac{\log f(x + n) - \log f(n)}{(x + n) - n} \\
+&\qquad\qquad\qquad \le \frac{\log f(n + 1) - \log f(n)}{(n + 1) - n}
+\end{aligned}
+\]
+Since \eqref{eq:7.7.14} holds we have that $f(m) = (m - 1)!$ for every integer $m \ge 1$. Thus the above inequalities become
+\[
+-\log(n - 2)! + \log(n - 1)! \le \frac{\log f(x + n) - \log(n - 1)!}{x} \le \log n! - \log(n - 1)!;
+\]
+or
+\[
+x\log(n - 1) \le \log f(x + n) - \log(n - 1)! \le x\log n.
+\]
+Adding $\log(n - 1)!$ to each side of this inequality and applying the exponential (exp is a monotone increasing function and therefore preserves inequalities) gives
+\[
+(n - 1)^{x}(n - 1)! \le f(x + n) \le n^{x}(n - 1)!
+\]
+Applying \eqref{eq:7.7.14} to calculate $f(x+n)$ yields
+\begin{align*}
+\frac{(n - 1)^{x}(n - 1)!}{x(x + 1) \ldots (x + n - 1)} \le f(x) &\le \frac{n^{x}(n - 1)!}{x(x + 1) \ldots (x + n - 1)} \\
+&= \frac{n^{x}\, n!}{x(x + 1) \ldots (x + n)}\left[\frac{x + n}{n}\right].
+\end{align*}
+Since the term in the middle of this sandwich, $f(x)$, does not involve the integer $n$ and since the inequality holds for all integers $n \ge 2$, we may vary the integers on the left and right hand side independently of one another and preserve the inequality. In particular, $n + 1$ may be substituted for $n$ on the left while allowing the right hand side to remain unchanged. This gives
+\[
+\frac{n^{x}\, n!}{x(x + 1) \ldots (x + n)} \le f(x) \le \frac{n^{x}\, n!}{x(x + 1) \ldots (x + n)}\left[\frac{x + n}{n}\right]
+\]
+for all $n \ge 2$ and $x$ in $[0, 1)$. Now take the limit as $n \to \infty$. Since $\lim\left(\frac{x + n}{n}\right) = 1$, Gauss's formula implies that $\Gamma(x) = f(x)$ for $0 < x \le 1$. The result now follows by applying \eqref{eq:7.7.14} and the Functional Equation.
+\end{proof}
+
+\begin{theorem}\label{thm:7.7.15}
+If $\operatorname{Re} z > 0$ then
+\begin{align*}
+\Gamma(z) = \int_0^\infty e^{-t}t^{z-1}\, dt
+\end{align*}
+\end{theorem}
+
+The integrand in Theorem \ref{thm:7.7.15} behaves badly at $t = 0$ and $t = \infty$, so that the meaning of the above equation must be explicitly stated. Rather than give a formal definition of the convergence of an improper integral, the properties of this particular integral are derived in Lemma \ref{lem:7.7.16} below (see also Exercise 2.2).
+
+\begin{lemma}\label{lem:7.7.16}
+Let $S = \{z \colon a \le \operatorname{Re} z \le A\}$ where $0 < a < A < \infty$.
+\begin{enumerate}[label=\upshape(\alph*), leftmargin=*]
+  \item For every $\epsilon > 0$ there is a $\delta > 0$ such that for all $z$ in $S$
+  \[
+  \left|\int_\alpha^\beta e^{-t}t^{z-1}\, dt\right| < \epsilon
+  \]
+  whenever $0 < \alpha < \beta < \delta$.
+  \item For every $\epsilon > 0$ there is a number $\kappa$ such that for all $z$ in $S$
+  \[
+  \left|\int_\alpha^\beta e^{-t}t^{z-1}\, dt\right| < \epsilon
+  \]
+  whenever $\beta > \alpha > \kappa$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+To prove (a) note that if $0 < t \le 1$ and $z$ is in $S$ then $(\operatorname{Re} z - 1)\log t \le (a - 1)\log t$; since $e^{-t} \le 1$,
+\[
+\left|e^{-t}t^{z-1} - 1\right| \le t^{\operatorname{Re} z - 1} \le t^{a-1}.
+\]
+So if $0 < \alpha < \beta < 1$ then
+\begin{align*}
+\left|\int_\alpha^\beta e^{-t}t^{z-1}\, dt\right| &\le \int_\alpha^\beta t^{a-1}\, dt \\
+&= \frac{1}{a}\left(\beta^{a} - \alpha^{a}\right)
+\end{align*}
+for all $z$ in $S$. If $\epsilon > 0$ then we can choose $\delta$, $0 < \delta < 1$, such that $a^{-1}(\beta^{a} - \alpha^{a}) < \epsilon$ for $|\alpha - \beta| < \delta$. This proves part (a).
+
+To prove part (b) note that for $z$ in $S$ and $t \ge 1$, $t^{z-1} \le t^{A-1}$.\linebreak Since $t^{A-1}\exp(-\frac{1}{2}t)$ is continuous on $[1, \infty)$ and converges to zero as $t \to \infty$, there is a constant $c$ such that $t^{A - 1}\exp(-\frac{1}{2}t) \le c$ for all $t \ge 1$. This gives that
+\[
+\left|e^{-t}t^{z-1} - 1\right| \le c\, e^{-\frac{1}{2}t}
+\]
+for all $z$ in $S$ and $t \ge 1$. If $\beta > \alpha > 1$ then
+\begin{align*}
+\left|\int_\alpha^\beta e^{-t}t^{z-1}\, dt\right| &\le c\int_\alpha^\beta e^{-\frac{1}{2}t}\, dt \\
+&= 2c\left(e^{-\frac{1}{2}\alpha} - e^{-\frac{1}{2}\beta}\right),
+\end{align*}
+Again, for any $\epsilon > 0$ there is a number $\kappa > 1$ such that $|2c(e^{-\frac{1}{2}\alpha} - e^{-\frac{1}{2}\beta})| < \epsilon$ whenever $\alpha, \beta > \kappa$, giving part (b).
+\end{proof}
+
+The results of the preceding lemma embody exactly the concept of a uniformly convergent integral. In fact, if we consider the integrals
+\[
+\int_\alpha^1 e^{-t}t^{z-1}\, dt
+\]
+for $0 < \alpha < 1$, then part (a) of Lemma \ref{lem:7.7.16} says that these integrals satisfy a Cauchy criterion as $\alpha \to 0$. That is, the difference between any two will be arbitrarily small if $\alpha$ and $\beta$ are taken sufficiently close to zero. A similar interpretation is available for the integrals
+\[
+\int_1^\alpha e^{-t}t^{z-1}\, dt
+\]
+for $\alpha > 1$. The next proposition formalizes this discussion.
+
+\begin{proposition}\label{prop:7.7.17}
+If $G = \{z\colon \operatorname{Re} z > 0\}$ and
+\begin{align*}
+f_n(z) = \int_{1/n}^{n} e^{-t}t^{z-1}\, dt
+\end{align*}
+for $n \ge 1$ and $z$ in $G$, then each $f_n$ is analytic on $G$ and the sequence is convergent in $H(G)$.
+\end{proposition}
+
+\begin{proof}
+Think of $f_n(z)$ as the integral of $\varphi(t, z) = e^{-t}t^{z-1}$ along the straight line segment $\left[\frac{1}{n}, n\right]$ and apply Exercise IV.2.\ref{ex:4.2.2} to conclude that $f_n$ is analytic. Now if $K$ is a compact subset of $G$ there are positive real numbers $a$ and $A$ such that $K \subset \{z\colon a \le \operatorname{Re} z \le A\}$. Since
+\begin{align*}
+f_m(z) - f_n(z) = \int_{1/m}^{1/n} e^{-t}t^{z-1}\, dt + \int_n^m e^{-t}t^{z-1}\, dt
+\end{align*}
+for $m > n$, Lemma \ref{lem:7.7.16} and Lemma \ref{lem:7.1.7} imply that $\{f_n\}$ is a Cauchy sequence in $H(G)$. But $H(G)$ is complete (Corollary \ref{cor:7.2.3}) so that $\{f_n\}$ must converge.
+\end{proof}
+
+If $f$ is the limit of the functions $\{f_n\}$ from the above proposition then define the integral to be this function. That is,
+\begin{gtmeq}\label{eq:7.7.18}
+f(z) = \int_0^\infty e^{-t}t^{z-1}\, dt, \quad \operatorname{Re} z > 0.
+\end{gtmeq}
+To show that this function $f(z)$ is indeed the gamma function for $\operatorname{Re} z > 0$ we only have to show that $f(x) = \Gamma(x)$ for $x \ge 1$. Since $[1, \infty)$ has limit points in the right half plane and both $f$ and $\Gamma$ are analytic then it follows that $f$ must be $\Gamma$ (Corollary IV.\ref{cor:4.3.8}). Now observe that successive performing of integration by parts on $(1 - t/n)^{n-1}$ yields
+\begin{align*}
+\int_0^n \left(1 - \frac{t}{n}\right)^{n} t^{x-1}\, dt &= \frac{n!\, n^{x}}{x(x + 1) \ldots (x + n)} \\
+\end{align*}
+which converges to $\Gamma(x)$ as $n \to \infty$ by Gauss's formula. If we can show that the integral in this equation converges to $\int_0^\infty e^{-t}t^{x-1}\, dt = f(x)$ as $n \to \infty$ then Theorem \ref{thm:7.7.15} is proved. This is indeed the case and it follows from the following lemma.
+
+\begin{lemma}\label{lem:7.7.19}
+\begin{enumerate}[label=\upshape(\alph*), leftmargin=*]
+  \item $\left\{\left(1 + \frac{z}{n}\right)^{n}\right\}$ converges to $e^{z}$ in $H(\mathbb{C})$.
+  \item If $t \ge 0$ then $\left(1 - \frac{t}{n}\right)^{n} \le e^{-t}$ for all $n \ge t$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $K$ be a compact subset of the plane. Then $|z| < n$ for all $z$ in $K$ and $n$ sufficiently large. It suffices to show that
+\[
+\lim_{n \to \infty} n\log\left(1 + \frac{z}{n}\right) = z
+\]
+uniformly for $z$ in $K$ by Lemma \ref{lem:7.5.7}. Recall that
+\[
+\log(1 + w) = \sum_{k=1}^{\infty}(-1)^{k-1}\frac{w^{k}}{k}
+\]
+for $|w| < 1$. Let $n > |z|$ for all $z$ in $K$; if $z$ is any point in $K$ then
+\[
+n\log\left(1 + \frac{z}{n}\right) = z - \frac{1}{2}\frac{z^2}{n} + \frac{1}{3}\frac{z^3}{n^2} - \ldots
+\]
+So
+\begin{gtmeq}\label{eq:7.7.20}
+n\log\left(1 + \frac{z}{n}\right) - z = z\left[-\frac{1}{2}\left(\frac{z}{n}\right) + \frac{1}{3}\left(\frac{z}{n}\right)^2 - \ldots\right];
+\end{gtmeq}
+taking absolute values gives that
+\begin{align*}
+\left|n\log\left(1 + \frac{z}{n}\right) - z\right| &\le |z|\sum_{k=2}^{\infty}\frac{1}{k}\left|\frac{z}{n}\right|^{k-1} \\
+&\le |z|\sum_{k=2}^{\infty}\left|\frac{z}{n}\right|^{k-1} \\
+&= \frac{|z|^2}{n}\cdot\frac{1}{1 - |z|/n} \\
+&\le \frac{R^2}{n - R}
+\end{align*}
+where $R \ge |z|$ for all $z$ in $K$. If $n \to \infty$ then this difference goes to zero uniformly for $z$ in $K$.
+
+(b) Now let $t \ge 0$ and substitute $-t$ for $z$ in \eqref{eq:7.7.20} where $t \le n$. This gives
+\[
+n\log\left(1 - \frac{t}{n}\right) + t = -t\sum_{k=1}^{\infty}\frac{1}{k}\left(\frac{t}{n}\right)^{k-1} \le 0
+\]
+Thus
+\[
+n\log\left(1 - \frac{t}{n}\right) \le -t;
+\]
+and since exp is a monotone function part (b) is proved.
+\end{proof}
+
+\noindent\emph{Proof of Theorem \ref{thm:7.7.15}.}
+Fix $x > 1$ and let $\epsilon > 0$. According to Lemma \ref{lem:7.7.16}(b) we can choose $\kappa > 0$ such that
+\begin{gtmeq}\label{eq:7.7.21}
+\int_\kappa^\infty e^{-t}t^{x-1}\, dt < \frac{\epsilon}{4}
+\end{gtmeq}
+whenever $r > \kappa$. Let $n$ be an integer larger than $\kappa$ and let $f_n$ be the function defined in Proposition \ref{prop:7.7.17}. Then
+\begin{align*}
+f_n(x) - \int_0^n\left(1 - \frac{t}{n}\right)^{n}t^{x-1}\, dt &= -\int_0^{1/n}\left(1 - \frac{t}{n}\right)^{n}t^{x-1}\, dt \\
+&\qquad + \int_{1/n}^n\left[e^{-t} - \left(1 - \frac{t}{n}\right)^{n}\right]t^{x-1}\, dt
+\end{align*}
+Now by Lemma \ref{lem:7.7.19}(b) and Lemma \ref{lem:7.7.16}(a)
+\begin{gtmeq}\label{eq:7.7.22}
+\int_0^{1/n}\left(1 - \frac{t}{n}\right)^{n}t^{x-1}\, dt \le \int_0^{1/n} e^{-t}t^{x-1}\, dt < \frac{\epsilon}{4}
+\end{gtmeq}
+for sufficiently large $n$. Also, if $n$ is sufficiently large, part (a) of the preceding lemma gives
+\[
+\left|\left(1 - \frac{t}{n}\right)^{n} - e^{-t}\right| \le \frac{\epsilon}{4M\kappa}
+\]
+for $t$ in $[0, \kappa]$ where $M = \int_0^\kappa t^{x-1}\, dt$. Thus
+\begin{gtmeq}\label{eq:7.7.23}
+\left|\int_{1/n}^\kappa\left[e^{-t} - \left(1 - \frac{t}{n}\right)^{n}\right]t^{x-1}\, dt\right| \le \frac{\epsilon}{4}
+\end{gtmeq}
+Using Lemma \ref{lem:7.7.19}(b) and \eqref{eq:7.7.21}
+\begin{align*}
+\left|\int_\kappa^n\left[e^{-t} - \left(1 - \frac{t}{n}\right)^{n}\right]t^{x-1}\, dt\right| \le 2\int_\kappa^n e^{-t}t^{x-1}\, dt \le \frac{\epsilon}{2}
+\end{align*}
+for $n > \kappa$. If we combine this inequality with \eqref{eq:7.7.22} and \eqref{eq:7.7.23}, we get
+\[
+\left|f_n(x) - \int_0^n\left(1 - \frac{t}{n}\right)^{n}t^{x-1}\, dt\right| < \epsilon
+\]
+for $n$ sufficiently large. That is
+\begin{align*}
+0 &= \lim\left[f_n(x) - \int_0^n\left(1 - \frac{t}{n}\right)^{n}t^{x-1}\, dt\right] \\
+&= \lim\left[f_n(x) - \frac{n!\, n^{x}}{x(x + 1) \ldots (x + n)}\right] \\
+&= f(x) - \Gamma(x).
+\end{align*}
+This completes the proof of Theorem \ref{thm:7.7.15}.
+
+As an application of Theorem \ref{thm:7.7.15} and the fact that $\Gamma(\frac{1}{2}) = \sqrt{\pi}$ (Exercise 3) notice that
+\[
+\sqrt{\pi} = \int_0^\infty e^{-t}t^{-\frac{1}{2}}\, dt.
+\]
+Performing a change of variables by putting $t = s^2$ gives
+\begin{align*}
+\sqrt{\pi} &= \int_0^\infty e^{-s^2}s^{-1}(2s)\, ds \\
+&= 2\int_0^\infty e^{-s^2}\, ds
+\end{align*}
+That is,
+\[
+\int_0^\infty e^{-s^2}\, ds = \frac{\sqrt{\pi}}{2}
+\]
+This integral is often used in probability theory.
+
+\begin{exercises}
+  \item Show that $0 < \gamma < 1$. (An approximation to $\gamma$ is $.57722$. It is unknown whether $\gamma$ is rational or irrational.)
+  \item Show that $\Gamma(z)\Gamma(1 - z) = \pi\csc \pi z$ for $z$ not an integer. Deduce from this that $\Gamma(\frac{1}{2}) = \sqrt{\pi}$.
+  \item Show that $\sqrt{\pi}\Gamma(2z) = 2^{2z-1}\Gamma(z)\Gamma\left(z + \frac{1}{2}\right)$. (Hint: Consider the function $\Gamma(z)\Gamma(z + \frac{1}{2})\Gamma(2z - 1)$.)
+  \item Show that $\log \Gamma(z)$ is defined for $z \in \mathbb{C} - (-\infty, 0]$ and that
+  \[
+  \log \Gamma(z) = -\log z - \gamma z - \sum_{n=1}^{\infty}\left[\log\left(1 + \frac{z}{n}\right) - \frac{z}{n}\right].
+  \]
+  \item Let $f$ be analytic on the right half plane $\operatorname{Re} z > 0$ and satisfies: $f(1) = 1$, $f(z + 1) = zf(z)$, and $\lim_{n \to \infty} \frac{f(z + n)}{n!\, n^{z}} = 1$ for all $z$. Show that $f = \Gamma$.
+  \item Show that
+  \[
+  \Gamma(z) = \sum_{n=0}^\infty \frac{(-1)^{n}}{n!\,(z + n)} + \int_1^\infty e^{-t}t^{z-1}\, dt
+  \]
+  for $z \ne 0, -1, -2, \ldots$ (not for $\operatorname{Re} z > 0$ alone).
+  \item Show that
+  \[
+  \int_0^\infty \sin(t^2)\, dt = \int_0^\infty \cos(t^2)\, dt = \frac{1}{2}\sqrt{\frac{\pi}{2}}.
+  \]
+  \item Let $u > 0$ and $v > 0$ and express $\Gamma(u)\Gamma(v)$ as a double integral over the first quadrant of the plane. By changing to polar coordinates show that
+  \[
+  \Gamma(u)\Gamma(v) = 2\Gamma(u + v)\int_0^{\pi/2}(\cos\theta)^{2u-1}(\sin\theta)^{2v-1}\, d\theta.
+  \]
+  The function
+  \[
+  B(u, v) = \frac{\Gamma(u)\Gamma(v)}{\Gamma(u + v)}
+  \]
+  is called the \emph{beta function}. By changes of variables show that
+  \begin{align*}
+  B(u, v) &= \int_0^1 t^{u - 1}(1 - t)^{v - 1}\, dt \\
+  &= \int_0^\infty \frac{t^{u - 1}}{(1 + t)^{u + v}}\, dt
+  \end{align*}
+  Can this be generalized to the case when $u$ and $v$ are complex numbers with positive real part?
+  \item Let $\alpha_n$ be the volume of the ball of radius one in $\mathbb{R}^{n}$ ($n \ge 1$). Prove by induction and iterated integrals that
+  \[
+  \alpha_n = 2\alpha_{n-1}\int_0^1(1 - t^2)^{(n-1)/2}\, dt
+  \]
+  \item Show that
+  \[
+  \alpha_n = \frac{\pi^{n/2}}{(n/2)\Gamma(n/2)}
+  \]
+  where $\alpha_n$ is defined in problem 9. Show that if $n = 2k$, $k \ge 1$, then $\alpha_n = \pi^{k}/k!$
+  \item The Gaussian \emph{psi} function is defined by
+  \[
+  \Psi(z) = \frac{\Gamma'(z)}{\Gamma(z)}
+  \]
+  \begin{enumerate}[label=\upshape(\alph*), leftmargin=*]
+    \item Show that $\Psi$ is meromorphic in $\mathbb{C}$ with simple poles at $z = 0, -1, \ldots$ and $\operatorname{Res}(\Psi; -n) = -1$ for $n \ge 0$.
+    \item Show that $\Psi(1) = -\gamma$.
+    \item Show that $\Psi(z + 1) - \Psi(z) = \frac{1}{z}$.
+    \item Show that $\Psi(z) - \Psi(1 - z) = -\pi\cot \pi z$.
+    \item State and prove a characterization of $\Psi$ analogous to the Bohr-Mollerup Theorem.
+  \end{enumerate}
+\end{exercises}
+
+% ------------------------------------------------------------------------------
+% Section 8: The Riemann zeta function
+% ------------------------------------------------------------------------------
+\section{The Riemann zeta function}
+\label{sec:7.8}
+
+Let $z$ be a complex number and $n$ a positive integer. Then $|n^{z}| = |\exp(z\log n)| = \exp(\operatorname{Re} z\log n)$. Thus
+\[
+\sum_{k=1}^{n} |k^{-z}| = \sum_{k=1}^{n} \exp(-\operatorname{Re} z\log k) = \sum_{k=1}^{n} k^{-\operatorname{Re} z}
+\]
+So if $\operatorname{Re} z \ge 1 + \epsilon$ then
+\[
+\sum_{k=1}^{n} |k^{-z}| \le \sum_{k=1}^{n} k^{-(1 + \epsilon)};
+\]
+that is, the series
+\[
+\sum_{n=1}^{\infty} n^{-z}
+\]
+converges uniformly and absolutely on $\{z\colon \operatorname{Re} z \ge 1 + \epsilon\}$. In particular, this series converges in $H(\{z\colon \operatorname{Re} z > 1\})$ to an analytic function $\zeta(z)$.
+
+\begin{definition}\label{def:7.8.1}
+The \emph{Riemann zeta function} is defined for $\operatorname{Re} z > 1$ by the equation
+\[
+\zeta(z) = \sum_{n=1}^{\infty} n^{-z}.
+\]
+\end{definition}
+
+The zeta function, as well as the gamma function, has been the subject of an enormous amount of mathematical research since their introduction. The analysis of the zeta function has had a profound effect on number theory and this has, in turn, inspired more work in $\zeta$. In fact, one of the most famous unsolved problems in Mathematics is the location of the zeros of the zeta function.
+
+We wish to demonstrate a relationship between the zeta function\linebreak and the gamma function. To do this we appeal to Theorem \ref{thm:7.7.15} and write
+\[
+\Gamma(z) = \int_0^\infty e^{-t}t^{z-1}\, dt
+\]
+for $\operatorname{Re} z > 0$. Performing a change of variable in this integral by letting $t = nt$ gives
+\[
+\Gamma(z) = n^{z}\int_0^\infty e^{-nt}t^{z-1}\, dt;
+\]
+that is
+\[
+n^{-z}\Gamma(z) = \int_0^\infty e^{-nt}t^{z-1}\, dt.
+\]
+If $\operatorname{Re} z > 1$ and we sum this equation over all positive $n$, then
+\begin{gtmeq}\label{eq:7.8.2}
+\zeta(z)\Gamma(z) = \sum_{n=1}^{\infty} n^{-z}\Gamma(z) = \sum_{n=1}^{\infty} \int_0^\infty e^{-nt}t^{z-1}\, dt.
+\end{gtmeq}
+We wish to show that this infinite sum can be taken inside the integral sign. But first, an analogue of Lemma \ref{lem:7.7.16}.
+
+\begin{lemma}\label{lem:7.8.3}
+\begin{enumerate}[label=\upshape(\alph*), leftmargin=*]
+  \item Let $S = \{z\colon \operatorname{Re} z \ge a\}$ where $a > 1$. If $\epsilon > 0$ then there is a number $\delta$, $0 < \delta < 1$, such that for all $z$ in $S$
+  \[
+  \left|\int_\alpha^\beta (e^{t} - 1)^{-1}t^{z-1}\, dt\right| < \epsilon
+  \]
+  whenever $\delta > \beta > \alpha$.
+  \item Let $S = \{z\colon \operatorname{Re} z \le A\}$ where $-\infty < A < \infty$. If $\epsilon > 0$ then there is a number $\kappa > 1$ such that for all $z$ in $S$
+  \[
+  \left|\int_\alpha^\beta (e^{t} - 1)^{-1}t^{z-1}\, dt\right| < \epsilon
+  \]
+  whenever $\beta > \alpha > \kappa$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Since $e^{t} - 1 \ge t$ for all $t \ge 0$ we have that for $0 < t \le 1$ and $z$ in $S$
+\[
+|(e^{t} - 1)^{-1}t^{z-1}| \le t^{a-2}.
+\]
+Since $a > 1$ the integral $\int_0^1 t^{a-2}\, dt$ is finite so that $\delta$ can be found to satisfy (a).
+
+(b) If $t \ge 1$ and $z$ is any point in $S$ then, as in the proof of Lemma \ref{lem:7.7.16}(b), there is a constant $c$ such that
+\[
+|(e^{t} - 1)^{-1}t^{z-1}| \le (e^{t} - 1)^{-1}t^{A-1} \le e^{2t}(e^{t} - 1)^{-1}.
+\]
+Since $e^{2t}(e^{t} - 1)^{-1}$ is integrable on $[1, \infty)$ the required number $\kappa$ can be found.
+\end{proof}
+
+\begin{corollary}\label{cor:7.8.4}
+\begin{enumerate}[label=\upshape(\alph*), leftmargin=*]
+  \item If $S = \{z\colon a \le \operatorname{Re} z \le A\}$ where $1 < a < A < \infty$ then the integral
+  \[
+  \int_0^\infty (e^{t} - 1)^{-1}t^{z-1}\, dt
+  \]
+  converges uniformly on $S$.
+  \item If $S = \{z\colon \operatorname{Re} z \le A\}$ where $-\infty < A < \infty$ then the integral
+  \[
+  \int_1^\infty (e^{t} - 1)^{-1}t^{z-1}\, dt
+  \]
+  converges uniformly on $S$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proposition}\label{prop:7.8.5}
+For $\operatorname{Re} z > 1$
+\begin{align*}
+\zeta(z)\Gamma(z) = \int_0^\infty (e^{t} - 1)^{-1}t^{z-1}\, dt
+\end{align*}
+\end{proposition}
+
+\begin{proof}
+According to the above corollary this integral is an analytic function in the region $\{z\colon \operatorname{Re} z > 1\}$. Thus, it suffices to show that $\zeta(z)\Gamma(z)$ equals this integral for $z = x > 1$.
+
+From Lemma \ref{lem:7.8.3} there are numbers $\alpha$ and $\beta$, $0 < \alpha < \beta < \infty$, such that:
+\[
+\int_0^\alpha (e^{t} - 1)^{-1}t^{x-1}\, dt < \frac{\epsilon}{4},
+\]
+\[
+\int_\beta^\infty (e^{t} - 1)^{-1}t^{x-1}\, dt < \frac{\epsilon}{4}.
+\]
+Since
+\[
+\sum_{k=1}^{n} e^{-kt} \le \sum_{k=1}^{\infty} e^{-kt} = (e^{t} - 1)^{-1}
+\]
+for all $n \ge 1$,
+\[
+\sum_{n=1}^{\infty} \int_0^\alpha e^{-nt}t^{x-1}\, dt \le \frac{\epsilon}{4},
+\]
+\[
+\sum_{n=1}^{\infty} \int_\beta^\infty e^{-nt}t^{x-1}\, dt \le \frac{\epsilon}{4}.
+\]
+Using equation \eqref{eq:7.8.2} yields
+\begin{align*}
+|\zeta(x)\Gamma(x) - \int_0^\alpha (e^{t} - 1)^{-1}t^{x-1}\, dt| &\le \epsilon + \left|\sum_{n=1}^{\infty} \int_\alpha^\beta e^{-nt}t^{x-1}\, dt\right| \\
+&- \int_\alpha^\beta (e^{t} - 1)^{-1}t^{x-1}\, dt
+\end{align*}
+But $\sum_{n=1}^{\infty} e^{-nt}$ converges to $(e^{t} - 1)^{-1}$ uniformly on $[\alpha, \beta]$, so that the right hand side is exactly $\epsilon$.
+\end{proof}
+
+We wish to use Proposition \ref{prop:7.8.5} to extend the domain of definition of $\zeta$ to $\{z\colon \operatorname{Re} z > -1\}$ (and eventually to all $\mathbb{C}$). To do this, consider the Laurent expansion of $(e^{t} - 1)^{-1}$; this is
+\begin{gtmeq}\label{eq:7.8.6}
+\frac{1}{e^{t} - 1} = \frac{1}{t} - \frac{1}{2} + \sum_{n=1}^{\infty} a_n t^{n}
+\end{gtmeq}
+for some constants $a_1, a_2, \ldots$. Thus $\left((e^{t} - 1)^{-1}t^{z-1}\right)$ remains bounded in a neighborhood of $t = 0$. But this implies that the integral
+\[
+\int_0^1\left(\frac{1}{e^{t} - 1} - \frac{1}{t}\right)t^{z-1}\, dt
+\]
+converges uniformly on compact subsets of the right half plane $\{z\colon \operatorname{Re} z > 0\}$ and therefore represents an analytic function there. Hence
+\begin{gtmeq}\label{eq:7.8.7}
+\zeta(z)\Gamma(z) = \int_0^1\left(\frac{1}{e^{t} - 1} - \frac{1}{t}\right)t^{z-1}\, dt + (z - 1)^{-1} + \int_1^\infty \frac{t^{z-1}}{e^{t} - 1}\, dt,
+\end{gtmeq}
+and (using Corollary \ref{cor:7.8.4}(b)) each of these summands, except $(z - 1)^{-1}$, is analytic in the right half plane. Thus one may define $\zeta(z)$ for $\operatorname{Re} z > 0$ by setting it equal to $[\Gamma(z)]^{-1}$ times the right hand side of \eqref{eq:7.8.7}. In this manner $\zeta$ is meromorphic in the right half plane with a simple pole at $z = 1$ ($\sum n^{-1}$ diverges) whose residue is 1.
+
+Now suppose $0 < \operatorname{Re} z < 1$; then
+\[
+(z - 1)^{-1} = -\int_1^\infty t^{z-2}\, dt.
+\]
+Applying this to equation \eqref{eq:7.8.7} gives
+\begin{gtmeq}\label{eq:7.8.8}
+\begin{aligned}
+\zeta(z)\Gamma(z) &= \int_0^1\left(\frac{1}{e^{t} - 1} - \frac{1}{t}\right)t^{z-1}\, dt, \\
+&\quad 0 < \operatorname{Re} z < 1.
+\end{aligned}
+\end{gtmeq}
+Again considering the Laurent expansion of $(e^{t} - 1)^{-1}$ \eqref{eq:7.8.6} we see that\linebreak $\left|(e^{t} - 1)^{-1}t^{z-1} + \frac{1}{t}\right| \le ct$ for some constant $c$ and all $t$ in the unit interval $[0, 1]$. Thus the integral
+\[
+\int_0^1\left(\frac{1}{e^{t} - 1} - \frac{1}{t} + \frac{1}{2}\right)t^{z-1}\, dt
+\]
+is uniformly convergent on compact subsets of $\{z\colon \operatorname{Re} z > -1\}$. Also, since
+\[
+\lim_{t \to \infty} t\left(\frac{1}{e^{t} - 1} - \frac{1}{t}\right) = 1
+\]
+there is a constant $c'$ such that
+\[
+\left(\frac{1}{e^{t} - 1} - \frac{1}{t}\right) \le \frac{c'}{t}, \quad t \ge 1.
+\]
+This gives that the integral
+\[
+\int_1^\infty\left(\frac{1}{e^{t} - 1} - \frac{1}{t}\right)t^{z-1}\, dt
+\]
+converges uniformly on compact subsets of $\{z\colon \operatorname{Re} z < 1\}$. Using these last two integrals with equation \eqref{eq:7.8.8} gives
+\begin{gtmeq}\label{eq:7.8.9}
+\zeta(z)\Gamma(z) = \int_0^1\left(\frac{1}{e^{t} - 1} - \frac{1}{t} + \frac{1}{2}\right)t^{z-1}\, dt - \frac{1}{2z} + \int_1^\infty\left(\frac{1}{e^{t} - 1} - \frac{1}{t}\right)t^{z-1}\, dt
+\end{gtmeq}
+for $0 < \operatorname{Re} z < 1$. But since both integrals converge in the strip $-1 < \operatorname{Re} z < 1$ \eqref{eq:7.8.9} can be used to define $\zeta(z)$ in $\{z\colon -1 < \operatorname{Re} z < 1\}$. What happens at $z = 0$? Since the term $(2z)^{-1}$ appears on the right hand side of \eqref{eq:7.8.9} will $\zeta$ have a pole at $z = 0$? The answer is no. To define $\zeta(z)$ we must divide \eqref{eq:7.8.9} by $\Gamma(z)$. When this happens the term in question becomes $[2z\Gamma(z)]^{-1} = [2\Gamma(z + 1)]^{-1}$ which is analytic at $z = 0$. Thus, if $\zeta$ is so defined in the strip $\{z\colon -1 < \operatorname{Re} z < 1\}$ it is analytic there. If this is combined with \eqref{eq:7.8.7}, $\zeta(z)$ is defined for $\operatorname{Re} z > -1$ with a simple pole at $z = 1$.
+
+Now if $-1 < \operatorname{Re} z < 0$ then
+\[
+\int_1^\infty t^{z-1}\, dt = -\frac{1}{z};
+\]
+inserting this in \eqref{eq:7.8.9} gives
+\begin{gtmeq}\label{eq:7.8.10}
+\zeta(z)\Gamma(z) = \int_0^\infty\left(\frac{1}{e^{t} - 1} - \frac{1}{t} + \frac{1}{2}\right)t^{z-1}\, dt, \quad -1 < \operatorname{Re} z < 0.
+\end{gtmeq}
+But
+\[
+\frac{1}{e^{t} - 1} + \frac{1}{2} = \frac{1}{2}\frac{(e^{t} + 1)}{(e^{t} - 1)} = \frac{i}{2}\cot\left(\tfrac{1}{2}it\right).
+\]
+A straightforward computation with Exercise V.2.8 gives
+\[
+\cot\left(\tfrac{1}{2}it\right) = \frac{2}{it} - 4it\sum_{n=1}^{\infty} \frac{1}{t^2 + 4n^2\pi^2}
+\]
+for $t \ne 0$. Thus
+\[
+\left(\frac{1}{e^{t} - 1} - \frac{1}{t} + \frac{1}{2}\right)\frac{1}{t} = 2\sum_{n=1}^{\infty} \frac{1}{t^2 + 4n^2\pi^2}
+\]
+Applying this to \eqref{eq:7.8.10} gives
+\begin{gtmeq}\label{eq:7.8.11}
+\zeta(z)\Gamma(z) = 2\int_0^\infty\left(\sum_{n=1}^{\infty} \frac{1}{t^2 + 4n^2\pi^2}\right)t^{z}\, dt
+\end{gtmeq}
+\begin{align*}
+&= 2\sum_{n=1}^{\infty} \int_0^\infty \frac{t^{z}}{t^2 + 4n^2\pi^2}\, dt \\
+&= 2\sum_{n=1}^{\infty} (2\pi n)^{z-1} \int_0^\infty \frac{t^{z}}{t^2 + 1}\, dt \\
+&= 2(2\pi)^{z-1}\zeta(1 - z)\int_0^\infty \frac{t^{z}}{t^2 + 1}\, dt,
+\end{align*}
+for $-1 < \operatorname{Re} z < 0$. (It is left to the reader to justify the interchanging of the sum and the integral.) Now for $x$ a real number with $-1 < x < 0$, the change of variable $s = t^2$ gives (by Example V.\ref{ex:5.2.12})
+\begin{gtmeq}\label{eq:7.8.12}
+\int_0^\infty \frac{t^{x}}{t^2 + 1}\, dt = \frac{1}{2}\int_0^\infty \frac{s^{\frac{1}{2}(x-1)}}{s + 1}\, ds
+\end{gtmeq}
+\begin{align*}
+&= \frac{1}{2}\pi\csc\left[\tfrac{1}{2}\pi(1 - x)\right] \\
+&= \frac{1}{2}\pi\sec\left(\tfrac{1}{2}\pi x\right).
+\end{align*}
+But Exercise 7.3 gives
+\[
+\frac{1}{\Gamma(x)} = \frac{\Gamma(1 - x)}{\pi}\sin \pi x = \frac{\Gamma(1 - x)}{\pi}\left[2\sin\left(\tfrac{1}{2}\pi x\right)\cos\left(\tfrac{1}{2}\pi x\right)\right]
+\]
+Combining this with \eqref{eq:7.8.11} and \eqref{eq:7.8.12} yields the following.
+
+\begin{theorem}[Riemann's Functional Equation]\label{thm:7.8.13}
+\begin{align*}
+\zeta(z) = 2(2\pi)^{z-1}\Gamma(1 - z)\zeta(1 - z)\sin\left(\tfrac{1}{2}\pi z\right)
+\end{align*}
+for $-1 < \operatorname{Re} z < 0$.
+\end{theorem}
+
+Actually this was shown for $x$ real and in $(-1, 0)$; but since both sides of \eqref{thm:7.8.13} are analytic in the strip $-1 < \operatorname{Re} z < 0$, \eqref{thm:7.8.13} follows. The same type of reasoning gives that \eqref{thm:7.8.13} holds for $-1 < \operatorname{Re} z < 1$ (what happens at $z = 0$?). But we wish to do more than this. We notice that the right hand side of \eqref{thm:7.8.13} is analytic in the left hand plane $\operatorname{Re} z < 0$. Thus, use \eqref{thm:7.8.13} to extend the definition of $\zeta(z)$ to $\operatorname{Re} z < 0$. We summarize what was done as follows.
+
+\begin{theorem}\label{thm:7.8.14}
+The zeta function can be defined to be meromorphic in the plane with only a simple pole at $z = 1$ and $\operatorname{Res}(\zeta; 1) = 1$. For $z \ne 1$ $\zeta$ satisfies \emph{Riemann's functional equation}.
+\end{theorem}
+
+Since $\Gamma(1 - z)$ has a pole at $z = 1, 2, \ldots$ and since $\zeta$ is analytic at $z = 2, 3, \ldots$ we know, from Riemann's functional equation, that
+\begin{gtmeq}\label{eq:7.8.15}
+\zeta(1 - z)\sin\left(\tfrac{1}{2}\pi z\right) = 0
+\end{gtmeq}
+for $z = 2, 3, \ldots$. Furthermore, since the pole of $\Gamma(1 - z)$ at $z = 2, 3, \ldots$ is simple, each of the zeros of \eqref{eq:7.8.15} must be simple. Since $\sin\left(\tfrac{1}{2}\pi z\right) = 0$ whenever $z$ is an even integer, $\zeta(1 - z) = 0$ for $z = 3, 5, \ldots$. That is $\zeta(z) = 0$ for $z = -2, -4, -6, \ldots$. Similar reasoning gives that $\zeta$ has no other zeros outside the closed strip $\{z\colon 0 \le \operatorname{Re} z \le 1\}$.
+
+\begin{definition}\label{def:7.8.16}
+The points $z = -2, -4, \ldots$ are called the \emph{trivial zeros} of $\zeta$ and the strip $\{z\colon 0 \le \operatorname{Re} z \le 1\}$ is called the \emph{critical strip}.
+\end{definition}
+
+We now are in a position to state one of the most celebrated open questions in all of Mathematics. Is the following true?
+
+\medskip
+\noindent\textbf{The Riemann Hypothesis.} \textit{If $z$ is a zero of the zeta function \emph{in the critical strip} then $\operatorname{Re} z = \frac{1}{2}$.}
+\medskip
+
+It is known that there are no zeros of $\zeta$ on the line $\operatorname{Re} z = 1$ (and hence none on $\operatorname{Re} z = 0$ by the functional equation) and there are an infinite number of zeros on the line $\operatorname{Re} z = \frac{1}{2}$. But no one has been able to show that $\zeta$ has any zeros off the line $\operatorname{Re} z = \frac{1}{2}$ and no one has been able to show that all zeros must lie on the line.
+
+A positive resolution of the Riemann Hypothesis will have numerous beneficial effects on number theory. Perhaps the best way to realize the connection between the zeta function and number theory is to prove the following theorem.
+
+\begin{theorem}[Euler's Theorem]\label{thm:7.8.17}
+If $\operatorname{Re} z > 1$ then
+\begin{align*}
+\zeta(z) = \prod_{n=1}^{\infty}\left(\frac{1}{1 - p_n^{-z}}\right)
+\end{align*}
+where $\{p_n\}$ is the sequence of \emph{prime numbers}.
+\end{theorem}
+
+\begin{proof}
+First use the geometric series to find
+\begin{gtmeq}\label{eq:7.8.18}
+\frac{1}{1 - p_n^{-z}} = \sum_{m=0}^{\infty} p_n^{-mz}
+\end{gtmeq}
+for all $n \ge 1$. Now if $n \ge 1$ and we take the product of the terms $(1 - p_k^{-z})^{-1}$ for $1 \le k \le n$, then by the distributive law of multiplication and by \eqref{eq:7.8.18},
+\begin{gtmeq}\label{eq:7.8.19}
+\prod_{k=1}^{n}\left(\frac{1}{1 - p_k^{-z}}\right) = \sum_{j=1}^{\infty} n_j^{-z}
+\end{gtmeq}
+when the integers $n_1, n_2, \ldots$ are all the integers which can be factored as a product of powers of the prime numbers $p_1, \ldots, p_n$ alone. (The reason that no number $n_j^{-z}$ has a coefficient in this expansion other than 1 is that the factorization of $n$ into the product of primes is unique.) By letting $n \to \infty$ the result is achieved.
+\end{proof}
+
+\begin{exercises}
+  \item Let $\xi(z) = z(z - 1)\pi^{-\frac{1}{2}z}\zeta(z)\Gamma\left(\tfrac{1}{2}z\right)$ and show that $\xi$ is an entire function which satisfies the functional equation $\xi(z) = \xi(1 - z)$.
+  \item Use Theorem \ref{thm:7.8.17} to prove that $\sum p_n^{-1} = \infty$. Notice that this implies that there are an infinite number of primes.
+  \item Prove that $\zeta^{2}(z) = \sum_{n=1}^{\infty} \frac{d(n)}{n^{z}}$ for $\operatorname{Re} z > 1$, where $d(n)$ is the number of divisors of $n$.
+  \item Prove that $\zeta(z)\zeta(z - 1) = \sum_{n=1}^{\infty} \frac{\sigma(n)}{n^{z}}$, for $\operatorname{Re} z > 1$, where $\sigma(n)$ is the sum of the divisors of $n$.
+  \item Prove that $\frac{\zeta(z - 1)}{\zeta(z)} = \sum_{n=1}^{\infty} \frac{\varphi(n)}{n^{z}}$ for $\operatorname{Re} z > 1$, where $\varphi(n)$ is the number of integers less than $n$ and which are relatively prime to $n$.
+  \item Prove that $\frac{1}{\zeta(z)} = \sum_{n=1}^{\infty} \frac{\mu(n)}{n^{z}}$ for $\operatorname{Re} z > 1$, where $\mu(n)$ is defined as follows. Let $n = p_1^{k_1} p_2^{k_2} \ldots p_m^{k_m}$ be the factorization of $n$ into a product of primes $p_1, \ldots, p_m$ and suppose that these primes are distinct. Let $\mu(1) = 1$; if $k_1 = \ldots = k_m = 1$ then let $\mu(n) = (-1)^{m}$; otherwise let $\mu(n) = 0$.
+  \item Prove that $\frac{\zeta'(z)}{\zeta(z)} = -\sum_{n=1}^{\infty} \frac{\Lambda(n)}{n^{z}}$ for $\operatorname{Re} z > 1$, where $\Lambda(n) = \log p$ if $n = p^{m}$ for some prime $p$ and $m \ge 1$; and $\Lambda(n) = 0$ otherwise.
+  \item
+  \begin{enumerate}[label=\upshape(\alph*), leftmargin=*]
+    \item Let $\eta(z) = \zeta'(z)/\zeta(z)$ for $\operatorname{Re} z > 1$ and show that $\lim_{z \to z_0}(z - z_0)\eta(z)$ is always an integer for $\operatorname{Re} z_0 \ge 1$. Characterize the point $z_0$ (in its relation to $\zeta$) in terms of the sign of this integer.
+    \item Show that for $\epsilon > 0$
+    \[
+    \operatorname{Re} \eta(1 + \epsilon + it) = -\sum_{n=1}^{\infty} \Lambda(n)n^{-(1 + \epsilon)}\cos(t\log n)
+    \]
+    where $\Lambda(n)$ is defined in Exercise 7.
+    \item Show that for all $\epsilon > 0$,
+    \[
+    3\operatorname{Re} \eta(1 + \epsilon) + 4\operatorname{Re} \eta(1 + \epsilon + it) + \operatorname{Re} \eta(1 + \epsilon + 2it) \le 0.
+    \]
+    \item Show that $\zeta(z) \ne 0$ if $\operatorname{Re} z = 1$ (or 0).
+  \end{enumerate}
+\end{exercises}
+
