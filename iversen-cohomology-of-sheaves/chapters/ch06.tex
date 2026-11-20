@@ -1,0 +1,973 @@
+% ===== make_ch06_sec01.py =====
+% ===== Chapter VI =====
+\chapter{Poincar\'e Duality with General Coefficients}\label{chap:VI}
+
+\section{Verdier duality}\label{sec:VI.1}
+
+In this section we consider a locally compact space $X$
+of finite dimension and a noetherian commutative ring $k$.
+Recall that $D^{+}(X,k)$ denotes the homotopy category of bounded
+below injective complexes of $k$-sheaves on $X$ and $D^{+}(k)$ the
+homotopy category of bounded below complexes of injective
+$k$-modules. We are going to prove that the derived functor
+\[
+\mathrm{R}\Gamma_{c}(X,-)\colon D^{+}(X,k) \to D^{+}(k)
+\]
+has a right adjoint.
+
+\begin{stmt}[Verdier duality]{}\label{thm:VI.1.1}
+There exists a functor
+\[
+G^{\bullet} \longmapsto G^{\bullet !},\quad D^{+}(k) \to D^{+}(X,k)
+\]
+and a natural isomorphism
+\[
+[\mathrm{R}\Gamma_{c}(X,I^{\bullet}),G^{\bullet}] =
+[I^{\bullet},G^{\bullet !}]
+\]
+as $I^{\bullet}$ varies through $D^{+}(X,k)$ and $G^{\bullet}$ varies
+through $D^{+}(k)$.
+\end{stmt}
+
+\textbf{Proof.} 1) For a soft, flat $k$-sheaf $S$ and a $k$-module $G$
+we are going to define a $k$-sheaf $D(S,G)$ on $X$: For an open
+subset $U$ of $X$ we put
+\[
+\Gamma(U,D(S,G)) = \mathrm{Hom}(\Gamma_{c}(U,S),G)
+\]
+The inclusion $j\colon V \to U$ of two open subsets will induce
+\[
+j_{!}\colon \Gamma_{c}(V,S) \to \Gamma_{c}(U,S)
+\]
+The transform of this by the functor $\mathrm{Hom}_{k}(-,G)$ is
+restriction from $U$ to $V$ in the presheaf $D(S,G)$. The proof of
+V.\ref{prop:V.1.2} shows that $D(S,G)$ is a sheaf.
+
+2) The next thing to do is to notice that the tensor product
+$S \otimes F$ of a soft and flat $k$-sheaf $S$ with an arbitrary
+$k$-sheaf $F$, is a soft $k$-sheaf by the proof of V.\ref{prop:V.1.3}, see II.\ref{sec:II.11}.
+%% 待决: 原书印 "see II.\ref{sec:II.11}."（节号引用无条目号），照录。
+
+3) For an open subset $U$ of $X$, the composite
+\[
+\Gamma(U,F) \otimes \Gamma_{c}(U,S) \to \Gamma_{c}(U,F \otimes S)
+\to \Gamma_{c}(X,F \otimes S)
+\]
+transforms by $\mathrm{Hom}_{k}(-,G)$ into a map
+\[
+\mathrm{Hom}(\Gamma_{c}(X,F \otimes S),G) \to
+\mathrm{Hom}(\Gamma(U,F),\mathrm{Hom}(\Gamma_{c}(U,S),G))
+\]
+and by variation of $U$ in fact a map
+\[
+\mathrm{Hom}(\Gamma_{c}(X,F \otimes S),G) \to \mathrm{Hom}(F,D(S,G))
+\]
+which is seen to be an isomorphism still provided $S$ is soft and
+flat: use the proof of V.\ref{prop:V.1.5}.
+
+4) If $G$ is an injective $k$-module, then the sheaf $D(S,G)$ is
+injective in $\mathrm{Sh}(X,k)$: According to the isomorphism above
+it suffices to prove that the functor
+\[
+F \longmapsto \mathrm{Hom}(\Gamma_{c}(X,F \otimes S),G)
+\]
+is exact on $\mathrm{Sh}(X,k)$. This follows from 2).
+
+5) Let $\underline{k} \to S^{\bullet}$ be a bounded resolution of
+$\underline{k}$ by soft and flat sheaves, see \ref{prop:VI.1.3} below. An object
+$I^{\bullet}$ of $D^{+}(k)$ gives rise to a complex
+$D^{\bullet}(S^{\bullet},I^{\bullet})$ by general principles, I.\ref{sec:I.11}.
+%% 待决: 原书印 "by general principles, I.\ref{sec:I.11}."（节号引用无条目号），照录。
+In fact a bounded below complex of injective $k$-modules as it
+follows from 4). The isomorphism from 3) extends to an isomorphism
+\[
+\mathrm{Hom}^{\bullet}(\Gamma_{c}(X,F^{\bullet} \otimes S^{\bullet}),
+G^{\bullet}) \simeq
+\mathrm{Hom}^{\bullet}(F^{\bullet},D^{\bullet}(S^{\bullet},G^{\bullet}))
+\]
+
+6) In case $I^{\bullet}$ is an object of $D^{+}(X,k)$ we
+successively deduce quasi-isomorphisms
+\[
+\begin{array}{l@{\hspace{3.5em}}l}
+I^{\bullet} \to I^{\bullet} \otimes k \to I^{\bullet} \otimes
+S^{\bullet} & \text{by II.\ref{prop:II.11.7}} \\
+\Gamma_{c}(X,I^{\bullet}) \to \Gamma_{c}(X,I^{\bullet} \otimes
+S^{\bullet}) & \text{by 2) and I.\ref{thm:I.7.5}.} \\
+\mathrm{Hom}^{\bullet}(\Gamma_{c}(X,I^{\bullet} \otimes S^{\bullet}),
+G^{\bullet}) \to
+\mathrm{Hom}^{\bullet}(\Gamma_{c}(X,I^{\bullet}),G^{\bullet}) &
+\text{by I.\ref{thm:I.6.2}}
+\end{array}
+\]
+
+7) A combination of 5) and 6) yields a quasi-isomorphism
+\begin{iveq}\label{eq:VI.1.2}
+\mathrm{Hom}^{\bullet}(I^{\bullet},D^{\bullet}(S^{\bullet},
+G^{\bullet})) \to
+\mathrm{Hom}^{\bullet}(\Gamma_{c}(X,I^{\bullet}),G^{\bullet})
+\end{iveq}
+Put $G^{\bullet !} = D^{\bullet}(S^{\bullet},G^{\bullet})$ and apply
+$H^{0}$ to \ref{eq:VI.1.2} to get
+\[
+[I^{\bullet},G^{\bullet !}] \xrightarrow{\;\sim\;}
+[\Gamma_{c}(X,I^{\bullet}),G^{\bullet}]
+\]
+and our journey ends.
+\qed
+
+\begin{proposition}\label{prop:VI.1.3}
+Let $X$ be a locally compact space of finite dimension and $k$ a
+noetherian ring. There exists a bounded resolution
+$\underline{k} \to S^{\bullet}$ of $\underline{k}$ in
+$\mathrm{Sh}(X,k)$ by soft and $k$-flat sheaves.
+\end{proposition}
+
+\textbf{Proof.} More generally let $F$ be a flat $k$-sheaf and
+\[
+0 \longrightarrow C^{0}_{F}
+\xrightarrow{\;\partial^{0}\;} C^{1}_{F}
+\xrightarrow{\;\partial^{1}\;} \dots \longrightarrow C^{n}_{F}
+\xrightarrow{\;\partial^{n}\;} C^{n+1}_{F}
+\]
+the Godement resolution of $F$, II.\ref{def:II.3.6}. Let us prove that
+$C^{n}_{F}$ and $\mathrm{Im}\,\partial^{n}$ are flat sheaves for all
+$n \in \mathbb{N}$. By the iterative nature of the Godement
+resolution it suffices to treat the case $n = 0$. For an open
+subset $U$ of $X$ we have
+\[
+\Gamma(U,C^{0}_{F}) = \prod_{x \in U} F_{x}
+\]
+and it follows from Lemma \ref{lem:VI.1.4} below that $\Gamma(U,C^{0}_{F})$ is a
+flat $k$-module: since a direct limit of flat $k$-modules is flat it
+follows that the stalks of $C^{0}_{F}$ are flat $k$-modules.
+Noticing that $F \to C^{0}_{F}$ has local retractions it follows
+that $\mathrm{Im}\,\partial^{0}$ is a flat $k$-sheaf.
+
+Let the dimension of $X$ be $n$. The truncation
+$S^{\bullet} = \tau_{\leq n} C^{\bullet}F$ is flat and soft, III.\ref{prop:III.9.9}.
+\qed
+
+\begin{lemma}\label{lem:VI.1.4}
+Let $A$ be a noetherian ring and $(F_{i})_{i \in I}$ a family of
+flat $A$-modules. The product $F = \prod_{i \in I} F_{i}$ is a flat
+$A$-module.
+\end{lemma}
+
+\textbf{Proof.} Let $M$ be a finitely generated $A$-module. Let us
+prove that the canonical map
+\[
+M \otimes F \to \prod_{i \in I} M \otimes F_{i}
+\]
+is an isomorphism. This is clear in the case where $M$ is finitely
+generated and free: check the case $M = A$. In the general case
+choose an exact sequence of the form
+$A^{p} \to A^{q} \to M \to 0$ and consider the exact commutative
+diagram
+\[
+\begin{tikzcd}
+A^{p} \otimes F \arrow[r] \arrow[d] &
+A^{q} \otimes F \arrow[r] \arrow[d] &
+M \otimes F \arrow[r] \arrow[d] & 0 \\
+\prod A^{p} \otimes F_{i} \arrow[r] &
+\prod A^{q} \otimes F_{i} \arrow[r] &
+\prod M \otimes F_{i} & 0
+\end{tikzcd}
+\]
+%% 待决: 原书底行右端 "∏M⊗F_i  0" 之间无箭头，照录（顶行有 M⊗F → 0）。
+to conclude that the vertical arrow to the right is an isomorphism.
+As a consequence, the functor $\otimes F$ is exact on the category
+of finitely generated $k$-modules. Let us now prove that
+\[
+\mathrm{Tor}_{1}^{A}(M,F) = 0
+\]
+for any $A$-module $M$. The case where $M$ is finitely generated
+follows by considering an exact sequence of the form
+$0 \to N \to A^{r} \to M \to 0$. The general case follows by
+considering $M$ as the direct limit of its finitely generated
+submodules: notice that it follows from II.\ref{lem:II.8.1} that
+$\mathrm{Tor}_{A}^{p}(-,F)$ commutes with direct limits.
+\qed
+% ===== make_ch06_sec02.py =====
+\section{The dualizing complex $\mathcal{D}^{\bullet}$}\label{sec:VI.2}
+
+Let $X$ denote a locally compact space of finite dimension and $k$
+a noetherian ring. We choose an injective resolution
+$k \to K^{\bullet}$ and define the dualizing complex
+$\mathcal{D}^{\bullet} = K^{!}$ with the notation of \ref{thm:VI.1.1}. Recall
+that we have a natural isomorphism
+\begin{iveq}\label{eq:VI.2.1}
+[I^{\bullet},\mathcal{D}^{\bullet}] \xrightarrow{\;\sim\;}
+[\Gamma_{c}(X,I^{\bullet}),K^{\bullet}]
+\end{iveq}
+as $I^{\bullet}$ varies through $D^{+}(X,k)$. Put
+$I^{\bullet} = \mathcal{D}^{\bullet}$ and let the image of
+$1 \in [\mathcal{D}^{\bullet},\mathcal{D}^{\bullet}]$ be denoted
+\begin{iveq}\label{eq:VI.2.2}
+\int_{X}\colon \Gamma_{c}(X,\mathcal{D}^{\bullet}) \to K^{\bullet}
+\end{iveq}
+This is called the trace map. According to the Yoneda principle for
+representable functors the duality isomorphism can be recovered
+from the trace map by the formula
+\begin{iveq}\label{eq:VI.2.3}
+\varphi \longmapsto \int_{X} \circ\, \Gamma_{c}(X,\varphi)
+\qquad ; \qquad \varphi \in [I^{\bullet},\mathcal{D}^{\bullet}]
+\end{iveq}
+It is useful to give this a slightly broader formulation
+
+\begin{proposition}\label{prop:VI.2.4}
+For any bounded below complex $S^{\bullet}$ of soft $k$-sheaves on
+$X$, the trace map induces an isomorphism
+\[
+[S^{\bullet},\mathcal{D}^{\bullet}] \xrightarrow{\;\sim\;}
+[\Gamma_{c}(X,S^{\bullet}),K^{\bullet}]
+\]
+\end{proposition}
+
+\textbf{Proof.} Analogous to the proof of V.\ref{lem:V.5.4}.
+\qed
+
+\begin{proposition}\label{prop:VI.2.5}
+Let $X$ be a locally compact space of dimension $n$. The dualizing
+complex may be represented by a bounded complex
+$\mathcal{D}^{\bullet}$ of injectives with $\mathcal{D}^{p} = 0$ for
+$p < -n$. Moreover
+\[
+\Gamma(U,\mathcal{H}^{-n}\mathcal{D}^{\bullet}) =
+\mathrm{Hom}(\mathcal{H}_{c}^{n}(U,k),k)
+\]
+for any open subset $U$ of $X$.
+\end{proposition}
+
+\textbf{Proof.} Let $\underline{k} \to S^{\bullet}$ be a soft
+resolution of $\underline{k}$ of length $n$. Consider the inclusion
+$j\colon U \to X$ of an open subset. By \ref{prop:VI.2.4} applied to the soft
+complex $j_{!}j^{*}S^{\bullet}[p]$, $p \in \mathbb{Z}$, we get
+\[
+[j_{!}j^{*}S^{\bullet},\mathcal{D}^{\bullet}[-p]] =
+[\Gamma_{c}(U,S^{\bullet}[p]),K^{\bullet}]
+\]
+where we have used III.\ref{eq:III.7.1}. The left hand side can be identified by
+means of II.\ref{prop:II.6.6} and II.\ref{eq:II.7.2} obtaining
+\begin{iveq}\label{eq:VI.2.6}
+\mathrm{H}^{-p}\Gamma(U,\mathcal{D}^{\bullet}) =
+[\Gamma_{c}(U,S^{\bullet}[p]),K^{\bullet}]
+\end{iveq}
+For $p > n$, the complex $\Gamma_{c}(U,S^{\bullet}[p])$ is
+concentrated in strictly negative degrees, thus the right hand side
+is 0. By II.\ref{eq:II.2.7} we conclude that
+\[
+\mathcal{H}^{-p}\mathcal{D}^{\bullet} = 0
+\qquad \text{for}\ \ p > n
+\]
+Thus we may replace $\mathcal{D}^{\bullet}$ by
+$\tau_{\geq -n}\mathcal{D}^{\bullet}$. In the sequel we shall assume
+that $\mathcal{D}^{p} = 0$ for $p < -n$. This gives rise to an
+exact sequence of sheaves on $X$
+\[
+0 \to \mathcal{H}^{-n}\mathcal{D}^{\bullet} \to
+\mathcal{D}^{-n} \to \mathcal{D}^{-n+1} \to \ \dots
+\]
+and isomorphisms
+\[
+\Gamma(U,\mathcal{H}^{-n}\mathcal{D}^{\bullet}) =
+\mathrm{H}^{-n}\Gamma(U,\mathcal{D}^{\bullet}) =
+[\Gamma_{c}(U,S^{\bullet}[n]),K^{\bullet}]
+\]
+The right hand side can be evaluated by noticing that the first of
+the two complexes is located in negative degrees and the second
+complex is located in positive degrees. It follows that
+\[
+[\Gamma_{c}(U,S^{\bullet}[n]),K^{\bullet}] =
+\mathrm{Hom}(\mathrm{H}^{0}\Gamma_{c}(U,S^{\bullet}[n]),
+H^{0}(K^{\bullet})) =
+\mathrm{Hom}(\mathcal{H}_{c}^{n}(U,k),k)
+\]
+\qed
+
+Let us consider the inclusion $h\colon W \to X$ of a locally closed
+subspace $W$. The adjunction morphism, II.\ref{prop:II.6.6}
+\[
+h_{!}h^{!}\mathcal{D}^{\bullet} \to \mathcal{D}^{\bullet}
+\]
+will induce a chain map, compare III.\ref{eq:III.7.1}
+\[
+\Gamma_{c}(W,h^{!}\mathcal{D}^{\bullet}) \to
+\Gamma_{c}(X,\mathcal{D}^{\bullet})
+\]
+which we compose with $\int_{X}$ to obtain a chain map
+\begin{iveq}\label{eq:VI.2.7}
+\int_{W}\colon \Gamma_{c}(W,h^{!}\mathcal{D}^{\bullet}) \to
+K^{\bullet}
+\end{iveq}
+The proof of V.\ref{thm:V.5.6} shows that $h^{!}\mathcal{D}^{\bullet}$ is a
+dualizing complex for $W$ with trace map $\int_{W}$.
+% ===== make_ch06_sec03.py =====
+\section{Lefschetz duality}\label{sec:VI.3}
+
+In this section we consider an $n$-dimensional topological manifold
+$X$ with boundary $\partial X$, compare III.\ref{eq:III.8.14}. We let $k$ denote
+a noetherian ring and $or_{X}$, the orientation sheaf relative to
+$k$. The sections over an open subset $U$ of $X$ are given by
+\begin{iveq}\label{eq:VI.3.1}
+\Gamma(U,or_{X}) = \mathrm{Hom}_{k}(\mathcal{H}_{c}^{n}(U,k),k)
+\end{iveq}
+The dualizing complex $\mathcal{D}^{\bullet}$ and the orientation
+sheaf are related through a quasi-isomorphism
+\begin{iveq}\label{eq:VI.3.2}
+or_{X}[n] \xrightarrow{\;\sim\;} \mathcal{D}^{\bullet}
+\end{iveq}
+\textbf{Proof.} Let $\underline{k} \to S^{\bullet}$ be a soft
+resolution of $\underline{k}$. Recall from \ref{eq:VI.2.6} that for each open
+subset $U$ of $X$ we have an isomorphism
+\[
+\mathrm{H}^{-p}\Gamma(U,\mathcal{D}^{\bullet}) =
+[\Gamma_{c}(U,S^{\bullet}[p]),K^{\bullet}]
+\qquad ; \quad p \in \mathbb{Z}
+\]
+In case $U$ is isomorphic to $\mathbb{R}^{n}$ or
+$\mathbb{R}^{n-1} \times \mathbb{R}_{+}$, the complex
+$\Gamma_{c}(U,S^{\bullet}[p])$ is quasi-isomorphic to
+$\mathcal{H}_{c}^{n}(U,k)[p-n]$ and we find that
+\[
+\mathrm{H}^{-p}\Gamma(U,\mathcal{D}^{\bullet}) =
+\mathrm{Ext}^{n-p}(\mathcal{H}_{c}^{n}(U,k),k)
+\]
+Using that $\mathcal{H}_{c}^{n}(U,k)$ is a free module (in fact
+isomorphic to $k$ or $0$ respectively) we find
+\[
+\mathrm{H}^{-p}\Gamma(U,\mathcal{D}^{\bullet}) = 0
+\qquad ; \quad p \neq n
+\]
+From this we can calculate the stalks of
+$\mathcal{H}^{-p}\mathcal{D}^{\bullet}$ to conclude that
+$\mathcal{H}^{-p}\mathcal{D}^{\bullet} = 0$ for $p \neq n$. The
+result now follows from \ref{prop:VI.2.5}.
+\qed
+
+\begin{proposition}\label{prop:VI.3.3}
+Let $X$ denote a manifold with boundary $\partial X$ and
+$j\colon \dot{X} \to X$ the inclusion of the interior
+$\dot{X} = X - \partial X$. The orientation sheaf $or_{X}$ for $X$
+is given by $or_{X} = j_{!}or$ where $or$ is the orientation sheaf
+for $\dot{X}$, the interior of $X$.
+\end{proposition}
+
+\textbf{Proof.} Let us first remark that the stalk of $or_{X}$ at a
+boundary point is zero, as it follows from \ref{eq:VI.3.1}. Next remark that
+$or_{X}$ and $j_{!}or$ have the same restriction to $\dot{X}$. It
+follows from II.\ref{prop:II.6.4} that these two sheaves are identical.
+\qed
+
+\begin{stmt}[Lefschetz duality]{}\label{thm:VI.3.4}
+Let $X$ be a manifold with boundary $\partial X$. If
+$\dot{X} = X - \partial X$ is oriented relative to $k$, we have an
+isomorphism
+\[
+\mathcal{H}^{n-p}(X,\partial X;k) \xrightarrow{\;\sim\;}
+[\mathrm{R}^{\bullet}\Gamma_{c}(X,k)[p],K^{\bullet}]
+\]
+where $K^{\bullet}$ is an injective resolution of the $k$-module
+$k$.
+\end{stmt}
+
+\textbf{Proof.} Let $\underline{k} \to I^{\bullet}$ be an injective
+resolution. Consider the duality isomorphism
+\[
+[I^{\bullet}[p],\mathcal{D}^{\bullet}] =
+[\Gamma_{c}(X,I^{\bullet}[p]),K^{\bullet}]
+\]
+\[
+[I^{\bullet}[p],\mathcal{D}^{\bullet}] =
+[I^{\bullet}[p-n],\mathcal{D}^{\bullet}[-n]] =
+[\underline{k}[p-n],\mathcal{D}^{\bullet}[-n]] =
+\mathcal{H}^{n-p}(X,\mathcal{D}^{\bullet}[-n])
+\]
+Using the orientation
+$\mathcal{D}^{\bullet}[-n] \simeq or_{X} = j_{!}\underline{k}$ we get
+\[
+\mathcal{H}^{n-p}(X,j_{!}\underline{k}) \xrightarrow{\;\sim\;}
+[\Gamma_{c}(X,I^{\bullet})[p],K^{\bullet}]
+\]
+%% 待决: 原书印 "[Γ_c(X,I°)[p],K°]"（[p] 在闭合括号之后），照录。
+Recall the definition of the relative group, IV.\ref{def:IV.8.1}:
+\[
+\mathcal{H}^{\bullet}(X,\partial X;k) =
+\mathcal{H}^{\bullet}(X,j_{!}\underline{k})
+\]
+and the result follows.
+\qed
+% ===== make_ch06_sec04.py =====
+\section{Algebraic duality}\label{sec:VI.4}
+
+Let $X^{\bullet}$ and $E^{\bullet}$ be complexes over a fixed
+commutative ring $A$. For $n \in \mathbb{Z}$ consider the map
+\[
+X^{n} \to \mathrm{Hom}^{n}(\mathrm{Hom}^{\bullet}(X^{\bullet},
+E^{\bullet}),E^{\bullet}) =
+\prod_{i \in \mathbb{Z}}\ \mathrm{Hom}^{i}(X^{\bullet},E^{\bullet}),
+E^{i+n})
+\]
+%% 待决: 原书括号不配对（疑脱内层 "Hom("），照录。
+which to $x^{n} \in X^{n}$ assigns the product over $i \in
+\mathbb{Z}$ of the maps
+\[
+\mathrm{Hom}^{i}(X^{\bullet},E^{\bullet}) \longrightarrow
+E^{i+n} \qquad ;
+\qquad f \longmapsto (-1)^{in} f(x_{n})
+\]
+It is left to the reader to show that this defines a chain map
+\begin{iveq}\label{eq:VI.4.1}
+\mathrm{ev}\colon X^{\bullet} \to
+\mathrm{Hom}^{\bullet}(\mathrm{Hom}^{\bullet}(X^{\bullet},
+E^{\bullet}),E^{\bullet})
+\end{iveq}
+which we call the \emph{evaluation} map.
+
+\begin{definition}\label{def:VI.4.2}
+Let $A$ denote a noetherian ring. A dualizing complex for $A$ is a
+bounded complex $D^{\bullet}$ of injective modules with finitely
+generated cohomology modules, such that
+\[
+\mathrm{ev}\colon X^{\bullet} \to
+\mathrm{Hom}^{\bullet}(\mathrm{Hom}^{\bullet}(X^{\bullet},D^{\bullet}),
+D^{\bullet})
+\]
+is a quasi-isomorphism for any bounded complex $X^{\bullet}$ with
+finitely generated cohomology modules.
+\end{definition}
+
+\begin{proposition}\label{prop:VI.4.3}
+A bounded complex $D^{\bullet}$ of injective modules with finitely
+generated cohomology modules is a dualizing complex for $A$ if and
+only if
+\[
+\mathrm{ev}\colon A \longrightarrow \mathrm{Hom}^{\bullet}
+(D^{\bullet},D^{\bullet})
+\]
+is a quasi-isomorphism.
+\end{proposition}
+
+\textbf{Proof.} Assume that the evaluation map is an isomorphism
+for $X^{\bullet} = A$. Consider a finitely generated module $M$.
+Recall that we consider $M$ a complex, placing $M$ in degree zero
+and placing zero's elsewhere. Let us prove that
+\[
+\mathrm{ev}\colon M \longrightarrow
+\mathrm{Hom}^{\bullet}(\mathrm{Hom}^{\bullet}(M,D^{\bullet}),
+D^{\bullet})
+\]
+is a quasi-isomorphism. For $p \in \mathbb{Z}$ put
+\[
+U^{p}(M) = \mathrm{H}^{p}\,\mathrm{Hom}^{\bullet}
+(\mathrm{Hom}^{\bullet}(M,D^{\bullet}),D^{\bullet})
+\]
+The evaluation map gives rise to morphisms
+\[
+\mathrm{ev}^{p}(M)\colon H^{p}(M) \to U^{p}(M)
+\qquad ; \quad p \in \mathbb{Z}
+\]
+which we proceed to prove are isomorphisms. Notice that this is the
+case for $M = A^{m}$: by additivity of the functors involved it
+suffices to consider $M = A$ and use the assumption.
+
+We will now prove the statement by decreasing induction on
+$p \in \mathbb{Z}$. Notice, that the result is true for large
+values of $p$ since $D^{\bullet}$ is bounded. Assume the result is
+true for $p+1$. Choose a short exact sequence
+\[
+0 \longrightarrow N \longrightarrow A^{m} \longrightarrow M
+\longrightarrow 0
+\]
+and consider the resulting long exact sequence
+\[
+\begin{tikzcd}
+& & & & 0 \arrow[d] \\
+H^{p}(N) \arrow[r] &
+H^{p}(A^{m}) \arrow[r] &
+H^{p}(M) \arrow[r] &
+H^{p+1}(N) \arrow[r] &
+H^{p+1}(A^{m}) \arrow[d] \\
+U^{p}(N) \arrow[r] \arrow[d,dashed] &
+U^{p}(A^{m}) \arrow[r] &
+U^{p}(M) \arrow[r] &
+U^{p+1}(N) \arrow[r] &
+U^{p+1}(A^{m}) \\
+0
+\end{tikzcd}
+\]
+Using I.\ref{prop:I.1.4} we deduce an exact sequence
+\[
+\mathrm{Cok}\ \mathrm{ev}^{p}(A^{m}) \to
+\mathrm{Cok}\ \mathrm{ev}^{p}(M) \to
+\mathrm{Cok}\ \mathrm{ev}^{p+1}(N)
+\]
+from which we deduce that $\mathrm{ev}^{p}(M)$ is surjective for
+any finitely generated module. In particular we can insert the
+dotted arrow in the diagram and conclude by I.\ref{prop:I.1.3}.
+
+We shall now treat the general case of a bounded complex
+$X^{\bullet}$ by induction on the ``length'' of $X^{\bullet}$. In
+case $X^{\bullet}$ is concentrated in a single degree the result
+follows by decalage from the first part of the proof. The general
+case follows by considering the exact sequence I.\ref{eq:I.5.7}
+\[
+0 \to \tau_{\leq n}X^{\bullet} \to X^{\bullet} \to
+X^{\bullet}/\tau_{\leq n}X^{\bullet} \to 0
+\]
+of complexes.
+\qed
+
+\begin{corollary}\label{cor:VI.4.4}
+Let $A$ be a noetherian ring with the property that $A$ admits a
+bounded injective resolution $A \to D^{\bullet}$ (a \emph{Gorenstein
+ring}). Then $D^{\bullet}$ is a dualizing complex.
+\end{corollary}
+
+\textbf{Proof.} The quasi-isomorphism $A \to D^{\bullet}$ gives rise
+to a quasi-isomorphism, compare I.\ref{thm:I.6.2}
+\[
+\mathrm{Hom}^{\bullet}(D^{\bullet},D^{\bullet}) \to
+\mathrm{Hom}^{\bullet}(A,D^{\bullet}) = D^{\bullet}
+\]
+from which we deduce that $\mathrm{ev}\colon A \to
+\mathrm{Hom}^{\bullet}(D^{\bullet},D^{\bullet})$ is a
+quasi-isomorphism.
+\qed
+
+\begin{example}\label{ex:VI.4.5}
+The complex of abelian groups
+\[
+0 \longrightarrow \mathbb{Q} \longrightarrow \mathbb{Q}/\mathbb{Z}
+\longrightarrow 0
+\]
+is a dualizing complex for the ring $\mathbb{Z}$.
+\end{example}
+
+\begin{proposition}\label{prop:VI.4.6}
+Let $C^{\bullet}$ denote a bounded complex of abelian groups. Put
+\[
+DC^{\bullet} = \mathrm{Hom}^{\bullet}(C^{\bullet},K^{\bullet})
+\]
+where $K^{\bullet}$ is the complex \ref{ex:VI.4.5}. Then there is a natural
+exact sequence
+\[
+0 \to \mathrm{Ext}(\mathrm{H}^{i+1}C^{\bullet};\mathbb{Z}) \to
+\mathrm{H}^{-i}DC^{\bullet} \to
+\mathrm{Hom}(\mathrm{H}^{i}C^{\bullet};\mathbb{Z}) \to 0
+\]
+\end{proposition}
+
+\textbf{Proof.} A combination of the exact sequence
+\[
+0 \to \tau_{\leq i}C^{\bullet} \to C^{\bullet} \to
+C^{\bullet}/\tau_{\leq i}C^{\bullet} \to 0
+\]
+and the quasi-isomorphism I.\ref{eq:I.5.9}
+\[
+C^{\bullet}/\tau_{\leq i}C^{\bullet} \longrightarrow
+\tau_{\geq i+1}C^{\bullet}
+\]
+yields the exact sequence, see also I.\ref{eq:I.6.14}
+\[
+\mathrm{H}^{-i-1}D_{\tau_{\leq i}}C^{\bullet} \to
+\mathrm{H}^{-i}D_{\tau_{\geq i+1}}C^{\bullet} \to
+\mathrm{H}^{-i}DC^{\bullet} \to
+\mathrm{H}^{-i}D_{\tau_{\leq i}}C^{\bullet} \to
+\mathrm{H}^{-i+1}D_{\tau_{\geq i+1}}C^{\bullet}
+\]
+The two extreme groups are zero for rather trivial reasons. We
+leave it to the reader to identify the resulting short exact
+sequence.
+\qed
+% ===== make_ch06_sec05.py =====
+\section{Universal coefficients}\label{sec:VI.5}
+
+Let $X$ denote a locally compact space and $N$ an abelian group. We
+are going to establish a natural exact sequence for each
+$p \in \mathbb{Z}$
+\begin{iveq}\label{eq:VI.5.1}
+0 \to \mathcal{H}_{c}^{p}(X,\mathbb{Z}) \otimes N \to
+\mathcal{H}_{c}^{p}(X,N) \to
+\mathrm{Tor}_{1}(\mathcal{H}_{c}^{p+1}(X,\mathbb{Z}),N) \to 0
+\end{iveq}
+The derivation is based on the following
+
+\begin{lemma}\label{lem:VI.5.2}
+Let $X$ be a locally compact space. There exists a positive complex
+$L^{\bullet}$ of torsion free abelian groups and a natural
+quasi-isomorphism
+\[
+L^{\bullet} \otimes N \xrightarrow{\;\sim\;}
+\mathrm{R}^{\bullet}\Gamma_{c}(X,N)
+\]
+as $N$ varies through the category of abelian groups.
+\end{lemma}
+
+\textbf{Proof.} Let $S$ be a torsion free sheaf on $X$, i.e.\ a
+sheaf whose stalks are all torsion free abelian groups. An integer
+$m \neq 0$ will induce a monomorphism
+$0 \to S \xrightarrow{\;m\;} S$ which transforms into a
+monomorphism $\Gamma_{c}(X,S) \xrightarrow{\;m\;} \Gamma_{c}(X,S)$.
+This proves that $\Gamma_{c}(X,S)$ is a torsion free abelian group.
+Suppose in addition that $S$ is a soft sheaf. Let us prove that for
+any abelian group $N$ the canonical map
+\[
+\Gamma_{c}(X,S) \otimes N \to \Gamma_{c}(X,S \otimes N)
+\]
+is an isomorphism. Observe that $N$ is direct limit of its finitely
+generated subgroups. Thus we can use III.\ref{thm:III.5.1} and II.\ref{lem:II.8.1} to reduce
+to the case where $N$ is finitely generated. In that case we can
+choose a presentation
+$0 \to \mathbb{Z}^{p} \to \mathbb{Z}^{q} \to N \to 0$ and deduce an
+exact, commutative diagram
+\[
+\begin{tikzcd}
+0 \arrow[r] &
+\Gamma_{c}(X,S) \otimes \mathbb{Z}^{p} \arrow[r] \arrow[d] &
+\Gamma_{c}(X,S) \otimes \mathbb{Z}^{q} \arrow[r] \arrow[d] &
+\Gamma_{c}(X,S) \otimes N \arrow[r] \arrow[d] & 0 \\
+0 \arrow[r] &
+\Gamma_{c}(X,S \otimes \mathbb{Z}^{p}) \arrow[r] &
+\Gamma_{c}(X,S \otimes \mathbb{Z}^{q}) \arrow[r] &
+\Gamma_{c}(X,S \otimes N) \arrow[r] & 0
+\end{tikzcd}
+\]
+from which the result follows. -- Let us now prove that
+$S \otimes N$ is a soft sheaf on $X$: Let $i\colon K \to X$ denote
+the inclusion of a compact subspace. We have
+\[
+\Gamma(K,i^{*}(S \otimes N)) = \Gamma(K,i^{*}S \otimes N) =
+\Gamma(K,S) \otimes N
+\]
+which implies that $\Gamma(X,S \otimes N) \to \Gamma(K,S \otimes N)$
+is surjective.
+
+Let us now consider the Godement resolution
+$\underline{\mathbb{Z}} \to C^{\bullet}$, II.\ref{def:II.3.6}. This is a
+resolution of $\underline{\mathbb{Z}}$ by soft, torsion free
+sheaves. Moreover, at each stalk this is a homotopy equivalence,
+II.\ref{def:II.3.6}. For an abelian group $N$ we deduce the soft resolution
+$C^{\bullet} \otimes N$ of $N$. In conclusion
+\[
+\Gamma_{c}(X,C^{\bullet}) \otimes N =
+\Gamma_{c}(X,C^{\bullet} \otimes N) =
+\mathrm{R}^{\bullet}\Gamma_{c}(X,N)
+\]
+i.e.\ we can use $L^{\bullet} = \Gamma_{c}(X,C^{\bullet})$.
+\qed
+
+\textbf{Proof of \ref{eq:VI.5.1}.} Consider the canonical exact sequence
+\[
+0 \longrightarrow \tau_{\leq p}L^{\bullet} \longrightarrow
+L^{\bullet} \longrightarrow L^{\bullet}/\tau_{\leq p}L^{\bullet}
+\longrightarrow 0
+\]
+and the quasi-isomorphism, I.\ref{eq:I.5.9}
+\[
+L^{\bullet}/\tau_{\leq p}L^{\bullet} \longrightarrow
+\tau_{\geq p+1}L^{\bullet}
+\]
+Consider at the same time a free resolution $F^{\bullet} \to N$ of
+length 1. From these data we deduce an exact sequence
+\[
+\begin{split}
+H^{p-1}(\tau_{\geq p+1}L^{\bullet} \otimes F^{\bullet}) \to
+H^{p}(\tau_{\leq p}L^{\bullet} \otimes F^{\bullet}) \to
+H^{p}(L^{\bullet} \otimes F^{\bullet}) \\
+\to H^{p}(\tau_{\geq p+1}L^{\bullet} \otimes F^{\bullet}) \to
+H^{p+1}(\tau_{\leq p}L^{\bullet} \otimes F^{\bullet})
+\end{split}
+\]
+The two extreme groups are zero for rather simple reasons. We leave
+it to the reader to identify the resulting short exact sequence,
+using the following diagram
+\[
+\begin{tikzcd}
+0 \arrow[r] &
+\mathrm{H}^{p+1} \otimes F_{1} \arrow[r] \arrow[d] &
+\mathrm{Cok}\ \partial^{p} \otimes F_{1} \arrow[r] \arrow[d] &
+L^{p+1} \otimes F_{1} \arrow[d] \\
+0 \arrow[r] &
+\mathrm{H}^{p+1} \otimes F_{0} \arrow[r] &
+\mathrm{Cok}\ \partial^{p} \otimes F_{0} \arrow[r] &
+L^{p+1} \otimes F_{0}
+\end{tikzcd}
+\]
+%% 待决: 原书 H^{p+1} 后无参目，照录。
+\qed
+
+Let us add some information on the lowest cohomology groups with
+compact support.
+
+\begin{proposition}\label{prop:VI.5.3}
+For a locally compact space $X$ the group
+$\mathcal{H}_{c}^{0}(X,\mathbb{Z})$ is a free abelian group and the
+group $\mathcal{H}_{c}^{1}(X,\mathbb{Z})$ is torsion free.
+\end{proposition}
+
+\textbf{Proof.} Let $F$ denote the group of all $\mathbb{Z}$-valued
+functions on the set $X$ which are bounded. This is a free abelian
+group according to a theorem of N\"obeling (1).
+%% 待决: 原书脚注标记 "(1)"，原书无脚注正文，照录。
+The group $\mathcal{H}_{c}^{0}(X,\mathbb{Z})$ is a subgroup of $F$,
+which makes it a free group.
+
+To prove that $\mathcal{H}_{c}^{1}(X,\mathbb{Z})$ is torsion free we
+consider an integer $m \neq 0$ and the long exact sequence
+\[
+\to \mathcal{H}_{c}^{0}(X,\mathbb{Z}) \to
+\mathcal{H}_{c}^{0}(X,\mathbb{Z}/m) \to
+\mathcal{H}_{c}^{1}(X,\mathbb{Z})
+\xrightarrow{\;m\;} \mathcal{H}_{c}^{1}(X,\mathbb{Z}) \to
+\]
+Choose a set theoretical section
+$s\colon \mathbb{Z}/m \to \mathbb{Z}$ to the projection
+$\mathbb{Z} \to \mathbb{Z}/m$ such that $s(0) = 0$. This induces a
+set theoretical section to the first arrow in the exact sequence
+above. This proves that multiplication with $m$ on
+$\mathcal{H}_{c}^{1}(X,\mathbb{Z})$ is injective.
+\qed
+% ===== make_ch06_sec06.py =====
+\section{Alexander duality}\label{sec:VI.6}
+
+Let $X$ denote an $n$-dimensional oriented topological manifold. For
+a closed subset $Z$ of $X$ there is a quasi-isomorphism, Alexander
+duality
+\begin{iveq}\label{eq:VI.6.1}
+\mathrm{R}^{\bullet}\Gamma_{Z}(X,\mathbb{Z}) \xrightarrow{\;\sim\;}
+D\mathrm{R}^{\bullet}\Gamma_{c}(Z,\mathbb{Z})[-n]
+\end{iveq}
+where we have used the notation of \ref{prop:VI.4.6}.
+
+\textbf{Proof.} As usual we let $\mathcal{D}^{\bullet}$ denote the
+dualizing complex and $K^{\bullet}$ denote the complex
+$\mathbb{Q} \to \mathbb{Q}/\mathbb{Z}$. For an object $I^{\bullet}$
+of $D^{+}(X,\mathbb{Z})$ we have a quasi-isomorphism \ref{eq:VI.2.1}
+\begin{iveq}\label{eq:VI.6.2}
+[I^{\bullet},\mathcal{D}^{\bullet}] \xrightarrow{\;\sim\;}
+D\Gamma_{c}(X,I^{\bullet})
+\end{iveq}
+Let $i\colon Z \to X$ denote the inclusion and $I^{\bullet}$ and
+injective resolution of $i_{*}\underline{\mathbb{Z}}$. This gives a
+%% 待决: 原书印 "and I° and injective resolution"（第二个 and 疑为 an），照录。
+quasi-isomorphism, II.\ref{eq:II.9.13}
+\[
+\Gamma_{Z}(X,\mathcal{D}^{\bullet}) \xrightarrow{\;\sim\;}
+D\mathrm{R}^{\bullet}\Gamma_{c}(Z,\mathbb{Z})
+\]
+The orientation of $X$ provides us with a quasi-isomorphism
+$\underline{\mathbb{Z}}[n] \xrightarrow{\;\sim\;}
+\mathcal{D}^{\bullet}$, and the result follows.
+\qed
+
+\begin{proposition}\label{prop:VI.6.3}
+Let $X$ denote an $n$-dimensional topological manifold with
+orientation sheaf $or$ relative to $\mathbb{Z}$. For any noetherian
+ring $k$ the orientation sheaf relative to $k$ is
+$or \otimes_{\mathbb{Z}} k$.
+\end{proposition}
+
+\textbf{Proof.} The sheaf $or \otimes_{\mathbb{Z}} k$ is generated
+by the presheaf
+\[
+U \longmapsto \mathrm{Hom}_{\mathbb{Z}}
+(\mathcal{H}_{c}^{n}(U,\mathbb{Z}),\mathbb{Z})
+\otimes_{\mathbb{Z}} k
+\]
+while the orientation sheaf relative to $k$ is given by, \ref{eq:VI.5.1}
+\[
+U \longmapsto \mathrm{Hom}_{\mathbb{Z}}
+(\mathcal{H}_{c}^{n}(U,\mathbb{Z}),k)
+\]
+These explicit formulas define a morphism of sheaves from
+$or \otimes_{\mathbb{Z}} k$ to the orientation sheaf relative to
+$k$. This is an isomorphism as one checks by localization.
+\qed
+
+\begin{theorem}\label{thm:VI.6.4}
+Let $X$ denote a connected $n$-dimensional manifold. The following
+conditions are equivalent
+\[
+\begin{aligned}
+&\text{1)}\quad \mathcal{H}_{c}^{n}(X,\mathbb{Z})
+\xrightarrow{\;\sim\;} \mathbb{Z} \\
+&\text{2)}\quad X\ \text{is orientable relative to}\ \mathbb{Z}. \\
+&\text{3)}\quad X\ \text{is orientable relative to}\ \mathbb{Z}/p\
+\text{for any prime}\ p. \\
+&\text{4)}\quad \mathcal{H}_{c}^{n}(X,\mathbb{Z}/p)
+\xrightarrow{\;\sim\;} \mathbb{Z}/p\ \text{for any prime}\ p.
+\end{aligned}
+\]
+\end{theorem}
+
+\textbf{Proof.} 1) $\Rightarrow$ 4) Follows from universal
+coefficients \ref{eq:VI.5.1}.
+
+4) $\Rightarrow$ 3) This has already been noted in V.\ref{prop:V.3.6}.
+
+1) $\Rightarrow$ 2) Given $x \in X$ and $D$ an open
+neighbourhood of $x$ homeomorphic to a disc. Let us show that
+$r\colon \mathcal{H}_{c}^{n}(D,\mathbb{Z}) \to
+\mathcal{H}_{c}^{n}(X,\mathbb{Z})$ is an isomorphism. For any prime
+$p$ consider the commuatative diagram
+%% 待决: 原书印 "commuatative diagram"（拼错），照录。
+\[
+\begin{tikzcd}
+\mathcal{H}_{c}^{n}(D,\mathbb{Z}) \otimes \mathbb{Z}/p
+\arrow[r,"r \otimes 1"'] \arrow[d] &
+\mathcal{H}_{c}^{n}(X,\mathbb{Z}) \otimes \mathbb{Z}/p \arrow[d] \\
+\mathcal{H}_{c}^{n}(D,\mathbb{Z}/p) \arrow[r] &
+\mathcal{H}_{c}^{n}(X,\mathbb{Z}/p)
+\end{tikzcd}
+\]
+The two vertical arrows are isomorphisms according to universal
+coefficient, \ref{eq:VI.5.1}. The horizontal map at the bottom is an
+isomorphism since $X$ is oriented relative to $\mathbb{Z}/p$. Thus
+we have proved that $r$ is an isomorphism mod $p$ for all primes.
+Since $\mathcal{H}_{c}^{n}(D,\mathbb{Z})$ and
+$\mathcal{H}_{c}^{n}(X,\mathbb{Z})$ are finitely generated and free,
+it follows that $r$ is an isomorphism.
+
+2) $\Rightarrow$ 3) This is an immediate consequence of
+\ref{prop:VI.6.3}.
+
+3) $\Rightarrow$ 1) Let $U$ denote an open connected
+subset of $X$ which is the union of finitely many discs, i.e.\ open
+subsets of $X$ homeomorphic to $\mathbb{R}^{n}$. Let us remark that
+$\mathcal{H}_{c}^{n}(U,\mathbb{Z})$ is finitely generated as it
+follows by a simple argument based on the Mayer-Vietoris sequence
+III.\ref{thm:III.7.5}
+\[
+\to \mathcal{H}_{c}^{n}(V,\mathbb{Z}) \oplus
+\mathcal{H}_{c}^{n}(W,\mathbb{Z}) \to
+\mathcal{H}_{c}^{n}(V \cup W,\mathbb{Z}) \to 0
+\]
+From universal coefficients \ref{eq:VI.5.1} and Poincar\'e duality III.\ref{thm:III.3.2} and
+III.\ref{eq:III.4.1} follows that for any finite field $k$
+\[
+\dim_{k} \mathcal{H}_{c}^{n}(U,\mathbb{Z}) \otimes k =
+\dim_{k} \mathcal{H}_{c}^{n}(U,k) = \#\ \text{c.c.}(U) = 1
+\]
+Using the structure theorem for finitely generated abelian groups
+we conclude that $\mathcal{H}_{c}^{n}(U,\mathbb{Z})
+\xrightarrow{\;\sim\;} \mathbb{Z}$, and thereby that $U$ is
+oriented. -- Let $\mathcal{U}$
+be the set of all non empty open subsets of the type just
+described. Let us notice that any two sets $U$ and $V$ from
+$\mathcal{U}$ is contained in a third set $W$ from $X$. This follows
+%% 待决: 原书 "is contained"（主谓单复数）及 "W from X"（疑为 from 𝒰），照录。
+from the fact that for any two points $x$ and $y$ in $X$ there
+exists a chain of discs $D_{0},\dots,D_{s}$, with $x \in D_{0}$ and
+$y \in D_{s}$ such that $D_{i-1} \cap D_{i}$ is non empty for
+$i = 1,\dots,s$. We can now conclude from \ref{lem:VI.6.5} below that
+\[
+\mathcal{H}_{c}^{n}(X,\mathbb{Z}) = \dlim_{\mathcal{U}}
+\mathcal{H}_{c}^{n}(U,\mathbb{Z})
+\]
+Let $j\colon U \to V$ denote the inclusion between two sets from
+$\mathcal{U}$. Let us prove that
+$j_{!}\colon \mathcal{H}_{c}^{n}(U,\mathbb{Z}) \longrightarrow
+\mathcal{H}_{c}^{n}(V,\mathbb{Z})$ is an isomorphism. From the fact
+that $V$ is oriented we conclude that
+\[
+j_{!}^{v}\colon \mathrm{Hom}(\mathcal{H}_{c}^{n}(V,\mathbb{Z}),
+\mathbb{Z}) \to \mathrm{Hom}(\mathcal{H}_{c}^{n}(U,\mathbb{Z}),
+\mathbb{Z})
+\]
+is an isomorphism. Since $\mathcal{H}_{c}^{n}(U,\mathbb{Z})$ and
+$\mathcal{H}_{c}^{n}(V,\mathbb{Z})$ are isomorphic to $\mathbb{Z}$ we
+conclude that $j_{!}$ is an isomorphism. -- The result now follows
+by a simple argument involving the direct limit description of
+$\mathcal{H}_{c}^{n}(X,\mathbb{Z})$.
+\qed
+
+\begin{lemma}\label{lem:VI.6.5}
+Let $X$ denote a locally compact space and $\mathcal{U}$ a covering
+of $X$ by open subsets such that any two sets $U$ and $V$ from
+$\mathcal{U}$ is contained in a third set $W$ from $\mathcal{U}$.
+Then for any sheaf $F$ on $X$
+\[
+\mathcal{H}_{c}^{p}(X,F) = \dlim_{\mathcal{U}}
+\mathcal{H}_{c}^{p}(U,F)
+\]
+where the limit is taken over all $U$ in $\mathcal{U}$.
+\end{lemma}
+
+\textbf{Proof.} For an open set $U$ put $F_{U} = j_{!}j^{*}F$ where
+$j\colon U \to X$ is the inclusion. It follows from II.\ref{eq:II.2.8} that
+$F = \dlim F_{U}$. Using III.\ref{thm:III.5.1} we deduce that
+\[
+\mathcal{H}_{c}^{p}(X,F) = \dlim\ \mathcal{H}_{c}^{p}(X,F_{U})
+\]
+and the result follows from III.\ref{cor:III.7.3}.
+\qed
+
+\begin{remark}\label{rmk:VI.6.6}
+Let us notice an interesting consequence of \ref{lem:VI.6.5} compare the proof
+%% 待决: 原书 "of \ref{lem:VI.6.5} compare"（\ref{lem:VI.6.5} 之后无标点），照录。
+of V.\ref{prop:V.1.2}: Let $X$ denote a locally compact space of dimension $n$.
+Consider a commutative ring $k$ and a $k$-sheaf $F$ on $X$. The
+presheaf
+\[
+U \longmapsto \mathrm{Hom}_{k}(\mathcal{H}_{c}^{n}(U,F),k)
+\]
+is a sheaf, proceeding as in the proof of V.\ref{prop:V.1.2}.
+\end{remark}
+
+\begin{proposition}\label{prop:VI.6.7}
+Let $X$ denote an oriented $n$-dimensional connected manifold. For
+any point $x \in X$, the restriction map
+\[
+\mathcal{H}_{\{x\}}^{n}(X,\mathbb{Z}) \to
+\mathcal{H}_{c}^{n}(X,\mathbb{Z})
+\]
+is an isomorphism.
+\end{proposition}
+
+\textbf{Proof.} Let $j\colon U \to X$ denote the inclusion of an
+open connected neighbourhood of $x$. The map
+\[
+j_{!}^{v}\colon \mathrm{Hom}(\mathcal{H}_{c}^{n}(X,\mathbb{Z}),
+\mathbb{Z}) \to \mathrm{Hom}(\mathcal{H}_{c}^{n}(U,\mathbb{Z}),
+\mathbb{Z})
+\]
+is an isomorphism according to the theory of orientation \ref{eq:VI.3.1}
+%% 待决: 原书 "orientation \ref{eq:VI.3.1}" 之后无句点即换行 "It follows"，照录。
+It follows from \ref{thm:VI.6.4} that
+\[
+j_{!}\colon \mathcal{H}_{c}^{n}(U,\mathbb{Z}) \to
+\mathcal{H}_{c}^{n}(X,\mathbb{Z})
+\]
+is an isomorphism. Thus by excision the question is local, and we
+may replace $X$ by $S^{n}$. This case is left to the reader.
+\qed
+
+\begin{theorem}\label{thm:VI.6.8}
+Let $X$ denote an oriented compact manifold of dimension $n$. For
+any proper open subset $U$ of $X$ we have
+\[
+\mathcal{H}^{n}(U,\mathbb{Z}) = 0
+\]
+\end{theorem}
+
+\textbf{Proof.} Put $Z = X - U$ and consider the exact sequence
+\[
+\to \mathcal{H}^{n}(X,\mathbb{Z}) \to \mathcal{H}^{n}(U,\mathbb{Z})
+\to \mathcal{H}_{Z}^{n+1}(X,\mathbb{Z}) \to
+\]
+The first map is zero: Pick $x \in X - U$ and notice that the map
+can be factored through $\mathcal{H}^{n}(X - \{x\},\mathbb{Z})$ which
+is zero as it follows from \ref{prop:VI.6.7}. By Alexander duality \ref{eq:VI.6.1}
+\[
+\mathcal{H}_{Z}^{n+1}(X,\mathbb{Z}) = \mathrm{H}^{1}
+D\mathrm{R}^{\bullet}\Gamma_{c}(Z,\mathbb{Z})
+\]
+From \ref{prop:VI.4.6} we deduce an isomorphism
+\[
+\mathcal{H}_{Z}^{n+1}(X,\mathbb{Z}) =
+\mathrm{Ext}(\mathcal{H}^{0}(Z,\mathbb{Z}),\mathbb{Z})
+\]
+From this the result follows since $\mathcal{H}^{0}(Z,\mathbb{Z})$ is
+a free abelian group, \ref{prop:VI.5.3}.
+\qed

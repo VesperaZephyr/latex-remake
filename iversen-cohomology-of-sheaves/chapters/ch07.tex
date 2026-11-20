@@ -1,0 +1,666 @@
+% ===== make_ch07_sec01.py =====
+% ===== Chapter VII =====
+\chapter{Direct Image with Proper Support}\label{chap:VII}
+
+\section{The functor $f_{!}$}\label{sec:VII.1}
+
+The inclusion $h\colon W \to X$ of a locally subspace of a
+locally compact space gives rise to a very useful functor
+$h_{!}\colon \mathrm{Sh}(W) \to \mathrm{Sh}(X)$, compare II.\ref{sec:II.6} and III.\ref{sec:III.7}. In order to generalize
+this notion let us observe that $h$ is a proper map if and only
+if $W$ is a closed subspace of $X$, III.\ref{sec:III.6}.
+
+\begin{definition}\label{def:VII.1.1}
+Let $f\colon X \to Y$ be a continuous map between
+locally compact spaces. For a sheaf $F$ on $X$ and an open sub\-set
+$V$ of $Y$ put
+\[
+\Gamma(V,f_{!}F) = \left\{\, s \in \Gamma(f^{-1}(V),F) \,\middle|\,
+\begin{array}{l}
+\mathrm{Supp}(s) \xrightarrow{\;\;f\;\;} Y \\[0.35em]
+\text{is a proper map}
+\end{array} \right\}
+\]
+\end{definition}
+
+We consider $f_{!}F$ as a subpresheaf of $f_{*}F$.
+
+\begin{proposition}\label{prop:VII.1.2}
+The presheaf $f_{!}F$ is a sheaf on $Y$.
+\end{proposition}
+
+\textbf{Proof.} It suffices to prove that the map $f\colon X \to Y$ has the
+following property: Given a family $(V_{i})_{i\in I}$ of open subsets of $Y$ with union
+$V$ and a closed subset $S$ of $f^{-1}(V)$. If the restriction
+$f\colon S\cap V_{i} \to V_{i}$ is proper for all $i$, then the restriction
+$f\colon S \to V$ is proper.
+
+Let $K$ be a compact subset of $V$. We are going to construct
+a family $(K_{i})_{i\in I}$ of compact subsets of $K$, with $K_{i} \subseteq V_{i}$
+for each $i\in I$, whose union is $K$ and such that $K_{i}$ is empty
+except for finitely many $i\in I$.
+
+For the construction of the $K_{i}$'s we may assume that $I$
+is a finite set by Borel-Heine. For $x\in K$ choose a compact
+neighbourhood $K_{x}$ of $x$ contained in some $V_{i}$, $i\in I$. Using
+Borel-Heine we obtain a finite covering of $K$ by compact
+subsets of $K$ each of which is contained in some $V_{i}$, $i\in I$.
+Let $K_{i}$ be the union at those of the components of the covering
+%% 待决: 原书印 "union at those"（疑为 of），照录。
+which are contained in $U_{i}$. This gives the desired family
+%% 待决: 原书印 U_i（上下文覆盖族为 V_i），照录。
+$(K_{i})_{i\in I}$. -- To conclude the proof notice that
+\[
+S \cap f^{-1}(K) = S \cap f^{-1}(\cup\, K_{i}) =
+\cup\,(S \cap f^{-1}(K_{i}))
+\]
+which shows that $S\cap f^{-1}(K)$ is compact.
+\qed
+
+Let us consider the left exact functor
+\begin{iveq}\label{eq:VII.1.3}
+f_{!}\colon \mathrm{Sh}(X) \longrightarrow \mathrm{Sh}(Y)
+\end{iveq}
+The $i$'th derived functor evaluated on the sheaf $F$ will be
+denoted $R^{i}f_{!}F$.
+
+\begin{theorem}\label{thm:VII.1.4}
+Let $f\colon X \to Y$ denote a continuous map between
+locally compact spaces. For $y\in Y$ we have a natural isomorphism
+\[
+(R^{i}f_{!}F)_{y} = \mathcal{H}_{c}^{i}(f^{-1}(y),F)
+\qquad ; \quad i \in \mathbb{Z}
+\]
+as $F$ varies through the category of sheaves on $X$.
+\end{theorem}
+
+\textbf{Proof.} Let us first treat the case $i = 0$. Consider an
+open neighbourhood $V$ of $y$ in $Y$ and the restriction
+\[
+\Gamma(V,f_{!}F) \longrightarrow \Gamma(f^{-1}(y),F)
+\]
+Consider a $s\in\Gamma(V,f_{!}F)$ which maps to zero. This means that
+$\mathrm{Supp}(s) \cap f^{-1}(y)$ is empty or otherwise expressed
+$y \notin f(\mathrm{Supp}(s))$.
+Let $W$ denote the complement of $\mathrm{Supp}(s)$ in $V$, this is an
+open neighbourhood of $y$ to which the restriction of $s$ is
+zero. Thus we have proved that the restriction
+\[
+(f_{!}F)_{y} \to \Gamma_{c}(f^{-1}(y),F)
+\]
+is injective. In case $F$ is soft the restriction map is sur\-jective as it follows by remarking that $\Gamma_{c}(X,F)$ is a subgroup
+of $\Gamma(Y,f_{!}F)$ and that restriction from $\Gamma_{c}(X,F)$ to
+$\Gamma_{c}(f^{-1}(y),F)$
+is surjective III.\ref{cor:III.2.6}. -- In the general case consider an exact
+sequence $0 \to F \to S \to T$ with $S$ and $T$ soft and use the re\-sulting diagram
+\[
+\begin{tikzcd}
+0 \arrow[r] &
+(f_{!}F)_{y} \arrow[r] \arrow[d] &
+(f_{!}S)_{y} \arrow[r] \arrow[d] &
+(f_{!}F)_{y} \arrow[d] \\
+%% 待决: 上行第三项原书印 (f_!F)_y，由 0 -> F -> S -> T 语境应为 (f_!T)_y，照录。
+0 \arrow[r] &
+\Gamma_{c}(f^{-1}(y),F) \arrow[r] &
+\Gamma_{c}(f^{-1}(y),F) \arrow[r] &
+\Gamma_{c}(f^{-1}(y),F)
+\end{tikzcd}
+\]
+to conclude that restriction is an isomorphism. -- Let us now
+choose an injective resolution $F \to I^{\bullet}$. We have
+\[
+(R^{i}f_{!}F)_{y} = (H^{i}f_{!}I^{\bullet})_{y}
+= H^{i}(f_{!}I^{\bullet})_{y}
+= H^{i}\Gamma_{c}(f^{-1}(y),I^{\bullet})
+\]
+The result follows by noticing that the restriction of $I^{\bullet}$ to
+$f^{-1}(y)$ is a soft resolution of the restriction of $F$ to
+$f^{-1}(y)$, III.\ref{cor:III.2.5}.
+\qed
+
+A diagram as below is called \emph{cartesian} if
+$(q,h)\colon A \to X\times B$
+induces an isomorphism between $A$ and the subspace
+$\{(x,b)\in X\times B \mid f(x) = p(b)\}$ of $X\times B$.
+
+\begin{corollary}\label{cor:VII.1.5}
+Consider a cartesian square of locally
+compact spaces. For any sheaf $F$ on $X$
+we have
+\[
+p^{*}R^{i}f_{!}F \xrightarrow{\ \simeq\ } R^{i}h_{!}q^{*}F
+\qquad ; \quad i \in \mathbb{Z}
+\qquad
+\begin{tikzcd}
+A \arrow[r,"q"'] \arrow[d,"h"] & X \arrow[d,"f"] \\
+B \arrow[r,"p"'] & Y
+\end{tikzcd}
+\]
+\end{corollary}
+
+\textbf{Proof.} The canonical morphism
+\[
+p^{*}f_{!}F \longrightarrow h_{!}q^{*}F
+\]
+
+\begin{corollary}\label{cor:VII.1.6}
+Let $f\colon X \to Y$ denote a continuous map be\-tween locally compact spaces. A soft sheaf $S$ on $X$ is trans\-formed
+into a soft sheaf $f_{!}S$ on $Y$. Moreover $R^{i}f_{!}S = 0$
+for $i > 0$.
+\end{corollary}
+
+\textbf{Proof.} Let us prove that for any compact subset $K$ of $Y$
+and any sheaf $S$ on $X$
+\begin{iveq}\label{eq:VII.1.7}
+\Gamma(K,f_{!}S) = \Gamma_{c}(f^{-1}(K),S)
+\end{iveq}
+To this end let $p\colon K \to Y$ and $q\colon f^{-1}(K) \to X$ denote the in\-clusions and $h\colon f^{-1}(K) \to K$ the restriction of $f$. According
+to \ref{cor:VII.1.5} we have $p^{*}f_{!}S = h_{!}q^{*}S$. Apply $\Gamma(K,-)$ to this identity
+to get \ref{eq:VII.1.7}.
+
+In case $S$ is soft we shall prove that $f_{!}S$ is soft, i.e.
+that the restriction map
+\[
+\Gamma(Y,f_{!}S) \longrightarrow \Gamma(K,f_{!}S)
+\]
+is surjective. Notice that $\Gamma(Y,f_{!}S)$ contains $\Gamma_{c}(X,S)$ as
+a subgroup. Restriction from this group to $\Gamma_{c}(f^{-1}(K),S)$ is
+surjective according to III.\ref{cor:III.2.6} and the result follows from \ref{eq:VII.1.7}.
+
+The second part follows from \ref{thm:VII.1.4} by localization using
+the fact that $S$ induces soft sheaves on any of the fibres
+of $f$, III.\ref{cor:III.2.5}.
+\qed
+
+%% 待决: 原书排印异常：Cor \ref{cor:VII.1.5} 之证明在书页 316 以句+d一句悬挂结束，
+%% 书页 317 整页插入 Cor \ref{cor:VII.1.6} 及其证明，书页 318 顶部以 "is an isomorphism..."
+%% 续接 \ref{cor:VII.1.5} 之证明至 Q.E.D.。以下按原书印刷顺序照录。
+is an isomorphism as one sees by localization using \ref{cor:VII.1.5} and
+identification of the fibre of $h$ over $b\in B$ with the fiber
+%% 待决: 原书混用 "fibre"/"fiber" 拼法，照录。
+of $f$ over $p(b)$. Let us remark that in case $S$ is soft,
+then $q^{*}S$ is acyclic for $h_{!}$: Notice that $q^{*}S$ induces soft
+sheaves on the fibres of $h$ and apply \ref{thm:VII.1.4}. For a soft resolution
+$S^{\bullet}$ of $F$ we have
+\[
+p^{*}H^{i}f_{!}S^{\bullet} = H^{i}p^{*}f_{!}S^{\bullet}
+= H^{i}h_{!}q^{*}S^{\bullet}
+\]
+from which the result follows using I.\ref{thm:I.7.5}.
+\qed
+
+Let us now consider a commutative ring $k$ and interprete
+$f_{!}$ as a functor
+\[
+f_{!}\colon \mathrm{Sh}(X,k) \longrightarrow \mathrm{Sh}(Y,k)
+\]
+and similarly for the derived functor
+\begin{iveq}\label{eq:VII.1.8}
+Rf_{!}\colon D^{+}(X,k) \longrightarrow D^{+}(Y,k)
+\end{iveq}
+Given two continuous maps between locally compact spaces
+$f\colon X \to Y$ and $g\colon Y \to Z$ then it is easily seen that
+\begin{iveq}\label{eq:VII.1.9}
+(f\circ g)_{!} = g_{!}\circ f_{!}
+\end{iveq}
+and as a consequence of \ref{cor:VII.1.6} and I.\ref{thm:I.7.15}
+\begin{iveq}\label{eq:VII.1.10}
+R(g\circ f)_{!} = Rg_{!}\circ Rf_{!}
+\end{iveq}
+% ===== make_ch07_sec02.py =====
+\section{The Künneth formula}\label{sec:VII.2}
+
+Let $k$ denote a noetherian ring and $f\colon X \to Y$ a con\-tinuous
+map of locally compact spaces both of finite dimension.
+We are first going to construct with the notation of XI.\ref{sec:XI.2} a
+functor
+\begin{iveq}\label{eq:VII.2.1}
+Rf_{!}\colon D^{-}(X,k) \longrightarrow D^{-}(Y,k)
+\end{iveq}
+on the basis of the following
+
+\begin{lemma}\label{lem:VII.2.2}
+Let $X$ denote a locally compact space of
+finite dimension and $k$ a commutative ring. Given a soft sheaf
+$S$ and a sheaf $F$ on $X$. If either $S$ or $F$ is flat then
+$S\otimes_{k} F$ is a soft sheaf.
+\end{lemma}
+
+\textbf{Proof.} In case $S$ is flat we can use the proof of V.\ref{prop:V.1.3}.
+In case $F$ is flat, that proof needs a small modification:
+notice that $K = \mathrm{Ker}\,\partial_{n-1}$ is a flat sheaf II.\ref{lem:II.11.1}.
+\qed
+
+\begin{lemma}\label{lem:VII.2.3}
+Let $X$ denote a locally compact space of
+finite dimension and $k$ a noetherian ring. For any $F^{\bullet}$ in
+$K^{-}(X,k)$ there exists a quasi-isomorphism $F^{\bullet} \to T^{\bullet}$ in $K^{-}(X,k)$
+where $T^{\bullet}$ is a complex of soft sheaves (\emph{a soft resolution of $F^{\bullet}$})
+\end{lemma}
+
+\textbf{Proof.} Choose according to VI.\ref{prop:VI.1.3} a quasi-isomorphism
+$k \to S^{\bullet}$ where $S^{\bullet}$ is a bounded complex of soft and flat sheaves.
+According to II.\ref{thm:II.11.2} this gives a quasi-isomorphism
+$F^{\bullet} \to S^{\bullet}\otimes F^{\bullet}$. The complex $S^{\bullet}\otimes F^{\bullet}$ is a bounded above complex
+of soft sheaves by Lemma \ref{lem:VII.2.2}.
+\qed
+
+\textbf{Construction of $Rf_{!}\colon D^{-}(X,k) \to D^{-}(Y,k)$}
+
+Let $S^{-}(X,k)$ denote the homotopy category of bounded
+above complexes of soft $k$-sheaves. It follows from \ref{lem:VII.2.2} and
+XI.\ref{sec:XI.2} that we may identify $D^{-}(X,k)$ with the category obtained
+by inverting all quasi-isomorphisms in $S^{-}(X,k)$. -- The functor
+$f_{!}$ extends to a functor
+\[
+f_{!}\colon S^{-}(X,k) \longrightarrow S^{-}(Y,k)
+\]
+according to \ref{cor:VII.1.6}. It remains to establish that $f_{!}$
+\emph{transforms quasi-isomorphisms into quasi-isomorphisms}. To see this remark
+that $R^{n}f_{!} = 0$ for $n > \dim X$ and use I.\ref{thm:I.7.6}.
+
+Let us remark that the functor $f^{*}\colon \mathrm{Sh}(Y,k) \to \mathrm{Sh}(X,k)$ being
+exact extends immediately to a functor
+\[
+f^{*}\colon D^{-}(Y,k) \longrightarrow D^{-}(X,k)
+\]
+With the notations above and the notation of II.\ref{def:II.11.10} we
+have the fundamental
+
+\begin{stmt}[Projection formula]{}
+\label{thm:VII.2.4}
+\[
+Rf_{!}(F^{\bullet} \overset{L}{\otimes} f^{*}G^{\bullet}) =
+(Rf_{!}F^{\bullet}) \overset{L}{\otimes} G^{\bullet}
+\]
+for $F^{\bullet}$ in $D^{-}(X,k)$ and $G$ in $D^{-}(Y^{\bullet},k)$.
+%% 待决: 原书印 D^-(Y^•,k)（Y 带多余的 • 上标，应为 D^-(Y,k)），照录。
+\end{stmt}
+
+\textbf{Proof.} Let us first prove that for a sheaf $F$ on $X$ and
+a flat sheaf $G$ on $Y$ there is a canonical isomorphism
+\begin{iveq}\label{eq:VII.2.5}
+f_{!}(F) \otimes G \xrightarrow{\ \simeq\ } f_{!}(F\otimes f^{*}G)
+\end{iveq}
+Let us first notice that there is a natural transformation from
+the left hand side of the formula to the right hand side. Thus it
+follows from \ref{thm:VII.1.4} that we may assume that $Y$ is a point. Next,
+let us remark that both sides of the formula are left exact
+functors in $F$. Thus we may assume that $F$ is soft.
+
+It is now time to vary the $k$-module $G$. The case where $G$
+is a free module follows from the fact that $\Gamma_{c}$ preserves
+direct sums, III.\ref{thm:III.5.1}. In general consider an exact sequence
+\[
+0 \to L_{2} \to L_{1} \to L_{0} \to G \to 0
+\]
+where $L_{1}$ and $L_{0}$ are free modules. Since $G$ is flat we can
+conclude that $L_{2}$ is flat. There results an exact sequence
+of sheaves on $X$
+\[
+0 \to S\otimes L_{2} \to S\otimes L_{1} \to S\otimes L_{0} \to S\otimes G \to 0
+\]
+This is a sequence of soft sheaves on $X$ by \ref{lem:VII.2.2}. It follows
+from I.\ref{thm:I.7.5} that the sequence
+\[
+0 \to \Gamma_{c}(X,S\otimes L_{2}) \to \Gamma_{c}(X,S\otimes L_{1})
+\to \Gamma_{c}(X,S\otimes L_{0}) \to \Gamma_{c}(X,S\otimes G) \to 0
+\]
+is exact, in particular we deduce a commutative exact diagram
+\[
+\begin{tikzcd}
+\Gamma_{c}(X,F) \otimes L_{1} \arrow[r] \arrow[d] &
+\Gamma_{c}(X,F) \otimes L_{0} \arrow[r] \arrow[d] &
+\Gamma_{c}(X,F) \otimes G \arrow[r] \arrow[d] &
+0 \\
+\Gamma_{c}(X,F\otimes L_{1}) \arrow[r] &
+\Gamma_{c}(X,F\otimes L_{0}) \arrow[r] &
+\Gamma_{c}(X,F\otimes G) \arrow[r] &
+0
+\end{tikzcd}
+\]
+%% 待决: 上行原书印 Γ_c(X,F)（按上下文应为 S），照录。
+from which we conclude that the vertical arrow to the right is
+an isomorphism. This proves \ref{eq:VII.2.5}.
+
+Let us notice that in case $F$ is soft, then $F\otimes f^{*}G$ is soft
+as it follows from \ref{lem:VII.2.2} and the fact that $f^{*}G$ is flat. With this
+remark in hand it is a simple matter to extend the formula \ref{eq:VII.2.5}
+to the derived categories.
+\qed
+
+\begin{stmt}[Base change]{}
+\label{thm:VII.2.6}
+Consider a cartesian
+square of locally compact spaces of finite
+dimension. Then
+\[
+p^{*}Rf_{!}F^{\bullet} \xrightarrow[\sim]{} Rh_{!}q^{*}F^{\bullet}
+\qquad
+\begin{tikzcd}
+A \arrow[r,"q"'] \arrow[d,"h"] & X \arrow[d,"f"] \\
+B \arrow[r,"p"'] & Y
+\end{tikzcd}
+\]
+for all $F^{\bullet}$ in $D^{-}(X,k)$.
+\end{stmt}
+
+\textbf{Proof.} Let us remark that a soft sheaf $S$ on $X$ trans\-forms
+into a sheaf $q^{*}S$ on $A$ which is acyclic for $h_{!}$ as
+it follows from \ref{cor:VII.1.5} and \ref{cor:VII.1.6}. For a complex $S^{\bullet}$ in $K^{-}(X,k)$
+choose a soft resolution $q^{*}S^{\bullet} \to T^{\bullet}$ in $K^{-}(A,k)$. According
+to \ref{cor:VII.1.6} we have
+\[
+p^{*}f_{!}S^{\bullet} \xrightarrow{\ \sim\ } h_{!}q^{*}S^{\bullet} \to h_{!}T^{\bullet}
+\]
+The second arrow is a quasi-isomorphism by I.\ref{cor:I.7.7}.
+\qed
+
+With the notation of \ref{thm:VII.2.6} put $c = fq = ph$.
+
+\begin{stmt}[Künneth formula]{}
+\label{thm:VII.2.7}
+\[
+Rc_{!}(h^{*}E^{\bullet} \overset{L}{\otimes} q^{*}F^{\bullet}) =
+(Rp_{!}E^{\bullet}) \overset{L}{\otimes} (Rf_{!}F^{\bullet})
+\]
+for $E^{\bullet}$ in $D^{-}(B,k)$ and $F^{\bullet}$ in $D^{-}(X,k)$.
+\end{stmt}
+
+\textbf{Proof.} Use first the projection formula \ref{thm:VII.2.4} and next the
+base change formula \ref{thm:VII.2.6} to get
+\[
+Rq_{!}(h^{*}E^{\bullet} \overset{L}{\otimes} q^{*}F^{\bullet}) =
+Rq_{!}(h^{*}E^{\bullet}) \overset{L}{\otimes} F =
+f^{*}(Rp_{!}E^{\bullet}) \overset{L}{\otimes} F^{\bullet}
+\]
+%% 待决: 二式中 "⊗^L F" 之 F 原书无 • 号，照录。
+Apply $Rf_{!}$ to this and use $Rc_{!} = Rf_{!}\circ Rq_{!}$ to get
+\[
+Rc_{!}(h^{*}E^{\bullet} \overset{L}{\otimes} q^{*}F) =
+Rf_{!}(f^{*}(Rp_{!}E^{\bullet}) \overset{L}{\otimes} F^{\bullet})
+\]
+%% 待决: 三式中 "q*F" 之 F 原书无 • 号，照录。
+Apply the projection formula once more to get the result.
+\qed
+
+In particular for two locally compact spaces $X$ and $Y$
+of finite dimension and a noetherian ring $k$
+\begin{iveq}\label{eq:VII.2.8}
+R\Gamma_{c}^{\bullet}(X\times Y,k) =
+R\Gamma_{c}^{\bullet}(X,k) \overset{L}{\underset{k}{\otimes}}
+R\Gamma_{c}^{\bullet}(Y,k)
+\end{iveq}
+% ===== make_ch07_sec03.py =====
+\section{Global form of Verdier duality}\label{sec:VII.3}
+%% 注: 原书此节头误印 "VIII.\ref{sec:VIII.3}"，重排自动编号为 VII.\ref{sec:VII.3}。
+
+Let $k$ be a noetherian ring and $f\colon X \to Y$ a continuous
+map between locally compact spaces of finite dimension.
+
+\begin{theorem}\label{thm:VII.3.1}
+There exists an additive functor
+\[
+f^{!}\colon D^{+}(Y,k) \to D^{+}(X,k)
+\]
+and a natural isomorphism
+\[
+[Rf_{!}F^{\bullet},G^{\bullet}] \xrightarrow{\ \simeq\ }
+[F^{\bullet},f^{!}G^{\bullet}]
+\]
+as $F^{\bullet}$ varies through $D^{+}(X,k)$ and $G^{\bullet}$ varies through $D^{+}(Y,k)$.
+\end{theorem}
+
+\textbf{Proof.} We shall follow the proof of VI.\ref{thm:VI.1.1} closely and give
+the needed modifications. For a soft and flat sheaf $S$ on $X$ and
+a sheaf $G$ on $Y$ the functor
+\[
+F \longrightarrow \mathrm{Hom}(f_{!}(S\otimes F),G)
+\]
+from $\mathrm{Sh}(X,k)$ to the category of $k$-modules transforms kernels
+into cokernels and direct sums into direct products: To see
+this notice that the functor $F \mapsto f_{!}(S\otimes F)$ is exact as it follows
+from \ref{lem:VII.2.2} and \ref{cor:VII.1.6}. The same functor preserves direct sums or
+more generally direct limits as it follows from \ref{thm:VII.1.4} and III.\ref{sec:III.5}.
+
+\par\noindent 1) With $S$ and $G$ as above, the presheaf on $X$
+\[
+U \longmapsto \mathrm{Hom}(f_{!}(S_{U}),G)
+\]
+is a sheaf on $X$, here $S_{U} = j_{!}j^{*}S = S \otimes j_{!}k$ where $j\colon U \to X$
+denotes the inclusion: For open subsets $U$ and $V$ of $X$
+consider the transform of the exact sequence
+\[
+0 \longrightarrow \underset{\sim}{k}_{U\cup V} \longrightarrow
+\underset{\sim}{k}_{U} \oplus \underset{\sim}{k}_{V} \longrightarrow
+\underset{\sim}{k}_{U\cap V} \longrightarrow 0
+\]
+by the functor $F \mapsto \mathrm{Hom}(f_{!}(S\otimes F),G)$.
+
+\par\noindent 2) Let $f^{!}(S,G)$ denote the above sheaf on $X$. Here $S$
+is a $k$-flat and soft sheaf on $X$ and $G$ is any sheaf on $Y$.
+
+\par\noindent 3) There is a canonical isomoprphism
+%% 待决: 原书拼法 "isomoprphism"，照录。
+\begin{iveq}\label{eq:VII.3.2}
+\mathrm{Hom}(f_{!}(F\otimes S),G) \xrightarrow{\ \sim\ }
+\mathrm{Hom}(F,f^{!}(S,G))
+\end{iveq}
+as $F$ varies through the category $\mathrm{Sh}(X,k)$. -- Let us first
+establish the identification
+\begin{iveq}\label{eq:VII.3.3}
+f_{*}f^{!}(S,G) = \mathit{Hom}(f_{!}S,G)
+\end{iveq}
+To this end consider the inclusion $j\colon V \to Y$ of an open subset
+of $Y$ and notice that
+\[
+\mathrm{Hom}(j^{*}f_{!}S, j^{*}G) =
+\mathrm{Hom}(j_{!}j^{*}f_{!}S, G) =
+\mathrm{Hom}(f_{!}(S_{\underline{f}^{-1}(V)}),G)
+\]
+%% 待决: 第三项下标原书印 S_{f̲^{-1}(V)}（f 下带横线），照录。
+as it follows by the base change property \ref{cor:VII.1.5}. --
+\par\noindent
+By adjunction we deduce from \ref{eq:VII.3.3} a morphism of sheaves
+\[
+f^{*}\mathit{Hom}(f_{!}S,G) \to f^{!}(S,G)
+\]
+Let us now depart from the morphism
+$f_{*}F \otimes f_{!}S \to f_{!}(F\otimes S)$
+and deduce first a morphism, II.\ref{sec:II.12}
+\[
+\mathrm{Hom}(f_{!}(F\otimes S),G) \to
+\mathrm{Hom}(f_{*}F,\mathit{Hom}(f_{!}S,G))
+\]
+and by adjunction a morphism
+\[
+\mathrm{Hom}(f_{!}(F\otimes S),G) \to
+\mathrm{Hom}(F,f_{*}\mathit{Hom}(f_{!}S,G))
+\]
+Combine this with the morphism above to get
+\[
+\mathrm{Hom}(f_{!}(F\otimes S),G) \to
+\mathrm{Hom}(F,f^{!}(S,G))
+\]
+To prove that this is an isomorphism we shall vary $F$. It
+suffices to check the case $F = j_{!}\underset{\sim}{k}$ where $j$ is the inclusion
+of an open subset of $X$.
+
+\par\noindent 4--7) Needs no essential modifications.
+\qed
+
+\begin{example}\label{ex:VII.3.4}
+Let $h\colon W \to X$ denote the inclusion of a
+locally closed subspace.With the notation of II.\ref{sec:II.6} the functor
+%% 待决: 原书 "subspace.With" 缺空格，照录。
+\[
+h^{!}\colon \mathrm{Sh}(X,k) \to \mathrm{Sh}(W,k)
+\]
+is left exact and transforms injectives into injectives. Thus
+it extends to a functor $h^{!}\colon D^{+}(X,k) \to D^{+}(W,k)$
+which is a right adjoint to the functor $h_{!}$ described in II.\ref{sec:II.6}.
+This provides an extension of Theorem \ref{thm:VII.3.1} for this kind of
+immersions beyond the framwork of locally compact spaces. The
+%% 待决: 原书拼法 "framwork"（framework 误排），照录。
+case of a closed subspace will be explored in Chapter VIII.
+\end{example}
+% ===== make_ch07_sec04.py =====
+\section{Covering spaces}\label{sec:VII.4}
+
+Let $f\colon X \to Y$ be a finite covering space of degree $n$,
+i.e. for each point $y\in Y$ there exists an open neighbourhood
+$V$ of $y$ such that $f\colon f^{-1}(V) \to V$ is isomorphic to the pro\-jection
+$V\times [1,n] \to V$. For a sheaf $F$ on $X$ and $y\in Y$ we
+have a canonical isomorphism
+\begin{iveq}\label{eq:VII.4.1}
+(f_{*}F)_{y} \xrightarrow{\ \sim\ }
+\bigoplus_{x\in f^{-1}(y)} F_{x}
+\end{iveq}
+from which we conclude that the functor
+\begin{iveq}\label{eq:VII.4.2}
+f_{*}\colon \mathrm{Sh}(X,k) \to \mathrm{Sh}(Y,k) \quad \text{is exact}
+\end{iveq}
+For a sheaf $G$ on $Y$ we deduce from \ref{eq:VII.4.1} an isomorphism on the
+stalks at $y\in Y$
+\[
+(f_{*}f^{*}G)_{y} \xrightarrow{\ \simeq\ }
+\bigoplus_{x\in f^{-1}(y)} G_{y}
+\]
+Compose this with ``summation'' to get the \emph{trace map}
+\begin{iveq}\label{eq:VII.4.3}
+\mathrm{tr}_{Y}\colon (f^{*}f_{*}G)_{y} \to G_{y}
+\qquad ; \quad y \in Y
+\end{iveq}
+%% 待决: 原书印 (f^*f_*G)_y；其上文 stalk 同构与 \ref{eq:VII.4.4} 均作 f_*f*G，
+%% \ref{eq:VII.4.3} 次序疑为原书笔误，照录。
+
+There exists a unique morphism of sheaves
+\begin{iveq}\label{eq:VII.4.4}
+\mathrm{tr}\colon f_{*}f^{*}G \longrightarrow G
+\end{iveq}
+whose stalks are those recorded in \ref{eq:VII.4.3}: Uniqueness follows from
+II.2.2.i. By II.\ref{sec:II.12} the problem is local on $Y$. Thus it
+suffices to treat the case where the covering is trivial which
+is left to the reader. -- For a sheaf $F$ on $X$ the trace map
+induces an isomorphism
+\begin{iveq}\label{eq:VII.4.5}
+\boxed{\ \mathrm{Hom}(F,f^{*}G) \xrightarrow{\ \simeq\ }
+\mathrm{Hom}(f_{*}F,G)\ }
+\end{iveq}
+\textbf{Proof.} The construction above yields more generally a
+morphism of sheaves on $Y$
+\begin{iveq}\label{eq:VII.4.6}
+f_{*}\mathit{Hom}(F,f^{*}G) \to \mathit{Hom}(f_{*}F,G)
+\end{iveq}
+We shall in fact prove that the morphism \ref{eq:VII.4.6} is an isomorphism:
+The new problem is local on $Y$. Thus it suffices to treat the
+case of a trivial covering which is left to the reader.
+\qed
+
+\begin{corollary}\label{cor:VII.4.7}
+The pull back functor
+\[
+f^{*}\colon \mathrm{Sh}(Y,k) \to \mathrm{Sh}(X,k)
+\]
+transforms injectives into injectives.
+\end{corollary}
+
+\textbf{Proof.} Follows formally from the presence of a left
+adjoint which is exact by \ref{eq:VII.4.2}.
+\qed
+
+From our discussion follows that in the case where $X$
+and $Y$ are locally compact we have
+\emph{$f^{!} = f^{*}$ in this
+particular case of Verdier duality \ref{thm:VII.3.1}}.
+
+For a sheaf $G$ on $Y$ let $\mathrm{res}\colon G \to f_{*}f^{*}G$ denote the stan\-dard
+adjunction morphism, II.\ref{eq:II.4.9}. By localization on $Y$ follows
+that
+\begin{iveq}\label{eq:VII.4.8}
+\boxed{\ \mathrm{tr}\circ\mathrm{res} = n\ }
+\end{iveq}
+Let us consider an injective resolution $\underset{\sim}{k} \to G^{\bullet}$. Apply the
+functor $\mathrm{H}^{\bullet}\Gamma(Y,-)$ to the morphisms
+\begin{iveq}\label{eq:VII.4.9}
+G^{\bullet} \xrightarrow{\ \mathrm{res}\ } f_{*}f^{*}G^{\bullet}
+\xrightarrow{\ \mathrm{tr}\ } G^{\bullet}
+\end{iveq}
+to obtain morphisms on cohomology $f^{*} = \mathrm{res}$
+\begin{iveq}\label{eq:VII.4.10}
+\mathcal{H}^{\bullet}(Y,k) \xrightarrow{\ \mathrm{res}\ } \mathcal{H}^{\bullet}(X,k)
+\xrightarrow{\ \mathrm{tr}\ } \mathcal{H}^{\bullet}(Y,k)
+\end{iveq}
+which satisfies the relation \ref{eq:VII.4.8}. Notice that
+\begin{iveq}\label{eq:VII.4.11}
+\mathrm{tr}(f^{*}\eta\cup\xi) = \eta \cup \mathrm{tr}(\xi)
+\qquad ; \quad
+\eta \in \mathcal{H}^{\bullet}(Y,k),\ \xi \in \mathcal{H}^{\bullet}(X,k)
+\end{iveq}
+as it follows from the construction above.
+% ===== make_ch07_sec05.py =====
+\section{Local form of Verdier duality}\label{sec:VII.5}
+
+In this section we shall give a local version of Verdier
+duality. To do so we shall use the general theory of derived
+categories as exposed in Chapter XI.
+
+Given a topological space and a commutative ring $k$. For
+$F^{\bullet}$ in $D^{-}(X,k)$ and $F^{\bullet}$ in $D^{+}(X,k)$ we shall define
+$R\mathit{Hom}^{\bullet}(E,F)$
+%% 待决: 原书两处均印 F^•（第一处按语境应为 E^•），照录。
+in $D^{+}(X,k)$: choose an injective resolution $F^{\bullet} \to J^{\bullet}$ and put
+\begin{iveq}\label{eq:VII.5.1}
+R\mathit{Hom}^{\bullet}(E^{\bullet},F^{\bullet}) =
+\mathit{Hom}^{\bullet}(E^{\bullet},J^{\bullet}).
+\end{iveq}
+This takes a particularly simple form if we represent the de\-rived
+categories as follows $D^{-}(X,k)$: The category obtained
+from the homotopy category of bounded above complexes of flat
+sheaves by inverting all quasi-isomorphisms. $D^{+}(X,k)$: The
+homotopy category of bounded below complexes of injective sheaves.
+In particular, with $E^{\bullet}$ and $F^{\bullet}$ such represented, the complex
+$\mathit{Hom}^{\bullet}(E^{\bullet},F^{\bullet})$ is automatically a bounded below complex of injective
+sheaves, II.\ref{cor:II.12.3}.
+
+\begin{theorem}\label{thm:VII.5.2}
+Let $k$ be a noetherian ring and $f\colon X \to Y$ a
+continuous map of locally compact spaces of finite dimension. There
+is a natural isomorphism in $D^{+}(X,k)$
+\[
+R\mathit{Hom}^{\bullet}(Rf_{!}E^{\bullet},F^{\bullet}) \xrightarrow{\ \simeq\ }
+Rf_{*} R\mathit{Hom}^{\bullet}(E^{\bullet},f^{!}F^{\bullet})
+\]
+as $E^{\bullet}$ varies through $D^{-}(X,k)$ and $F^{\bullet}$ through $D^{+}(X,k)$.
+\end{theorem}
+
+\textbf{Proof.} Let $S$ be a soft and flat sheaf on $X$. The iso\-morphism
+\ref{eq:VII.3.2} extends easily to an isomorphism
+\begin{iveq}\label{eq:VII.5.3}
+\mathit{Hom}(f_{!}(E\otimes S),F) =
+f_{*}\mathit{Hom}(E,f^{!}(S,F))
+\end{iveq}
+as $E$ varies through $\mathrm{Sh}(X,k)$ and $F$ through $\mathrm{Sh}(Y,k)$. Let
+us choose a fixed bounded flat and soft resolution
+$\underset{\sim}{k} \to S^{\bullet}$ on
+$X$, VI.\ref{prop:VI.1.3}. For a bounded above complex $E^{\bullet}$ of \emph{flat} sheaves
+on $X$ and a bounded below complex $F^{\bullet}$ of \emph{injective} sheaves
+on $Y$ we deduce from \ref{eq:VII.5.3} an isomorphism.
+\begin{iveq}\label{eq:VII.5.4}
+\mathit{Hom}^{\bullet}(f_{!}(E^{\bullet}\otimes S^{\bullet}),F^{\bullet})
+\xrightarrow{\ \simeq\ }
+f_{*}\mathit{Hom}^{\bullet}(E^{\bullet},f^{!}(S^{\bullet},F^{\bullet}))
+\end{iveq}
+We can conclude the proof by the following four references: The
+morphism $E^{\bullet} \to E^{\bullet}\otimes S^{\bullet}$ is a soft resolution of $E^{\bullet}$ by \ref{lem:VII.2.2}. The
+complex $f^{!}(S^{\bullet},F^{\bullet})$ is a bounded below complex of injective
+sheaves on $X$ as it follows from the proof of \ref{thm:VII.3.1}. The complex
+$\mathit{Hom}^{\bullet}(E^{\bullet},f^{!}(S^{\bullet},F^{\bullet}))$ is a bounded below complex of injective
+sheaves as it follows from II.\ref{cor:II.12.3}. Any bounded above complex
+admits a flat resolution by II.\ref{thm:II.11.8}.
+\qed
+
+\begin{example}\label{ex:VII.5.5}
+Consider a finite covering $f\colon X \to Y$. Verdier
+duality is simply represented by the isomorphism \ref{eq:VII.4.6}.
+\end{example}

@@ -28,6 +28,7 @@ This repository collects high-fidelity LaTeX retypesettings of mathematics textb
 | `xushulin-mathanalysis-v3/` | 数学分析（第三册） | 徐森林、金亚东 & 薛春华 |
 | `deng-concise-mathanalysis-v1/` | 数学分析简明教程（上册） | 邓东皋 & 尹小玲 |
 | `deng-concise-mathanalysis-v2/` | 数学分析简明教程（下册） | 邓东皋 & 尹小玲 |
+| `iversen-cohomology-of-sheaves/` | Cohomology of Sheaves（层上同调，Universitext） | Birger Iversen |
 | `mathanalysis-exam-collection/` | 数学分析试题汇总 | — |
 
 > 更多书籍将逐步加入。/ More books will be added over time.

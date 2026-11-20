@@ -1,0 +1,3078 @@
+% ===== make_ch01_sec01.py =====
+% ===== Chapter I =====
+\chapter{Homological Algebra}\label{chap:I}
+
+\section{Exact categories}\label{sec:I.1}
+
+Consider a category with \emph{zero object} $0$, that is for every object $A$
+there is precisely one morphism $A \to 0$ and precisely one $0 \to A$.
+
+A \emph{zero morphism} $A \to B$ is one which can be factored
+$A \to 0 \to B$.
+
+A \emph{kernel}, $\mathrm{Ker}\  f$ for a morphism $f\colon A \to B$ is a pair
+$(K,i)$ where $i\colon K \to A$ is a \emph{monomorphism} with $fi = 0$ and
+such that any morphism $g\colon X \to A$ with $fg = 0$ factors through
+$i\colon K \to A$.
+
+A \emph{cokernel}, $\mathrm{Cok}\  f$ for $f$ is a pair $(C,p)$ where
+$p\colon B \to C$ is an \emph{epimorphism} with $pf = 0$ such that any
+morphism $h\colon B \to Y$ with $hf = 0$ factors through $p$.
+
+We shall assume that every morphism has kernel and cokernel.
+
+An \emph{image}, $\mathrm{Im}\  f$ is a kernel for a cokernel.
+
+A \emph{coimage}, $\mathrm{Coim}\  f$ is a cokernel for a kernel.
+
+Every morphism $f$ has a \emph{canonical factorization}
+\[
+A \to \mathrm{Coim}\  f \xrightarrow{f'} \mathrm{Im}\  f \to B
+\]
+
+\begin{definition}\label{def:I.1.1}
+An \emph{exact category} is a category with zero objects, kernels, cokernels
+and such that $\mathrm{Coim}\  f \xrightarrow{f'} \mathrm{Im}\  f$ always is
+an isomorphism.
+\end{definition}
+
+In the remaining part of this section we shall work in an exact category.
+
+\begin{definition}\label{def:I.1.2}
+A sequence of morphisms
+\[
+\dots A^{n-1} \xrightarrow{f^{n-1}} A^{n} \xrightarrow{f^{n}}
+A^{n+1} \xrightarrow{f^{n+1}} \dots
+\]
+is called \emph{exact} if
+$\mathrm{Im}(f^{n-1}) = \mathrm{Ker}(f^{n})$, for all $n$.
+\end{definition}
+
+\begin{proposition}\label{prop:I.1.3}
+Consider the exact, commutative diagram
+\[
+\begin{tikzcd}
+A \arrow[r] \arrow[d,"a"] & B \arrow[r] \arrow[d,"b"'] &
+C \arrow[r] \arrow[d,"c"'] & D \arrow[d,"d"'] \\
+A' \arrow[r] \arrow[d] & B' \arrow[r] & C' \arrow[r] & D' \\
+0 & & & {}
+\end{tikzcd}
+\]
+The induced sequence
+$\mathrm{Ker}\  b \to \mathrm{Ker}\  c \to \mathrm{Ker}\  d$ is exact.
+\end{proposition}
+
+\textbf{Proof.} Break the diagram into two pieces
+\[
+\begin{tikzcd}
+0 \arrow[r] & E \arrow[r] \arrow[d,"e"'] & C \arrow[r] \arrow[d,"c"'] &
+D \arrow[d,"d"'] \\
+0 \arrow[r] & E' \arrow[r] & C' \arrow[r] & D'
+\end{tikzcd}
+\qquad
+\begin{tikzcd}
+A \arrow[r] \arrow[d,"a"] & B \arrow[r] \arrow[d,"b"'] &
+E \arrow[r] \arrow[d,"e"'] & 0 \\
+A' \arrow[r] \arrow[d] & B' \arrow[r] & E' \arrow[r] & 0 \\
+0 & & & {}
+\end{tikzcd}
+\]
+We have to prove that
+\par\noindent
+$\alpha)$\quad $0 \to \mathrm{Ker}\  e \to \mathrm{Ker}\  c \to
+\mathrm{Ker}\  d$\quad is exact
+
+\par\noindent
+$\beta)$\quad $\mathrm{Ker}\  b \to \mathrm{Ker}\  e$\quad is surjective
+\par\noindent
+\noindent
+$\beta.1)$ Check that $\mathrm{Ker}\  e \to \mathrm{Ker}\  c$ is a kernel for
+$\mathrm{Ker}\  c \to D$.
+
+\noindent
+$\beta.2)$ Check that $\mathrm{cok}\, b \to \mathrm{Cok}\  e$ is an
+isomorphism (use the dual statement to $\alpha$, if necessary).
+
+\noindent
+$\beta.3)$ The exact commutative diagram
+\[
+\begin{tikzcd}
+A' \arrow[r] \arrow[d] & B' \arrow[r] \arrow[d] &
+E' \arrow[r] \arrow[d] & 0 \\
+0 \arrow[r] & \mathrm{Cok}\  b \arrow[r] & \mathrm{Cok}\  e \arrow[r] & 0
+\end{tikzcd}
+\]
+shows that $A' \to \mathrm{Im}\  b \to \mathrm{Im}\  e$ is exact: replace
+$A'$ by a kernel for $B' \to E'$ and use $\alpha)$.
+
+\noindent
+$\beta.4)$ This gives an exact commutative diagram
+\[
+\begin{tikzcd}
+A \arrow[r] \arrow[d,"a'"'] & B \arrow[r] \arrow[d,"b'"'] &
+E \arrow[r] \arrow[d,"e'"'] & 0 \\
+A' \arrow[r] \arrow[d] & \mathrm{Im}\  b \arrow[r] \arrow[d] &
+\mathrm{Im}\  e \arrow[r] \arrow[d] & 0 \\
+0 & 0 & 0 & {}
+\end{tikzcd}
+\]
+Check that $e'$ is a cokernel for $\mathrm{Ker}\  b' \to E$.
+
+The dual statement is \qed
+
+\begin{proposition}\label{prop:I.1.4}
+Consider the exact, commutative diagram
+\[
+\begin{tikzcd}
+ & & & 0 \arrow[d] \\
+A \arrow[r] \arrow[d,"a"] & B \arrow[r] \arrow[d,"b"'] &
+C \arrow[r] \arrow[d,"c"'] & D \arrow[d,"d"'] \\
+A' \arrow[r] & B' \arrow[r] & C' \arrow[r] & D'
+\end{tikzcd}
+\]
+The induced sequence
+$\mathrm{Cok}\  a \to \mathrm{Cok}\  b \to \mathrm{Cok}\  c$ is exact.
+\end{proposition}
+
+\begin{corollary}\label{cor:I.1.5}
+Consider morphisms $f\colon X \to Y$ and $g\colon Y \to Z$. The following
+sequence is exact
+\[
+0 \to \mathrm{Ker}\  f \to \mathrm{Ker}\  gf \to \mathrm{Ker}\  g \to
+\mathrm{Cok}\  f \to \mathrm{Cok}\  gf \to \mathrm{Cok}\  g \to 0.
+\]
+\end{corollary}
+
+\textbf{Proof.} Apply \ref{prop:I.1.3} and \ref{prop:I.1.4} to the two diagrams
+\[
+\begin{tikzcd}
+0 \arrow[r] \arrow[d] & \mathrm{Ker}\  f \arrow[r] \arrow[d] &
+X \arrow[r,"f"] \arrow[d,"gf"'] & Y \arrow[r] \arrow[d,"g"'] &
+\mathrm{Cok}\  f \arrow[d] \\
+0 \arrow[r] & 0 \arrow[r] & Z \arrow[r] & Z \arrow[r] & 0 \\
+0 \arrow[d] & 0 \arrow[d] & {} & 0 \arrow[d] & 0 \arrow[d] \\
+0 \arrow[r] & X \arrow[r,"id"] \arrow[d,"f"'] & X \arrow[r] \arrow[d,"gf"'] &
+0 \arrow[r] \arrow[d] & 0 \arrow[d] \\
+\mathrm{Ker}\  g \arrow[r] & Y \arrow[r,"g"] & Z \arrow[r] &
+\mathrm{Cok}\  g \arrow[r] & 0
+\end{tikzcd}
+\]
+\qed
+
+\begin{stmt}[Snake Lemma]{}
+\label{lem:I.1.6}
+Consider the exact commutative diagram
+\[
+\begin{tikzcd}
+ & & & & 0 \arrow[d] \\
+A \arrow[r] \arrow[d,"a"] & B \arrow[r] \arrow[d,"b"'] &
+C \arrow[r] \arrow[d,"c"'] & D \arrow[r] \arrow[d,"d"'] &
+E \arrow[d,"e"'] \\
+A' \arrow[r] \arrow[d] & B' \arrow[r] & C' \arrow[r] &
+D' \arrow[r] & E' \\
+0 & & & & {}
+\end{tikzcd}
+\]
+There is an exact sequence
+\[
+\mathrm{Ker}\  b \to \mathrm{Ker}\  c \to \mathrm{Ker}\  d
+\xrightarrow{\partial} \mathrm{Cok}\  b \to \mathrm{Cok}\  c \to
+\mathrm{Cok}\  d.
+\]
+More precisely
+
+1) Put $K = \mathrm{Ker}(C \to D')$. $K \to \mathrm{Ker}\  d$ is an
+epimorphism.
+
+2) Put $K' = \mathrm{Cok}(B \to C')$. $\mathrm{Cok}\  b \to K'$ is a
+monomorphism.
+
+3) There exists a unique map
+\[
+\partial\colon \mathrm{Ker}\  d \to \mathrm{Cok}\  b
+\]
+such that the two composites
+\[
+K \to C \xrightarrow{c} C' \to K'
+\]
+\[
+K \to \mathrm{Ker}\  d \xrightarrow{\partial} \mathrm{Cok}\  b \to K'
+\]
+are the same.
+
+4) The six-term sequence above is exact.
+\end{stmt}
+
+\textbf{Proof.} Let $f$ denote the morphism
+$C' \to \mathrm{Ker}(D' \to E')$. Consider the exact commutative diagram
+\[
+\begin{tikzcd}
+A \arrow[r] \arrow[d] & B \arrow[r] \arrow[d] &
+C \arrow[r,"fc"] \arrow[d,"fc"'] & D \arrow[r] \arrow[d,"d"'] &
+E \arrow[d,"e"'] \\
+0 \arrow[r] \arrow[d] & 0 \arrow[r] \arrow[d] & \mathrm{Im}\  f \arrow[r] &
+D' \arrow[r] & E' \\
+0 & 0 & {} & {} & {}
+\end{tikzcd}
+\]
+It follows from \ref{prop:I.1.3} applied twice that
+\[
+B \to K \to \mathrm{Ker}\  d \to 0
+\]
+is exact, and similar, that
+\[
+0 \longrightarrow \mathrm{Cok}\  b \to K' \longrightarrow D'
+\]
+is exact. This proves 1), 2), 3). By \ref{prop:I.1.3}, \ref{prop:I.1.4} and duality it suffices to
+prove that
+\[
+\mathrm{Ker}\  c \to \mathrm{Ker}\  d \to \mathrm{Cok}\  b
+\]
+is exact. It suffices to prove exactness of
+\[
+\mathrm{Ker}\  c \to \mathrm{Ker}\  d \to K'.
+\]
+Consider the diagram
+\[
+\begin{tikzcd}
+B \arrow[r] \arrow[d,"id"'] & K \arrow[r] \arrow[d] &
+\mathrm{Ker}\  d \arrow[r] \arrow[d] & 0 \arrow[d] \\
+B \arrow[r] \arrow[d] & C' \arrow[r] & K' \arrow[r] & 0 \\
+0 & & & {}
+\end{tikzcd}
+\]
+Conclusion by \ref{prop:I.1.3}.
+\qed
+
+Let us record a much used special case
+
+\begin{stmt}[Five lemma]{}
+\label{lem:I.1.7}
+Given an exact commutative diagram
+\[
+\begin{tikzcd}
+A \arrow[r] \arrow[d,"a"] & B \arrow[r] \arrow[d,"b"'] &
+C \arrow[r] \arrow[d,"c"'] & D \arrow[r] \arrow[d,"d"'] &
+E \arrow[d,"e"'] \\
+A' \arrow[r] & B' \arrow[r] & C' \arrow[r] & D' \arrow[r] & E'
+\end{tikzcd}
+\]
+If $a,b,d,e$ are isomorphism, then $c$ is an isomorphism.
+\end{stmt}
+% ===== make_ch01_sec02.py =====
+
+\section{Homology of complexes}\label{sec:I.2}
+
+We shall discuss the concept, \emph{homology} in the framework of an exact
+category.
+
+By a \emph{complex} we understand a sequence
+$C^{\bullet} = (C^{n}, \partial^{n})_{n \in \mathbb{Z}}$ of objects and
+morphisms
+\[
+\dots \longrightarrow C^{n-1} \xrightarrow{\;\partial^{n-1}\;} C^{n}
+\xrightarrow{\;\partial^{n}\;} C^{n+1} \xrightarrow{\;\partial^{n+1}\;}
+C^{n+2} \longrightarrow \dots
+\]
+with $\partial^{n+1}\partial^{n} = 0$ for all $n \in \mathbb{Z}$. The
+$\partial$'s are called \emph{differentials} or \emph{boundary operators}.
+
+A \emph{morphism of complexes} $f\colon C^{\bullet} \to D^{\bullet}$ is a
+sequence $f = (f^{n})_{n \in \mathbb{Z}}$ of morphisms
+$f^{n}\colon C^{n} \to D^{n}$ with
+\[
+f^{n+1}\partial^{n} = \partial^{n}f^{n} \quad\text{for all}\quad
+n \in \mathbb{Z}.
+\]
+For a complex $C^{\bullet}$ we define for $n \in \mathbb{Z}$ the $n$'th
+\emph{homology} object
+\begin{iveq}\label{eq:I.2.1}
+H^{n}(C^{\bullet}) = \mathrm{Ker}\  \partial^{n} / \mathrm{Im}\  \partial^{n-1}
+\end{iveq}
+A morphism $f\colon C^{\bullet} \longrightarrow D^{\bullet}$ of complexes will
+induce a morphism on homology
+\begin{iveq}\label{eq:I.2.2}
+H^{n}(f) = H^{n}(C^{\bullet}) \to H^{n}(D^{\bullet})
+\end{iveq}
+Consider a sequence of complexes
+\[
+0 \longrightarrow P^{\bullet} \xrightarrow{\;f\;} Q^{\bullet}
+\xrightarrow{\;g\;} R^{\bullet} \longrightarrow 0
+\]
+which is a \emph{chainwise exact}, i.e. with
+\[
+0 \longrightarrow P^{n} \longrightarrow Q^{n} \longrightarrow R^{n}
+\longrightarrow 0
+\]
+exact for all $n \in \mathbb{Z}$. We shall construct the so called
+\emph{connecting morphism}
+\begin{iveq}\label{eq:I.2.3}
+c^{n}\colon H^{n}(R^{\bullet}) \to H^{n+1}(P^{\bullet})
+\end{iveq}
+and derive a long exact sequence
+\begin{iveq}\label{eq:I.2.4}
+H^{n}(P^{\bullet}) \xrightarrow{H^{n}(f)} H^{n}(Q^{\bullet})
+\xrightarrow{H^{n}(g)} H^{n}(R^{\bullet}) \xrightarrow{c^{n}}
+H^{n+1}(P^{\bullet}) \xrightarrow{H^{n+1}(f)} H^{n+1}(Q^{\bullet})
+\end{iveq}
+\textbf{Construction.} For a complex $C^{\bullet}$ we put
+\begin{iveq}\label{eq:I.2.5}
+Z^{n+1}(C^{\bullet}) = \mathrm{Ker}\  \partial^{n+1}, \qquad
+\pZ^{n}(C^{\bullet}) = \mathrm{Cok}\  \partial^{n-1}
+\end{iveq}
+The boundary $\partial^{n}\colon C^{n} \to C^{n+1}$ induces
+\[
+d^{n}\colon \pZ^{n}(C^{\bullet}) \to Z^{n+1}(C^{\bullet})
+\]
+As is easily seen we have an exact sequence
+\begin{iveq}\label{eq:I.2.6}
+0 \to H^{n}(C^{\bullet}) \to \pZ^{n}(C^{\bullet})
+\xrightarrow{\;d^{n}\;} Z^{n+1}(C^{\bullet}) \to H^{n+1}(C^{\bullet}) \to 0
+\end{iveq}
+We can now derive a commutative diagram
+\[
+\begin{tikzcd}
+\pZ^{n}(P^{\bullet}) \arrow[r] \arrow[d] & \pZ^{n}(Q^{\bullet})
+\arrow[r] \arrow[d] & \pZ^{n}(R^{\bullet}) \arrow[r] \arrow[d] &
+0 \arrow[d] \\
+0 \arrow[r] & Z^{n+1}(P^{\bullet}) \arrow[r] &
+Z^{n+1}(Q^{\bullet}) \arrow[r] & Z^{n+1}(R^{\bullet})
+\end{tikzcd}
+\]
+whose rows are exact as one easily derives from \ref{prop:I.1.3} and \ref{prop:I.1.4}. We can now
+conclude the construction by appealing to the snake lemma \ref{lem:I.1.6}.
+
+The connecting morphism \ref{eq:I.2.3} has the following functorial property. Given
+\[
+\begin{tikzcd}
+0 \arrow[r] & P^{\bullet} \arrow[r] \arrow[d,"u"'] & Q^{\bullet}
+\arrow[r] \arrow[d,"v"'] & R^{\bullet} \arrow[r] \arrow[d,"w"'] & 0 \\
+0 \arrow[r] & U^{\bullet} \arrow[r] & V^{\bullet} \arrow[r] &
+W^{\bullet} \arrow[r] & 0
+\end{tikzcd}
+\]
+a commutative diagram of complexes whose rows are chainwise exact. Then the
+following diagram is \emph{commutative}
+\begin{iveq}\label{eq:I.2.7}
+\begin{tikzcd}
+H^{n}(R^{\bullet}) \arrow[r,"c^{n}"] \arrow[d,"H^{n}(w)"'] &
+H^{n+1}(P^{\bullet}) \arrow[d,"H^{n+1}(u)"'] \\
+H^{n}(W^{\bullet}) \arrow[r,"c^{n}"] & H^{n+1}(U^{\bullet})
+\end{tikzcd}
+\end{iveq}
+The commutativity results from the origin of the connecting morphism. We
+shall at once take a step towards a realization of the connecting morphism.
+
+\begin{lemma}\label{lem:I.2.8}
+Given an exact sequence
+\[
+0 \longrightarrow P^{\bullet} \xrightarrow{\;f\;} Q^{\bullet}
+\xrightarrow{\;g\;} R^{\bullet} \longrightarrow 0
+\]
+of complexes and a morphism of complexes $h\colon R^{\bullet} \to
+P^{\bullet}[1]$. - For $n \in \mathbb{Z}$ let $i^{n}\colon L^{n} \to Q^{n}$
+be a kernel for $\partial^{n}g^{n}\colon Q^{n} \to R^{n+1}$ and let
+$p^{n+1}\colon Q^{n+1} \to \pL^{n+1}$ be a cokernel for
+$\partial^{n}f^{n}\colon P^{n} \to Q^{n+1}$. Then
+\[
+H^{n}(h)\colon H^{n}(R^{\bullet}) \to H^{n+1}(P^{\bullet})
+\]
+is equal to the connecting morphism if and only if
+\[
+p^{n+1}f^{n+1}h^{n}g^{n}i^{n} = p^{n+1}\partial^{n}i^{n}
+\]
+where $\partial^{n}$ is the differential from $Q^{\bullet}$.
+\end{lemma}
+
+\textbf{Proof.} Use I.\ref{cor:I.1.5} to see that the sequences
+\[
+L^{n} \to \pZ^{n}(Q^{\bullet}) \to Z^{n+1}(R^{\bullet})
+\]
+\[
+\pZ^{n}(P^{\bullet}) \to Z^{n+1}(Q^{\bullet}) \to \pL^{n+1}
+\]
+are exact. It follows from \ref{lem:I.1.6} and the diagram below \ref{eq:I.2.6}, that
+\[
+\mathrm{Im}(L^{n} \to \pZ^{n}(R^{\bullet})) = H^{n}(R^{\bullet})
+\]
+\[
+\mathrm{Coim}(Z^{n+1}(P^{\bullet}) \to \pL^{n+1}) = H^{n+1}(P^{\bullet})
+\]
+We shall first show that the composite
+\[
+L^{n} \longrightarrow H^{n}(R^{\bullet})
+\xrightarrow{H^{n}(h)} H^{n+1}(P^{\bullet}) \longrightarrow \pL^{n+1}
+\]
+equals $p^{n+1}f^{n+1}h^{n}g^{n}i^{n}$. To see this bring three commutative
+diagrams together
+\[
+\begin{tikzcd}
+L^{n} \arrow[r] \arrow[dr] & H^{n}(R^{\bullet})
+\arrow[r,"H^{n}(h)"] \arrow[d] & H^{n+1}(P^{\bullet})
+\arrow[d] \arrow[dr] \\
+ & \pZ^{n}(R^{\bullet}) \arrow[r,"\pZ^{n}(h)"'] &
+ \pZ^{n+1}(P^{\bullet}) \arrow[r] & \pL^{n+1}
+\end{tikzcd}
+\]
+Next bring three more commutative diagrams together
+\[
+\begin{tikzcd}
+L^{n} \arrow[r,"i^{n}g^{n}"] \arrow[dr] & R^{n} \arrow[r,"h^{n}"]
+\arrow[d] & P^{n+1} \arrow[r,"f^{n+1}"] \arrow[d] \arrow[dr] &
+Q^{n+1} \arrow[d] \\
+ & \pZ^{n}(R^{\bullet}) \arrow[r,"\pZ^{n}(h)"'] &
+ \pZ^{n+1}(P^{\bullet}) \arrow[r] & \pL^{n+1}
+\end{tikzcd}
+\]
+This proves the promised formula. - The result now follows from \ref{cor:I.1.5}.
+\qed
+% ===== make_ch01_sec03.py =====
+
+\section{Additive categories}\label{sec:I.3}
+
+By an \emph{additive category} we understand a category in which the
+Hom-sets come equipped with abelian group structures making all compositions
+bilinear. Besides we require the presence of a zero object and \emph{direct
+sums}, i.e. for objects $P$ and $Q$, there exists an object $P \oplus Q$ and
+morphisms $i\colon P \to P \oplus Q$ and $j\colon Q \to P \oplus Q$, such
+that whenever given
+\[
+\begin{tikzcd}
+P \arrow[dr,"i"'] \arrow[rrd,"f"] && \\
+ & P \oplus Q \arrow[r,dashed] & X \\
+Q \arrow[ur,"j"'] \arrow[rru,"g"'] &&
+\end{tikzcd}
+\]
+morphisms $f$ and $g$ as above we can fill in the dotted arrow making the
+diagram commutative, and this in a unique way. - In particular, we can find
+$p\colon P \oplus Q \to P$ with $pi = 1$ and $pj = 0$ and in the same way
+$q\colon P \oplus Q \to Q$ with $qi = 0$ and $qj = 1$. Let us prove that
+$P \oplus Q$, $p,q$ makes up a \emph{direct product}, i.e. given a diagram
+\[
+\begin{tikzcd}
+ & P \\
+Y \arrow[ur,"f"'] \arrow[rr,dashed] \arrow[dr,"g"] &&
+P \oplus Q \arrow[ul,"p"] \arrow[dl,"q"] \\
+ & Q
+\end{tikzcd}
+\]
+we can fill in the dotted arrow in a unique way making the diagram
+commute.- Notice the relation
+\begin{iveq}\label{eq:I.3.1}
+1 = ip + jq
+\end{iveq}
+which we can check by composing both sides with $i$ and $j$ using the
+relations
+\begin{iveq}\label{eq:I.3.2}
+pi = 1, \quad pj = 0, \quad qi = 0, \quad qj = 1
+\end{iveq}
+The result will follow from the following
+
+\begin{lemma}\label{lem:I.3.3}
+Consider a diagram
+\[
+\begin{tikzcd}
+P \arrow[dr,"i"'] && P \\
+ & X \arrow[ur,"p"'] \arrow[dr,"q"'] & \\
+Q \arrow[ur,"j"] && Q
+\end{tikzcd}
+\]
+which satisfies relation \ref{eq:I.3.1} and \ref{eq:I.3.2}. Then the arrows $i,j$ form a direct
+sum and the arrows $p,q$ form a direct product.
+\end{lemma}
+
+\textbf{Proof.} Let us prove the second statement. Given $f\colon Y \to P$
+and $g\colon Y \to Q$. Then
+\[
+F = if + jg\colon Y \to X
+\]
+satisfies $pF = f$ and $qF = g$ as it follows from \ref{eq:I.3.2}. - Conversely, given
+$F$ with $pF = f$ and $qF = g$. Then using \ref{eq:I.3.1} we get
+\[
+F = ipF + jqF = if + jg
+\]
+from which uniqueness follows.
+\qed
+
+\begin{definition}\label{def:I.3.4}
+A sequence of morphisms
+\[
+C \xrightarrow{\;f\;} D \xrightarrow{\;g\;} E
+\]
+is called a \emph{split exact sequence}, if for every object $X$, the
+following sequence of abelian groups is exact
+\begin{iveq}\label{eq:I.3.5}
+0 \to \mathrm{Hom}(X,C) \to \mathrm{Hom}(X,D) \to \mathrm{Hom}(X,E) \to 0
+\end{iveq}
+\end{definition}
+
+Let us notice that, $gf = 0$ as it follows from \ref{eq:I.3.5} with $X = C$.
+
+\begin{example}\label{ex:I.3.6}
+With the notation of \ref{lem:I.3.3}
+\[
+P \xrightarrow{\;i\;} X \xrightarrow{\;p\;} Q
+\]
+is a split exact sequence. - It will follow from the proof of \ref{prop:I.3.7}, that all
+split exact sequences have this form
+\end{example}
+
+\begin{proposition}\label{prop:I.3.7}
+Given a split exact sequence
+\[
+C \xrightarrow{\;f\;} D \xrightarrow{\;g\;} E
+\]
+Then for every object $Y$, the induced sequence of abelian groups
+\[
+0 \to \mathrm{Hom}(E,Y) \to \mathrm{Hom}(D,Y) \to \mathrm{Hom}(C,Y) \to 0
+\]
+is exact.
+\end{proposition}
+
+\textbf{Proof.} Let us first notice that the exact sequence \ref{eq:I.3.5} with
+$E = X$ shows that we can find a \emph{section} to $g$ i.e. a morphism
+$s\colon E \to D$ such that $gs = 1$. Let $s$ be any such section. Notice
+that
+\[
+g(1 - sg) = 0
+\]
+By the exactness of \ref{eq:I.3.5} with $X = D$ we can find $r\colon D \to C$ such that
+$1 - sg = fr$ or
+\[
+1 = sg + fr
+\]
+Let us prove that
+\[
+gf = 0, \quad gs = 1, \quad rf = 1, \quad rs = 0.
+\]
+We have already accounted for the two first. To prove the third relation,
+remark
+\[
+f(rf) = (1 - sq)f = f - sqf = f = f1
+\]
+whence $rf = 1$ since $f$ is a monomorphism. To prove the fourth relation
+notice that
+\[
+r = r(sg + fr) = rsg + rfr = rsg + r
+\]
+which shows that $rsg = 0$ and whence
+\[
+rs = rs(gs) = (rsg)s = 0
+\]
+It is now easy to conclude by Lemma \ref{lem:I.3.3}.
+\qed
+
+\begin{definition}\label{def:I.3.8}
+A morphism $f\colon C \to D$ is called a \emph{split monomorphism} if there
+exists a morphism $g\colon D \to E$ such that $f,g$ form a split exact
+sequence. The dual notion is \emph{split epimorphism}.
+\end{definition}
+
+\begin{stmt}[Additive Functors]{}
+\label{def:I.3.9}
+Let $\mathcal{A}$ and $\mathcal{B}$ be additive categories. A functor
+\[
+F\colon \mathcal{A} \to \mathcal{B}
+\]
+is called \emph{additive}, if for every pair of objects $X$ and $Y$ in
+$\mathcal{A}$, $F$ induces \emph{linear} maps
+\[
+\mathrm{Hom}(X,Y) \to \mathrm{Hom}(F(X),F(Y))
+\]
+Let us notice that the additive functor $F$ \emph{preserves split exact
+sequences} as it follows from \ref{lem:I.3.3}.
+\end{stmt}
+
+\textbf{Matrix notation}
+
+A family of objects $(X_{t})_{t \in T}$ indexed by a finite set $T$ gives
+rise to an object $X$ and a family of morphisms
+\[
+X_{t} \xrightarrow{\;i_{t}\;} X \xrightarrow{\;p_{t}\;} X_{t}
+\qquad;\qquad t \in T
+\]
+such that for all $u$ and $v$ in $T$
+\begin{iveq}\label{eq:I.3.10}
+\sum_{t \in T} i_{t}p_{t} = 1 \qquad
+p_{u}i_{v} =
+\begin{cases}
+1 & \text{for } u = v \\
+0 & \text{for } u \neq v
+\end{cases}
+\end{iveq}
+These data can be constructed by iterating the previous process. The object
+$X$ is often written $\oplus_{t \in T} X_{t}$ and is called the
+\emph{direct sum} of the $X_{t}$'s. - Given a second finite family of
+objects $(Y_{s})_{s \in S}$ with $Y = \oplus_{s \in S} Y_{s}$. To a morphism
+$f\colon X \to Y$ we associate the \emph{matrix}
+\[
+\{f_{st}\}_{(s,t) \in S \times T} \qquad;\qquad f_{st} = p_{s}fi_{t}
+\]
+Conversely to such a matrix with
+\[
+f_{st} \in \mathrm{Hom}(X_{t}, Y_{s}) \qquad;\qquad (s,t) \in S \times T
+\]
+corresponds a uniquely determined morphism $f\colon X \to Y$. - Let there be
+given still another finite family $(Z_{r})_{r \in R}$ with
+$Z = \oplus_{r \in R} Z_{r}$. For morphisms $f\colon X \to Y$ and
+$g\colon Y \to Z$ we have
+\begin{iveq}\label{eq:I.3.11}
+(gf)_{rt} = \sum_{s} g_{rs}f_{st}
+\end{iveq}
+as it follows from the following calculation
+\[
+(gf)_{rt} = p_{r}gfi_{t} = p_{r}g(\sum_{s} i_{s}p_{s})fi_{t} =
+\]
+\[
+\sum_{s} p_{r}gi_{s}p_{s}fi_{t} = \sum_{s} g_{rs}f_{st}
+\]
+% ===== make_ch01_sec04.py =====
+
+% ---- 波浪箭头样式（与 §8 相同定义；\usetikzlibrary 幂等）----
+\usetikzlibrary{decorations.pathmorphing}
+\tikzset{ivwavy/.style={decorate, decoration={snake, amplitude=0.35mm, segment length=1.1mm, post length=1.4mm}}}
+% ---- 标签用小矩阵（tikzcd 引号标签内不得直接出现 & 与 \\）----
+\newcommand\ivmTwoThree{\begin{pmatrix}-1&0&0\\0&0&1\end{pmatrix}}
+\newcommand\ivmB{\begin{pmatrix}3&-1\\0&3\end{pmatrix}}
+\newcommand\ivmC{\begin{pmatrix}0&0\\1&0\end{pmatrix}}
+\newcommand\ivmD{\begin{pmatrix}1&0\\0&v\end{pmatrix}}
+\newcommand\ivmE{\begin{pmatrix}u[1]&0\\0&1\end{pmatrix}}
+\newcommand\ivmF{\begin{pmatrix}1&0&0&0\\0&1&0&0\end{pmatrix}}
+\newcommand\ivmG{\begin{pmatrix}-\partial&0\\-u&\partial\end{pmatrix}}
+\newcommand\ivmI{\begin{pmatrix}-\partial&0\\-vu&\partial\end{pmatrix}}
+\newcommand\ivmJ{\begin{pmatrix}0&0\\1&0\\0&0\\0&1\end{pmatrix}}
+\newcommand\ivmK{\begin{pmatrix}0&1&u&0\\0&0&0&1\end{pmatrix}}
+\newcommand\ivmL{\begin{pmatrix}-\partial&0\\-v&\partial\end{pmatrix}}
+\newcommand\ivmM{\begin{pmatrix}\partial&0&0&0\\u&-\partial&0&0\\-1&0&-\partial&0\\0&-v&-vu&\partial\end{pmatrix}}
+
+\section{Homotopy theory of complexes}\label{sec:I.4}
+
+Throughout this section we shall work in a fixed additive category.
+A complex $C^{\bullet} = (C^{n}, \partial^{n})$ is a sequence of objects and
+morphisms
+\[
+\cdots \longrightarrow C^{n-1} \xrightarrow{\;\partial^{n-1}\;} C^{n}
+\xrightarrow{\;\partial^{n}\;} C^{n+1} \longrightarrow \cdots
+\]
+with $\partial^{n}\partial^{n-1} = 0$ for all $n \in \mathbb{Z}$.
+
+A morphism of complexes $f\colon C^{\bullet} \to D^{\bullet}$,
+$f = (f^{n})_{n \in \mathbb{N}}$, is a sequence of morphisms
+$f^{n}\colon C^{n} \to D^{n}$ with
+\[
+f^{n+1}\partial^{n} = \partial^{n} f^{n} \qquad\qquad ; \qquad n \in \mathbb{Z}
+\]
+Morphisms of complexes are composed in the obvious way, i.e.
+componentwise.
+
+\begin{definition}\label{def:I.4.1}
+For a complex $C^{\bullet}$ and $p \in \mathbb{Z}$ we find a new complex
+$C^{\bullet}[p]$ given by
+\[
+(C^{\bullet}[p])^{n} = C^{n+p}
+\]
+with boundary operator $(-1)^{p}\partial^{p}$. - Given a morphism of
+complexes $f\colon C^{\bullet} \to D^{\bullet}$. Define
+$f[n]\colon C[n] \to D[n]$ by the formula $f[n]^{p} = f^{n+p}$.
+\end{definition}
+
+\begin{definition}\label{def:I.4.2}
+Let $f^{\bullet}, g^{\bullet}\colon C^{\bullet} \to D^{\bullet}$ be
+morphisms of complexes. A \emph{homotopy} $s^{\bullet}$ from $f^{\bullet}$
+to $g^{\bullet}$ is a sequence $s^{\bullet} = (s^{n})_{n \in \mathbb{Z}}$,
+$s^{n}\colon C^{n} \to D^{n-1}$ of morphisms, such that
+\[
+f^{n} - g^{n} = \partial^{n-1} s^{n} + s^{n+1} \partial^{n}
+\qquad\quad ; \qquad n \in \mathbb{Z}
+\]
+\end{definition}
+
+Morphisms $f$ and $g$ are said to be \emph{homotopic} if there exists a
+homotopy from $f$ to $g$, we write $f \sim g$. Homotopy is an equivalence
+relation compatible with composition. The additive group of
+\emph{homotopy classes of morphisms} from $C^{\bullet}$ to $D^{\bullet}$
+is denoted $[C^{\bullet},D^{\bullet}]$.
+
+We can now form a new additive category by considering the complexes
+$P^{\bullet}, Q^{\bullet}, ..$ in our category as objects and
+$[P^{\bullet},Q^{\bullet}]$ as the group of morphisms from $P^{\bullet}$
+to $Q^{\bullet}$. The new category is called the
+\emph{homotopy category}.
+
+A morphism of complexes $f\colon P^{\bullet} \to Q^{\bullet}$ is called a
+\emph{homotopy equivalence} if it represents an isomorphism in the
+homotopy category, i.e. if there exists a morphism of complexes
+$g\colon Q^{\bullet} \to P^{\bullet}$ such that
+\[
+fg \sim 1 \qquad \text{and} \qquad gf \sim 1
+\]
+
+\begin{definition}\label{def:I.4.3}
+For complexes $X^{\bullet}$ and $Y^{\bullet}$ let
+$\mathrm{Hom}^{\bullet}(X^{\bullet},Y^{\bullet})$ denote the complex of
+\emph{abelian groups} given by
+\[
+\mathrm{Hom}^{n}(X^{\bullet},Y^{\bullet}) =
+\prod_{p \in \mathbb{Z}} \mathrm{Hom}(X^{p}, Y^{p+n})
+\]
+and boundary operator
+\[
+[\partial^{n} f]^{p} = \partial^{n+p} f^{p} + (-1)^{n+1} f^{p+1} \partial^{p}
+\]
+Remark the key formula, $n \in \mathbb{Z}$
+\begin{iveq}\label{eq:I.4.4}
+[X^{\bullet},Y^{\bullet}[n]] =
+H^{n}\mathrm{Hom}^{\bullet}(X^{\bullet},Y^{\bullet})
+\end{iveq}
+The complex $\mathrm{Hom}^{\bullet}(X^{\bullet},Y^{\bullet})$ is obviously
+functorial, covariant in $Y^{\bullet}$ and contravariant in
+$X^{\bullet}$.
+\end{definition}
+
+We shall now introduce the main theme of a homotopy theory of complexes:
+Consider a \emph{chainwise split exact sequence} of complexes
+\[
+P^{\bullet} \xrightarrow{\;f\;} Q^{\bullet} \xrightarrow{\;g\;} R^{\bullet}
+\]
+i.e. two morphisms of complexes such that for each $n \in \mathbb{Z}$, the
+sequence
+\[
+P^{n} \xrightarrow{\;f^{n}\;} Q^{n} \xrightarrow{\;g^{n}\;} R^{n}
+\]
+is a split exact sequence. Choose for each $n \in \mathbb{Z}$ a section
+$s^{n}\colon R^{n} \to Q^{n}$ to $g^{n}$, i.e. $g^{n} s^{n} = 1$ or just
+$gs = 1$, where $s\colon R \to Q^{\bullet}$. We use the notation that
+$R$, which is $R^{\bullet}$ with the dot removed, denotes the graded
+object underlying the complex $R^{\bullet}$.
+\[
+g(\partial s - s\partial) = \partial(gs) - g(s\partial) = 0
+\]
+Thus we can find $h\colon R \to P[1]$ such that
+\begin{iveq}\label{eq:I.4.5}
+fh = \partial s - s\partial
+\end{iveq}
+Using this relation twice, we find
+\[
+f(h\partial + \partial h) = (fh)\partial + \partial(fh) =
+\]
+\[
+(\partial s - s\partial)\partial + \partial(\partial s - s\partial) =
+\partial s \partial - \partial s \partial = 0
+\]
+Using that $f$ is a monomorphism we find
+\[
+h\partial + \partial h = 0
+\]
+which shows that $h\colon R \to P[1]$ is in fact a morphism of complexes
+\begin{iveq}\label{eq:I.4.6}
+h\colon R^{\bullet} \to P^{\bullet}[1]
+\end{iveq}
+\textbf{The morphism $h$ is unique up to homotopy:}
+
+Let $\sigma\colon R \to Q$ be an alternative section of $g$ and let
+$k\colon R^{\bullet} \to P^{\bullet}[1]$ be given by
+\[
+fk = \partial\sigma - \sigma\partial
+\]
+Since $g(s - \sigma) = 0$ we can find $t\colon Q \to P$ such that
+$s - \sigma = ft$. We find that
+\[
+f(h-k) = \partial(s-\sigma) - (s-\sigma)\partial =
+\partial ft - ft\partial = f(\partial t - t\partial)
+\]
+Using that $f$ is a monomorphism we find
+\[
+h - k = \partial t - t\partial = \partial t + t(-\partial)
+\]
+which shows that $h \sim k$.
+
+\begin{definition}\label{def:I.4.7}
+With the notation above, the class of $h$ in $[R^{\bullet},P^{\bullet}[1]]$
+is called the \emph{homotopy invariant} of the chainwise split exact
+sequence $P^{\bullet} \to Q^{\bullet} \to R^{\bullet}$.
+\end{definition}
+
+For a given complex $X^{\bullet}$ our chainwise split exact sequence
+yields a short exact sequence of complexes of abelian groups
+\[
+0 \to \mathrm{Hom}^{\bullet}(X^{\bullet},P^{\bullet}) \to
+\mathrm{Hom}^{\bullet}(X^{\bullet},Q^{\bullet}) \to
+\mathrm{Hom}^{\bullet}(X^{\bullet},R^{\bullet}) \to 0
+\]
+which in turn gives rise to a long exact homology sequence with
+connecting morphism
+\begin{iveq}\label{eq:I.4.8}
+[1,h[n]]\colon [X^{\bullet},R^{\bullet}[n]] \to
+[X^{\bullet},P^{\bullet}[n+1]]
+\end{iveq}
+\textbf{Proof.} With the notation of \ref{eq:I.4.5} given morphism of complexes
+$x^{n}\colon X^{\bullet} \to R^{\bullet}[n]$. Lift this to
+$s x^{n}\colon X \to Q[n]$. The result of applying the boundary operator
+from the complex $\mathrm{Hom}^{\bullet}(X^{\bullet},Q^{\bullet}[n])$ is
+\[
+\partial s x^{n} + (-1)^{n+1} s x^{n} \partial =
+(\partial s - s\partial) x^{n} = f h x^{n}
+\]
+where we have used the formula \ref{eq:I.4.5}.
+\qed
+
+For a complex $Y^{\bullet}$ our split exact sequence yields a short exact
+sequence of complexes of abelian groups
+\[
+0 \to \mathrm{Hom}^{\bullet}(R^{\bullet},Y^{\bullet}) \to
+\mathrm{Hom}^{\bullet}(Q^{\bullet},Y^{\bullet}) \to
+\mathrm{Hom}^{\bullet}(P^{\bullet},Y^{\bullet}) \to 0
+\]
+which gives rise to a long exact homology sequence with connecting
+morphism
+\begin{iveq}\label{eq:I.4.9}
+(-1)^{n+1}[h,1]\colon [P^{\bullet},Y^{\bullet}[n]] \to
+[R^{\bullet},Y^{\bullet}[n+1]]
+\end{iveq}
+\textbf{Proof.} With the notation of \ref{eq:I.4.5} let $r\colon Q \to P$ denote the
+retraction satisfying
+\[
+rf = 1, \quad rs = 0, \quad 1 = sg + fr
+\]
+Let us first prove formula
+\begin{iveq}\label{eq:I.4.10}
+hg = r\partial - \partial r
+\end{iveq}
+It suffices to prove the formula after we have applied the monomorphism
+$f$ on both sides
+\[
+f g h = (\partial s - s\partial) g = \partial s g - s g \partial
+\]
+\[
+= \partial(1 - fr) - (1 - fr)\partial = f(r\partial - \partial r)
+\]
+Let us now consider an element of $[P^{\bullet},Y^{\bullet}[n]]$
+represented by a morphism of complexes $y^{n}\colon P^{\bullet} \to
+Y^{\bullet}[n]$. Lift this to $y^{n} r\colon Q \to Y[n]$ and apply the
+boundary operator from $\mathrm{Hom}^{\bullet}(Q^{\bullet},Y^{\bullet})$
+\[
+\partial y^{n} r + (-1)^{n+1} y^{n} r \partial =
+(-1)^{n} y^{n} \partial r + (-1)^{n+1} y^{n} r \partial =
+\]
+\[
+(-1)^{n+1} y^{n} (r\partial - \partial r) = (-1)^{n+1} y^{n} h g
+\]
+which proves the formula \ref{eq:I.4.9}
+\qed
+
+Let us consider a commutative diagram
+\[
+\begin{tikzcd}
+P^{\bullet} \arrow[r,"f"] \arrow[d,"u"'] &
+Q^{\bullet} \arrow[r,"g"] \arrow[d,"v"'] &
+R^{\bullet} \arrow[d,"w"'] \\
+U^{\bullet} \arrow[r,"a"] &
+V^{\bullet} \arrow[r,"b"] &
+W^{\bullet}
+\end{tikzcd}
+\]
+of complexes, involving chainwise split exact sequences $f,g$ and $a,b$.
+The resulting homotopy invariants $k$ and $c$ makes the following diagram
+\emph{homotopy commutative}
+\begin{iveq}\label{eq:I.4.11}
+\begin{tikzcd}
+R^{\bullet} \arrow[r,"k"] \arrow[d,"w"'] &
+P^{\bullet}[1] \arrow[d,"{u[1]}"'] \\
+W^{\bullet} \arrow[r,"c"'] &
+U^{\bullet}[1]
+\end{tikzcd}
+\end{iveq}
+\textbf{Proof.} Let $X^{\bullet}$ be an arbitrary complex. The diagram
+above give rise to a commutative diagram of complexes of abelian groups
+\[
+\begin{tikzcd}
+0 \arrow[r] & \mathrm{Hom}^{\bullet}(X^{\bullet},P^{\bullet})
+\arrow[r] \arrow[d] &
+\mathrm{Hom}^{\bullet}(X^{\bullet},Q^{\bullet}) \arrow[r] \arrow[d] &
+\mathrm{Hom}^{\bullet}(X^{\bullet},R^{\bullet}) \arrow[r] \arrow[d] & 0 \\
+0 \arrow[r] & \mathrm{Hom}^{\bullet}(X^{\bullet},U^{\bullet})
+\arrow[r] &
+\mathrm{Hom}^{\bullet}(X^{\bullet},V^{\bullet}) \arrow[r] &
+\mathrm{Hom}^{\bullet}(X^{\bullet},W^{\bullet}) \arrow[r] & 0
+\end{tikzcd}
+\]
+It follows from \ref{eq:I.2.7} and \ref{eq:I.4.8} that the following diagram is commutative
+\[
+\begin{tikzcd}
+{}[X^{\bullet},R^{\bullet}] \arrow[r,"{[1,k]}"] \arrow[d,"{[1,w]}"'] &
+{}[X^{\bullet},P^{\bullet}[1]] \arrow[d,"{[1,u[1]]}"'] \\
+{}[X^{\bullet},W^{\bullet}] \arrow[r,"{[1,c]}"'] &
+{}[X^{\bullet},U^{\bullet}[1]]
+\end{tikzcd}
+\]
+Now specify to $X^{\bullet} = R^{\bullet}$ and evaluate the maps on the
+identity of $R^{\bullet}$.
+\qed
+
+We shall now introduce a very fundamental terminology, that of
+\textbf{Triangles}
+\[
+\begin{tikzcd}[row sep=2.0em]
+{} & C^{\bullet} \arrow[ddl,ivwavy] & {} \\
+w & {} & v \\
+A^{\bullet} \arrow[ur] \arrow[rr,"u"'] & {} & B^{\bullet} \arrow[uul]
+\end{tikzcd}
+\]
+By a \emph{triangle} is understood three complexes
+$A^{\bullet}, B^{\bullet}, C^{\bullet}$ and three morphisms of complexes
+\[
+A^{\bullet} \xrightarrow{\;u\;} B^{\bullet} \xrightarrow{\;v\;}
+C^{\bullet} \xrightarrow{\;w\;} A^{\bullet}[1]
+\]
+such that there exists a chainwise split exact sequence of complexes
+\[
+P^{\bullet} \xrightarrow{\;f\;} Q^{\bullet} \xrightarrow{\;g\;} R^{\bullet}
+\]
+with homotopy invariant $h$ and homotopy equivalences $a,b,c$ making the
+following diagram homotopy commutative
+\[
+\begin{tikzcd}
+A^{\bullet} \arrow[r,"u"] \arrow[d,"a"'] &
+B^{\bullet} \arrow[r,"v"] \arrow[d,"b"'] &
+C^{\bullet} \arrow[r,"w"] \arrow[d,"c"'] &
+A^{\bullet}[1] \arrow[d,"{a[1]}"'] \\
+P^{\bullet} \arrow[r,"f"] &
+Q^{\bullet} \arrow[r,"g"] &
+R^{\bullet} \arrow[r,"h"] &
+P^{\bullet}[1]
+\end{tikzcd}
+\]
+For complexes $X^{\bullet}$ and $Y^{\bullet}$ the triangle above gives
+rise to long exact sequences
+\begin{iveq}\label{eq:I.4.12}
+\begin{gathered}
+\to [X^{\bullet},A^{\bullet}] \xrightarrow{\,{[1,u]}\,}
+[X^{\bullet},B^{\bullet}] \xrightarrow{\,{[1,v]}\,}
+[X^{\bullet},C^{\bullet}] \xrightarrow{\,{[1,w]}\,}
+[X^{\bullet},A^{\bullet}[1]] \xrightarrow{\,{[1,u[1]]}}
+[X^{\bullet},B^{\bullet}[1]] \to \\
+\to [B^{\bullet}[1],Y^{\bullet}] \xrightarrow{\,{[u[1],1]}\,}
+[A^{\bullet}[1],Y^{\bullet}] \xrightarrow{\,{[w,1]}\,}
+[C^{\bullet},Y^{\bullet}] \xrightarrow{\,{[v,1]}\,}
+[B^{\bullet},Y^{\bullet}] \xrightarrow{\,{[u,1]}}
+[A^{\bullet},Y^{\bullet}]
+\end{gathered}
+\end{iveq}
+\textbf{The mapping cone.} Let $u\colon P^{\bullet} \to Q^{\bullet}$
+denote a morphism of complexes we define the mapping cone
+$\mathrm{Con}^{\bullet}(u)$ by
+\[
+\mathrm{Con}(u) = P[1] \oplus Q, \qquad
+\partial = \begin{pmatrix} -\partial & 0 \\ -u & \partial \end{pmatrix}
+\]
+Notice that the sequence
+\[
+Q^{\bullet} \xrightarrow{\;\begin{pmatrix}0\\1\end{pmatrix}\;}
+P^{\bullet}[1] \oplus Q^{\bullet} \xrightarrow{\;(1,0)\;} P^{\bullet}[1]
+\]
+is chainwise split exact. Using the splitting $s = \binom{1}{0}$ we get
+\[
+\partial s - s \partial =
+\begin{pmatrix} -\partial & 0 \\ -u & \partial \end{pmatrix}
+\binom{1}{0} - \binom{1}{0}(-\partial) =
+\binom{0}{-u} = \binom{0}{1}(-u)
+\]
+which shows that the homotopy invariant is
+\[
+-u[1]\colon P^{\bullet}[1] \longrightarrow Q^{\bullet}[1]
+\]
+as a consequence we have a triangle
+\begin{iveq}\label{eq:I.4.13}
+\begin{tikzcd}[row sep=1.8em]
+{} & P^{\bullet}[1] \arrow[ddl,ivwavy,"{-u[1]}"'] & {} \\
+{} & {} & {} \\
+Q^{\bullet} \arrow[uur,"\binom{0}{1}"'] \arrow[rr] & {} &
+\mathrm{Con}^{\bullet}(u) \arrow[uul,"{(1,0)}"']
+\end{tikzcd}
+\end{iveq}
+\textbf{The mapping cylinder}
+
+Given a morphism $u\colon P^{\bullet} \to Q^{\bullet}$ of complexes. From
+this we derive the morphism
+\[
+\binom{1}{-u}\colon P^{\bullet} \to P^{\bullet} \oplus Q^{\bullet}
+\]
+The cone over this morphism is the mapping cylinder of $u$,
+$\mathrm{Cyl}^{\bullet}(u)$. Explicitly
+\[
+\mathrm{Cyl}^{\bullet}(u) = P[1] \oplus P \oplus Q \qquad ;
+\qquad
+\begin{pmatrix} -\partial & 0 & 0 \\ -1 & \partial & 0 \\ u & 0 & \partial \end{pmatrix}
+\]
+The mapping cylinder $\mathrm{Cyl}^{\bullet}(u)$ is homotopy equivalent
+to $Q^{\bullet}$ in a canonical way: the two morphisms of complexes
+\[
+Q^{\bullet} \xrightarrow[\;\begin{pmatrix}0\\0\\1\end{pmatrix}\;]{\qquad\quad}
+\mathrm{Cyl}^{\bullet}(u) \xrightarrow{\;\;(0,u,1)\;\;} Q^{\bullet}
+\]
+composes to the identity of $Q^{\bullet}$. The composite of these two
+morphisms in the opposite order is homotopic to the identity on
+$\mathrm{Cyl}^{\bullet}(u)$ as it follows from the formula
+\[\setlength{\arraycolsep}{2.5pt}% 终审：原 10pt 列距致 28.4pt Overfull
+\begin{pmatrix}0\\0\\1\end{pmatrix} (0,u,1) -
+\begin{pmatrix}1&0&0\\0&1&0\\0&0&1\end{pmatrix} =
+\begin{pmatrix}-\partial&0&0\\-1&\partial&0\\u&0&\partial\end{pmatrix}
+\begin{pmatrix}0&1&0\\0&0&0\\0&0&0\end{pmatrix} +
+\begin{pmatrix}0&1&0\\0&0&0\\0&0&0\end{pmatrix}
+\begin{pmatrix}-\partial&0&0\\-1&\partial&0\\u&0&\partial\end{pmatrix}
+\]
+Consider the chainwise split exact sequence
+\[
+P^{\bullet} \longrightarrow \mathrm{Cyl}^{\bullet}(u)
+\longrightarrow \mathrm{Con}^{\bullet}(u)
+\]
+explicitly given by
+\[
+\begin{array}{ccccc}
+\partial & \begin{pmatrix}0\\1\\0\end{pmatrix} &
+\begin{pmatrix}-\partial & 0 & 0\\ -1 & \partial & 0\\ u & 0 & \partial\end{pmatrix} &
+\ivmTwoThree &
+\begin{pmatrix}-\partial & 0\\ -u & \partial\end{pmatrix} \\[1.8em]
+P & \xrightarrow{\;\qquad\qquad\;\;} & P[1] \oplus P \oplus Q &
+\xrightarrow{\;\qquad\qquad\;\;} & P[1] \oplus Q
+\end{array}
+\]
+The second of the two morphisms has the section
+$\begin{pmatrix}-1&0\\0&0\\0&1\end{pmatrix}$, which we will use to
+calculate the homotopy invariant of the sequence. We have
+\[\setlength{\arraycolsep}{2.5pt}% 终审：原 10pt 列距致 26.7pt Overfull
+\begin{pmatrix}-\partial&0&0\\-1&\partial&0\\u&0&\partial\end{pmatrix}
+\begin{pmatrix}-1&0\\0&0\\0&1\end{pmatrix} -
+\begin{pmatrix}-1&0\\0&0\\0&1\end{pmatrix}
+\begin{pmatrix}-1&0\\0&0\\0&1\end{pmatrix}
+\begin{pmatrix}-\partial&0\\-u&\partial\end{pmatrix} =
+\begin{pmatrix}0&0\\1&0\\0&0\end{pmatrix} =
+\begin{pmatrix}0\\1\\0\end{pmatrix} (1,0)
+\]
+Thus we have constructed a triangle
+\[
+P^{\bullet} \longrightarrow \mathrm{Cyl}^{\bullet}(u)
+\longrightarrow \mathrm{Con}^{\bullet}(u)
+\xrightarrow{\;\;(1,0)\;\;} P[1]
+\]
+Consider the following diagram
+\[
+\begin{tikzcd}[row sep=3.0em]
+P^{\bullet} \arrow[r,"u"] \arrow[d,"1"'] &
+Q^{\bullet} \arrow[r,"\binom{0}{1}"] \arrow[d,"\begin{pmatrix}0\\0\\1\end{pmatrix}"'] &
+\mathrm{Con}^{\bullet}(u) \arrow[r,"{(1,0)}"] \arrow[d,"1"'] &
+P^{\bullet}[1] \arrow[d,"1"'] \\
+P^{\bullet} \arrow[r,"\begin{pmatrix}0\\1\\0\end{pmatrix}"'] &
+\mathrm{Cyl}^{\bullet}(u) \arrow[r,"\ivmTwoThree"'] &
+\mathrm{Con}^{\bullet}(u) \arrow[r,"{(1,0)}"] &
+P^{\bullet}[1]
+\end{tikzcd}
+\]
+The first square is homotopy commutative, since
+$\begin{pmatrix}0\\1\\0\end{pmatrix}$ has the homotopy inverse $(0,u,1)$ and
+\[
+(0,u,1)\begin{pmatrix}0\\1\\0\end{pmatrix} = u
+\]
+From this we conclude that a morphism $u\colon P^{\bullet} \to
+Q^{\bullet}$ of complexes give rise to a triangle
+\begin{iveq}\label{eq:I.4.14}
+\begin{tikzcd}[row sep=1.8em]
+{} & \mathrm{Con}^{\bullet}(u) \arrow[ddl,ivwavy,"{(1,0)}"'] & {} \\
+{} & {} & {} \\
+P^{\bullet} \arrow[rr,"u"'] & {} & Q^{\bullet} \arrow[uul,"\binom{0}{1}"]
+\end{tikzcd}
+\end{iveq}
+In fact, any triangle has this form.
+
+\begin{proposition}\label{prop:I.4.15}
+Given a chainwise split exact sequence of complexes
+\[
+P^{\bullet} \xrightarrow{\;u\;} Q^{\bullet} \xrightarrow{\;v\;} R^{\bullet}
+\]
+with homotopy invariant $w\colon R^{\bullet} \to P^{\bullet}[1]$. Then
+the following diagram\footnote{It is the relation $vu = 0$ which ensures
+that $(0,v)\colon \mathrm{Con}^{\bullet}(u) \to R^{\bullet}$ is a
+morphism of complexes.}
+\[
+\begin{tikzcd}[row sep=3.0em]
+P^{\bullet} \arrow[r,"u"] \arrow[d,"1"'] &
+Q^{\bullet} \arrow[r,"\binom{0}{1}"] \arrow[d,"1"'] &
+\mathrm{Con}^{\bullet}(u) \arrow[r,"{(1,0)}"] \arrow[d,"{(0,v)}"'] &
+P^{\bullet}[1] \arrow[d,"1"'] \\
+P^{\bullet} \arrow[r,"u"] &
+Q^{\bullet} \arrow[r,"v"] &
+R^{\bullet} \arrow[r,"w"] &
+P[1]
+\end{tikzcd}
+\]
+is homotopy commutative and the columns are homotopy equivalences.
+\end{proposition}
+
+\textbf{Proof.} According to the results preceding \ref{eq:I.4.14} it suffices to
+prove a similar result for the diagram
+\[
+\begin{tikzcd}[row sep=3.0em]
+P^{\bullet} \arrow[r,"\begin{pmatrix}0\\1\\0\end{pmatrix}"] \arrow[d,"1"'] &
+\mathrm{Cyl}^{\bullet}(u) \arrow[r,"\ivmTwoThree"] \arrow[d,"{(0,u,1)}"'] &
+\mathrm{Con}^{\bullet}(u) \arrow[r,"{(1,0)}"] \arrow[d,"{(0,v)}"'] &
+P^{\bullet}[1] \arrow[d,"1"'] \\
+P^{\bullet} \arrow[r,"u"] &
+Q^{\bullet} \arrow[r,"v"] &
+R^{\bullet} \arrow[r,"w"] &
+P^{\bullet}[1]
+\end{tikzcd}
+\]
+The first square is obviously commutative. The second square is
+commutative since $vu = 0$. From the functoriality of the homotopy
+invariant, \ref{eq:I.4.11} follows that the third square is homotopy commutative.
+It remains to prove that $(0,v)$ is a homotopy equivalence. It suffices
+to prove that $(0,v)$ induces an isomorphism after transformation by any
+of the functors of the form $[X^{\bullet},-]$, where $X^{\bullet}$ is a
+complex. We can apply the five lemma \ref{lem:I.1.7} to the diagram
+\[
+\begin{tikzcd}[column sep=1.6em]% 终审：默认 2em 致 13.1pt Overfull
+{}[X^{\bullet},P^{\bullet}] \arrow[r] &
+{}[X^{\bullet},Q^{\bullet}] \arrow[r] &
+{}[X^{\bullet},\mathrm{Con}(u)] \arrow[r] \arrow[d,"{[1,(0,v)]}"'] &
+{}[X^{\bullet},P^{\bullet}[1]] \arrow[r] \arrow[d,"1"'] &
+{}[X^{\bullet},Q^{\bullet}[1]] \arrow[d,"1"'] \\
+{}[X^{\bullet},P^{\bullet}] \arrow[r] &
+{}[X^{\bullet},Q^{\bullet}] \arrow[r] &
+{}[X^{\bullet},R^{\bullet}] \arrow[r] &
+{}[X^{\bullet},P^{\bullet}] \arrow[r] &
+{}[X^{\bullet},Q^{\bullet}[1]]
+\end{tikzcd}
+\]
+to conclude the proof.
+\qed
+
+\begin{stmt}[Turning triangles]{}\label{stmt:I.4.16}
+Given a triangle
+\[
+\begin{tikzcd}[row sep=1.8em]
+{} & C^{\bullet} \arrow[ddl,ivwavy,"h"'] & {} \\
+{} & {} & {} \\
+A^{\bullet} \arrow[rr,"f"'] & {} & B^{\bullet} \arrow[uul,"g"]
+\end{tikzcd}
+\]
+then the following diagram is a triangle
+\[
+\begin{tikzcd}[row sep=1.8em]
+{} & A^{\bullet}[1] \arrow[ddl,ivwavy,"{-f[1]}"'] & {} \\
+{} & {} & {} \\
+B^{\bullet} \arrow[rr,"g"'] & {} & C^{\bullet} \arrow[uul,"h"]
+\end{tikzcd}
+\]
+\end{stmt}
+
+\textbf{Proof.} According to Lemma \ref{prop:I.4.15} and \ref{eq:I.4.14} we can replace the
+triangle above with a mapping cone triangle. The result of turning the
+mapping cone triangle \ref{eq:I.4.14} is
+\[
+\begin{tikzcd}[row sep=1.8em]
+{} & P^{\bullet}[1] \arrow[ddl,ivwavy,"{-u[1]}"'] & {} \\
+{} & {} & {} \\
+Q^{\bullet} \arrow[uur,"\binom{0}{1}"'] \arrow[rr] & {} &
+\mathrm{Con}^{\bullet}(u) \arrow[uul,"{(1,0)}"']
+\end{tikzcd}
+\]
+which is a triangle, see \ref{eq:I.4.13}.
+\qed
+
+\begin{corollary}\label{cor:I.4.17}
+For any morphism $u\colon P^{\bullet} \to Q^{\bullet}$ of complexes there
+exists a homotopy commutative diagram
+\[
+\begin{tikzcd}[row sep=2.4em]
+P^{\bullet} \arrow[r,"u"] \arrow[d,ivwavy] & Q^{\bullet} \arrow[d,ivwavy] \\
+C^{\bullet} \arrow[r,"f"'] & D^{\bullet}
+\end{tikzcd}
+\]
+where $f$ is a chainwise split epimorphism and the vertical arrows are
+homotopy equivalences.
+\end{corollary}
+
+\textbf{Proof.} Turn the mapping cone \ref{eq:I.4.14} twice.
+\qed
+
+\begin{stmt}[Twisting triangles]{}\label{stmt:I.4.18}
+Given a triangle
+\[
+\begin{tikzcd}[row sep=1.8em]
+{} & C^{\bullet} \arrow[ddl,ivwavy,"h"'] & {} \\
+{} & {} & {} \\
+A^{\bullet} \arrow[rr,"f"'] & {} & B^{\bullet} \arrow[uul,"g"]
+\end{tikzcd}
+\]
+Then for any $n \in \mathbb{Z}$, the diagram
+\[
+\begin{tikzcd}[row sep=1.8em]
+{} & C^{\bullet}[n] \arrow[ddl,ivwavy,"{(-1)^{n}h[n]}"'] & {} \\
+{} & {} & {} \\
+A^{\bullet}[n] \arrow[rr,"{(-1)^{n}f[n]}"'] & {} &
+B^{\bullet}[n] \arrow[uul,"{(-1)^{n}g[n]}"]
+\end{tikzcd}
+\]
+is a triangle.
+\end{stmt}
+
+\textbf{Proof.} Note first, that the second triangle above is isomorphic
+to
+\[
+\begin{tikzcd}[row sep=1.8em]
+{} & C^{\bullet}[n] \arrow[ddl,ivwavy,"{(-1)^{n}h[n]}"'] & {} \\
+{} & {} & {} \\
+A^{\bullet}[n] \arrow[rr,"{f[n]}"'] & {} &
+B^{\bullet}[n] \arrow[uul,"{g[n]}"]
+\end{tikzcd}
+\]
+via $(-1)^{n}, 1, (-1)^{n}$. The result now follows rather immediately
+from formula \ref{eq:I.4.5}.
+\qed
+
+\begin{stmt}[Filling in the third arrow]{}\label{stmt:I.4.19}
+Consider the diagram
+\[
+\begin{tikzcd}[row sep=2.6em]
+C^{\bullet} \arrow[rr,dashed] \arrow[dd,ivwavy] & {} & {} & T^{\bullet} \\
+{} & B^{\bullet} \arrow[ul] \arrow[rr,"g"'] \arrow[dl,"b"'] & {} &
+S^{\bullet} \arrow[u] \\
+A^{\bullet} \arrow[rr,"f"'] & {} & {} & R^{\bullet} \arrow[u,"v"]
+\end{tikzcd}
+\]
+consisting of triangles $ABC$ and $RST$ and arrows $f$ and $g$ making the
+bottom square homotopy commutative. Then the dotted arrow may be filled
+in making the remaining two squares homotopy commutative.
+\end{stmt}
+
+\textbf{Proof.} We may assume that the triangles are mapping cones,
+\ref{eq:I.4.14}. Consider a homotopy, realizing that the bottom square is homotopy
+commutative
+\[
+g u - v f = k\partial + \partial k
+\]
+Define $h\colon \mathrm{Con}^{\bullet}(u) \to \mathrm{Con}^{\bullet}(v)$
+to be
+\[
+\begin{pmatrix} f & 0 \\ -k & g \end{pmatrix}
+\colon A[1] \oplus B \to R[1] \oplus S
+\]
+Notice that
+\[
+\begin{pmatrix} -\partial & 0 \\ -v & \partial \end{pmatrix}
+\begin{pmatrix} f & 0 \\ -k & g \end{pmatrix} =
+\begin{pmatrix} f & 0 \\ -k & g \end{pmatrix}
+\begin{pmatrix} -\partial & 0 \\ -u & \partial \end{pmatrix}
+\]
+\[
+\begin{pmatrix} f & 0 \\ -k & g \end{pmatrix} \binom{0}{1} =
+\binom{0}{1} g \qquad ; \qquad
+f(1,0) = (1,0) \begin{pmatrix} f & 0 \\ -k & g \end{pmatrix}
+\]
+\qed
+
+\textbf{Signs}
+
+Let there be given a triangle
+\[
+\begin{tikzcd}[row sep=1.8em]
+{} & C^{\bullet} \arrow[ddl,ivwavy,"c"'] & {} \\
+{} & {} & {} \\
+A^{\bullet} \arrow[rr,"a"'] & {} & B^{\bullet} \arrow[uul,"b"]
+\end{tikzcd}
+\]
+If we replace $a$ by $-a$ and $b$ by $-b$ we still have a triangle as it
+follows by using an isomorphism of the form $(-1,1,-1)$. More generally
+we can change sign on any two of the arrows and we will still have a
+triangle. However, if we replace $c$ by $-c$ we will in general not have
+a triangle. An example is given on the basis of the following lemma.
+
+\begin{lemma}\label{lem:I.4.20}
+Given a triangle
+\[
+\begin{tikzcd}[row sep=1.8em]
+{} & C^{\bullet} \arrow[ddl,ivwavy,"c"'] & {} \\
+{} & {} & {} \\
+A^{\bullet} \arrow[rr,"a"'] & {} & B^{\bullet} \arrow[uul,"b"]
+\end{tikzcd}
+\]
+If $[A^{\bullet}[1],C^{\bullet}] = 0$, then $c$ is the only morphism from
+$C^{\bullet}$ to $A^{\bullet}[1]$ in the homotopy category that makes
+$a,b,c$ into a triangle.
+\end{lemma}
+
+\textbf{Proof.} Let $x \in [C^{\bullet},A^{\bullet}[1]]$ be such that
+$a,b,x$ form a triangle. Then according to \ref{stmt:I.4.19} we can find
+$\theta\colon C^{\bullet} \to C^{\bullet}$ such that the following
+diagram is commutative
+\[
+\begin{tikzcd}
+A^{\bullet} \arrow[r,"a"] \arrow[d,"1"'] &
+B^{\bullet} \arrow[r,"b"] \arrow[d,"1"'] &
+C^{\bullet} \arrow[r,"c"] \arrow[d,"\theta"'] &
+A^{\bullet}[1] \arrow[d,"1"'] \\
+A^{\bullet} \arrow[r,"a"] &
+B^{\bullet} \arrow[r,"b"] &
+C^{\bullet} \arrow[r,"x"] &
+A^{\bullet}[1]
+\end{tikzcd}
+\]
+Notice that $(1-\theta) b = 0$ whence we can find
+$h \in [A^{\bullet}[1],C^{\bullet}]$, such that $hc = 1-\theta$. Since
+$[A^{\bullet}[1],C^{\bullet}] = 0$ we must have $\theta = 1$ and from the
+equation $x\theta = 1c$, we conclude that $x = c$.
+\qed
+
+\begin{example}\label{ex:I.4.21}
+Consider the following triangle of complexes of abelian groups
+\[
+\begin{tikzcd}[row sep=2.6em]
+{} & {} & {} & \mathbb{Z} \arrow[d,"-3"] \\
+\mathbb{Z} \arrow[r,"\binom{1}{0}"] \arrow[d,"3"'] &
+\mathbb{Z} \oplus \mathbb{Z} \arrow[r,"{(0,1)}"] \arrow[d,"\ivmB"'] &
+\mathbb{Z} \arrow[r,"1"] \arrow[d,"3"'] &
+\mathbb{Z} \arrow[d] \\
+\mathbb{Z} \arrow[r,"\binom{1}{0}"'] &
+\mathbb{Z} \oplus \mathbb{Z} \arrow[r,"{(0,1)}"'] &
+\mathbb{Z} \arrow[r] & 0
+\end{tikzcd}
+\]
+\[
+A^{\bullet} \xrightarrow{\;a\;} B^{\bullet} \xrightarrow{\;b\;}
+C^{\bullet} \xrightarrow{\;c\;} A^{\bullet}[1]
+\]
+Notice that $[A^{\bullet}[1],B^{\bullet}] = 0$ and
+$[B^{\bullet},A^{\bullet}[1]] = \mathbb{Z}/(3)$ generated by $c$. In
+particular $c$ is not homotopic to $-c$ and we conclude from Lemma \ref{lem:I.4.20}
+that $a,b,-c$ is not a triangle.
+\end{example}
+
+\textbf{The triangle of two composable morphisms}
+
+Starting from two composable morphisms of complexes
+\[
+u\colon X^{\bullet} \to Y^{\bullet}, \qquad v\colon Y^{\bullet} \to Z^{\bullet}
+\]
+we can build a new triangle
+\begin{iveq}\label{eq:I.4.22}
+\begin{tikzcd}[row sep=1.8em]
+{} & \mathrm{Con}^{\bullet}(v) \arrow[ddl,ivwavy,"\ivmC"'] & {} \\
+{} & {} & {} \\
+\mathrm{Con}^{\bullet}(u) \arrow[rr,"\ivmD"'] & {} &
+\mathrm{Con}^{\bullet}(vu) \arrow[uul,"\ivmE"]
+\end{tikzcd}
+\end{iveq}
+\textbf{Verification\footnote{To simplify the notation we write
+$u$ instead of $u[1]$. The same convention applies whenever
+$u[1]$ causes notational inconveniences.}}
+
+We shall derive this triangle from the mapping cone triangle
+\[
+\begin{tikzcd}[row sep=1.8em]
+{} & \mathrm{Con}^{\bullet}(V) \arrow[ddl,ivwavy,"\ivmF"'] & {} \\
+{} & {} & {} \\
+\ivmG\;\; \mathrm{Con}^{\bullet}(u) \arrow[rr,"{V=\ivmD}"'] & {} &
+\mathrm{Con}^{\bullet}(vu)\;\; \ivmI \arrow[uul,"\ivmJ"]
+\end{tikzcd}
+\]
+and the following identfication $\mathrm{Con}^{\bullet}(v)$ and
+$\mathrm{Con}^{\bullet}(V)$
+\[
+\begin{tikzcd}[row sep=0.6em]
+\ivmL\;\; \mathrm{Con}^{\bullet}(v)
+\arrow[rr,shift left=1.0em,"\ivmJ"] & {} &
+\mathrm{Con}^{\bullet}(V) \arrow[ll,shift left=1.0em,"\ivmK"']
+\end{tikzcd}
+\quad ; \quad \ivmM
+\]
+using the explicit homotopy
+\[
+\ivmK \begin{pmatrix} 0 & 1 & u & 0 \\ 0 & 0 & 0 & 1 \end{pmatrix} -
+\begin{pmatrix} 1&0&0&0\\0&1&0&0\\0&0&1&0\\0&0&0&1 \end{pmatrix} =
+\begin{pmatrix} -1&0&0&0\\0&0&u&0\\0&0&-1&0\\0&0&0&0 \end{pmatrix} =
+\]
+\[
+\begin{pmatrix} \partial&0&0&0\\ u&-\partial&0&0\\ -1&0&-\partial&0\\
+0&-v&-vu&\partial \end{pmatrix}
+\begin{pmatrix} 0&0&1&0\\ 0&0&0&0\\ 0&0&0&0\\ 0&0&0&0 \end{pmatrix} +
+\begin{pmatrix} 0&0&1&0\\ 0&0&0&0\\ 0&0&0&0\\ 0&0&0&0 \end{pmatrix}
+\begin{pmatrix} \partial&0&0&0\\ u&-\partial&0&0\\ -1&0&-\partial&0\\
+0&-v&-vu&\partial \end{pmatrix}
+\]
+% ===== make_ch01_sec05.py =====
+
+\section{Abelian categories}\label{sec:I.5}
+
+A category which is additive and exact is called an \emph{abelian
+category}. Throughout this section we shall work in a fixed abelian
+category. A close analysis of the cocartesian diagrams will be of great
+use when it comes to construction of injective resolutions.
+
+\begin{definition}\label{def:I.5.1}
+A commutative diagram
+\[
+\begin{tikzcd}
+A \arrow[r,"f"] \arrow[d,"a"'] & B \arrow[d,"b"'] \\
+C \arrow[r,"g"'] & D
+\end{tikzcd}
+\]
+is called \emph{cocartesian} if whenever given a pair of morphisms
+$p\colon B \to X$ and $q\colon C \to X$ with $pf = qa$ there exists a
+unique morphism $r\colon D \to X$ with $rb = p$ and $rg = q$.
+\end{definition}
+
+Given morphisms $a$ and $f$ as above we can always find $b$ and $g$
+making the diagram cocartesian: For $D$ take a cokernel for the morphism
+\[
+(a,-f)\colon A \longrightarrow C \oplus B
+\]
+The dual notion is \emph{cartesian diagram}.
+
+\begin{proposition}\label{prop:I.5.2}
+Consider a cocartesian diagram
+\[
+\begin{tikzcd}
+A \arrow[r,"f"] \arrow[d,"a"'] & B \arrow[d,"b"'] \\
+C \arrow[r,"g"'] & D
+\end{tikzcd}
+\]
+$1)$ $\mathrm{Cok}\, a \hookrightarrow \mathrm{Cok}\, b, \quad
+\mathrm{Cok}\, f \hookrightarrow \mathrm{Cok}\, g$.
+
+$2)$ The morphisms $\mathrm{Ker}\, a \to \mathrm{Ker}\, b, \quad
+\mathrm{Ker}\, f \to \mathrm{Ker}\, g$ are epimorphisms. - These two
+epimorphisms have isomorphic kernels.
+
+$3)$ Our cocartesian diagram is in addition cartesian if and only if
+\[
+\mathrm{Ker}\, a \to \mathrm{Ker}\, b \qquad \text{and} \qquad
+\mathrm{Ker}\, f \to \mathrm{Ker}\, g
+\]
+are isomorphisms.
+\end{proposition}
+
+\textbf{Proof.} $1)$ Follows by direct verification. $2)$ We can express
+the assumption that the diagram is cocartesian, by saying that the
+sequence
+\[
+A \xrightarrow{\;\binom{a}{-f}\;} C \oplus B \xrightarrow{\;(g,b)\;}
+D \longrightarrow 0
+\]
+is exact. Let $\widetilde{A}$ denote the coimage for
+$\binom{a}{-f}$. There results an exact sequence
+\[
+0 \hookrightarrow \widetilde{A} \xrightarrow{\;\begin{pmatrix}\widetilde{a}\\-\widetilde{f}\end{pmatrix}\;}
+C \oplus B \xrightarrow{\;(g,b)\;} D \longrightarrow 0
+\]
+which proves that the diagram
+\[
+\begin{tikzcd}
+\widetilde{A} \arrow[r,"\widetilde{f}"] \arrow[d,"\widetilde{a}"'] &
+B \arrow[d,"b"'] \\
+C \arrow[r,"g"'] & D
+\end{tikzcd}
+\]
+is cartesian. By the statement dual to $1)$ we find isomorphisms
+\[
+\mathrm{Ker}\, \widetilde{a} \hookrightarrow \mathrm{Ker}\, b, \qquad
+\mathrm{Ker}\, \widetilde{f} \hookrightarrow \mathrm{Ker}\, g.
+\]
+It is easy to verify that the morphism
+\[
+\mathrm{Ker}\, a \to \mathrm{Ker}\, \widetilde{a}, \qquad
+\mathrm{Ker}\, f \to \mathrm{Ker}\, \widetilde{f}
+\]
+are epimorphisms, \ref{cor:I.1.5}. The last statement of $2)$ follows from \ref{prop:I.1.3}. -
+$3)$ If the diagram is cartesian, it follows by a statement dual to
+$1)$, that the kernels are isomorphic. - To prove the converse, one
+checks that the morphism
+$\binom{a}{-f}\colon A \to C \oplus B$ is a monomorphism.
+\qed
+
+\begin{stmt}[Homology and homotopy]{}\label{stmt:I.5.3}
+Let $P^{\bullet}$ and $Q^{\bullet}$ be chain complexes. Homotopic chain
+map $f, g\colon P^{\bullet} \to Q^{\bullet}$ will induce the same map on
+homology, i.e.
+\[
+H^{n}(f) = H^{n}(g) \qquad ; \qquad n \in \mathbb{N}.
+\]
+\end{stmt}
+
+\textbf{Proof.} Let $s = (s^{n})_{n \in \mathbb{Z}}$ be a homotopy from
+$f$ to $g$, i.e.
+\[
+g^{n} - f^{n} = s^{n+1} \partial^{n} + \partial^{n-1} s^{n} \qquad ;
+\qquad n \in \mathbb{Z}
+\]
+Notice that the following diagram is commutative
+\[
+\begin{tikzcd}[row sep=2.2em]
+{} & Z^{n}(P^{\bullet}) \arrow[dl,"\sigma^n"'] \arrow[d,"Z^{n}(g-f)"'] & {} \\
+Q^{n-1} \arrow[r,"d^{n-1}"'] & Z^{n}(Q^{\bullet}) & {}
+\end{tikzcd}
+\]
+where $\sigma^{n}$ is the restriction of $s^{n}$ to $Z^{n}(P^{\bullet})$
+and $d^{n-1}$ is the result of factoring $\partial^{n-1}$ through the
+canonical monomorphism $Z^{n}(Q^{\bullet}) \to Q^{n}$. Notice that
+\[
+\mathrm{Cok}(d^{n-1}) = H^{n}(Q^{\bullet})
+\]
+from which the result follows.
+\qed
+
+\begin{stmt}[The connecting morphism]{}\label{stmt:I.5.4}
+Let there be given a chainwise split exact sequence of complexes
+\[
+0 \longrightarrow P^{\bullet} \xrightarrow{\;f\;} Q^{\bullet}
+\xrightarrow{\;g\;} R^{\bullet} \longrightarrow 0
+\]
+The homotopy invariant $h\colon R^{\bullet} \to P^{\bullet}[1]$ from \ref{def:I.4.7}
+will induce a morphism in homology
+\[
+H^{n}(h)\colon H^{n}(R^{\bullet}) \to H^{n+1}(P^{\bullet})
+\]
+which is identical with the connecting morphism introduced in \ref{eq:I.2.3}.
+\end{stmt}
+
+\textbf{Proof.} Let us introduce the objects
+\[
+K^{n} = \mathrm{Ker}(\partial^{n} g^{n}) \qquad\qquad
+C^{n+1} = \mathrm{Cok}(\partial^{n} f^{n})
+\]
+\[
+\begin{tikzcd}[row sep=2.8em]
+K^{n} \arrow[dr,"i^n"'] & {} & {} & {} \\
+P^{n} \arrow[r,Rightarrow,shift left=0.8em,"f^n"] \arrow[d,"\partial^n"'] &
+Q^{n} \arrow[l,shift left=0.8em,"r^n"']
+\arrow[r,Rightarrow,shift left=0.8em,"g^n"] \arrow[d,"\partial^n"'] &
+R^{n} \arrow[d,"\partial^n"'] & {} \\
+P^{n+1} \arrow[r,"f^{n+1}"'] &
+Q^{n+1} \arrow[r,Rightarrow,"g^{n+1}"'] \arrow[dr,"p^{n+1}"'] &
+R^{n+1} & {} \\
+{} & {} & C^{n+1} & {}
+\end{tikzcd}
+\]
+According to Lemma \ref{lem:I.2.8} it must be proved that
+\[
+p f h g i = p \partial i
+\]
+Choose a splitting $s\colon R \to Q$ of $g$. We can write
+$fh = \partial s - s\partial$ and whence
+\[
+p f h g i = p(\partial s - s\partial) g i = p \partial s g i
+\]
+let now $r\colon Q \to P$ be a retraction of $f$ such that
+$1 = fr + sg$. Then
+\[
+p f h g i = p \partial(1 - fr) i = p \partial i - p \partial f r i
+\]
+Notice that $p \partial f = 0$ by the definition of $p$.
+\qed
+
+\begin{corollary}\label{cor:I.5.5}
+A triangle of complexes
+\[
+\begin{tikzcd}[row sep=1.8em]
+{} & Z^{\bullet} \arrow[ddl,ivwavy,"w"'] & {} \\
+{} & {} & {} \\
+X^{\bullet} \arrow[rr,"u"'] & {} & Y^{\bullet} \arrow[uul,"v"]
+\end{tikzcd}
+\]
+will induce a long exact homology sequence
+\[
+\begin{tikzcd}[row sep=2.6em, column sep=2.0em]
+\arrow[r] & H^{n}(X^{\bullet}) \arrow[r,"H^{n}(u)"] &
+H^{n}(Y^{\bullet}) \arrow[r,"H^{n}(v)"] &
+H^{n}(Z^{\bullet}) \arrow[r] & {} \arrow[d] \\
+{} & & & & {} \arrow[llll,"H^{n}(w)"] \arrow[d] \\
+\arrow[r] & H^{n+1}(X^{\bullet}) \arrow[r,"H^{n+1}(u)"] &
+H^{n+1}(Y^{\bullet}) \arrow[r,"H^{n+1}(v)"] &
+H^{n+1}(Z^{\bullet}) \arrow[r] & {}
+\end{tikzcd}
+\]
+\end{corollary}
+
+\begin{definition}\label{def:I.5.6}
+A morphism of complexes $f\colon X^{\bullet} \to Y^{\bullet}$ is called a
+\emph{quasi-isomorphism} if $H^{n}(f)\colon H^{n}(X^{\bullet}) \to
+H(Y^{\bullet})$ is an isomorphism for all $n \in \mathbb{Z}$.
+\end{definition}
+
+Notice that $f\colon X^{\bullet} \to Y^{\bullet}$ is a
+quasi-isomorphism if and only if $H^{\bullet}(\mathrm{Con}^{\bullet}(f))
+= 0$ as it follows by considering the mapping cone triangle \ref{eq:I.4.14}
+\[
+\begin{tikzcd}[row sep=1.8em]
+{} & \mathrm{Con}^{\bullet}(f) \arrow[ddl,ivwavy] & {} \\
+{} & {} & {} \\
+X^{\bullet} \arrow[rr] & {} & Y^{\bullet}
+\end{tikzcd}
+\]
+and the long homology sequence \ref{cor:I.5.5}.
+
+\textbf{Truncation.} Let $K^{\bullet}$ denote a complex and
+$n \in \mathbb{Z}$. We form a new complex
+\[
+{}^{\tau}_{\le n} K^{\bullet} \quad \cdots \to K^{n-2} \to K^{n-1} \to
+\mathrm{Ker}\, \partial^{n} \to 0 \ \cdots
+\]
+Notice the canonical inclusion
+\begin{iveq}\label{eq:I.5.7}
+{}^{\tau}_{\le n} K^{\bullet} \longrightarrow K^{\bullet}
+\end{iveq}
+induces an isomorphism on homology in levels $\le n$. Notice also that
+homotopic morphisms $f, g\colon K^{\bullet} \to L^{\bullet}$ will induce
+homotopic morphisms
+\[
+f, g\colon {}^{\tau}_{\le n} K^{\bullet} \longrightarrow
+{}^{\tau}_{\le n} L^{\bullet}
+\]
+Similarly we define the complex
+\[
+{}^{\tau}_{\ge n} K^{\bullet}\colon \quad 0 \to \mathrm{Cok}\,
+\partial^{n-1} \to K^{n+1} \to K^{n+2} \to \cdots
+\]
+which comes equipped with a canonical morphism
+\begin{iveq}\label{eq:I.5.8}
+K^{\bullet} \longrightarrow {}^{\tau}_{\ge n} K^{\bullet}
+\end{iveq}
+which induces an isomorphism on homology in levels $\ge n$. Notice again
+that formation of ${}^{\tau}_{\ge n}$ carries over to the homotopy
+category. - We can establish a relationship between these by noticing
+that the composite
+\[
+{}^{\tau}_{\le n} K^{\bullet} \longrightarrow K^{\bullet}
+\longrightarrow {}^{\tau}_{\ge n+1} K^{\bullet}
+\]
+is zero and induces a quasi-isomorphism
+\begin{iveq}\label{eq:I.5.9}
+K^{\bullet} / {}^{\tau}_{\le n} K^{\bullet} \longrightarrow
+{}^{\tau}_{\ge n+1} K^{\bullet}
+\end{iveq}
+% ===== make_ch01_sec06.py =====
+
+\section{Injective resolutions}\label{sec:I.6}
+
+In this section we shall work in a fixed abelian category
+$\mathcal{A}$. We say that an object $I$ of $\mathcal{A}$ is
+\emph{injective} if for any monomorphism $f\colon X \to Y$ and any
+morphism $x\colon X \to I$, there exists a morphism $y\colon Y \to I$
+with $x = yf$.
+\[
+\begin{tikzcd}
+0 \arrow[r] & X \arrow[r,"f"] \arrow[d,"x"'] & Y \arrow[dl,dashed,"y"'] \\
+& I &
+\end{tikzcd}
+\]
+Let $I$ be an injective object of $\mathcal{A}$. Any short exact
+sequence in $\mathcal{A}$
+\[
+0 \to X \to Y \to Z \to 0
+\]
+give rise to an exact sequence
+\[
+0 \to \mathrm{Hom}(Z,I) \to \mathrm{Hom}(Y,I) \to \mathrm{Hom}(X,I) \to 0
+\]
+as it follows from the definition.
+
+In the rest of this section we shall assume that $\mathcal{A}$ has
+\emph{enough injectives}, i.e. that any object of $\mathcal{A}$ admits a
+monomorphism into an injective object. - We shall mostly be concerned
+with \emph{bounded below complexes}, i.e. complexes $K^{\bullet}$ with
+$K^{n} = 0$ for $n \ll 0$.
+
+\begin{theorem}\label{thm:I.6.1}
+Any bounded below complex $X^{\bullet}$ admits a quasi-isomorphism
+$f\colon X^{\bullet} \to I^{\bullet}$ into a bounded below complex of
+injective objects (\emph{an injective resolution of} $X^{\bullet}$)
+\end{theorem}
+
+\textbf{Proof.} We shall proceed by increasing induction on
+$n \in \mathbb{Z}$. Suppose $f$ has already been constructed up to level
+$n \in \mathbb{Z}$. That is we have the solid diagram
+\[
+\begin{tikzcd}[execute at end picture/.append={
+  \node[circle,draw,minimum size=3.2em] at
+    (barycentric cs:\tikzcdmatrixname-1-4=1,\tikzcdmatrixname-1-5=1,
+            \tikzcdmatrixname-2-4=1,\tikzcdmatrixname-2-5=1) {};
+}]
+\arrow[r] & X^{n-1} \arrow[r] \arrow[d,"f^{n-1}"'] &
+X^{n} \arrow[r] \arrow[d,"f^n"'] &
+\pZ^{n}(X^{\bullet}) \arrow[d] \arrow[r,"\bar\partial^{n}"] &
+Z^{n+1}(X^{\bullet}) \arrow[r] \arrow[d,dashed] &
+X^{n+1} \arrow[d,dashed] \\
+\arrow[r] & I^{n-1} \arrow[r,"\partial^{n-1}"'] &
+I^{n} \arrow[r] &
+\mathrm{Cok}(\partial^{n-1}) \arrow[r,dashed] &
+Y^{n+1} \arrow[r] & I^{n+1}
+\end{tikzcd}
+\]
+We shall assume this done in such a way that
+\[
+0 \to H^{n}(X^{\bullet}) \to \mathrm{Cok}(\partial^{n-1})
+\]
+is exact, here we identify $H^{n}(X^{\bullet})$ with the kernel of
+$\bar\partial^{n}$, \ref{eq:I.2.6}. Now fill in the two dotted arrows to make the
+circled square cocartesian. It follows from \ref{prop:I.5.2} that the circled square
+gives rise to an exact sequence
+\[
+0 \to H^{n}(X^{\bullet}) \to \mathrm{Cok}(\partial^{n-1}) \to Y^{n+1}
+\to H^{n+1}(X^{\bullet}) \to 0
+\]
+Next, choose a monomorphism $Y^{n+1} \to I^{n+1}$ with $I^{n+1}$
+injective and fill in the last dotted arrow at random. Notice that
+\[
+0 \to \mathrm{Cok}(I^{n} \to Y^{n+1}) \to
+\mathrm{Cok}(I^{n} \to I^{n+1})
+\]
+is exact, which concludes the inductive step.
+\qed
+
+\begin{theorem}\label{thm:I.6.2}
+Let $I^{\bullet}$ be a bounded below complex of injective objects. Any
+quasi-isomorphism $c\colon X^{\bullet} \to Y^{\bullet}$ induces an
+isomorphism
+\[
+[c,1]\colon [Y^{\bullet},I^{\bullet}] \cong [X^{\bullet},I^{\bullet}]
+\]
+\end{theorem}
+
+\textbf{Proof.} Consider the mapping cone triangle \ref{eq:I.4.14}
+\[
+\begin{tikzcd}[row sep=1.8em]
+{} & C^{\bullet} \arrow[ddl,ivwavy] & {} \\
+{} & {} & {} \\
+X^{\bullet} \arrow[rr] & {} & Y^{\bullet} \arrow[uul]
+\end{tikzcd}
+\]
+It follows from the long homology sequence I.\ref{cor:I.5.5}
+\[
+\to H^{n}(X^{\bullet}) \to H^{n}(Y^{\bullet}) \to H^{n}(C^{\bullet}) \to
+H^{n+1}(X^{\bullet}) \to H^{n+1}(Y^{\bullet})
+\]
+that $H^{n}(C^{\bullet}) = 0$ for all $n \in \mathbb{Z}$. Next consider
+the homotopy sequence induced by $[-,I^{\bullet}]$
+\[
+\to [C^{\bullet},I^{\bullet}] \to [Y^{\bullet},I^{\bullet}] \to
+[X^{\bullet},I^{\bullet}] \to [C^{\bullet}[-1],I^{\bullet}] \to
+\]
+to see that it suffices to prove that
+\begin{iveq}\label{eq:I.6.3}
+\begin{minipage}{0.72\textwidth}
+$[C^{\bullet},I^{\bullet}] = 0$ \emph{whenever} $C^{\bullet}$
+\emph{is a complex with} $H^{\bullet}(C^{\bullet}) = 0$, \emph{and}
+$I^{\bullet}$ \emph{is a bounded below complex of injectives}.
+\end{minipage}
+\end{iveq}
+We must prove that any morphism of complexes $f\colon C^{\bullet} \to
+I^{\bullet}$ is homotopic to zero. We are going to construct a homotopy
+by induction on $n \in \mathbb{Z}$. Suppose we have already constructed
+$s^{p}\colon C^{p} \to I^{p-1}$ for all $p \le n$ with
+\[
+s^{p} \partial^{p-1} + \partial^{p-2} s^{p-1} = f^{p-1} \qquad ; \qquad
+p \le n
+\]
+We shall proceed to construct $s^{n+1}\colon C^{n+1} \to I^{n}$ such
+that the relation above holds with $p = n+1$.
+\[
+\begin{tikzcd}[row sep=3.0em, column sep=1.7em]% 终审：默认 2em 致 14.6pt Overfull
+\arrow[rr] & C^{n-3} \arrow[r,"\partial^{n-3}"] \arrow[d,"f^{n-3}"'] &
+C^{n-2} \arrow[r,"\partial^{n-2}"] \arrow[d,"f^{n-2}"'] &
+C^{n-1} \arrow[r,"\partial^{n-1}"] \arrow[d,"f^{n-1}"'] &
+C^{n} \arrow[r,"\bar\partial^{n}"] \arrow[d,"f^n"'] &
+\mathrm{Cok}(\partial^{n-1}) \arrow[r,"i^n"] &
+C^{n+1} \arrow[dl,dashed,"s^{n+1}"'] \\
+\arrow[rr] & I^{n-3} \arrow[r,"\partial^{n-3}"'] &
+I^{n-2} \arrow[r,"\partial^{n-2}"'] &
+I^{n-1} \arrow[r,"\partial^{n-1}"'] &
+I^{n} \arrow[ur,dashed,"\sigma^{n+1}"'] & {} & {}
+\end{tikzcd}
+\]
+The following calculation shows that
+$(f^{n} - \partial^{n-1} s^{n}) \partial^{n-1} = 0$
+\[
+(f^{n} - \partial^{n-1} s^{n}) \partial^{n-1} =
+\partial^{n-1} f^{n-1} - \partial^{n-1} s^{n} \partial^{n-1} =
+\]
+\[
+= \partial^{n-1} s^{n} \partial^{n-1} + \partial^{n-1} \partial^{n-2}
+s^{n-1} - \partial^{n-1} s^{n} \partial^{n-1} = 0
+\]
+Let $\partial^{n}\colon C^{n} \to C^{n-1}$ be factorized
+\[
+C^{n} \xrightarrow{\;\bar\partial^{n}\;} \mathrm{Cok}(\partial^{n-1})
+\xrightarrow{\;i^{n}\;} C^{n+1}
+\]
+We can find $\sigma^{n+1}\colon \mathrm{Cok}(\partial^{n-1})
+\longrightarrow I^{n}$ such that
+\[
+f^{n} - \partial^{n-1} s^{n} = \sigma^{n+1} \bar\partial^{n}
+\]
+Note, that $i^{n}\colon \mathrm{Cok}(\partial^{n-1}) \to C^{n+1}$ is a
+monomorphism. Any extension $s^{n+1}$ of $\sigma^{n+1}$ to $C^{n+1}$
+will do.
+\qed
+
+We shall now derive some consequences of \ref{thm:I.6.1} and \ref{thm:I.6.2} in terms of the
+following two categories
+\begin{iveq}\label{eq:I.6.4}
+\begin{aligned}
+K^{+}(\mathcal{A}) \qquad & \text{the homotopy category of bounded}\\
+& \text{below complexes in $\mathcal{A}$,}\\
+D^{+}(\mathcal{A}) \qquad & \text{the homotopy category of bounded}\\
+& \text{below complexes of injectives in $\mathcal{A}$}
+\end{aligned}
+\end{iveq}
+Let there for each $X^{\bullet}$ in $K^{+}(\mathcal{A})$ be chosen a
+quasi-isomorphism
+\begin{iveq}\label{eq:I.6.5}
+c\colon X^{\bullet} \longrightarrow \rho X^{\bullet}
+\end{iveq}
+where $\rho X^{\bullet}$ is an object of $D^{+}(\mathcal{A})$. For a
+morphism $f\colon X^{\bullet} \to Y^{\bullet}$ in $K^{+}(\mathcal{A})$,
+there exists one and only one morphism $\rho f\colon \rho X^{\bullet}
+\to \rho Y^{\bullet}$ making the following diagram commutative
+\[
+\begin{tikzcd}
+X^{\bullet} \arrow[r,"c"] \arrow[d,"f"'] &
+\rho X^{\bullet} \arrow[d,"\rho f"'] \\
+Y^{\bullet} \arrow[r,"c"'] &
+\rho Y^{\bullet}
+\end{tikzcd}
+\]
+It follows easily from \ref{thm:I.6.2}, that this construction yields a canonical
+isomorphism
+\begin{iveq}\label{eq:I.6.6}
+[X^{\bullet}, I^{\bullet}] = [\rho X^{\bullet}, I^{\bullet}]
+\end{iveq}
+where $X$ varies through $K^{+}(\mathcal{A})$ and $I^{\bullet}$ varies
+through $D^{+}(\mathcal{A})$. Otherwise expressed the functor
+\begin{iveq}\label{eq:I.6.7}
+\rho\colon K^{+}(\mathcal{A}) \to D^{+}(\mathcal{A})
+\end{iveq}
+is a \emph{left adjoint} to the inclusion $i\colon D^{+}(\mathcal{A})
+\to K^{+}(\mathcal{A})$. In this interpretation the resolution morphism
+$c$ from \ref{eq:I.6.5} plays the role of \emph{adjunction} morphism.
+
+\begin{theorem}\label{thm:I.6.8}
+The additive functor
+\[
+\rho\colon K^{+}(\mathcal{A}) \to D^{+}(\mathcal{A})
+\]
+transforms triangles into triangles.
+\end{theorem}
+
+\textbf{Proof.} Let us start with a triangle in $K^{+}(\mathcal{A})$
+\[
+X^{\bullet} \xrightarrow{\;f\;} Y^{\bullet} \xrightarrow{\;g\;}
+Z^{\bullet} \xrightarrow{\;h\;} X^{\bullet}[1]
+\]
+We can form the mapping cone triangle in $D^{+}(\mathcal{A})$ based on
+$\rho f\colon \rho X^{\bullet} \to \rho Y^{\bullet}$
+\[
+\begin{tikzcd}[row sep=2.0em, column sep=2.4em]
+ & Z^{\bullet} \arrow[rr,dashed] \arrow[dl,ivwavy] & &
+ \mathrm{Con}^{\bullet}(\rho f) \\
+X^{\bullet} \arrow[rr] \arrow[dr] & & Y^{\bullet} \arrow[ul]
+\arrow[dl,ivwavy] \arrow[dr] & \\
+ & \rho X^{\bullet} \arrow[rr] & & \rho Y^{\bullet} \arrow[uu]
+\end{tikzcd}
+\]
+and fill in the dotted arrow in $K^{+}(\mathcal{A})$, making the diagram
+commutative. Writing out the long homology ladder \ref{eq:I.2.7} we conclude from
+the five Lemma \ref{lem:I.1.7}, that the dotted arrow is a quasi-isomorphism. It is
+now easy to conclude the proof by means of \ref{thm:I.6.2}.
+\qed
+
+\textbf{Construction of triangles from short exact sequences of
+complexes.}
+
+Let there be given a short exact sequence of bounded below complexes in
+$\mathcal{A}$
+\[
+0 \longrightarrow P^{\bullet} \xrightarrow{\;f\;} Q^{\bullet}
+\xrightarrow{\;g\;} R^{\bullet} \longrightarrow 0
+\]
+By an injective resolution of this sequence we understand a commutative,
+not merely homotopy commutative diagram
+\begin{iveq}\label{eq:I.6.9}
+\begin{tikzcd}
+0 \arrow[r] & P^{\bullet} \arrow[r,"f"] \arrow[d,"a"'] &
+Q^{\bullet} \arrow[r,"g"] \arrow[d,"b"'] &
+R^{\bullet} \arrow[r] \arrow[d,"c"'] & 0 \\
+0 \arrow[r] & I^{\bullet} \arrow[r,"u"'] &
+J^{\bullet} \arrow[r,"v"'] &
+K^{\bullet} \arrow[r] & 0
+\end{tikzcd}
+\end{iveq}
+where the bottom sequence is exact and consists of bounded below
+complexes of injectives, and the vertical arrows are
+quasi-isomorphisms.
+
+\begin{proposition}\label{prop:I.6.10}
+Any short exact sequence of bounded below complexes has an injective
+resolution.
+\end{proposition}
+
+\textbf{Proof.} Let us first choose quasi-isomorphisms $b\colon
+Q^{\bullet} \to J^{\bullet}$ and $c\colon R^{\bullet} \to K^{\bullet}$
+where $J^{\bullet}$ and $K^{\bullet}$ are bounded below complexes of
+injectives, \ref{thm:I.6.1}. Next, choose $v\colon J^{\bullet} \to K^{\bullet}$ such
+that the following diagram is homotopy commutative, \ref{thm:I.6.2}
+\[
+\begin{tikzcd}
+Q^{\bullet} \arrow[r,"g"] \arrow[d,"b"'] &
+R^{\bullet} \arrow[d,"c"'] \\
+J^{\bullet} \arrow[r,"v"'] & K^{\bullet}
+\end{tikzcd}
+\]
+By \ref{cor:I.4.17} we may assume that $v$ is a chainwise split epimorphism. The
+diagram is homotopy commutative, so choose a homotopy $s\colon Q \to
+K[-1]$ from $cg$ to $vb$
+\[
+cg - vb = s \partial + \partial s
+\]
+Next, choose $t\colon Q \to J[-1]$ such that $s = vt$. The formula above
+may be rewritten
+\[
+cg = vb + vt \partial + \partial vt = v(b + t \partial + \partial t)
+\]
+which shows that we can modify $b$ within its homotopy class making the
+diagram commutative. We can now quite simply put $I^{\bullet} =
+\mathrm{Ker}(v)$ to obtain a commutative diagram
+\[
+\begin{tikzcd}
+0 \arrow[r] & P^{\bullet} \arrow[r,"f"] \arrow[d,"a"'] &
+Q^{\bullet} \arrow[r,"g"] \arrow[d,"b"'] &
+R^{\bullet} \arrow[r] \arrow[d,"c"'] & 0 \\
+0 \arrow[r] & I^{\bullet} \arrow[r,"u"'] &
+J^{\bullet} \arrow[r,"v"'] &
+K^{\bullet} \arrow[r] & 0
+\end{tikzcd}
+\]
+It remains to prove that $a$ is a quasi-isomorphism. To see this write
+out the long homology sequences and apply the five lemma.
+\qed
+
+A resolution as the one in \ref{eq:I.6.7} gives rise to a triangle in
+$D^{+}(\mathcal{A})$
+\begin{iveq}\label{eq:I.6.11}
+\begin{tikzcd}[row sep=1.8em]
+{} & K^{\bullet} \arrow[ddl,ivwavy,"w"'] & {} \\
+{} & {} & {} \\
+I^{\bullet} \arrow[rr,"u"'] & {} & J^{\bullet} \arrow[uul,"v"]
+\end{tikzcd}
+\end{iveq}
+this triangle is unique up to homotopy.
+
+\textbf{Proof.} Let $X^{\bullet}$ be an arbitrary bounded below complex
+of injective objects. A diagram like \ref{eq:I.6.9} will give rise to two exact
+sequences of complexes of abelian groups and a commutative diagram
+\[
+\begin{tikzcd}
+0 \arrow[r] & \mathrm{Hom}^{\bullet}(K^{\bullet},X^{\bullet})
+\arrow[r] \arrow[d] &
+\mathrm{Hom}^{\bullet}(J^{\bullet},X^{\bullet}) \arrow[r] \arrow[d] &
+\mathrm{Hom}^{\bullet}(I^{\bullet},X^{\bullet}) \arrow[r] \arrow[d] & 0 \\
+0 \arrow[r] & \mathrm{Hom}^{\bullet}(R^{\bullet},X^{\bullet})
+\arrow[r] &
+\mathrm{Hom}^{\bullet}(Q^{\bullet},X^{\bullet}) \arrow[r] &
+\mathrm{Hom}^{\bullet}(P^{\bullet},X^{\bullet}) \arrow[r] & 0
+\end{tikzcd}
+\]
+By taking homology we obtain two sets of connecting morphisme, making
+the following diagram commute
+\[
+\begin{tikzcd}
+{}[I^{\bullet},X^{\bullet}] \arrow[rr] & {} &
+{}[K^{\bullet},X^{\bullet}[1]] \\
+{}[P^{\bullet},X^{\bullet}] \arrow[rr] \arrow[u,ivwavy,"{[c,1]}"'] & {} &
+{}[R^{\bullet},X^{\bullet}[1]] \arrow[u,ivwavy,"{[a,1]}"']
+\end{tikzcd}
+\]
+According to formula \ref{eq:I.4.9} the bottom homomorphism is $-[w,1]$, where $w$
+is the third side in the triangle. This description fixes $w$ and
+thereby shows that the triangle is unique.
+\qed
+
+In terms of the resolution functor $\rho$ we have assigned to the short
+exact sequence of complexes a definite triangle
+\begin{iveq}\label{eq:I.6.12}
+\begin{tikzcd}[row sep=1.8em]
+{} & \rho R^{\bullet} \arrow[ddl,ivwavy,"{{\theta(f,g)}}"'] & {} \\
+{} & {} & {} \\
+\rho P^{\bullet} \arrow[rr] & {} & \rho Q^{\bullet} \arrow[uul,"\rho g"]
+\end{tikzcd}
+\end{iveq}
+Given a commutative diagram of complexes in $\mathcal{A}$
+\[
+\begin{tikzcd}
+0 \arrow[r] & P^{\bullet} \arrow[r,"f"] \arrow[d,"u"'] &
+Q^{\bullet} \arrow[r,"g"] \arrow[d,"v"'] &
+R^{\bullet} \arrow[r] \arrow[d,"w"'] & 0 \\
+0 \arrow[r] & U^{\bullet} \arrow[r,"a"'] &
+V^{\bullet} \arrow[r,"b"'] &
+W^{\bullet} \arrow[r] & 0
+\end{tikzcd}
+\]
+with exact rows. Then the following diagram is commutative
+\begin{iveq}\label{eq:I.6.13}
+\begin{tikzcd}
+\rho R^{\bullet} \arrow[r,"{{\theta(f,g)}}"] \arrow[d,"\rho w"'] &
+\rho P^{\bullet}[1] \arrow[d,"{{\rho u[1]}}"'] \\
+\rho W^{\bullet} \arrow[r,"{{\theta(a,b)}}"'] & \rho J^{\bullet}[1]
+\end{tikzcd}
+\end{iveq}
+as it follows by a consideration similar to the one made in the proof of
+\ref{eq:I.6.11}.
+
+\textbf{Truncation in the derived category}
+
+For an integer $n$ consider the two endofunctors ${}^{\tau}_{\le n}$ and
+${}^{\tau}_{\ge n+1}$ of $K^{+}(\mathcal{A})$. These give rise to two
+endofunctors $\rho {}^{\tau}_{\le n}$ and $\rho {}^{\tau}_{\ge n+1}$ of
+$D^{+}(\mathcal{A})$ which we shall still denote by
+${}^{\tau}_{\le n}$ and ${}^{\tau}_{\ge n+1}$ when no confusion is
+possible. For $X^{\bullet}$ in $D^{+}(\mathcal{A})$ we shall construct a
+triangle in $D^{+}(\mathcal{A})$
+\begin{iveq}\label{eq:I.6.14}
+\begin{tikzcd}[row sep=1.8em]
+{} & {}^{\tau}_{\ge n+1} X^{\bullet} \arrow[ddl,ivwavy] & {} \\
+{} & {} & {} \\
+{}^{\tau}_{\le n} X^{\bullet} \arrow[rr] & {} & X^{\bullet}
+\arrow[uul]
+\end{tikzcd}
+\end{iveq}
+which depends functorially on $X^{\bullet}$. To do so we start with the
+short exact sequence of complexes in $\mathcal{A}$
+\[
+0 \to {}^{\tau}_{\le n} X^{\bullet} \to X^{\bullet} \to
+X^{\bullet} / {}^{\tau}_{\le n} X^{\bullet} \to 0
+\]
+this we can combine with the quasi-isomorphism \ref{eq:I.5.9}
+\[
+X^{\bullet} / {}^{\tau}_{\le n} X^{\bullet} \longrightarrow
+{}^{\tau}_{\ge n+1} X^{\bullet}
+\]
+and apply the previous procedure.
+
+Let us analyse this a bit closer: Let $\mathcal{D}^{\le n}$ and
+$\mathcal{D}^{\ge n+1}$ denote the full subcategories of
+$\mathcal{D} = D^{+}(\mathcal{A})$ whose objects are complexes
+$X^{\bullet}$ with
+\begin{iveq}\label{eq:I.6.15}
+\begin{aligned}
+\mathcal{D}^{\le n}\colon & \qquad H^{i}(X^{\bullet}) = 0 \qquad ; \qquad i > n\\
+\mathcal{D}^{\ge n+1}\colon & \qquad H^{i}(X^{\bullet}) = 0 \qquad ; \qquad i < n+1
+\end{aligned}
+\end{iveq}
+These two categories satisfies
+\begin{iveq}\label{eq:I.6.16}
+[I^{\bullet},J^{\bullet}] = 0 \qquad \text{for} \quad
+I^{\bullet} \in \mathcal{D}^{\le n} \quad \text{and} \quad
+J^{\bullet} \in \mathcal{D}^{\ge n+1}
+\end{iveq}
+\textbf{Proof.} The complex $J^{\bullet}$ is a bounded below complex of
+injectives with $H^{i}(J^{\bullet}) = 0$ for $i \le n$. It follows
+easily, that $\mathrm{Cok}(\partial^{i})$ is an injective object for
+$i \le n$, whence the complex ${}^{\tau}_{\ge n+1} J^{\bullet}$ is a
+complex of injectives, homotopy equivalent to $J^{\bullet}$. The
+assumption on $I^{\bullet}$ implies that ${}^{\tau}_{\le n} I^{\bullet}
+\to I^{\bullet}$ is a quasi-isomorphism. Whence by \ref{thm:I.6.2}
+\[
+[I^{\bullet},J^{\bullet}] = [{}^{\tau}_{\le n} I^{\bullet},
+{}^{\tau}_{\ge n+1} J^{\bullet}]
+\]
+the last homotopy group is zero for trivial reasons.
+\qed
+
+With $J^{\bullet} \in \mathcal{D}^{\ge n+1}$ we deduce from \ref{eq:I.6.14} an
+exact sequence
+\[
+[{}^{\tau}_{\le n} X^{\bullet}[1], J^{\bullet}] \to
+[{}^{\tau}_{\ge n+1} X^{\bullet}, J^{\bullet}] \to
+[X^{\bullet}, J^{\bullet}] \to
+[{}^{\tau}_{\le n} X^{\bullet}, J^{\bullet}] \to
+\]
+Let us notice that quite generally, $n \in \mathbb{Z}$
+\begin{iveq}\label{eq:I.6.17}
+\begin{aligned}
+\mathcal{D}^{\le n} [ +1 ] & = \mathcal{D}^{\le n-1} \qquad \subseteq
+\qquad \mathcal{D}^{\le n} \\
+\mathcal{D}^{\ge n+1} [ -1 ] & = \mathcal{D}^{\ge n+2} \qquad \subseteq
+\qquad \mathcal{D}^{\ge n+1}
+\end{aligned}
+\end{iveq}
+Combining this with the sequence above and \ref{eq:I.6.16} we get
+\begin{iveq}\label{eq:I.6.18}
+[{}^{\tau}_{\ge n+1} X^{\bullet}, J^{\bullet}] = [X^{\bullet},
+J^{\bullet}] \qquad ; \qquad J \in \mathcal{D}^{\ge n+1}
+\end{iveq}
+which shows that ${}^{\tau}_{\ge n+1}$ is left adjoint to the inclusion
+of $\mathcal{D}^{\ge n+1}$ in $\mathcal{D}$. In a similar way we deduce
+from \ref{eq:I.6.14}, \ref{eq:I.6.16}, \ref{eq:I.6.17} that
+\begin{iveq}\label{eq:I.6.19}
+[I^{\bullet}, {}^{\tau}_{\le n} X^{\bullet}] = [I^{\bullet},
+X^{\bullet}] \qquad ; \qquad I^{\bullet} \in \mathcal{D}^{\le n}
+\end{iveq}
+which shows that ${}^{\tau}_{\le n}$ is a \emph{right adjoint} to the
+inclusion of $\mathcal{D}^{\le n}$ into $\mathcal{D}$,. Let us finally
+remark that the \emph{curly arrow} in \ref{eq:I.6.14} is unique, see \ref{lem:I.4.20}.
+
+\begin{remark}\label{rmk:I.6.20}
+Given $K^{\bullet}$ in $\mathcal{D}$, such that
+\[
+[K^{\bullet}, J^{\bullet}] = 0 \qquad \text{for all} \quad J^{\bullet}
+\quad \text{in} \quad \mathcal{D}^{\ge n+1}
+\]
+then $K^{\bullet}$ is in $\mathcal{D}^{\le n}$ as it follows from \ref{eq:I.6.18}
+and \ref{eq:I.6.16}.
+\end{remark}
+% ===== make_ch01_sec07.py =====
+
+\section{Right derived functors}\label{sec:I.7}
+
+We shall first develop the classical part of the theory of derived
+functors.
+
+Let $T\colon \mathcal{A} \to \mathcal{B}$ be a covariant additive functor
+between abelian categories $\mathcal{A}$ and $\mathcal{B}$ of which
+$\mathcal{A}$ is assumed to have enough injectives.
+
+For an object $X$ of $\mathcal{A}$ choose an \emph{injective resolution}
+of $X$, i.e.\ a long exact sequence with $I^{0}, I^{1}, \dots$ injective
+\[
+0 \to X \xrightarrow{\;\varepsilon\;} I^{0} \xrightarrow{\;\partial^{0}\;}
+I^{1} \xrightarrow{\;\partial^{1}\;} I^{2} \ \dots\dots
+\]
+Consider $X$ as a complex concentrated in degree zero, and let
+$I^{\bullet}$ denote the complex
+\[
+0 \to I^{0} \xrightarrow{\;\partial^{0}\;} I^{1}
+\xrightarrow{\;\partial^{1}\;} I^{2} \ \dots\dots
+\]
+We can then interpret the resolution above as a \emph{quasi-isomorphism}
+of complexes $\varepsilon\colon X \to I^{\bullet}$. Given a second
+resolution $X \to J^{\bullet}$, according to \ref{thm:I.6.2} there exists one and up
+to homotopy only one $\theta\colon I^{\bullet} \to J^{\bullet}$ making the
+following diagram homotopy
+\footnote{Since the complexes $I^{\bullet}$ and $J^{\bullet}$ are positive
+and the complex $X$ is concentrated in degree zero, the diagram is
+necessarily commutative.} commutative
+\[
+\begin{tikzcd}
+ & I^{\bullet} & \\
+X \arrow[ur] \arrow[dr] & & \theta \quad \varphi \\
+ & J^{\bullet} &
+\end{tikzcd}
+\]
+In the same way we construct $\varphi\colon J^{\bullet} \to I^{\bullet}$.
+It follows from \ref{thm:I.6.2}, that $\theta\varphi \sim 1$ and $\varphi\theta \sim 1$.
+In view of this uniqueness it makes sense to define for $n \in \mathbb{Z}$
+\begin{iveq}\label{eq:I.7.1}
+R^{n}T(X) = H^{n}T(I^{\bullet})
+\end{iveq}
+where $X \to I^{\bullet}$ is an injective resolution. - Given a morphism
+$f\colon X \to Y$ in $\mathcal{A}$ we shall construct a morphism
+\[
+R^{n}T(f)\colon R^{n}T(X) \to R^{n}T(Y)
+\]
+Let $X \to I^{\bullet}$ and $Y \to J^{\bullet}$ be injective resolutions.
+According to \ref{thm:I.6.2} we can choose $\psi\colon I^{\bullet} \to J^{\bullet}$,
+unique up to homotopy, making the following diagram homotopy
+\footnote{Since the complexes $I^{\bullet}$ and $J^{\bullet}$ are positive
+and the complex $X$ is concentrated in degree zero, the diagram is
+necessarily commutative.} commutative:
+\[
+\begin{tikzcd}
+X^{\bullet} \arrow[r] \arrow[d,"f"'] & I^{\bullet} \arrow[d,"\psi"'] \\
+Y^{\bullet} \arrow[r] & J^{\bullet}
+\end{tikzcd}
+\]
+In this way we have for each $n \in \mathbb{Z}$ constructed an additive
+covariant functor
+\[
+R^{n}T\colon \mathcal{A} \to \mathcal{B}
+\]
+Notice, that $R^{n}T = 0$ for $n < 0$
+
+\textbf{Connecting morphisms.} Let there be given a short exact sequence
+in $\mathcal{A}$
+\[
+0 \to X \to Y \to Z \to 0
+\]
+Then according to \ref{prop:I.6.10} we can find a commutative diagram with exact rows
+\[
+\begin{tikzcd}
+0 \arrow[r] & X \arrow[r] \arrow[d] & Y \arrow[r] \arrow[d] &
+Z \arrow[r] \arrow[d] & 0 \\
+0 \arrow[r] & I^{\bullet} \arrow[r] & J^{\bullet} \arrow[r] &
+K^{\bullet} \arrow[r] & 0
+\end{tikzcd}
+\]
+where the vertical arrows are injective resolutions. Remark that the bottom
+sequence is chainwise split, and derive a short exact sequence of
+complexes in $\mathcal{B}$
+\[
+0 \to T(I^{\bullet}) \to T(J^{\bullet}) \to T(K^{\bullet}) \to 0
+\]
+By taking homology we obtain a long exact sequence
+\begin{iveq}\label{eq:I.7.2}
+\to R^{n}T(X) \to R^{n}T(Y) \to R^{n}T(Z)
+\xrightarrow{\;\partial^{n}\;} R^{n+1}T(X) \to R^{n+1}T(Y)
+\end{iveq}
+Given a commutative diagram in $\mathcal{A}$ with exact rows
+\[
+\begin{tikzcd}
+0 \arrow[r] & X \arrow[r] \arrow[d] & Y \arrow[r] \arrow[d] &
+Z \arrow[r] \arrow[d] & 0 \\
+0 \arrow[r] & U \arrow[r] & V \arrow[r] & W \arrow[r] & 0
+\end{tikzcd}
+\]
+then there results a commutative ladder
+\begin{iveq}\label{eq:I.7.3}
+{\small\begin{tikzcd}[row sep=1.6em, column sep=1.2em]% ????74.9pt Overfull???????+???
+\arrow[r] & R^{n}T(X) \arrow[r] \arrow[d] & R^{n}T(Y) \arrow[r]
+\arrow[d] & R^{n}T(Z) \arrow[r,"{\partial^{n}}"] \arrow[d] &
+R^{n+1}T(X) \arrow[r] \arrow[d] & R^{n+1}T(Y) \arrow[r] \arrow[d] & {}
+\\
+\arrow[r] & R^{n}T(U) \arrow[r] & R^{n}T(V) \arrow[r] &
+R^{n}T(W) \arrow[r,"{\partial^{n}}"'] & R^{n+1}T(U) \arrow[r] &
+R^{n+1}T(W) \arrow[r] & {}
+\end{tikzcd}}
+\end{iveq}
+this follows from \ref{eq:I.6.13}.
+
+\textbf{Left exact functors.} Let us now assume that our additive functor
+$T\colon \mathcal{A} \to \mathcal{B}$ is \emph{left exact}, i.e.\ preserve
+kernels. This means that we may identify $T$ and $R^{0}T$.
+
+\begin{definition}\label{def:I.7.4}
+Let $T\colon \mathcal{A} \to \mathcal{B}$ be a left exact functor. An
+object $X$ of $\mathcal{A}$ is called \emph{$T$-acyclic}, if
+\[
+R^{i}T(X) = 0 \quad\text{for all}\quad i \geq 1
+\]
+\end{definition}
+
+\begin{stmt}[Acyclicity theorem]{}
+\label{thm:I.7.5}
+Let $T\colon \mathcal{A} \to \mathcal{B}$ be a left exact functor. A
+quasi-isomorphism $f\colon X^{\bullet} \to Y^{\bullet}$ between bounded
+below complexes of $T$-acyclic objects is transformed into a
+quasi-isomorphism $T(f)\colon T(X^{\bullet}) \to T(Y^{\bullet})$.
+\end{stmt}
+
+\textbf{Proof.} Consider the mapping cone \ref{eq:I.4.14} to see that it suffices to
+treat the case where $Y^{\bullet} = 0$. Let us prove that
+$\mathrm{Ker}(\partial^{m})$, the kernel of the $m$'th differential in
+$X^{\bullet}$, is $T$-acyclic. By a translation argument it suffices to
+prove that $\mathrm{Ker}(\partial^{0})$ is $T$-acyclic. Let us prove that
+\[
+R^{i}T(\mathrm{Ker}\,\partial^{0}) =
+R^{i+p}T(\mathrm{Ker}(\partial^{-p}) \quad;\quad i \geq 1,\ \ p \in \mathbb{N}
+\]
+This is done by induction on $p \in \mathbb{N}$ using the exact sequence
+\[
+0 \longrightarrow \mathrm{Ker}(\partial^{-p-1}) \longrightarrow
+X^{-p-1} \longrightarrow \mathrm{Ker}(\partial^{-p}) \longrightarrow 0
+\]
+The formula with $p$ large shows that $\mathrm{Ker}(\partial^{0})$ is
+$T$-acyclic. Let us now prove the following statement for all
+$n \in \mathbb{Z}$ "any complex $X^{\bullet}$ of $T$-acyclic objects with
+$H^{\bullet}(X^{\bullet}) = 0$ and $X^{i} = 0$ for all $i < n$ has
+$H^{0}(X^{\bullet}) = 0$ ". This is done by decreasing induction on
+$n \in \mathbb{Z}$. To see that "n $\Rightarrow$ n-1" consider the short
+exact sequence
+\[
+0 \to \tau_{\le n}X^{\bullet} \to X^{\bullet} \to
+\tau_{\ge n}X^{\bullet} \to 0
+\]
+Transform this by $T$ to get an exact sequence
+\[
+0 \to T(\tau_{\le n}X^{\bullet}) \to T(X^{\bullet}) \to
+T(\tau_{\ge n}X^{\bullet}) \to 0
+\]
+The inductive step can now be deduced from the sequence
+\[
+H^{0}(T(\tau_{\le n}X^{\bullet})) \to H^{0}(T(X^{\bullet})) \to
+H^{0}(T(\tau_{\ge n}X^{\bullet}))
+\]
+We can now conclude the proof by a translation argument.
+\qed
+
+\begin{stmt}[Theorem on unbounded complexes]{}
+\label{thm:I.7.6}
+Let $T\colon \mathcal{A} \to \mathcal{B}$ be a left exact functor with
+$R^{n}T = 0$ for some $n \in \mathbb{N}$. Then any complex $E^{\bullet}$
+in $\mathcal{A}$ admits quasi-isomorphism $E^{\bullet} \to X^{\bullet}$
+into a complex of $T$-acyclic objects.- Moreover, any quasi-isomorphism
+$f\colon X^{\bullet} \to Y^{\bullet}$ between complexes of $T$-acyclic
+objects is transformed into a quasi-isomorphism $T(f)\colon
+T(X^{\bullet}) \to T(Y^{\bullet})$.
+\end{stmt}
+
+\textbf{Proof.} Choose a short exact sequence of complexes
+\[
+0 \longrightarrow E^{\bullet} \xrightarrow{\;v\;} F^{\bullet}
+\xrightarrow{\;u\;} G^{\bullet} \longrightarrow 0
+\]
+where $F^{\bullet}$ is a complex of $T$-acyclic objects. This can for
+example be done by choosing for each $n \in \mathbb{N}$ a monomorphism
+$i^{n}\colon E^{n} \to I^{n}$ into an injective object. Put
+$F^{n} = I^{n} \oplus I^{n+1}$,
+$\partial^{n} = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$ and
+$v^{n} = \begin{pmatrix} i^{n} \\ i^{n+1}\partial^{n} \end{pmatrix}$
+and let $(u, G^{\bullet})$ be a cokernel for $v$. The morphism
+\[
+\begin{pmatrix} v \\ 0 \end{pmatrix}\colon
+E^{\bullet} \longrightarrow \mathrm{Con}^{\bullet}(u)[-1]
+\]
+is a quasi-isomorphism as it follows from the proof of \ref{prop:I.4.15}, where the
+dual statement is treated, see also XI.\ref{eq:XI.3.5}. Put $X^{(1)} =
+\mathrm{Con}^{\bullet}(u)[-1]$ and notice that this is a complex of
+objects with vanishing $R^{n-1}T$. Iterate this construction to obtain a
+sequence of quasi-isomorphisms
+\[
+E^{\bullet} \to X^{(1)} \to X^{(2)} \to \dots \to X^{(n)}
+\]
+The composite of these is a resolution of $E^{\bullet}$ by $T$-acyclic
+objects.
+
+To prove the second part of the theorem we may assume that
+$Y^{\bullet} = 0$. It follows from the proof of \ref{thm:I.7.5}, that any truncation
+$\tau_{\ge p}X^{\bullet}$ consists of $T$-acyclic objects. Notice that
+\[
+H^{p}(T(X^{\bullet})) = H^{p}(T(\tau_{\ge p-2}X^{\bullet}))
+\]
+and deduce the result from \ref{thm:I.7.5}.
+\qed
+
+\begin{corollary}\label{cor:I.7.7}
+Suppose every object of the abelian category $\mathcal{A}$ admits an
+injective resolution of length $n$, where $n$ is a fixed integer. Then any
+complex $E^{\bullet}$ admits a quasi-isomorphism $E^{\bullet} \to
+I^{\bullet}$ into a complex of injective objects.
+\end{corollary}
+
+\textbf{Proof.} We shall use the notation of the proof above and the
+theory of Ext from I.\ref{sec:I.8}. - For any objects $R$ of $\mathcal{A}$ of the
+functor $\mathrm{Ext}^{n+1}(R,-)$ is zero by assumption. It follows that
+all functors of the form $\mathrm{Ext}^{n}(R,-)$ vanish on the chain
+objects of $X^{(1)}$. More generally, all functors of the form
+$\mathrm{Ext}^{n+1-p}(R,-)$ vanish on the chain objects of $X^{(p)}$.
+Take $p = n$ to see that $X^{(n)}$ is a complex of injectives.
+\qed
+
+\begin{corollary}\label{cor:I.7.8}
+Let $T = \mathcal{A} \to \mathcal{B}$ and $U\colon \mathcal{B} \to
+\mathcal{C}$ be left exact additive functors between abelian categories
+with enough injectives. If $T$ is exact and transforms injectives into
+$U$-acyclics
+\[
+R^{n}(U \circ T) = (R^{n}U) \circ T
+\]
+\end{corollary}
+
+\textbf{Proof.} Given an object $X$ of $\mathcal{A}$ with injective
+resolution $X \to I^{\bullet}$. Choose an injective resolution
+$T(X) \to J^{\bullet}$ in $\mathcal{B}$. According to \ref{thm:I.6.2}, we can find
+$f\colon T(I^{\bullet}) \to J^{\bullet}$ making the following deagram
+commutative
+\[
+\begin{tikzcd}
+ & T(I^{\bullet}) \\
+T(X) \arrow[ur] \arrow[dr] & \\
+ & J^{\bullet}
+\end{tikzcd}
+\]
+According to \ref{thm:I.7.5}, $U(f)$ is a quasi-isomorphism.
+\qed
+
+We shall now introduce the derived functor in the sense of Verdier. - We
+can first extend our functor $T$ in the obvious way to a functor
+\[
+T^{+}\colon K^{+}(\mathcal{A}) \to K^{+}(\mathcal{B})
+\]
+We define the \emph{derived functor}\qquad
+$RT\colon D^{+}(\mathcal{A}) \to D^{+}(\mathcal{B})$
+by $RT = \rho T^{+}i$ as displayed in the diagram, $i$ denote the
+inclusion.
+\begin{iveq}\label{eq:I.7.9}
+\begin{tikzcd}
+D^{+}(\mathcal{A}) \arrow[r,"i"] \arrow[d,"RT"'] & K^{+}(\mathcal{A})
+\arrow[d,"T^{+}"] \\
+D^{+}(\mathcal{B}) \arrow[r,"\rho"'] & K^{+}(\mathcal{B})
+\end{tikzcd}
+\end{iveq}
+\begin{stmt}[Theorem]{}
+\label{thm:I.7.10}
+The derived functor
+\[
+RT\colon D^{+}(\mathcal{A}) \to D^{+}(\mathcal{B})
+\]
+transforms triangles into triangles.
+\end{stmt}
+
+\textbf{Proof.} By the formula $RT = \rho T^{+}i$ we need to check that
+each of these three functors transforms triangles into triangles. This is
+trivial for $i$, the reference for $T^{+}$ is \ref{def:I.3.9} and the reference for
+$\rho$ is \ref{thm:I.6.8}.
+\qed
+
+Given additive functors $U,V\colon \mathcal{A} \to \mathcal{B}$ and a
+natural transformation $\gamma\colon U \to V$ of additive functors. We
+can in an obvious way extend $\gamma$ to a transformation
+$\gamma^{+}\colon U^{+} \to V^{+}$ and finally to a natural
+transformation, compare \ref{eq:I.7.9}
+\begin{iveq}\label{eq:I.7.11}
+R\gamma\colon RU \longrightarrow RV
+\end{iveq}
+Consider additive functors $T\colon \mathcal{A} \to \mathcal{B}$ and
+$U\colon \mathcal{B} \to \mathcal{C}$. Let us establish a natural
+transformation
+\begin{iveq}\label{eq:I.7.12}
+R(U \circ T) \to RU \circ RT
+\end{iveq}
+To do so consider the commutative diagram
+\[
+\begin{tikzcd}
+D^{+}(\mathcal{A}) \arrow[r,"RT"] \arrow[d,"\rho"', shift left=0.4ex] &
+D^{+}(\mathcal{B}) \arrow[r,"RU"] \arrow[d,"\rho"', shift left=0.4ex] &
+D^{+}(\mathcal{C}) \arrow[d,"\rho"', shift left=0.4ex] \\
+K^{+}(\mathcal{A}) \arrow[u,"i", shift left=0.4ex] \arrow[r,"T^{+}"'] &
+K^{+}(\mathcal{B}) \arrow[u,"i", shift left=0.4ex] \arrow[r,"U^{+}"'] &
+K^{+}(\mathcal{C}) \arrow[u,"i", shift left=0.4ex]
+\end{tikzcd}
+\]
+Notice that $(U \circ T)^{+} = U^{+} \circ T^{+}$ and consequently
+\[
+R(U \circ T) = \rho U^{+} T^{+} i \ , \qquad
+RU \circ RT = \rho U^{+} i \rho T^{+} i
+\]
+The adjunction morphism $1 \to i\rho$ relative to $\mathcal{B}$ will
+induce the natural transformation \ref{eq:I.7.12}.
+
+The adjunction $1 \to i\rho$ is always a quasi-isomorphism, from which we
+conclude
+\begin{iveq}\label{eq:I.7.13}
+R(U \circ T) \simeq RU \circ RT \qquad\text{if}\quad U \ \text{is exact}
+\end{iveq}
+Another simple case is the following
+\begin{iveq}\label{eq:I.7.14}
+R(U \circ T) \simeq RU \circ RT \qquad\text{if}\quad T \ \text{preserves
+injectives}
+\end{iveq}
+The all important case is the following
+
+\begin{stmt}[Theorem]{}
+\label{thm:I.7.15}
+Let $T\colon \mathcal{A} \to \mathcal{B}$ and $U\colon \mathcal{B} \to
+\mathcal{C}$ be additive functors between abelian categories with enough
+injectives. If $T$ transforms injectives into $U$-acyclics and $U$ is
+left exact, then
+\[
+R(U \circ T) \simeq RU \circ RT
+\]
+\end{stmt}
+
+\textbf{Proof.} Consider an object $I^{\bullet}$ of $D^{+}(\mathcal{A})$
+and an injective resolution $c\colon T(I^{\bullet}) \to J^{\bullet}$: We
+must prove that
+\[
+U(c)\colon UT(I^{\bullet}) \to U(J^{\bullet})
+\]
+is a quasi-isomorphism. This is a consequence of \ref{thm:I.7.5}.
+\qed
+% ===== make_ch01_sec08.py =====
+\section{Composition products}\label{sec:I.8}
+
+% ---- 原书三角形中的波浪箭头（本节起定义，后续各节沿用）----
+\usetikzlibrary{decorations.pathmorphing}
+\tikzset{ivwavy/.style={decorate, decoration={snake, amplitude=0.35mm, segment length=1.1mm, post length=1.4mm}}}
+
+Let $\mathcal{A}$ be an abelian category with enough injective objects.
+For objects $M$ and $N$ in $\mathcal{A}$, choose an injective resolution
+$J^{\bullet}$ of $N$ and define for each $q \in \mathbb{Z}$
+\begin{iveq}\label{eq:I.8.1}
+\mathrm{Ext}^{q}(M,N) = H^{q}(\mathrm{Hom}(M,J^{\bullet}))
+\end{iveq}
+This amounts to consider $\mathrm{Ext}^{q}(M,-)$ as the q'th derived functor
+of the Hom-functor
+\[
+\mathrm{Hom}(M,-)\colon \mathcal{A} \to \mathrm{Ab}
+\]
+If $I^{\bullet}$ is an injective resolution of $M$ we can use Theorem \ref{thm:I.6.2}
+to write Ext as a homotopy group in $D^{+}(\mathcal{A})$
+\begin{iveq}\label{eq:I.8.2}
+\mathrm{Ext}^{q}(M,N) = [I^{\bullet},J^{\bullet}[q]]
+\end{iveq}
+This representation reveals that composition in the derived category
+gives rise to a pairing
+\[
+\mathrm{Ext}^{p}(N,P) \times \mathrm{Ext}^{q}(M,N) \to \mathrm{Ext}^{p+q}(M,P)
+\]
+Let namely $K^{\bullet}$ be an injective resolution of $P$ and let $o$ denote
+composition in the derived category.
+\[
+[J^{\bullet},K^{\bullet}[p]] \times [I^{\bullet},J^{\bullet}[q]] \to
+[I^{\bullet},K^{\bullet}[p+q]]
+\]
+\begin{iveq}\label{eq:I.8.3}
+(\alpha,\beta) \to \alpha[q] \circ \beta
+\end{iveq}
+The result \emph{$\alpha\cup\beta$} of pairing $\alpha$ with $\beta$ is
+called the \emph{composition product}. From the categorical origin of the
+product follows immediately that it is associative and bilinear, and that
+the pairing for $p = q = 0$ is composition in the category $\mathcal{A}$.
+
+We shall now relate the composition product to the connecting morphism
+arizing from a short exact sequence in $\mathcal{A}$
+\[
+0 \to M_{1} \to M_{2} \to M_{3} \to 0
+\]
+\[
+\begin{minipage}[c]{0.55\linewidth}
+Consider a resolution of this sequence by a triangle \ref{eq:I.6.11} in
+$D^{+}(\mathcal{A})$. The element
+\end{minipage}
+\qquad
+\begin{tikzcd}[row sep=1.9em, column sep=2.2em]
+ & I_{3}^{\bullet} \arrow[dl, "\theta"', ivwavy] \\
+I_{1}^{\bullet} \arrow[r] & I_{2}^{\bullet} \arrow[u]
+\end{tikzcd}
+\]
+\begin{iveq}\label{eq:I.8.4}
+\theta \in [I_{3}^{\bullet},I_{1}^{\bullet}[1]] = \mathrm{Ext}^{1}(M_{3},M_{1})
+\end{iveq}
+is called the \emph{characteristic class} of the short exact sequence
+above. -- Let $J^{\bullet}$ be an injective resolution of $N$. The short
+exact sequence of complexes
+\[
+0 \to \mathrm{Hom}(M_{3},J^{\bullet}) \to \mathrm{Hom}(M_{2},J^{\bullet})
+\to \mathrm{Hom}(M_{1},J^{\bullet}) \to 0
+\]
+give rise to a connecting morphism, $n \in \mathbb{N}$
+\[
+\partial^{n}\colon \mathrm{Ext}^{n}(M_{1},N) \to \mathrm{Ext}^{n+1}(M_{3},N)
+\]
+which is related to $\theta$ by the formula
+\begin{iveq}\label{eq:I.8.5}
+\partial^{n}(\alpha) = (-1)^{n+1}\alpha \cup \theta
+\qquad ; \qquad \alpha \in \mathrm{Ext}^{n}(M_{1},N)
+\end{iveq}
+\textbf{Proof.} Consider the commutative, exact diagram
+%% 待决: 原书底行首项印 Hom(M_3,J^bullet) 无点，其余项有点，照录。
+\[
+\begin{tikzcd}
+0 \arrow[r] & \mathrm{Hom}^{\bullet}(I_{3}^{\bullet},J^{\bullet})
+\arrow[r] \arrow[d] & \mathrm{Hom}^{\bullet}(I_{2}^{\bullet},J^{\bullet})
+\arrow[r] \arrow[d] & \mathrm{Hom}^{\bullet}(I_{1}^{\bullet},J^{\bullet})
+\arrow[r] \arrow[d] & 0 \\
+0 \arrow[r] & \mathrm{Hom}(M_{3},J^{\bullet}) \arrow[r] &
+\mathrm{Hom}^{\bullet}(M_{2},J^{\bullet}) \arrow[r] &
+\mathrm{Hom}^{\bullet}(M_{1},J^{\bullet}) \arrow[r] & 0
+\end{tikzcd}
+\]
+recall that the vertical arrows are quasi-isomorphisms. The result
+follows from \ref{eq:I.2.7} and \ref{eq:I.4.9}.
+\qed
+
+Let us now consider a covariant additive functor $T\colon \mathcal{A} \to
+\mathcal{B}$ from the abelian category $\mathcal{A}$ to the abelian
+category $\mathcal{B}$. Given objects $M$ and $N$ in $\mathcal{A}$ and
+$p,q \in \mathbb{Z}$, let us introduce a pairing
+\[
+\mathrm{Ext}^{p}(M,N) \times \mathrm{R}^{q}T(M) \to \mathrm{R}^{p+q}T(N)
+\]
+With the notation from \ref{eq:I.8.2} we can represent $\alpha \in
+\mathrm{Ext}^{p}(M,N)$ as a morphism of complexes
+$\alpha\colon I^{\bullet} \to J^{\bullet}[p]$. This will induce a morphism
+of complexes
+\[
+T(\alpha)\colon T(I^{\bullet}) \to T(J^{\bullet})[p]
+\]
+and consequently a morphism on homology
+%% 待决: 原书目标印作 H^{p+q}T(R^bullet)，按上下文应为 T(J^bullet)，照录。
+\[
+H^{q}T(\alpha)\colon H^{q}T(I^{\bullet}) \to H^{p+q}T(R^{\bullet})
+\]
+which we can evaluate on $\beta \in H^{q}T(I^{\bullet})$:
+\begin{iveq}\label{eq:I.8.6}
+\alpha \cup \beta = H^{q}T(\alpha)\beta
+\end{iveq}
+From the categorical origin follows that the pairing is associative
+\begin{iveq}\label{eq:I.8.7}
+\begin{gathered}
+\alpha \cup (\beta \cup \gamma) = (\alpha \cup \beta) \cup \gamma \\
+\gamma \in \mathrm{R}^{p}T(M)\,, \beta \in \mathrm{Ext}^{q}(M,N)\,,
+\alpha \in \mathrm{Ext}^{p}(N,P)
+\end{gathered}
+\end{iveq}
+In particular this makes $\mathrm{R}^{\bullet}T(M)$ a graded left
+$\mathrm{Ext}^{\bullet}(M,M)$-module.
+
+We shall now proceede to investigate the relationship between the product
+and the connecting morphism arizing from an exact sequence in
+$\mathcal{A}$
+\[
+0 \to D \to E \to F \to 0
+\]
+The connecting homomorphism, \ref{eq:I.7.3}
+\[
+\partial^{n}\colon \mathrm{R}^{n}T(F) \to \mathrm{R}^{n+1}T(D)
+\]
+is related to the characteristic class
+\[
+\theta \in \mathrm{Ext}^{1}(F,D)
+\]
+of the sequence through the formula
+\begin{iveq}\label{eq:I.8.8}
+\partial^{n}(\alpha) = \theta \cup \alpha
+\qquad ; \qquad \alpha \in \mathrm{R}^{n}T(F)
+\end{iveq}
+\textbf{Proof.} Consider a resolution of the sequence above by a triangle
+in $D^{+}(\mathcal{A})$.
+\[
+\begin{minipage}[c]{0.55\linewidth}
+It follows from \ref{eq:I.4.8} that $\partial^{n} = H^{n}T(\theta)$ which proves the
+result.
+\end{minipage}
+\qquad
+\begin{tikzcd}[row sep=1.9em, column sep=2.2em]
+ & K^{\bullet} \arrow[dl, "\theta"', ivwavy] \\
+I^{\bullet} \arrow[r] & J^{\bullet} \arrow[u]
+\end{tikzcd}
+\]
+
+Let us assume that the category $\mathcal{A}$ has enough
+\emph{injectives} and enough \emph{projectives}.\footnote{Compare the
+following section I.\ref{sec:I.9}.} With the notation of \ref{eq:I.8.2} let $K^{\bullet} \to M$
+and $L^{\bullet} \to N$ be projective resolutions. We can represent
+$\mathrm{Ext}^{q}(M,N)$ by
+\begin{iveq}\label{eq:I.8.9}
+\mathrm{Ext}^{q}(M,N) = [K^{\bullet},L^{\bullet}[q]]
+\end{iveq}
+\textbf{Proof.} According to \ref{eq:I.8.1} we can write
+\[
+\mathrm{Ext}^{q}(M,N) \stackrel{\sim}{\rightarrow} [M,J^{\bullet}[q]]
+\]
+By Theorem \ref{thm:I.6.2}, the resolution $K^{\bullet} \to M$ will induce an
+isomorphism
+\[
+[M,J^{\bullet}[q]] \stackrel{\sim}{\rightarrow} [K^{\bullet},J^{\bullet}[q]]
+\]
+By the dual of \ref{thm:I.6.2} the resolutions $L^{\bullet} \to N$ and $N \to
+J^{\bullet}$ will induce isomorphisms
+\[
+[K^{\bullet},L^{\bullet}[q]] \stackrel{\sim}{\rightarrow} [K^{\bullet},N[q]]
+\stackrel{\sim}{\rightarrow} [K^{\bullet},J^{\bullet}[q]]
+\]
+Compose these isomorphisms to get the result.
+\qed
+% ===== make_ch01_sec09.py =====
+\section{Resum\'e of the projective case}\label{sec:I.9}
+
+Throughout this chapter we shall work in an abelian category
+$\mathcal{A}$. We say that an object $P$ is \emph{projective}, if for any
+epimorphism $f\colon X \to Y$ and any morphism $y\colon P \to Y$, there
+exists a morphism $x\colon P \to X$, such that $y = fx$
+\[
+\begin{tikzcd}
+ & P \arrow[dl, dashed, "x"'] \arrow[d, "y"] \\
+X \arrow[r,"f"] & Y \arrow[r] & 0
+\end{tikzcd}
+\]
+We shall assume that the category $\mathcal{A}$ has enough
+\emph{projectives}, i.e. that there for every object $X$ of
+$\mathcal{A}$ exists an epimorphism $P \to X$ where $P$ is projective.
+
+The notion of projective is \emph{dual} to that of injective in the sense
+of category theory. We shall list a number of propositions obtained by
+applying duality to previous results. The duality is maintained in the
+notation. Thus for example Theorem $\ref{thm:I.6.2}^{\circ}$ is dual to Theorem \ref{thm:I.6.2}.
+
+Let us now turn to complexes. In this context it is standard to change
+the notation such that a complex
+$C^{\bullet} = (C^{n},\partial^{n})_{n \in \mathbb{Z}}$ is rewritten
+$C_{\bullet} = (C_{n},\partial_{n})_{n \in \mathbb{Z}}$ according to the
+convention
+\[
+C_{n} = C^{-n}\,, \qquad \partial_{n} = \partial^{-n}
+\]
+Thus a complex is a sequence of objects and morphisms
+\[
+C_{n+1} \xrightarrow{\;\partial_{n+1}\;} C_{n}
+\xrightarrow{\;\partial_{n}\;} C_{n-1}
+\]
+subjected to $\partial_{n+1}\partial_{n} = 0$ for all $n \in \mathbb{Z}$.
+The same convention applies to morphisms of complexes: $f_{n} = f^{-n}$.
+
+We shall mostly be concerned with \emph{bounded above} complexes, i.e.
+complexes $C_{\bullet}$ with $C_{n} = 0$ for $n \ll 0$.
+
+\textbf{Theorem $\ref{thm:I.6.1}^{\circ}$.} For any bounded above complex
+$X_{\bullet}$, there exists a bounded above complex $P_{\bullet}$ of
+projectives and a quasi-isomorphism $P_{\bullet} \to X_{\bullet}$.
+
+\textbf{Theorem $\ref{thm:I.6.2}^{\circ}$.} Let $P_{\bullet}$ be a bounded above
+complex of projectives. Any quasi-isomorphism $c\colon X_{\bullet} \to
+Y_{\bullet}$ induces an isomorphism
+\[
+[1,c]\colon [P_{\bullet},X_{\bullet}]
+\stackrel{\sim}{\rightarrow} [P_{\bullet},Y_{\bullet}]
+\]
+
+\textbf{The derived category.} On the basis of $\ref{thm:I.6.1}^{\circ}$ and
+$\ref{thm:I.6.2}^{\circ}$ we shall introduce the categories
+%% 对偶条目：原书印 \ref{eq:I.6.4}°（右上圈号），不推进 ivitem 计数器
+\begin{equation*}\tag*{$\ref{eq:I.6.4}^{\circ}$}\label{eq:I.9.6.4o}
+\begin{array}{ll}
+K^{-}(\mathcal{A}) & \text{the homotopy category of bounded above} \\
+ & \text{complexes in $\mathcal{A}$,} \\
+D^{-}(\mathcal{A}) & \text{the homotopy category of bounded} \\
+ & \text{above complexes of projectives in $\mathcal{A}$}
+\end{array}
+\end{equation*}
+The inclusion of the subcategory $D^{-}(\mathcal{A})$ in $K^{-}(\mathcal{A})$
+is denoted
+\[
+i\colon D^{-}(\mathcal{A}) \longrightarrow K^{-}(\mathcal{A})
+\]
+%% 待决: 原书印 "For each X_· in K(A)"，无上标减号，按上下文应为 K^-(A)，照录。
+For each $X_{\bullet}$ in $K(\mathcal{A})$ choose a quasi-isomorphism
+\begin{equation*}\tag*{$\ref{eq:I.6.5}^{\circ}$}\label{eq:I.9.6.5o}
+p\colon \lambda X_{\bullet} \longrightarrow X_{\bullet}
+\end{equation*}
+where $\lambda X_{\bullet}$ is an object of $D^{-}(\mathcal{A})$. For a
+morphism $f\colon X_{\bullet} \to Y_{\bullet}$ in $K^{-}(\mathcal{A})$
+there exists one and only one morphism $\lambda f\colon \lambda
+X_{\bullet} \to \lambda Y_{\bullet}$ making the following diagram
+commutative
+\[
+\begin{tikzcd}
+\lambda X_{\bullet} \arrow[r,"p"] \arrow[d,"\lambda f"] &
+X_{\bullet} \arrow[d,"f"] \\
+\lambda Y_{\bullet} \arrow[r,"p"] & Y_{\bullet}
+\end{tikzcd}
+\]
+This construction yields a canonical isomorphism
+\begin{equation*}\tag*{$\ref{eq:I.6.6}^{\circ}$}\label{eq:I.9.6.6o}
+[P_{\bullet},X_{\bullet}] = [P_{\bullet},\lambda X_{\bullet}]
+\end{equation*}
+where $X_{\bullet}$ varies through $K^{-}(\mathcal{A})$ and $P_{\bullet}$
+varies through $D^{-}(\mathcal{A})$. Otherwise expressed the functor
+\begin{equation*}\tag*{$\ref{eq:I.6.7}^{\circ}$}\label{eq:I.9.6.7o}
+\lambda\colon K^{-}(\mathcal{A}) \to D^{-}(\mathcal{A})
+\end{equation*}
+is a \emph{right adjoint} to the inclusion $i\colon D^{-}(\mathcal{A})
+\to K^{-}(\mathcal{A})$. In this interpretation the resolution morphism
+$p$ from $\ref{eq:I.6.5}^{\circ}$ plays the role of \emph{adjunction} morphism.
+
+\textbf{Theorem $\ref{thm:I.6.8}^{\circ}$.} The resolution functor
+\[
+\lambda\colon K^{-}(\mathcal{A}) \to D^{-}(\mathcal{A})
+\]
+transforms triangles into triangles.
+
+We shall next refine theorem $\ref{thm:I.6.8}^{\circ}$ by performing a construction
+which assigns a triangle in $D^{-}(\mathcal{A})$ to a short exact
+sequence of bounded above complexes in $\mathcal{A}$.
+\[
+0 \to C_{\bullet} \to D_{\bullet} \to E_{\bullet} \to 0
+\]
+The key result is
+
+\textbf{Proposition $\ref{prop:I.6.10}^{\circ}$.} There exists a \emph{commutative},
+not merely homotopy commutative diagram of complexes in $\mathcal{A}$
+\[
+\begin{tikzcd}
+0 \arrow[r] & P_{\bullet} \arrow[r] \arrow[d] &
+Q_{\bullet} \arrow[r] \arrow[d] & R_{\bullet} \arrow[r] \arrow[d] & 0 \\
+0 \arrow[r] & C_{\bullet} \arrow[r] & D_{\bullet} \arrow[r] &
+E_{\bullet} \arrow[r] & 0
+\end{tikzcd}
+\]
+where the top row is a short exact sequence of bounded above complexes
+of projectives and the vertical arrows are quasi-isomorphism.
+
+The short exact sequence of projectives constructed in $\ref{prop:I.6.10}^{\circ}$
+gives rise to a triangle
+\begin{equation*}\tag*{$\ref{eq:I.6.11}^{\circ}$}\label{eq:I.9.6.11o}
+\begin{tikzcd}[row sep=2.0em, column sep=2.2em]
+ & R^{\bullet} \arrow[dl, ivwavy] \\
+P^{\bullet} \arrow[r] & Q^{\bullet} \arrow[u]
+\end{tikzcd}
+\end{equation*}
+\emph{which is unique up to homotopy.}
+% ===== make_ch01_sec10.py =====
+\section{Complexes of free abelian groups}\label{sec:I.10}
+
+We shall be concerned with complexes $L_{\bullet}$ of free abelian
+groups.
+
+% 号前名后陈述（iversen.cls 的 stmt 不支持 \begin{stmt*}，本地等价手排）
+\par\refstepcounter{ivitem}\label{thm:I.10.1}\textbf{\theivitem~Structure theorem.}\ Any complex of free abelian groups is isomorphic to a complex of the
+form
+\[
+\bigoplus_{i \in \mathbb{Z}} L_{\bullet}^{(i)}
+\]
+where for each $i \in \mathbb{Z}$, the complex $L_{\bullet}^{(i)}$ can be
+written
+\[
+L_{\bullet}^{(i)}\colon 0 \to L_{i+1}^{(i)} \to L_{i}^{(i)} \to 0
+\qquad \text{with } H_{i+1}(L_{\bullet}^{(i)}) = 0.
+\]
+
+
+\textbf{Proof.} Let $L_{\bullet}$ be a complex of free abelian groups.
+For $i$ fixed let us notice that $\mathrm{Ker}\,\partial_{i}$ is a direct
+summand of $L_{i}$ as it follows from the fact that $\mathrm{Im}\,
+\partial_{i}$ is a free abelian group, in fact \emph{any subgroup of a
+free abelian group is free}. Choose for each $i \in \mathbb{Z}$ a direct
+summand $N_{i}$ to $\mathrm{Ker}\,\partial_{i}$ in $L_{i}$ and let
+$L_{\bullet}^{(i)}$ denote the complex $d_{i+1}\colon N_{i+1} \to
+\mathrm{Ker}\,\partial_{i}$ where $d_{i+1}$ is the restriction of
+$\partial_{i+1}$ to $N_{i+1}$. Quite obviously $L_{\bullet}
+\stackrel{\sim}{\rightarrow} \bigoplus L_{\bullet}^{(i)}$.
+\qed
+
+\begin{corollary}\label{cor:I.10.2}
+For any complex $L_{\bullet}$ of free abelian groups there is a morphism
+of complexes
+\[
+L_{\bullet} \to H_{\bullet}(L_{\bullet})
+\]
+inducing the indentity in homology.
+\end{corollary}
+
+Let us remark that neither this morphism nor its homotopy class is
+canonical as one sees from example \ref{ex:I.10.6} below.
+
+\begin{corollary}\label{cor:I.10.3}
+For a complex $L_{\bullet}$ of free abelian groups and a complex
+$X_{\bullet}$ of abelian groups $X_{\bullet}$ with $H_{\bullet}(X_{\bullet})
+= 0$ we have
+\[
+[L_{\bullet},X_{\bullet}] = 0
+\]
+\end{corollary}
+
+\textbf{Proof.} According to \ref{thm:I.10.1} it suffices to treat the case where
+$L_{\bullet}$ has only two non vanishing terms. This case follows from
+$\ref{thm:I.6.2}^{\circ}$.
+\qed
+
+\begin{corollary}\label{cor:I.10.4}
+Two complexes $L_{\bullet}$ and $N_{\bullet}$ of free abelian groups are
+homotopy equivalent if and only if $H_{\bullet}(N_{\bullet})
+\stackrel{\sim}{\rightarrow} H_{\bullet}(L_{\bullet})$.
+\end{corollary}
+
+\textbf{Proof.} Choose morphisms as in \ref{cor:I.10.2}
+\[
+b\colon N_{\bullet} \to H_{\bullet}(N_{\bullet}) \qquad
+a\colon L_{\bullet} \to H_{\bullet}(L_{\bullet})
+\]
+\[
+\begin{minipage}[c]{0.52\linewidth}
+and let $\varphi\colon H_{\bullet}(L_{\bullet}) \to H_{\bullet}(N_{\bullet})$
+be an isomorphism. Consider the triangle and the resulting long exact
+sequence
+\end{minipage}
+\qquad
+\begin{tikzcd}[row sep=1.9em, column sep=2.2em]
+ & \mathrm{Con}_{\bullet}(b) \arrow[dl, ivwavy] \\
+N_{\bullet} \arrow[r] & H_{\bullet}(N_{\bullet}) \arrow[u]
+\end{tikzcd}
+\]
+\[
+[L_{\bullet},N_{\bullet}] \to [L_{\bullet},H_{\bullet}(N_{\bullet})] \to
+[L_{\bullet},\mathrm{Con}_{\bullet}(b)]
+\]
+Since $H_{\bullet}(\mathrm{Con}_{\bullet}(b)) = 0$ it follows from \ref{cor:I.10.3}
+that $[L_{\bullet},\mathrm{Con}_{\bullet}(b)] = 0$. Consequently we can
+find $f\colon L_{\bullet} \to N_{\bullet}$ such that $bf \sim \varphi a$.
+Notice that $f$ is a quasi-isomorphism and consequently has a
+contractible mapping cone by \ref{cor:I.10.3} It follows that $f$ is a homotopy
+equivalence.
+\qed
+
+\begin{corollary}\label{cor:I.10.5}
+Let $f\colon L_{\bullet} \to N_{\bullet}$ be a morphism of complexes. If
+all homology groups of $L_{\bullet}$ are free, then
+\[
+H_{\bullet}(\mathrm{Con}_{\bullet}(f)) \stackrel{\sim}{\rightarrow}
+H_{\bullet}(\mathrm{Con}_{\bullet}(H(f)))
+\]
+\end{corollary}
+
+\textbf{Proof.} Choose morphisms of complexes
+\[
+a\colon L_{\bullet} \to H_{\bullet}(L_{\bullet}) \qquad
+b\colon N_{\bullet} \to H_{\bullet}(N_{\bullet})
+\]
+It follows from \ref{cor:I.10.3} that $a$ is a homotopy equivalence. Thus we can
+find a homotopy commutative diagram
+\[
+\begin{tikzcd}
+L_{\bullet} \arrow[r,"f"] \arrow[d,"a"'] & N_{\bullet} \arrow[d,"b"] \\
+H_{\bullet}(L_{\bullet}) \arrow[r,"g"] & H_{\bullet}(N_{\bullet})
+\end{tikzcd}
+\]
+Since $H(a) = 1$ and $H(b) = 1$ we find $g = H(f)$. According to \ref{stmt:I.4.19} we
+can choose a morphism $c\colon \mathrm{Con}_{\bullet}(f) \to
+\mathrm{Con}_{\bullet}(H(f))$ such that $a,b,c$ is a morphism of
+triangles. It follows from the long exact homology ladder and the five
+lemma \ref{lem:I.1.7}, that $c$ is a quasi-isomorphism.
+\qed
+
+\begin{example}\label{ex:I.10.6}
+Consider the two complexes
+\[
+L_{\bullet}\colon \mathbb{Z} \xrightarrow{\;2\;} \mathbb{Z} \qquad
+N_{\bullet}\colon \mathbb{Z} \to 0
+\]
+%% 待决: 原书 f 由 "multiplication by 3" 诱导（微分是 ×2，疑为 2），照录。
+and the morphism $f\colon L_{\bullet} \to N_{\bullet}$ induced by
+multiplication by 3. Notice that
+\[
+H_{\bullet}(\mathrm{Con}_{\bullet}(f)) = \mathbb{Z} \qquad
+H_{\bullet}(\mathrm{Con}_{\bullet}(H(f))) = \mathbb{Z} \oplus \mathbb{Z}/2
+\]
+which shows that the assumption ``$H_{\bullet}(L_{\bullet})$ free'' is
+important in \ref{cor:I.10.5}.
+\end{example}
+% ===== make_ch01_sec11.py =====
+\section{Sign rules}\label{sec:I.11}
+
+Let us consider a fixed additive category $\mathcal{C}$. By a
+\emph{double complex} we understand data $C^{\bullet\bullet} =
+(C,\partial_{1},\partial_{2})$ where
+\[
+C = (C^{p,q})_{(p,q)\in\mathbb{Z}\times\mathbb{Z}} \qquad
+\partial_{1} = (\partial_{1}^{p,q})_{(p,q)\in\mathbb{Z}\times\mathbb{Z}}
+\qquad
+\partial_{2} = (\partial_{2}^{p,q})_{(p,q)\in\mathbb{Z}\times\mathbb{Z}}
+\]
+is a family of objects and two families of morphisms
+\[
+\partial_{1}^{p,q}\colon C^{p,q} \to C^{p+1,q} \qquad
+\partial_{2}^{p,q}\colon C^{p,q} \to C^{p,q+1}
+\]
+subjected to the following conditions
+\begin{iveq}\label{eq:I.11.1}
+\partial_{1}\partial_{1} = 0 \qquad
+\partial_{2}\partial_{2} = 0 \qquad
+\partial_{1}\partial_{2} = \partial_{2}\partial_{1}
+\end{iveq}
+Let us assume that for all $n \in \mathbb{Z}$ the direct sum
+\begin{iveq}\label{eq:I.11.2}
+\mathrm{Tot}^{n}C^{\bullet\bullet} = \bigoplus_{p+q=n} C^{p,q}
+\end{iveq}
+is finite. Then we define $\partial^{n}\colon \mathrm{Tot}^{n}C^{\bullet\bullet}
+\to \mathrm{Tot}^{n+1}C^{\bullet\bullet}$ by the formula
+%% 待决: \ref{eq:I.11.3} 中 ⊕ 的作用域原书无括号（歧义），照录。
+\begin{iveq}\label{eq:I.11.3}
+\partial^{n} = \bigoplus_{p+q=n}\ \partial_{1}^{p,q} + (-1)^{p}\partial_{2}^{p,q}
+\end{iveq}
+This defines the \emph{total complex} associated to the double complex
+\[
+\mathrm{Tot}^{\bullet}C^{\bullet\bullet} =
+((\mathrm{Tot}^{n}C^{\bullet\bullet})_{n\in\mathbb{Z}}\,,
+(\partial^{n})_{n\in\mathbb{Z}})
+\]
+By a morphism $f\colon C^{\bullet\bullet} \to D^{\bullet\bullet}$ of
+couble complexes we understand an indexed family of morphisms
+$f^{p,q}\colon C^{p,q} \to D^{p,q}$ which commutes with $\partial_{1}$
+and $\partial_{2}$. Such a morphism will in the obvious manner induce a
+morphism $\mathrm{Tot} f\colon \mathrm{Tot}^{\bullet}C^{\bullet\bullet}
+\to \mathrm{Tot}^{\bullet}D^{\bullet\bullet}$
+
+Given a second morphism of double complexes $g\colon C^{\bullet\bullet}
+\to D^{\bullet\bullet}$. By a homotopy from $f$ to $g$ we understand a
+pair $(s_{1},s_{2})$ where $s_{1}$ is a family of morphisms
+$s_{1}^{p,q}\colon C^{p,q} \to C^{p-1,q}$ and $s_{2}$ a family of
+morphism $s_{2}^{p,q}\colon C^{p,q} \to C^{p,q-1}$ such that
+\begin{iveq}\label{eq:I.11.4}
+\partial_{2}s_{1} = s_{1}\partial_{2} \qquad
+\partial_{1}s_{2} = s_{2}\partial_{1}
+\end{iveq}
+\begin{iveq}\label{eq:I.11.5}
+f - g = s_{1}\partial_{1} + \partial_{1}s_{1} + \partial_{2}s_{2} +
+s_{2}\partial_{2}
+\end{iveq}
+To these data we can associate $S^{n}\colon \mathrm{Tot}^{n}C^{\bullet\bullet}
+\to \mathrm{Tot}^{n-1}D^{\bullet\bullet}$ by
+%% 待决: \ref{eq:I.11.6} 中 ⊕ 的作用域原书无括号（歧义），照录。
+\begin{iveq}\label{eq:I.11.6}
+s^{n} = \bigoplus_{p+q=n}\ s_{1}^{p,q} + (-1)^{p}s_{2}^{p,q}
+\end{iveq}
+We leave it to the reader to show that
+\begin{iveq}\label{eq:I.11.7}
+\mathrm{Tot} f - \mathrm{Tot} g = \partial s + s\partial
+\end{iveq}
+% 号前名后陈述（iversen.cls 的 stmt 不支持 \begin{stmt*}，本地等价手排）
+\par\refstepcounter{ivitem}\label{def:I.11.8}\textbf{\theivitem~Bivariant functor.}\ Let $T\colon \mathcal{A} \times \mathcal{B} \to \mathcal{C}$ be a
+biadditive functor contravariant in the first variable and covariant in
+the second variable. To a complex $A^{\bullet}$ in $\mathcal{A}$ and a
+complex $B^{\bullet}$ in $\mathcal{B}$ we associate a double complex
+$T(A^{\bullet},B^{\bullet})$ in $\mathcal{C}$ given by
+\[
+T(A^{\bullet},B^{\bullet}) = (T(A^{-q},B^{p}), T(1,\partial^{p}),
+(-1)^{q+1}T(\partial^{-q-1},1))_{(p,q)\in\mathbb{Z}\times\mathbb{Z}}
+\]
+\[
+\begin{tikzcd}[row sep=3.6em, column sep=6.8em]
+T(A^{-q-1},B^{p}) \arrow[r,"{T(1,\partial^{p})}"] &
+T(A^{-q-1},B^{p+1}) \\
+T(A^{-q},B^{p}) \arrow[r,"{T(1,\partial^{p})}"'] \arrow[u,"{(-1)^{q+1}T(\partial^{-q-1},1)}"'] &
+T(A^{-q},B^{p+1}) \arrow[u,"{(-1)^{q+1}T(\partial^{-q-1},1)}"]
+\end{tikzcd}
+\]
+The total complex associated to this double complex is denoted
+$T^{\bullet}(B^{\bullet},A^{\bullet})$. If we apply these conventions to
+the Hom-functor we recover the complex \ref{def:I.4.3}.
+
+\par\refstepcounter{ivitem}\label{def:I.11.9}\textbf{\theivitem~Contravariant functor.}\ Let $T\colon \mathcal{A} \to \mathcal{C}$ be a contravariant additive
+functor. To a complex $C^{\bullet}$ we associate the complex
+$T(C^{\bullet})$ given by
+\[
+T(C^{\bullet}) = (T(C^{-q}), (-1)^{q+1}T(\partial^{-q-1}))
+\]
+\[
+\begin{tikzcd}[row sep=2.2em, column sep=3.5em]
+{} \\
+T(C^{-q-1}) \arrow[u] \\
+T(C^{-q}) \arrow[u,"{(-1)^{q+1}T(\partial^{-q-1})}"'] \\
+{} \arrow[u]
+\end{tikzcd}
+\]
+Translation with $m \in \mathbb{Z}$ gives rise to an isomorphism whose
+effect on $T(C^{q})$ is $(-1)^{qm}$
+\begin{iveq}\label{eq:I.11.10}
+\nu_{m}\colon T(C^{\bullet}[-m]) \stackrel{\sim}{\rightarrow} T(C^{\bullet})[m]
+\end{iveq}
+\begin{iveq}\label{eq:I.11.11}
+\begin{minipage}[c]{0.34\linewidth}
+A triangle in the category $\mathcal{A}$ is transformed by the
+contravariant functor $T\colon \mathcal{A} \to \mathcal{C}$ into a
+triangle in $\mathcal{C}$
+\end{minipage}
+\qquad
+\begin{tikzcd}[row sep=1.6em, column sep=1.8em]
+ & G \arrow[dl, "f"', ivwavy] \\
+E \arrow[r,"g"'] & F \arrow[u,"e"]
+\end{tikzcd}
+\qquad
+\begin{tikzcd}[row sep=1.9em, column sep=1.8em]
+ & T(E) \arrow[dl, "{T(f[-1])\circ\nu_{1}}"', ivwavy] \\
+T(G) \arrow[r,"T(e)"'] & T(F) \arrow[u,"T(g)"]
+\end{tikzcd}
+\end{iveq}
+If $U\colon \mathcal{C} \to \mathcal{D}$ is a second covariant functor
+then the automorphism of $U(T(C^{p}))$ given by $(-1)^{p}$ gives a
+canonical isomorphism
+\begin{iveq}\label{eq:I.11.12}
+\rho\colon U(T(C^{\bullet})) \stackrel{\sim}{\rightarrow} U \circ T(C^{\bullet})
+\end{iveq}

@@ -1,0 +1,2132 @@
+% ===== make_ch03_sec01.py =====
+% ===== Chapter III =====
+\chapter{Cohomology with Compact Support}\label{chap:III}
+
+\section{Locally compact spaces}\label{sec:III.1}
+
+Let $X$ denote a locally compact space, i.e.\ a Hausdorff topological
+space in which every point has a compact neighbourhood. Let us prove two
+simple facts about locally compact spaces.
+
+\begin{fact}
+\label{fact:III.1.1}
+Any neighbourhood of a point $x \in X$ contains a compact neighbourhood
+of $x$.
+\end{fact}
+
+\textbf{Proof.} It suffices to prove this for an open neighbourhood $V$
+of $x$ which is contained in a compact subset $K$. Let us consider the
+compact set $K - V$. For each point $y \in K - V$ choose disjoint open
+neighbourhoods $V_{y}$ of $y$ and $U^{y}$ of $x$. The covering $(V_{y})$
+of $K - V$ can be refined to a finite covering $(V_{y})_{y \in S}$ of
+$K - V$. The compact set $K - \underset{x \in S}{\cup} V_{y}$ is
+contained in $V$ and contains $\bigcap_{y \in S} U^{y} \cap V$.
+\qed
+
+\begin{fact}
+\label{fact:III.1.2}
+For any open set $U$ containing a compact set $K$, there exists a
+compact set $L \subseteq U$ with $K \subseteq \overset{\circ}{L}$.
+\end{fact}
+
+\textbf{Proof.} For each $x \in K$ choose a compact neighbourhood
+$N_{x}$ of $x$ contained in $U$. The covering $(\overset{\circ}{N}_{x})_
+{x \in K}$ of $K$ can be refined to a finite covering
+$(\overset{\circ}{N}_{x})_{x \in S}$ of $K$. Put
+$L = \underset{x \in S}{\cup} N_{x}$.
+\qed
+
+\begin{definition}\label{def:III.1.3}
+For a sheaf $F$ on the locally compact space $X$ put
+\[
+\Gamma_{c}(X, F) = \{s \in \Gamma(X, F) \mid \mathrm{Supp}(s) \ \text{ is
+compact}\}
+\]
+the sections of $F$ over $X$ with \emph{compact support}.
+\end{definition}
+
+This defines a left exact functor
+\[
+\Gamma_{c}(X, -)\colon \ \mathrm{Sh}(X) \longrightarrow Ab
+\]
+The i'th derived functor of this evaluated on the sheaf $F$ will be
+denoted $\mathcal{H}^{i}_{c}(X, F)$ and is called the \emph{$i$'th cohomology
+group with compact support with coefficients in $F$}.
+
+Consider a continuous map $f\colon X \to Y$ between
+locally compact spaces which is \emph{proper}, i.e.\ such that the
+inverse image of any compact subset of $Y$ is a compact subset of $X$.
+For a sheaf $G$ on $Y$, the adjunction map $a\colon \Gamma(Y, G) \to
+\Gamma(X, f^{*}G)$ will transform a section of $G$ with compact support
+into a section of $f^{*}G$ with compact support and thus induce a natural
+transformation
+\begin{iveq}\label{eq:III.1.4}
+a\colon \Gamma_{c}(Y, G) \to \Gamma_{c}(X, f^{*}G)
+\end{iveq}
+Since $f^{*}$ is exact we can extend this to
+\begin{iveq}\label{eq:III.1.5}
+f^{*}\colon \mathcal{H}^{\bullet}_{c}(Y, G) \longrightarrow \mathcal{H}^{\bullet}_{c}(X,
+f^{*}G)
+\end{iveq}
+by choosing an injective resolution $G \to J^{\bullet}$ and an injective
+resolution $f^{*}J^{\bullet} \to I^{\bullet}$. The composite
+\[
+\Gamma_{c}(Y, J^{\bullet}) \xrightarrow{\;\mathrm{a}\;}
+\Gamma_{c}(X, f^{*}J^{\bullet}) \to \Gamma_{c}(X, I^{\bullet})
+\]
+represents \ref{eq:III.1.5} on the chain level, noticing that $I^{\bullet}$ is an
+injective resolution of $f^{*}G$.
+
+Proceeding as in II.\ref{eq:II.7.9} we can derive from an exact sequence of sheaves
+on $Y$
+\[
+0 \longrightarrow E \longrightarrow F \longrightarrow G \longrightarrow 0
+\]
+a commutative ladder of abelian groups
+\begin{iveq}\label{eq:III.1.6}
+\begin{tikzcd}[row sep=1.8em, column sep=1em]% ??????? 2em ?? 61.2pt Overfull
+\arrow[r] & \mathcal{H}^{p}_{c}(Y, E) \arrow[r] \arrow[d] & \mathcal{H}^{p}_{c}(Y, F)
+\arrow[r] \arrow[d] & \mathcal{H}^{p}_{c}(Y, G) \arrow[r] \arrow[d] &
+\mathcal{H}^{p+1}_{c}(Y, E) \arrow[r] \arrow[d] & \dots \\
+\arrow[r] & \mathcal{H}^{p}_{c}(X, f^{*}E) \arrow[r] & \mathcal{H}^{p}_{c}(X, f^{*}F)
+\arrow[r] & \mathcal{H}^{p}_{c}(X, f^{*}G) \arrow[r] & \mathcal{H}^{p+1}_{c}(X, f^{*}E)
+\arrow[r] & \dots
+\end{tikzcd}
+\end{iveq}
+\textbf{Closed subspaces}
+
+Consider in particular the inclusion $i\colon Z \to X$ of
+a closed subspace. A sheaf $E$ on $Z$ gives rise to a canonical
+isomorphism, compare II.\ref{eq:II.5.4}
+\begin{iveq}\label{eq:III.1.7}
+\mathcal{H}^{\bullet}_{c}(Z, E) = \mathcal{H}^{\bullet}_{c}(X, i_{*}E)
+\end{iveq}
+For closed subspaces $A$ and $B$ of $X$ the exact sequence II.\ref{eq:II.5.7} yields
+a
+
+\begin{stmt}[Mayer-Vietoris sequence]{}
+\label{thm:III.1.8}
+\[
+\to \mathcal{H}^{p}_{c}(A \cup B, F) \to \mathcal{H}^{p}_{c}(A, F) \oplus \mathcal{H}^{p}_{c}(B, F)
+\to \mathcal{H}^{p}_{c}(A \cap B, F)
+\]
+\end{stmt}
+% ===== make_ch03_sec02.py =====
+
+\section{Soft sheaves}\label{sec:III.2}
+
+Let $X$ denote a locally compact space. We shall introduce an important
+class of $\Gamma_{c}(X,-)$-acyclic sheaves on $X$.
+
+\begin{definition}\label{def:III.2.1}
+A sheaf $S$ on $X$ is called \emph{soft} if whenever there is given data
+\par\noindent
+1) \ a compact subset $K$ of $X$
+
+\par\noindent
+2) \ an open subset $U$ of $X$ containing $K$
+
+\par\noindent
+3) \ a section $s$ of $S$ over $U$
+\par\noindent
+
+then there exists a section $t$ of $S$ over $X$, such that $s$ and $t$
+have the same restriction to some open neighbourhood of $K$ contained in
+$U$.
+\end{definition}
+
+The following proposition gives rise to an alternative formulation of
+softness.
+
+\begin{stmt}{Theorem}
+\label{thm:III.2.2}
+Let $i\colon Z \to X$ denote the inclusion of a compact subset into a
+locally compact space $X$. For any sheaf $F$ on $X$, there is a
+canonical isomorphism
+\[
+\dlim\ \Gamma(U, F) \simeq \Gamma(Z, i^{*}F)
+\]
+the limit is taken over all open $U \supseteq Z$.
+\end{stmt}
+
+\textbf{Proof.} Notice that the canonical map
+\[
+\dlim\ \Gamma(U, F) \to \Gamma(Z, i^{*}F)
+\]
+is injective for trivial reasons. To prove that the map is surjective
+consider $s \in \Gamma(Z, i^{*}F)$. For each point $z$ of $Z$ choose a
+compact neighbourhood $K^{z}$ of $z$ in $Z$ and an open subset $U^{z}$ of
+$X$ containing $K^{z}$ and $s^{z} \in \Gamma(U^{z}, F)$ with $(s^{z})_{x}
+= s_{x}$ for all $x \in K^{z}$. Since $Z$ is compact, finitely many
+$K^{z}$'s will cover $Z$. This leaves us with the following problem:
+
+Given compact subsets $K$ and $L$ of $X$, sections $s$ and $t$ of $F$
+over open subsets containing $K$ and $L$ respectively, whose stalks agree
+on $K \cap L$. Find a section of $F$ over an open subset of $X$
+containing $K \cup L$ which agrees with $s$ in a neighbourhood of $K$
+and $t$ in a neighbourhood of $L$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.82]
+  \draw[dashed] (-0.3,-0.1) ellipse (3.0 and 2.1);
+  \draw[dashed] (3.6,0.3) ellipse (3.0 and 2.1);
+  \draw (-0.9,0) ellipse (2.2 and 1.6);
+  \draw (2.5,0) ellipse (2.2 and 1.6);
+  \draw[decorate,decoration={snake,amplitude=1.1mm,segment length=3.5mm}]
+    (0.8,0) ellipse (1.15 and 1.65);
+  \node at (-1.7,0.35) {$\mathrm{K}$};
+  \node at (3.3,0.85) {$\mathrm{L}$};
+  \node at (0.8,0) {$\mathrm{K} \cap \mathrm{L}$};
+  \node at (-1.0,-2.45) {$\mathrm{U}$};
+  \node at (2.4,-2.35) {$\mathrm{V}$};
+  \node at (0.8,-2.1) {$\mathrm{W}$};
+\end{tikzpicture}
+\end{center}
+
+Choose an open neighbourhood $W$ of $K \cap L$ in $X$ such that $s$ and
+$t$ have the same restriction to $W$. Choose disjoint open subsets $U$
+and $V$ of $X$ containing $L - W$ and $K - W$ respectively, \ref{fact:III.1.2}. Finally
+use the sheaf axiom to construct a section of $F$ over $V \cup U \cup W$
+which extends $s$ and $t$.
+\qed
+
+This theorem shows that \emph{a sheaf $S$ on $X$ is soft if and only if
+for any compact subset $K$ of $X$, the restriction map $\Gamma(X, S) \to
+\Gamma(K, S)$ is surjective}. In the rest of this section we shall
+utilize this formulation which is technically easier to work with once
+we make two remarks on sections over closed subsets.
+
+\begin{stmt}[Gluing sections]{}
+\label{fact:III.2.3}
+Let $Z$ and $W$ be two closed subsets of a topolocial space $X$ and $F$
+a sheaf on $X$. Given $s \in \Gamma(Z, F)$ and $t \in \Gamma(W, F)$
+which have the same restrictions to $W \cap Z$ then there exists one and
+only one section of $F$ over $Z \cup W$ with restriction $s$ to $Z$ and
+restriction $t$ to $W$, as it follows from II.\ref{thm:II.5.6}.
+\end{stmt}
+
+\begin{stmt}[Extension by zero]{}
+\label{fact:III.2.4}
+Let $Z$ be a closed subset of the topological space $X$ and $F$ a sheaf
+on $X$. Any section $s$ of $F$ over $Z$ with restriction $0$ to
+$\partial Z$ can be extended to a section of $F$ over $X$ with
+restriction $0$ to the complement of $Z$ in $X$.
+\end{stmt}
+
+To see this let us notice that $\overset{\circ}{Z}$ and $X -
+\mathrm{Supp}(s)$ form an open covering of $X$, which we can use to glue
+the restriction of $s$ to $\overset{\circ}{Z}$ and the zero section over
+$X - \mathrm{Supp}(s)$ to a section of $F$ over $X$.
+
+Let us mention that a subspace $W$ of a locally compact space $X$ is
+locally compact if and only if $W$ is a \emph{locally closed} subspace
+of $X$, compare II.\ref{sec:II.6}.
+
+\begin{corollary}\label{cor:III.2.5}
+Let $h\colon W \to X$ denote the inclusion of a locally closed subspace
+$W$ of $X$. A soft sheaf $S$ on $X$ will induce a soft sheaf $h^{*}S$
+on $W$.
+\end{corollary}
+
+\begin{corollary}\label{cor:III.2.6}
+Let $i\colon Z \to X$ denote the inclusion of a closed subspace. A soft
+sheaf $S$ on $X$ has surjective restriction map
+\[
+\Gamma_{c}(X, S) \longrightarrow \Gamma_{c}(Z, S)
+\]
+\end{corollary}
+
+\textbf{Proof.} Given $s \in \Gamma_{c}(Z, i^{*}S)$. Choose a compact
+subset $L$ of $X$ whose interior $\overset{\circ}{L}$ contains
+$\mathrm{Supp}(s)$
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+  \draw (-4.0,0) -- (4.0,0);
+  \draw (0,0) ellipse (2.3 and 1.7);
+  \draw[very thick] (-1.0,0) -- (1.0,0);
+  \draw (-1.0,-0.14) -- (-1.0,0.14);
+  \draw (1.0,-0.14) -- (1.0,0.14);
+  \node at (-3.1,1.95) {$\mathrm{X}$};
+  \node at (-0.75,0.75) {$\mathrm{L}$};
+  \node at (2.6,0.9) {$\partial\mathrm{L}$};
+  \node at (4.35,0) {$\mathrm{Z}$};
+  \node at (0,-0.5) {$\mathrm{Supp}(s)$};
+\end{tikzpicture}
+\end{center}
+
+Let $\overline{s}$ denote the section of $S$ over $\partial L \cup (Z
+\cap L)$ with restriction $0$ to $\partial L$ and whose restriction to
+$L \cap Z$ coincides with the restriction of $s$ to $L \cup Z$, \ref{fact:III.2.3}.
+Extend $s$ to a section $t$ of $S$ over $L$, and finally extend $t$ by
+zero outside $L$, \ref{fact:III.2.4}.
+\qed
+
+\begin{stmt}{Theorem}
+\label{thm:III.2.7}
+Any soft sheaf $S$ on the locally compact space $X$ is
+$\Gamma_{c}(X,-)$-acyclic, i.e.
+\[
+\mathcal{H}^{n}_{c}(X, S) = 0 \quad\text{for}\quad n \geq 1
+\]
+\end{stmt}
+
+\textbf{Proof.} Let there be given a short exact sequence of sheaves on
+$X$
+\[
+0 \longrightarrow E \xrightarrow{\;e\;} F \xrightarrow{\;f\;} G
+\longrightarrow 0
+\]
+with $E$ soft. Let us prove that the projection
+\[
+\Gamma_{c}(X, F) \longrightarrow \Gamma_{c}(X, G)
+\]
+is surjective. - Assume first that $X$ is compact. So, let there be
+given a section $s$ of $G$ over $X$. For each point $x$ of $X$ we can
+choose a compact neighbourhood $K_{x}$ of $x$ and a section $t_{x}$ of
+$F$ over $K_{x}$ which projects onto the restriction of $s$ to
+$K_{x}$. We can refine the covering $(\overset{\circ}{K}_{x})_{x \in X}$
+to a finite covering. - This leads us to the following construction:
+
+Given compact subsets $K$ and $L$ of $X$, $u \in \Gamma(K, F)$ and
+$v \in \Gamma(L, F)$ which projects onto $s$. The section
+\[
+r_{L \cap K, K}(u) - r_{L \cap K, L}(v)
+\]
+represents a section of $E$ over $L \cap K$ and can as such be extended
+to a section $w \in \Gamma(L, E)$. We can now consider the sections
+$u \in \Gamma(K, F)$ and $v + e(w) \in \Gamma(L, F)$ and glue these
+together to get a section of $F$ over $K \cup L$ which projects onto
+$s$. - We can now apply this construction to our finite covering to
+obtain a section of $F$ over $X$ which projects onto $s \in \Gamma(X,
+G)$.
+
+In case $X$ is no longer compact we can choose a compact set $K$ such
+that $\overset{\circ}{K}$ contains $\mathrm{Supp}(s)$. Choose a section
+$t$ of $F$ over $K$ which projects onto the restriction of $s$ to $K$.
+The restriction of $t$ to $\partial K$ represents a section of $E$ over
+$\partial K$ which we extend to a section of $E$ over $K$, and subtract
+from $t$. Thus we may assume that the restriction of $t$ to $\partial K$
+is zero. We can now extend $t$ by zero outside $K$, to obtain a global
+section of $F$ which projects onto $s$.
+
+Let us remark that these considerations proves that if we add the
+assumption that $F$ is soft, then $G$ is soft.
+
+Let us now return to our soft sheaf $S$ and choose an exact sequence
+\[
+0 \longrightarrow S \longrightarrow I \longrightarrow T \longrightarrow 0
+\]
+with $I$ injective. Using that $I$ is flabby we conclude first that $I$
+is soft and next that $T$ is soft. We can now conclude from the first
+part that $\mathcal{H}^{1}_{c}(X, S) = 0$. The general case follows by an
+induction similar to the one applied in the proof of II.\ref{thm:II.3.5}.
+\qed
+
+\begin{proposition}\label{prop:III.2.8}
+Let $S$ denote a sheaf on a locally compact space $X$. If every point of
+$X$ has an open neighbourhood $U$ such that the restriction of $S$ to
+$U$ is a soft sheaf on $U$, then $S$ is soft.
+\end{proposition}
+
+\textbf{Proof.} Let us first treat the case where $X$ is compact. By
+assumption we can find a finite number of compact subsets $X_{1},
+\dots, X_{n}$ of $X$ such that the restriction of $S$ to each of these
+is soft. To prove that $S$ is soft consider a compact subset $K$ of $X$
+and $s \in \Gamma(K, S)$. Put $X^{p} = K \cup X_{1} \cup \dots \cup
+X_{p}$, $p = 0, \dots, n$. Suppose we have already extended $s = s^{0}$
+for a section $s^{p}$ of $S$ over $X^{p}$. By assumption we can extend
+the restriction of $s^{p}$ to $X^{p} \cap X_{p+1}$ to a section
+$\sigma^{p+1}$ of $S$ over $X_{p+1}$. By \ref{fact:III.2.3} we can find a section
+$s^{p+1}$ of $S$ over $X^{p+1}$ which extends $s^{p}$ and $\sigma^{p+1}$.
+We can now proceed by induction
+
+Let us now consider the general case. We know that the restriction of
+$S$ to any compact subset of $X$ is soft. Let us attempt to extend a
+section $s$ of $S$ over the compact subset $K$ to a global section.
+Choose a compact subset $L$ of $X$ with $K \subseteq
+\overset{\circ}{L}$. Extend the section over $K \cup \partial L$ which
+is $s$ on $K$ and zero on $\partial L$ to a section of $S$ over $L$. Use
+\ref{fact:III.2.4} to extend that section to a global section which is zero outside
+$L$.
+\qed
+
+\textbf{Sheaves of modules}
+
+Let $X$ denote a locally compact space equipped with a \emph{sheaf of
+commutative rings} $A$. It is understood that the sections over any open
+set is a commutative ring with 1 and that the restriction maps respect
+the ring structure and maps 1 to 1. - Let $E$ be a \emph{sheaf of
+$A$-modules} on $X$, i.e.\ $\Gamma(U, E)$ carries a structure of unitary
+$\Gamma(U, A)$-modules and the restriction maps satisfy the following
+condition
+\[
+r_{VU}(ae) = r_{VU}(a)\, r_{VU}(e) \qquad ; \ a \in \Gamma(V, A),\
+e \in \Gamma(V, E)
+\]
+
+\begin{proposition}\label{prop:III.2.9}
+Let $A$ be a \emph{soft} sheaf of commutative rings. Any sheaf $E$ of
+$A$-modules is soft.
+\end{proposition}
+
+\textbf{Proof.} Let $K$ be a compact subset of $X$ and $L$ a compact
+neighbourhood of $K$. There exists $\sigma \in \Gamma(X, A)$ such that
+$\sigma = 1$ in an open neighbourhood of $K$ and such that the
+restriction of $\sigma$ to the complements of $\overset{\circ}{L}$ is
+zero.
+
+To see this let us consider the section on $K \cup \partial L$ which is
+1 on $K$ and $0$ on $\partial L$. Extend this to a section $\tau$ of $A$
+over $L$ and let $\sigma$ be the extension of $\tau$ by zero outside
+$L$, \ref{fact:III.2.4}.
+
+Let us now show that $E$ is soft; so let $s$ be a section of $E$ over an
+open neighbourhood $U$ of $K$. Let $L$ be a compact neighbourhood of $K$
+contained in $U$ and $\sigma$ a global section of $A$ as above. If we
+let $\tau$ denote the restriction of $\sigma$ to $L$, then the section
+$\tau s$ of $E$ over $L$ is zero on $\partial L$, and therefore
+extendable to all of $X$.
+\qed
+
+\begin{stmt}[Local operators]{}
+\label{def:III.2.10}
+Let $S$ and $T$ be sheaves on the locally compact space $X$ and
+$D\colon \Gamma(X, S) \to \Gamma(X, T)$ a linear map which satisfies the
+following condition
+\[
+\mathrm{Supp}\ D(f) \subseteq \mathrm{Supp}(f) \qquad \text{for all} \quad
+f \in \Gamma_{c}(X, S).
+\]
+If $f$ is soft then there exists a unique morphism of sheaves $d\colon S
+\to T$ which induces $D$ on the level of global sections.
+\end{stmt}
+
+\textbf{Proof.} For any point of $X$ the restriction maps $\Gamma_{c}(X,
+S) \to S_{x}$ is surjective. Thus the uniqueness follows from II.\ref{lem:II.2.2}. -
+Given an open subset $U$ of $F$ and $s \in \Gamma(U, S)$. Cover $U$ with
+open subsets $U_{i}$ such that there exists $t_{i} \in \Gamma_{c}(X, S)$
+whose restriction to $U_{i}$ equals that of $s$. Notice that $D(s_{j})$
+is independent of $s_{j}$ since $D$ is a local operator, i.e.\ satisfies
+the support condition. Using that $T$ is a sheaf we can glue the
+$D(s_{j})$'s together to get a section of $T$ over $U$. The remaining
+details are left to the reader.
+\qed
+% ===== make_ch03_sec03.py =====
+
+\section{Soft sheaves on $\mathbb{R}^{n}$}\label{sec:III.3}
+
+A basic sheaf on $\mathbb{R}^{n}$ is the sheaf $C^{\infty}$ of
+\emph{smooth}, i.e.\ infinitely often differentiable, $\mathbb{R}$-valued
+functions. We shall prove that this sheaf is soft on the basis of the
+following classical.
+
+\begin{lemma}\label{lem:III.3.1}
+There exists a smooth, positive real function $\beta$ on $\mathbb{R}$
+with compact support and $\beta(0) \neq 0$.
+\end{lemma}
+
+\textbf{Proof.} For $t > 0$ consider the function $\exp(-1/t)$. By a
+simple induction we find that
+\[
+\frac{d^{k}}{dt^{k}}\exp(-1/t) = P_{k}(1/t)\exp(-1/t) \qquad ; \ k \in
+\mathbb{N}
+\]
+where $P_{k}$ is a polynomial of degree $2k$. Whence
+\[
+\lim_{t \downarrow 0}\ \frac{d^{k}}{dt^{k}}\exp(-1/t) = 0
+\]
+As a consequence we can define a smooth function $\alpha$ by
+\[
+\alpha(t) =
+\begin{cases}
+\exp(-1/t) & \text{for } \ t > 0 \\
+0 & \text{for } \ t \leq 0
+\end{cases}
+\]
+For $\beta$ take the function $\beta(t) = \alpha(1-t)\alpha(1+t)$.
+\qed
+
+\begin{stmt}{Theorem}
+\label{thm:III.3.2}
+The sheaf $C^{\infty}$ of smooth functions on $\mathbb{R}^{n}$ is soft.
+\end{stmt}
+
+\textbf{Proof.} Let us first remark that for any $a \in \mathbb{R}^{n}$
+and any neighbourhood $U$ of $a$ there exists a positive smooth function
+$b$ on $\mathbb{R}^{n}$ with support in $U$ and $b(a) \neq 0$. With the
+notation of \ref{lem:III.3.1}, such functions can be supplied by the formula
+\[
+b(x) = \prod_{i=1}^{n} \beta(m(x_{i} - a_{i}))
+\]
+where $m$ is a sufficiently large integer.
+
+For a compact set $K$ and a compact neighbourhood $L$ of $K$ there
+exists a positive smooth function with support in $L$ and with strictly
+positive values on $K$: For each $a \in K$ choose a positive smooth
+function $\varphi_{a}$ on $\mathbb{R}^{n}$ with support in $L$ and
+$\varphi_{a}(a) \neq 0$. Let $U_{a}$ be the set of points $x \in
+\mathbb{R}^{n}$ where $\varphi_{a}(x) > 0$. Cover $K$ with finitely many
+$U_{a}$'s and use the corresponding sum $\sum \varphi_{a}$.
+
+For a compact set $K$ and a compact neighbourhood $N$ of $K$ there
+exists a smooth function on $\mathbb{R}^{n}$ which is zero outside $N$
+and which is constant 1 in a neighbourhood of $K$: Choose a compact
+neighbourhood $L$ of $K$ with $L \subseteq \overset{\circ}{N}$ and choose
+a positive smooth function $\varphi$ on $\mathbb{R}^{n}$ which is
+strictly positive on $L$ and which is zero outside $N$. Choose another
+positive smooth function $\psi$ which is strictly positive on $N -
+\overset{\circ}{L}$ and which is zero in a neighbourhood of $K$. This can
+be done since there exists a compact neighbourhood of $N -
+\overset{\circ}{L}$ which does not meet $K$, $K$ and $L -
+\overset{\circ}{N}$ being disjoint compacts. The function $\varphi +
+\psi$ is strictly positive on $N$, thus the function $\varphi(\varphi +
+\psi)^{-1}$ is defined in an open neighbourhood of $N$, is zero outside
+$N$ and takes the value 1 in a neighbourhood of $K$.
+
+The sheaf $C^{\infty}$ is soft: Let $s$ be a section of $C^{\infty}$
+over an open neighbourhood $U$ of the compact set $K$. Choose a compact
+neighbourhood $N$ of $K$ contained in $U$ and a smooth function on
+$\mathbb{R}^{n}$ which is zero outside $N$ and which is 1 in a
+neighbourhood of $K$. The function $\varphi s$ can be extended to all of
+$\mathbb{R}^{n}$.
+\qed
+
+\begin{corollary}\label{cor:III.3.3}
+The sheaf $C$ of continuous real functions on $\mathbb{R}^{n}$ is soft.
+More generally the sheaf $C^{(p)}$ of $p$-times continuously
+differentiable real functions on $\mathbb{R}^{n}$ is soft.
+\end{corollary}
+
+\textbf{Proof.} Notice that $C^{(p)}$ is a sheaf of modules over the
+soft sheaf $C^{\infty}$ and apply \ref{prop:III.2.9}.
+\qed
+
+\begin{example}\label{ex:III.3.4}
+The fundamental example of a locally compact space is the real line
+$\mathbb{R}$. The constant sheaf $\underline{\mathbb{R}}$ has the
+"Calculus resolution" which is soft
+\[
+0 \longrightarrow \underline{\mathbb{R}} \longrightarrow C^{(1)}
+\xrightarrow{\;D\;} C \longrightarrow 0
+\]
+where $D$ is ordinary differentiation. To calculate cohomology we
+consider the exact sequence
+\[
+0 \longrightarrow \Gamma_{c}(\mathbb{R}, C^{(1)})
+\xrightarrow{\;D\;} \Gamma_{c}(\mathbb{R}, C)
+\xrightarrow{\;\int\;} \mathbb{R} \longrightarrow 0
+\]
+where $\int$ is given by the formula
+\[
+\int f = \int_{-\infty}^{+\infty} f(x)\, dx
+\]
+Consequently we find
+\begin{iveq}\label{eq:III.3.5}
+\mathcal{H}^{i}_{c}(\mathbb{R}, \underline{\mathbb{R}}) =
+\begin{cases}
+0 & \text{for } \ i \neq 1 \\
+\mathbb{R} & \text{for } \ i = 1
+\end{cases}
+\end{iveq}
+\end{example}
+
+Let us notice another corollary to \ref{thm:III.3.2}.
+
+\begin{corollary}\label{cor:III.3.6}
+Let $W$ be a locally closed subspace of $\mathbb{R}^{n}$. The sheaf of
+continuous real valued functions on $W$ is a soft sheaf on $W$.
+\end{corollary}
+
+\textbf{Proof.} Let $h\colon W \to \mathbb{R}^{n}$ denote the inclusion
+of $W$ in $\mathbb{R}^{n}$ and let $C$ resp.\ $\mathcal{D}$ be the sheaf
+of continuous functions on $\mathbb{R}^{n}$ resp.\ $W$. Notice that we
+have a canonical morphism
+\[
+C \longrightarrow h_{*}\mathcal{D}
+\]
+which we can describe as follows: Let $U$ be an open subset of
+$\mathbb{R}^{n}$ and $f \in \Gamma(U, C)$. We can compose $f$ with the
+restriction of $h$ to $h^{-1}(U) = W \cap U$ to obtain a continuous
+function on $W \cap U$ i.e.\ an element of $\Gamma(U, h_{*}\mathcal{D}) =
+\Gamma(h^{-1}(U), \mathcal{D})$. By adjunction we derive a morphism of
+sheaves of rings $h^{*}C \to \mathcal{D}$. Thus we have equipped
+$\mathcal{D}$ with the structure of a $h^{*}C$-module. The sheaf
+$h^{*}C$ is soft according to \ref{cor:III.2.5}. Conclusion by \ref{prop:III.2.9}.
+\qed
+
+\begin{example}\label{ex:III.3.7}
+On the unit interval $[0, 1]$ we have an exact sequence of sheaves
+analogous to the one in \ref{ex:III.3.4}
+\[
+0 \longrightarrow \underline{\mathbb{R}} \longrightarrow C^{(1)}
+\xrightarrow{\;D\;} C \longrightarrow 0
+\]
+where $C^{(1)}$ and $C$ respectively denotes the sheaf continuously
+differentiable functions on $[0, 1]$ resp.\ continuous functions. The
+sheaf $C^{(1)}$ is soft since it may be viewed as a sheaf of modules
+over the restriction of $C^{\infty}$ to $[0, 1]$, compare the proof of
+\ref{cor:III.3.6}. The sequence above furnishes a soft resolution of $\mathbb{R}$ and
+we find
+\begin{iveq}\label{eq:III.3.8}
+\mathcal{H}^{i}([0, 1], \underline{\mathbb{R}}) = 0 \qquad ; \ i \geq 1.
+\end{iveq}
+\end{example}
+
+Using general topology we can generalize \ref{cor:III.3.6} to an arbitrary locally
+compact space.
+
+\begin{stmt}[Urysohn]{}
+\label{thm:III.3.9}
+The sheaf of $\mathbb{R}$-valued continuous functions on a locally
+compact space $X$ is soft.
+\end{stmt}
+
+\textbf{Proof.} Let us first prove that given a compact subset $K$ of
+$X$ and a compact neighbourhood $N$ of $K$ then there exists a
+continuous function on $X$, which is constant 1 in a neighbourhood of
+$K$ and constant $0$ outside $N$. - For this, choose compact sets $L$
+and $M$ with
+\[
+K \subseteq \overset{\circ}{L} \subseteq L \subseteq
+\overset{\circ}{M} \subseteq M \subseteq \overset{\circ}{N} \subseteq N
+\]
+In the compact space $N$ we have to disjoint compact subsets $L$ and $N
+- \overset{\circ}{M}$. According to Urysohn's lemma we can find a
+continuous function $f$ on $N$ with value 1 on $L$ and value zero on $N
+- \overset{\circ}{M}$. We can now use the open covering $X - M,
+\overset{\circ}{N}$ to construct a continuous function which agrees with
+$f$ on $\overset{\circ}{N}$ and is $0$ outside $M$. We can now conclude
+the proof as in \ref{thm:III.3.2} or \ref{prop:III.2.9}.
+\qed
+% ===== make_ch03_sec04.py =====
+
+\section{The exponential sequence}\label{sec:III.4}
+
+The multiplicative group of complex numbers with absolute value 1 is
+denoted $S^{1}$. This group fits into an exact sequence
+\begin{iveq}\label{eq:III.4.1}
+0 \longrightarrow \underline{\mathbb{Z}} \xrightarrow{\;2\pi\;}
+\underline{\mathbb{R}} \xrightarrow{\;\mathrm{expi}\;} S^{1}
+\longrightarrow 0
+\end{iveq}
+where the map $\mathrm{expi}$ is given by
+\begin{iveq}\label{eq:III.4.2}
+\mathrm{expi}\ \mathrm{v} = \mathrm{cos\ v} + \mathrm{i\ sin\ v}
+\end{iveq}
+The map $\mathrm{expi}$ has \emph{local sections}, in the sense that
+for every $z \in S^{1}$ there exists an open neighbourhood $U$ of $z$ in
+$S^{1}$ and a continuous map $s\colon U \to \mathbb{R}$, such that
+$\mathrm{expi} \circ s = 1$: Over the part of $S^{1}$ which lies in the
+open right halfplane we have the following section
+\begin{iveq}\label{eq:III.4.3}
+\begin{tikzpicture}[scale=0.75]
+  \draw[->] (-1.5,0) -- (1.7,0) node[right] {$\mathrm{x}$};
+  \draw[->] (0,-1.5) -- (0,1.7) node[left] {$\mathrm{y}$};
+  \draw (0,0) circle (1);
+\end{tikzpicture}
+\qquad
+\begin{tikzcd}[row sep=2.5em]
+\mathrm{v} \arrow[d]\\
+\mathrm{cos\ v} + \mathrm{i\ sin\ v}
+\end{tikzcd}
+\qquad
+\begin{tikzcd}[row sep=2.5em]
+\mathbb{R} \arrow[d,"\mathrm{expi}", shift right=1.2ex]\\
+S^{1} \arrow[u,"s", shift right=1.2ex]
+\end{tikzcd}
+\qquad
+\begin{tikzcd}[row sep=2.5em]
+\mathrm{Arcsin\ y} \\
+x + iy \arrow[u]
+\end{tikzcd}
+\qquad ; \ x > 0
+\end{iveq}
+By translation in the group $S^{1}$ we see that $\mathrm{expi}$ has
+local sections everywhere. From the presence of local sections we
+conclude that $\mathrm{expi}$ is an \emph{open map}, i.e.\ transforms
+open sets into open sets.
+
+Let $X$ be an arbitrary topological space. The exponential sequence
+above gives rise to a short exact sequence of sheaves
+\begin{iveq}\label{eq:III.4.4}
+0 \longrightarrow \underline{\mathbb{Z}} \longrightarrow C(\mathbb{R})
+\xrightarrow{\;\mathrm{expi}\;} C(S^{1}) \longrightarrow 0
+\end{iveq}
+where $C(\mathbb{R})$ and $C(S^{1})$ denotes the sheaf of continuous
+functions on $X$ with value in $\mathbb{R}$ and $S^{1}$ respectively. In
+this section we shall exploit this sequence in three simple cases.
+
+\textbf{The real line} $\mathbb{R}$
+
+We shall base our investigations on the following classical result.
+
+\begin{lemma}\label{lem:III.4.5}
+Any continuous map $f\colon \mathbb{R} \to S^{1}$ can be factored $f =
+\mathrm{expi} \circ F$, where $F\colon \mathbb{R} \to \mathbb{R}$ is a
+continuous map.
+\end{lemma}
+
+\textbf{Proof.} Let us first solve the analogous problem for
+$f\colon [0,1] \to S^{1}$. For $t \in [0,1]$ choose an open interval
+$I_{t}$ with center in $t$ such that the restriction of $f$ to
+$I_{t} \cap [0,1]$ admits a factorization through $\mathrm{expi}$. Let
+$J_{t}$ denote the open interval which makes up the middle third of
+$I_{t}$. According to Borel-Heine we can find a finite subset $S$ of
+$[0,1]$ such that $(J_{t})_{t \in S}$ covers $[0,1]$. Choose an integer
+$n$ such that $1/n$ is smaller than the length of each of the intervals
+$J_{t}$, $t \in S$. The restriction of $f$ to an interval of the form
+$[p/n, p+1/n]$ can be written $f = \exp \circ F_{p}$, where $F_{p}\colon
+[p/n, p+1/n] \to \mathbb{R}$ is continuous. Notice that $F_{p}(p/n) -
+F_{p-1}(p/n)$ is an integral multiple of $2\pi$. We can now successively
+fit the $F_{p}$'s together by adding integral multiples of $2\pi$ to get
+the desired factorization of $f$.
+
+Returning to the original problem, we can for each $n \in \mathbb{Z}$
+choose a lifting $F^{n}\colon [n, n+1] \to S^{1}$ of the restriction of
+$f$ to that interval and finally fit these together.
+\qed
+
+\begin{stmt}{Theorem}
+\label{thm:III.4.6}
+The exponential sequence \ref{eq:III.4.4} is a soft resolution of the constant sheaf
+$\underline{\mathbb{Z}}$ on $\mathbb{R}$.
+\end{stmt}
+
+\textbf{Proof.} Let us prove that for any open subset $U$ of
+$\mathbb{R}$ the following sequence
+\[
+\Gamma(U, C(\mathbb{R})) \to \Gamma(U, C(S^{1})) \to 0
+\]
+is exact. Remark first that this is true in case $U$ is an open interval
+as it follows from \ref{lem:III.4.5}. The general case follows from the fact that $U$
+is union of disjoint open intervals.
+
+Let us finally prove that $C(S^{1})$ is soft. So let there be given a
+compact subset $K$ of $\mathbb{R}$ and a section $t$ of $C(S^{1})$ over
+an open neighbourhood $U$ of $K$. Lift $t$ to a section $s$ of
+$C(\mathbb{R})$ over $U$. After shrinking $U$ we may extend $s$ to a
+global section $r$ of $C(\mathbb{R})$, since $C(\mathbb{R})$ is soft.
+The section $\mathrm{expi} \circ r$ will deliver the looked for global
+section of $C(S^{1})$.
+\qed
+
+On the basis of the resolution \ref{eq:III.4.4} we will show that
+\begin{iveq}\label{eq:III.4.7}
+\mathcal{H}^{\bullet}_{c}(\mathbb{R}; \underline{\mathbb{Z}}) = 0,\ 
+\underline{\mathbb{Z}},\ 0, \dots
+\end{iveq}
+To do so we introduce the \emph{winding number}, $I(s)$ of $s \in
+\Gamma_{c}(\mathbb{R}, C(S^{1}))$ To this end choose a continuous map
+$t\colon \mathbb{R} \to \mathbb{R}$ such that $s = \mathrm{expi} \circ
+t$, \ref{lem:III.4.5}. Since $s$ has compact support it follows that $t(x)$ is
+constant for large values of $x$, resp.\ small values of $x$. Put
+\begin{iveq}\label{eq:III.4.8}
+I(s) = \frac{1}{2\pi}\ (t(+\infty) - t(-\infty))
+\end{iveq}
+It is left to the reader to verify exactness of the sequence
+\[
+0 \longrightarrow \Gamma_{c}(\mathbb{R}, C(\mathbb{R}))
+\xrightarrow{\;\mathrm{expi}\;} \Gamma_{c}(\mathbb{R}, C(S^{1}))
+\xrightarrow{\;\mathrm{I}\;} \underline{\mathbb{Z}} \longrightarrow 0
+\]
+
+Let us calculate the action of a \emph{proper} continuous map $f\colon
+\mathbb{R} \to \mathbb{R}$ on $\mathcal{H}^{1}_{c}(\mathbb{R}, \underline{
+\mathbb{Z}})$. Remark first that proper in this context means that
+$|f(x)| \to +\infty$ for $x \to +\infty$ and $x \to -\infty$. Taking
+into account that $f^{*}\underline{\mathbb{Z}} =
+\underline{\mathbb{Z}}$ we can identify the adjunction morphism with the
+morphism
+\[
+\underline{\mathbb{Z}} \xrightarrow{\;\circ f\;} f_{*}
+\underline{\mathbb{Z}}
+\]
+which to an open set $V$ and a locally constant function $s\colon V \to
+\mathbb{Z}$ associates the locally constant function $s \circ f\colon
+f^{-1}(V) \to \mathbb{Z}$. The morphism $\circ f$ can be lifted to the
+exponential resolution as follows, compare Scolium II.\ref{sc:II.5.2}
+\[
+\begin{tikzcd}
+0 \arrow[r] & \underline{\mathbb{Z}} \arrow[r,"2\pi"] \arrow[d,"\circ f"'] &
+C(\mathbb{R}) \arrow[r,"\mathrm{expi}"] \arrow[d,"\circ f"'] &
+C(S^{1}) \arrow[r] \arrow[d,"\circ f"'] & 0 \\
+0 \arrow[r] & f_{*}\underline{\mathbb{Z}} \arrow[r,"2\pi"'] &
+f_{*}C(\mathbb{R}) \arrow[r,"\mathrm{expi}"'] & f_{*}C(S^{1}) \arrow[r] & 0
+\end{tikzcd}
+\]
+We shall evaluate the action $f^{*}$ of $f$ on $\mathcal{H}^{1}_{c}(\mathbb{R},
+\underline{\mathbb{Z}})$ in terms of the symbol $[f]$, which we now
+define
+\begin{iveq}\label{eq:III.4.9}
+\begin{array}{c|cccc}
+f(+\infty) & +\infty & +\infty & -\infty & -\infty \\
+f(-\infty) & -\infty & +\infty & +\infty & -\infty \\
+\hline
+[f] & 1 & 0 & -1 & 0
+\end{array}
+\end{iveq}
+With the notation of \ref{eq:III.4.8} let us prove the formula
+\[
+I(s \circ f) = [f]\ I(s) \qquad ; \ s \in \Gamma_{c}(\mathbb{R},
+C(S^{1}))
+\]
+Choose $t\colon \mathbb{R} \to \mathbb{R}$ such that $s = \mathrm{expi}
+\circ t$. This gives $s \circ f = \mathrm{expi} \circ t \circ f$ and
+consequently, \ref{eq:III.4.8}
+\[
+I(s \circ f) = \frac{1}{2\pi}\ (t(f(+\infty)) - t(f(-\infty)))
+\]
+which ensures us the validity of the formula, i.e.\ that
+\[
+\begin{tikzcd}
+\Gamma_{c}(\mathbb{R}, C(S^{1})) \arrow[r,"I"] \arrow[d,"\circ f"'] &
+\underline{\mathbb{Z}} \arrow[d,"{\cdot\, [f]}"'] \\
+\Gamma_{c}(\mathbb{R}, C(S^{1})) \arrow[r,"I"'] & \underline{\mathbb{Z}}
+\end{tikzcd}
+\]
+is a commutative diagram. Thus we have proved that
+\begin{iveq}\label{eq:III.4.10}
+f^{*}\alpha = [f]\alpha \qquad ; \quad \alpha \in \mathcal{H}^{1}_{c}(\mathbb{R},
+\underline{\mathbb{Z}})
+\end{iveq}
+for a proper continuous map $f\colon \mathbb{R} \to \mathbb{R}$.
+
+We shall now use the exponential resolution to make a closer study of
+the sequence \ref{ex:III.3.4}
+\[
+0 \to \Gamma_{c}(\mathbb{R}, C^{(1)}) \to \Gamma_{c}(\mathbb{R}, C) \to
+\mathcal{H}^{1}_{c}(\mathbb{R}, \underline{\mathbb{R}}) \longrightarrow 0
+\]
+which tells us that a continuous function $f\colon \mathbb{R} \to
+\mathbb{R}$ with compact support represents a cohomology class.
+
+\begin{proposition}\label{prop:III.4.11}
+A continuous real function $\varphi$ on $\mathbb{R}$ with compact
+support represents an integral cohomology class
+\footnote{Quite generally let $X$ denote a locally compact space. A
+cohomology class $\theta \in \mathcal{H}^{n}_{c}(X, \underline{\mathbb{R}})$ is
+called \emph{integral}, if it belongs to the image of $\mathcal{H}^{n}_{c}(X,
+\underline{\mathbb{Z}}) \to \mathcal{H}^{n}_{c}(X, \underline{\mathbb{R}})$ induced
+from the inclusion of sheaves $\underline{\mathbb{Z}} \to
+\underline{\mathbb{R}}$.}
+if and only if
+\[
+\int_{-\infty}^{+\infty} \varphi(x)\, dx \quad\text{is an integer.}
+\]
+\end{proposition}
+
+\textbf{Proof.} Consider the following exact, commutative diagram of
+sheaves on $\mathbb{R}$
+\[
+\begin{tikzcd}
+0 \arrow[r] & \underline{\mathbb{R}} \arrow[r] \arrow[d] &
+C^{(1)}(\mathbb{R}) \arrow[r,"D"] \arrow[d] & C(\mathbb{R})
+\arrow[r] \arrow[d] & 0 \\
+0 \arrow[r] & \underline{\mathbb{C}} \arrow[r] & C^{(1)}(\mathbb{C})
+\arrow[r,"D"'] & C(\mathbb{C}) \arrow[r] & 0
+\end{tikzcd}
+\]
+where $C(\mathbb{C})$ resp.\ $C^{(1)}(\mathbb{C})$ denotes the sheaf of
+$\mathbb{C}$-valued continuous functions resp.\ continuously
+differentiable functions. The unlabelled arrows are inclusions. It
+follows that it suffices to prove a result similar to \ref{prop:III.4.11} with
+$\mathbb{R}$ replaced by $\mathbb{C}$. - Next consider the following
+diagram of sheaves on $\mathbb{R}$
+\[
+\begin{tikzcd}
+0 \arrow[r] & \underline{\mathbb{Z}} \arrow[r,"2\pi"] \arrow[d] &
+C^{(1)}(\mathbb{R}) \arrow[r,"\mathrm{expi}"] \arrow[d,"{\frac{1}{2\pi}}"'] &
+C(S^{1}) \arrow[r] \arrow[d,"{\frac{1}{2\pi\mathrm{i}}\mathrm{Dlog}}"] & 0 \\
+0 \arrow[r] & \underline{\mathbb{C}} \arrow[r] & C^{(1)}(\mathbb{C})
+\arrow[r,"D"'] & C(\mathbb{C}) \arrow[r] & 0
+\end{tikzcd}
+\]
+where the unlabelled arrows are simple inclusions. This induces a
+commutative diagram
+\[
+\begin{tikzcd}
+\Gamma_{c}(\mathbb{R}, C(S^{1})) \arrow[r,"I"] \arrow[d,"{\frac{1}{2\pi
+\mathrm{i}}\mathrm{Dlog}}"'] & \underline{\mathbb{Z}} \arrow[d] \\
+\Gamma_{c}(\mathbb{R}, C(\mathbb{C})) \arrow[r,"\int"'] & \mathbb{C}
+\end{tikzcd}
+\]
+as the following computation shows: An element $f$ of $\Gamma_{c}(
+\mathbb{R}, C(S^{1}))$ may be represented by $\mathrm{expi} \circ g$
+where $g \in \Gamma(\mathbb{R}, C(\mathbb{R}))$,
+\[
+\int_{-\infty}^{+\infty} \mathrm{Dlog}(\mathrm{expi}\ g(x))\, dx = i
+\int_{-\infty}^{+\infty} g'(x)\, dx =
+\]
+\[
+i(\lim_{x \to +\infty} g(x) - \lim_{x \to -\infty} g(x)) = 2\pi i\, I(f)
+\]
+where we have used the formula \ref{eq:III.4.8}.
+\footnote{The evaluation of $\mathrm{Dlog}$ \ on $f$ is $\frac{f'}{f}$.}
+\qed
+
+\textbf{The unit interval} $[0, 1]$
+
+Let us consider the exponential sequence of sheaves on the unit interval
+$[0, 1]$
+\[
+0 \to \underline{\mathbb{Z}} \xrightarrow{\;2\pi\;} C(\mathbb{R})
+\xrightarrow{\;\mathrm{expi}\;} C(S^{1}) \longrightarrow 0
+\]
+This is a \emph{soft resolution} of the constant sheaf
+$\underline{\mathbb{Z}}$ on $[0, 1]$. To prove that $C(S^{1})$ is soft
+we can use the remark that a continuous map $V \to S^{1}$, where $V$ is
+a relative open subset of $[0, 1]$, can be extended to a continuous map
+on an open neighbourhood of $V$ in $\mathbb{R}$. - From the proof of \ref{lem:III.4.5}
+follows that the sequence
+\[
+0 \to \underline{\mathbb{Z}} \xrightarrow{\;2\pi\;} \Gamma([0, 1],
+C(\mathbb{R})) \xrightarrow{\;\mathrm{expi}\;} \Gamma([0, 1],
+C(S^{1})) \to 0
+\]
+is exact. Thus we have found that
+\begin{iveq}\label{eq:III.4.12}
+\mathcal{H}^{1}([0, 1], \underline{\mathbb{Z}}) = 0 \qquad ; \ i \geq 1
+\end{iveq}
+A result of fundamental importance.
+
+\textbf{The 1-sphere} $S^{1}$
+
+Let us once more consider the exponential sequence of sheaves
+\[
+0 \longrightarrow \underline{\mathbb{Z}} \xrightarrow{\;2\pi\;}
+C(\mathbb{R}) \xrightarrow{\;\mathrm{expi}\;} C(S^{1}) \longrightarrow 0
+\]
+This is a \emph{soft resolution} of the constant sheaf
+$\underline{\mathbb{Z}}$ on $S^{1}$ as it follows from the local
+character of softness, \ref{prop:III.2.8}.
+
+In order to calculate cohomology by means of the exponential sequence we
+shall introduce the notion of \emph{degree} of a continuous map $f\colon
+S^{1} \to S^{1}$. To do so let us remark that it follows from \ref{lem:III.4.5} that
+we can find a commutative diagram of continuous maps
+\begin{iveq}\label{eq:III.4.13}
+\begin{tikzcd}
+\mathbb{R} \arrow[r,"F"] \arrow[d,"\mathrm{expi}"'] & \mathbb{R}
+\arrow[d,"\mathrm{expi}"'] \\
+S^{1} \arrow[r,"f"'] & S^{1}
+\end{tikzcd}
+\end{iveq}
+The map $F$ is unique up to an integral multiple of $2\pi$. Thus it makes
+sense to put
+\begin{iveq}\label{eq:III.4.14}
+\boxed{\ \mathrm{deg}(f) = \frac{1}{2\pi}(F(2\pi) - F(0))\ }
+\end{iveq}
+The following sequence of abelian groups is exact
+\[
+0 \longrightarrow \underline{\mathbb{Z}} \xrightarrow{\;2\pi\;}
+\Gamma(S^{1}, C(\mathbb{R})) \xrightarrow{\;\mathrm{expi}\;}
+\Gamma(S^{1}, C(S^{1})) \xrightarrow{\;\mathrm{deg}\;}
+\underline{\mathbb{Z}} \longrightarrow 0
+\]
+
+\textbf{Proof.} To see that the degree map is surjective, let us notice
+that $m \in \mathbb{Z}$ gives rise to a map $z \longmapsto z^{m}$ of
+degree $m$. Conversely, let $f\colon S^{1} \to S^{1}$ be a map of degree
+zero with the notation from \ref{eq:III.4.13}, remark that the expression $F(x +
+2\pi) - F(x)$ is independent of $x$. Thus we find that $F$ is periodic
+with period $2\pi$, which shows that $f$ can be factored through $\mathrm{expi}$.
+\qed
+
+The product $hk$ of two continuous maps $h, k\colon S^{1} \to S^{1}$ is
+given by $z \longmapsto h(z)k(z)$. We have
+\begin{iveq}\label{eq:III.4.15}
+\mathrm{deg}(hk) = \mathrm{deg}(h) + \mathrm{deg}(k)
+\end{iveq}
+as it follows rather easily from the definition.
+
+The notion of degree introduced in \ref{eq:III.4.14} is multiplicative in the sense
+that two continuous maps $f, g\colon S^{1} \to S^{1}$ satisfy
+\begin{iveq}\label{eq:III.4.16}
+\mathrm{deg}(g \circ f) = \mathrm{deg}(g)\, \mathrm{deg}(f)
+\end{iveq}
+\textbf{Proof.} Choose continuous maps $F, G\colon \mathbb{R} \to
+\mathbb{R}$ such that
+\[
+f \circ \mathrm{expi} = \mathrm{expi} \circ F, \quad
+g \circ \mathrm{expi} = \mathrm{expi} \circ G
+\]
+From these formulas follows \ $g \circ f \circ \mathrm{expi} =
+\mathrm{expi} \circ G \circ F$
+
+According to the definition \ref{eq:III.4.14} we find
+\[
+\mathrm{deg}(g \circ f) = \frac{1}{2\pi}\left[G(F(2\pi)) - G(F(0))\right]
+=
+\]
+\[
+\frac{1}{2\pi}\left[G(F(0) + 2\pi\, \mathrm{deg}(f)) - G(F(0))\right]
+\]
+We leave it to the reader to prove the formula
+\[
+G(x + 2\pi n) - G(x) = 2\pi n\, \mathrm{deg}(g) \qquad ; \ x \in
+\mathbb{R}, \quad n \in \mathbb{Z}
+\]
+Finally, use this with $x = F(0)$ and $n = \mathrm{deg}(f)$ to get \ref{eq:III.4.16}.
+\qed
+
+\begin{proposition}\label{prop:III.4.17}
+The action of a continuous map $f\colon S^{1} \to S^{1}$
+on $\mathcal{H}^{1}(S^{1}, \underline{\mathbb{Z}})$ is given by
+\[
+f^{*}\alpha = \mathrm{deg}(f)\,\alpha \qquad ; \quad \alpha \in
+\mathcal{H}^{1}(S^{1}, \underline{\mathbb{Z}})
+\]
+\end{proposition}
+
+\textbf{Proof.} Lift $f$ to the exponential resolution as follows
+\[
+\begin{tikzcd}
+0 \arrow[r] & \underline{\mathbb{Z}} \arrow[r,"2\pi"] \arrow[d,"\circ f"'] &
+C(\mathbb{R}) \arrow[r,"\mathrm{expi}"] \arrow[d,"\circ f"'] &
+C(S^{1}) \arrow[r] \arrow[d,"\circ f"'] & 0 \\
+0 \arrow[r] & f_{*}\underline{\mathbb{Z}} \arrow[r,"2\pi"'] &
+f_{*}C(\mathbb{R}) \arrow[r,"\mathrm{expi}"'] & f_{*}C(S^{1})
+\arrow[r] & 0
+\end{tikzcd}
+\]
+It follows from \ref{eq:III.4.16} that the following diagram
+\[
+\begin{tikzcd}
+\Gamma(S^{1}, C(S^{1})) \arrow[r,"deg"] \arrow[d,"\circ f"'] &
+\underline{\mathbb{Z}} \arrow[d,"{\mathrm{deg}(f)}"'] \\
+\Gamma(S^{1}, C(S^{1})) \arrow[r,"deg"'] & \underline{\mathbb{Z}}
+\end{tikzcd}
+\]
+is commutative, and the result follows.
+\qed
+
+\begin{proposition}\label{prop:III.4.18}
+Any continuous endomorphism of the topological group $S^{1}$ has the
+form \ $z \longmapsto z^{n}$ \ ; \ n $\in \mathbb{Z}$.
+\end{proposition}
+
+\textbf{Proof.} Let $f\colon S^{1} \to S^{1}$ be an endomorphism and
+choose $F\colon \mathbb{R} \to \mathbb{R}$ as in \ref{eq:III.4.13}. By adding a
+constant to $F$ we may assume that $F(0) = 0$. Since $f$ is an
+endomorphism we have
+\[
+\mathrm{expi}\ (F(x+y) - F(x) - F(y)) = 1 \qquad ; \ x, y \in \mathbb{R}
+\]
+or otherwise expressed \ $F(x+y) - F(x) - F(y) \in 2\pi\,
+\underline{\mathbb{Z}}$
+
+Using that $\mathbb{R}$ is connected we get that $F$ is a continuous
+endomorphism of $\mathbb{R}$. Consequently $F$ must have the form $x
+\longmapsto ax$. It follows that $a$ is an integral multiple of $2\pi$.
+\qed
+% ===== make_ch03_sec05.py =====
+
+\section{Cohomology of direct limits}\label{sec:III.5}
+
+Let us consider a locally compact space $X$ and a direct system of
+sheaves $(F_{\lambda}, f_{\mu\lambda})$ over a directed set $I$.
+
+\begin{theorem}\label{thm:III.5.1}
+The canonical map, $p \in \mathbb{N}$
+\[
+\dlim\ \mathcal{H}^{p}_{c}(X, F_{\lambda}) \ \simeq\ \mathcal{H}^{p}_{c}(X, \dlim\ F_{\lambda})
+\]
+is an isomorphism.
+\end{theorem}
+
+\textbf{Proof.} Put $F = \dlim\ F_{\lambda}$ and let $f_{\lambda}\colon
+F_{\lambda} \to F$ denote the canonical map. Let us at once notice that
+for the inclusion $i\colon Z \to X$ of a (closed) subspace we have
+\[
+i^{*}F = \dlim\ i^{*}F_{\lambda}
+\]
+as it follows by localization I.\ref{lem:I.2.8}. - Let us prove that the canonical
+map
+\begin{iveq}\label{eq:III.5.2}
+\dlim\ \Gamma_{c}(X, F_{\lambda}) \to \Gamma_{c}(X,F)
+\end{iveq}
+is an isomorphism. Let us first prove injectivity in case $X$ is
+compact. So let there be given $s \in \Gamma(X, F_{\lambda})$ which maps
+to zero in $\Gamma(X,F)$. For each $x \in X$ we can find $\lambda(x)
+\geq \lambda$ and an open neighbourhood $U_{x}$ of $x$ such that
+$f_{\lambda(x),\lambda}(s)$ has restriction zero to $U_{x}$. Let us
+choose a finite set of points $S$ of $X$ such that $(U_{x})_{x \in S}$
+covers $X$ and choose $\mu \in I$, such that $\lambda(x) \leq \mu$ for
+all $x \in S$. It follows that $f_{\mu\lambda}(s) = 0$.
+
+Let us prove surjectivity of \ref{eq:III.5.2} in case $X$ is compact. So let there
+be given $s \in \Gamma(X,F)$. For each $x \in X$ choose a compact
+neighbourhood $K_{x}$ of $x$ in $X$, $\lambda(x) \in I$ and
+$s^{x} \in \Gamma(K_{x}, F_{\lambda(x)})$ such that
+$f_{\lambda(x)}(s^{x})$ equals the restriction of $s$ to $K_{x}$. Since
+$X$ is compact we can choose a finite subset $T$ of $X$ such that
+$(K_{x})_{x \in T}$ covers $X$. Consider two points, $x,y \in T$:
+according to our first result, the canonical map
+\[
+\dlim\ \Gamma(K_{x} \cap K_{y}, F_{\lambda}) \to \Gamma(K_{x} \cap
+K_{y}, F)
+\]
+is injective. It follows that we can choose $\mu \in I$ with $\mu \geq
+\lambda(x)$ for all $x \in T$, and such that $f_{\mu,\lambda(x)}(s^{x})$
+and $f_{\mu,\lambda(y)}(s^{y})$ have the same restriction to $K_{x}
+\cap K_{y}$ for all $(x,y) \in T \times T$. The section $t \in
+\Gamma(X, F_{\mu})$ with restriction $f_{\mu,\lambda(x)}(s^{x})$ to
+$K_{x}$ for all $x \in T$ will now be mapped onto $s \in \Gamma(X,F)$.
+
+Let us now prove injectivity of \ref{eq:III.5.2} in general. Given $s \in
+\Gamma_{c}(X, F_{\lambda})$ which is mapped to zero in
+$\Gamma_{c}(X,F)$. Using the previous result for $K = \mathrm{Supp}(s)$
+we find $\mu \geq \lambda$ such that $f_{\mu\lambda}(s) = 0$ in
+$\Gamma(K, F_{\mu})$. From this we conclude by localization that
+$f_{\mu\lambda}(s) = 0$ in $\Gamma(X, F_{\mu})$.
+
+Let us prove that \ref{eq:III.5.2} is surjective. So let there be given $s \in
+\Gamma_{c}(X,F)$. Choose a compact set $K$ containing $\mathrm{Supp}(s)$
+in its interior. Choose $\lambda \in I$ and $t \in \Gamma(K, F_{\lambda})$
+such that $f_{\lambda}(t)$ equals the restriction of $s$ to $K$. Since
+the restriction of $f_{\lambda}(t)$ to $\partial K$ is zero, we can find
+$\mu \geq \lambda$ such that $f_{\mu\lambda}(t)$ has restriction zero to
+$\partial K$. We can now extend $f_{\mu\lambda}(t)$ by zero outside $K$
+to obtain a global section of $F$ with compact support which is
+transformed into $s \in \Gamma(X,F)$ by $f_{\lambda}$.
+
+Let us remark that if $F_{\lambda}$ is soft for all $\lambda \in I$,
+then $\dlim\ F_{\lambda}$ is soft. This follows from the first part and
+the remarks following \ref{fact:III.2.4}.
+
+Let us finally consider the Godement resolution $C^{\bullet}F_{\lambda}$
+of $F_{\lambda}$,II.\ref{def:II.3.6}. This gives us a direct system of complexes of
+flabby sheaves on $X$. The direct limit $\dlim\ C^{\bullet}F_{\lambda}$
+is a soft resolution of $F$ by our previous remark. Thus
+\[
+\begin{gathered}
+\mathcal{H}^{p}_{c}(X,F) = H^{p}\Gamma_{c}(X, \dlim\ C^{\bullet}F_{\lambda})
+= H^{p}\dlim\ \Gamma_{c}(X, C^{\bullet}F_{\lambda}) \\
+= \dlim\ H^{p}\Gamma_{c}(X, C^{\bullet}F_{\lambda})
+= \dlim\ \mathcal{H}^{p}_{c}(X, F_{\lambda})
+\end{gathered}
+\]
+and our journey ends.
+\qed
+
+\begin{corollary}\label{cor:III.5.3}
+Let $X$ denote a compact space which is \emph{acyclic}, i.e.\ for which
+\[
+\mathbb{Z} = \mathcal{H}^{0}(X,\mathbb{Z}) \quad \text{and} \quad
+\mathcal{H}^{i}(X,\mathbb{Z}) = 0 \quad \text{for} \quad i \geq 1
+\]
+Then for any abelian group $k$
+\[
+k \simeq \mathcal{H}^{0}(X,k) \quad \text{and} \quad \mathcal{H}^{i}(X,k) = 0 \quad
+\text{for} \quad i \geq 1
+\]
+\end{corollary}
+
+\textbf{Proof.} The abelian group $k$ is direct limit of its finitely
+generated subgroups. Thus by \ref{thm:III.5.1} it suffices to treat the case where
+$k$ is finitely generated. - Choose a finitely generated free
+resolution
+$0 \longrightarrow \mathbb{Z}^{m} \longrightarrow \mathbb{Z}^{n}
+\longrightarrow k \longrightarrow 0$
+The long exact sequence on cohomology gives at once $\mathcal{H}^{i}(X,k) = 0$
+for $i \geq 1$. The assumption $\mathbb{Z} = \mathcal{H}^{0}(X,\mathbb{Z})$
+implies that $X$ is connected, and consequently that any locally
+constant function with values in $k$ is constant.
+\qed
+% ===== make_ch03_sec06.py =====
+
+\section{Proper base change and proper homotopy}\label{sec:III.6}
+
+Let $f\colon X \to Y$ be a proper map between locally compact spaces.
+Recall that this means that the inverse image of a compact subset of
+$Y$ is a compact subset of $X$. In particular the fiber $f^{-1}(y)$
+over a point $y \in Y$ is compact.
+
+\begin{fact}
+\label{fact:III.6.1}
+A proper continuous map $f\colon X \to Y$ between locally compact
+spaces is closed, i.e.\ a closed subset $Z$ of $X$ is transformed into
+a closed subset $f(Z)$ of $Y$.
+\end{fact}
+
+\textbf{Proof.} Let $y$ be a point of $Y$ which does not belong to
+$f(Z)$. Choose a compact neighbourhood $N$ of $y$ in $Y$ and consider
+the compact subset $Z \cap f^{-1}(N)$ of $X$. This is mapped onto
+\[
+f(Z \cap f^{-1}(N)) = f(Z) \cap N
+\]
+This shows that $f(Z) \cap N$ is compact. Thus $N - f(Z)$ is a
+neighbourhood of $y$ in $Y$ which does not meet $f(Z)$.
+\qed
+
+\begin{theorem}\label{thm:III.6.2}
+Let $f\colon X \to Y$ be a proper map between locally compact spaces,
+and let $F$ be a sheaf on $X$. For $y \in Y$ and $n \in \mathbb{N}$
+the restriction map
+\[
+(R^{n}f_{*}F)_{y} \to \mathcal{H}^{n}(f^{-1}(y), F)
+\]
+is an isomorphism.
+\end{theorem}
+
+\textbf{Proof.} Recall from II.\ref{prop:II.5.11} that $R^{n}f_{*}F$ is the sheaf on
+$Y$ associated to the presheaf
+\[
+V \longmapsto \mathcal{H}^{n}(f^{-1}(V), F)
+\]
+As a consequence we have
+\[
+(R^{n}f_{*}F)_{y} = \underset{V}{\dlim}\ \mathcal{H}^{n}(f^{-1}(V), F)
+\]
+where the limit is taken over all open neighbourhoods $V$ of $y$ in
+$Y$. By lemma \ref{lem:III.6.3} below we have an isomorphism
+\[
+\dlim\ \mathcal{H}^{n}(U,F) \ \simeq\ \mathcal{H}^{n}(f^{-1}(y), F)
+\]
+where the limit is taken over all open neighbourhoods $U$ of
+$f^{-1}(y)$ in $X$. From the fact that $f$ is closed \ref{fact:III.6.1}, follows that
+any such $U$ contains an open subset of the form $f^{-1}(V)$ where $V$
+is an open neighbourhood of $y$ in $Y$:
+\[
+U \supseteq f^{-1}(Y - f(X-U))
+\]
+Thus we may identify the two direct limits above and the result
+follows.
+\qed
+
+\begin{lemma}\label{lem:III.6.3}
+Let $K$ be a compact subset of the locally compact space $X$. For any
+sheaf $F$ on $X$ there is a canonical isomorphism
+\[
+\dlim\ \mathcal{H}^{n}(U,F) \ \simeq\ \mathcal{H}^{n}(K,F)
+\]
+where the limit is taken over all open neighbourhoods $U$ of $K$ in
+$X$.
+\end{lemma}
+
+\textbf{Proof.} Let $i\colon K \to X$ denote the inclusion. Recall from
+\ref{thm:III.2.2} that the formula is correct for $n = 0$, i.e.\ that
+\[
+\dlim\ \Gamma(U,F) \ \simeq\ \Gamma(K, i^{*}F)
+\]
+Let us remark that $i^{*}$ transforms soft sheaves into soft sheaves.
+In particular an injective resolution $I^{\bullet}$ of $F$ transforms
+into a soft resolution $i^{*}I^{\bullet}$ of $i^{*}F$. Thus
+\[
+\begin{gathered}
+\mathcal{H}^{n}(K, i^{*}F) = \mathcal{H}^{n}(K, i^{*}I^{\bullet})
+= H^{n}(\dlim\ \Gamma(U, I^{\bullet})) = \\
+\dlim\ H^{n}\Gamma(U, I^{\bullet}) = \dlim\ \mathcal{H}^{n}(U,F)
+\end{gathered}
+\]
+where the last step is justified by II.\ref{eq:II.5.9}.
+\qed
+
+\begin{stmt}[Vietoris-Begle mapping theorem]{}
+\label{thm:III.6.4}
+Let $f\colon X \to Y$ be a proper map between locally compact spaces
+with acyclic fibers, \ref{cor:III.5.3}. For any sheaf $G$ on $Y$ the induced map
+\[
+f^{*}\colon\ \mathcal{H}^{\bullet}_{c}(Y,G) \longrightarrow \mathcal{H}^{\bullet}_{c}(X,
+f^{*}G)
+\]
+is an isomorphism.
+\end{stmt}
+
+\textbf{Proof.} Let us first prove that the adjunction map $a\colon G
+\to f_{*}f^{*}G$ is an isomorphism. This will be done by localization,
+so consider a point $y$ of $Y$. Let us first remark that the canonical
+map
+\[
+(f_{*}f^{*}G)_{y} \to \mathcal{H}^{0}(f^{-1}(y), G_{y})
+\]
+is an isomorphism since $f$ is proper \ref{thm:III.6.2}. Thus we may identify $a_{y}$
+with the canonical map
+\[
+G_{y} \longrightarrow \mathcal{H}^{0}(f^{-1}(y), G_{y})
+\]
+which is an isomorphism according to \ref{cor:III.5.3}.
+
+Let $f^{*}G \to I^{\bullet}$ be an injective resolution. Let us prove
+that $H^{i}f_{*}I^{\bullet} = 0$ for $i \geq 1$. This is done by
+localization so consider a point $y$ of $Y$. According to \ref{fact:III.6.1} we have
+\[
+(H^{i}f_{*}I^{\bullet})_{y} = R^{i}f_{*}(f^{*}G)_{y}
+= \mathcal{H}^{i}(f^{-1}(y), G_{y})
+\]
+The last group is zero by \ref{cor:III.5.3}. - Using that $f_{*}$ is left exact and
+transforms injectives to injectives we conclude that
+$f_{*}f^{*}G \to f_{*}I^{\bullet}$ is an injective resolution of
+$f_{*}f^{*}G$. Combine this with the fact that the adjunction morphism
+$G \to f_{*}f^{*}G$ is an isomorphism and conclude by an adaption of
+Scolium II.\ref{sc:II.5.2} to cohomology with compact support.
+\qed
+
+\begin{example}\label{ex:III.6.5}
+For the n-cube $[0,1]^{n}$ we have
+\[
+\mathcal{H}^{i}([0,1]^{n}, \underline{k}) = 0 \qquad ; \quad i \geq 1
+\]
+for any constant sheaf $\underline{k}$. This follows from \ref{eq:III.4.12} and \ref{thm:III.6.4}
+using the projection
+\[
+[0,1]^{n} \to [0,1]^{n-1} \quad ; \quad (x_{1}, x_{2}, \dots, x_{n})
+\longmapsto (x_{2}, \dots, x_{n})
+\]
+\end{example}
+
+Let $f,g\colon X \to Y$ be proper continuous maps between locally
+compact spaces. A \emph{proper homotopy} from $f$ to $g$ is a proper
+continuous map $F\colon X \times [0,1] \to Y$ with
+\[
+F(x,0) = f(x), \quad F(x,1) = g(x) \qquad ; \quad x \in X
+\]
+
+\begin{proposition}\label{prop:III.6.6}
+Two properly homotopic maps $f,g\colon X \to Y$ between locally compact
+spaces induces the same map
+\[
+f^{*},g^{*}\colon\ \mathcal{H}^{\bullet}_{c}(Y, \underline{k}) \to
+\mathcal{H}^{\bullet}_{c}(X, \underline{k})
+\]
+for any abelian group $k$.
+\end{proposition}
+
+%% Retype note: book p.180 prints the last line literally as
+%% "F^* = i_0^* (composite) F^* = i_1^* (composite) F^* = g^*" -- kept as printed;
+%% see docstring for the suspected misprint discussion.
+\textbf{Proof.} Let $F\colon X \times [0,1] \to Y$ be a proper homotopy
+from $f$ to $g$. Let $p\colon X \times [0,1] \longrightarrow X$ denote
+the projection and for $t \in [0,1]$ let $i_{t}\colon X \to X \times
+[0,1]$ be given by $i_{t}(x) = (x,t)$, $x \in X$. By Vietoris-Begle,
+$p^{*}\colon \mathcal{H}^{\bullet}_{c}(X, \underline{k}) \to \mathcal{H}^{\bullet}_{c}(X
+\times [0,1], \underline{k})$ is an isomorphism. From the formula
+$p \circ i_{t} = 1$ we deduce $i_{t}^{*} \circ p^{*} = 1$. This shows
+that
+\[
+i_{t}^{\ *}\colon \mathcal{H}^{\bullet}_{c}(X \times [0,1], \underline{k}) \to
+\mathcal{H}^{\bullet}_{c}(X, \underline{k})
+\]
+is independent of $t \in [0,1]$. Notice that $f = F \circ i_{0}$ and
+$g = f \circ i_{1}$ consequently
+\[
+F^{*} = i_{0}^{\ *}\circ F^{*} = i_{1}^{\ *}\circ F^{*} = g^{*}
+\]
+as required.
+\qed
+
+The Vietoris-Begle theorem can be refined in various ways. Here is one
+such refinement.
+
+\begin{proposition}\label{prop:III.6.7}
+Let $f\colon X \to Y$ be a proper continuous map between locally
+compact spaces. Assume that the fibers all satisfy the condition
+\[
+\mathcal{H}^{0}(f^{-1}(y), \underline{\mathbb{Z}}) = \mathbb{Z} \quad \text{and}
+\quad \mathcal{H}^{i}(f^{-1}(y), \underline{\mathbb{Z}}) = 0 \quad \text{for}
+\quad i = 1, \dots, n.
+\]
+Then for any sheaf $G$ on $Y$ the induced map
+\[
+f^{*}\colon\ \mathcal{H}^{p}_{c}(Y,G) \to \mathcal{H}^{p}_{c}(X, f^{*}G)
+\]
+is an isomorphism for $p = 0, \dots, n-1$ and a monomorphism for
+$p = n$.
+\end{proposition}
+
+\textbf{Proof.} Let $f^{*}G \to I^{\bullet}$ and $G \to J^{\bullet}$ be
+injective resolutions on $X$ and $Y$ respectively. Choose a morphism of
+complexes $\psi\colon J^{\bullet} \to f_{*}I^{\bullet}$ making the
+following diagram commutative
+\[
+\begin{tikzcd}
+G \arrow[r] \arrow[d,"a"'] & J^{\bullet} \arrow[d,"\psi"'] \\
+f_{*}f^{*}G \arrow[r] & f_{*}I^{\bullet}
+\end{tikzcd}
+\]
+It follows from the proof of \ref{thm:III.6.4} that $H^{p}\psi$ is an isomorphism for
+$p = 0, \dots, n$. Consider the mapping cone triangle
+\[
+\begin{tikzcd}
+ & C^{\bullet} \arrow[dl,ivwavy] & \\
+J^{\bullet} \arrow[rr,"\psi"] & & f_{*}I^{\bullet} \arrow[ul]
+\end{tikzcd}
+\]
+We can conclude that $H^{p}C^{\bullet} = 0$ for $p = 0, \dots, n-1$.
+Since $C^{\bullet}$ is a bounded below complex of injectives this
+implies that $C^{\bullet} \to \tau_{\geq n}C^{\bullet}$ is a homotopy
+equivalence, I.\ref{eq:I.5.8}. - The transformed triangle
+\[
+\begin{tikzcd}
+ & \Gamma_{c}(Y, C^{\bullet}) \arrow[dl,ivwavy] & \\
+\Gamma_{c}(Y, J^{\bullet}) \arrow[rr] & & \Gamma_{c}(X, I^{\bullet})
+\arrow[ul]
+\end{tikzcd}
+\]
+and the resulting long exact sequence
+\[
+\to H^{n-1}(\Gamma_{c}(Y, C^{\bullet})) \to \mathcal{H}^{n}_{c}(Y,G)
+\xrightarrow{\;f^{*}\;} \mathcal{H}^{n}_{c}(X, f^{*}G) \to
+\]
+allows us to make the conclusion.
+\qed
+% ===== make_ch03_sec07.py =====
+
+\section{Locally closed subspaces}\label{sec:III.7}
+
+Let $h\colon W \to X$ denote the inclusion of the locally closed
+subspace $W$ of the locally compact space $X$. For a sheaf $E$ on $W$
+we have the fundamental formula
+\begin{iveq}\label{eq:III.7.1}
+\Gamma_{c}(X, h_{!}E) = \Gamma_{c}(W,E)
+\end{iveq}
+as it follows from the definition II.\ref{def:II.6.1}.
+
+\begin{proposition}\label{prop:III.7.2}
+The inclusion of a locally closed subspace $h\colon W \to X$ will
+transform a soft sheaf $S$ on $W$ into a soft sheaf $h_{!}S$ on $X$.
+\end{proposition}
+
+\textbf{Proof.} Let $K$ be a compact subset of $X$. We are going to
+prove that $\Gamma_{c}(X, h_{!}S) \to \Gamma(K, h_{!}S)$ is surjective.
+Let us introduce some notation and recall the formula II.\ref{eq:II.6.13}
+\[
+\begin{tikzcd}
+W \cap K \arrow[r,"q"] \arrow[d,"j"'] & K \arrow[d,"i"'] \\
+W \arrow[r,"h"'] & X
+\end{tikzcd}
+\qquad
+\begin{gathered}
+\text{II.\ref{eq:II.6.13}} \\
+i^{*}h_{!}S = q_{!}j^{*}S
+\end{gathered}
+\]
+\[
+\Gamma(K, h_{!}S) = \Gamma(K, q_{!}j^{*}S) = \Gamma_{c}(W \cap K, S)
+\]
+Again by \ref{eq:III.7.1} $\Gamma_{c}(X, h_{!}S) = \Gamma_{c}(W,S)$. From \ref{cor:III.2.6} we
+conclude that $\Gamma_{c}(W,S) \to \Gamma_{c}(W \cap K, S)$ is
+surjective.
+\qed
+
+\begin{corollary}\label{cor:III.7.3}
+For any sheaf $E$ on $W$ we have a canonical isomorphism
+\[
+\mathcal{H}^{\bullet}_{c}(W,E) = \mathcal{H}^{\bullet}_{c}(X, h_{!}E)
+\]
+\end{corollary}
+
+\textbf{Proof.} Consider an injective resolution $E \to I^{\bullet}$ on
+$W$. Recall that an injective sheaf is soft, since it is a flabby
+sheaf. Accordingly $h_{!}E \to h_{!}I^{\bullet}$ is a
+$\Gamma_{c}(X,-)$-acyclic resolution. Using the acyclicity Theorem
+I.\ref{thm:I.7.5} and formula \ref{eq:III.7.1} we get
+\[
+\mathcal{H}^{\bullet}_{c}(X, h_{!}S) = H^{\bullet}\Gamma_{c}(X, h_{!}I^{\bullet})
+= H^{\bullet}\Gamma_{c}(W, I^{\bullet}) = \mathcal{H}^{\bullet}_{c}(W,F)
+\]
+\qed
+
+\textbf{Open and closed subspaces}
+
+Let us now turn to the case where $j\colon U \to X$ is the inclusion of
+an open subset of the locally compact space $X$. For a sheaf $F$ on
+$X$, the adjunction morphism $j_{!}j^{*}F \to F$ will induce a
+morphism
+\[
+\mathcal{H}^{\bullet}_{c}(X, j_{!}j^{*}F) \to \mathcal{H}^{\bullet}_{c}(X,F)
+\]
+which we can compose with the isomorphism \ref{cor:III.7.3} to get a natural map of
+fundamental importance "extension by zero"
+\begin{iveq}\label{eq:III.7.4}
+j_{!}\colon \mathcal{H}^{\bullet}_{c}(U,F) \to \mathcal{H}^{\bullet}_{c}(X,F)
+\end{iveq}
+\begin{stmt}[Meyer Vietoris sequence]{}
+\label{thm:III.7.5}
+Two open subsets $U$ and $V$ of $X$ give rise to a long exact sequence
+\[
+\to \mathcal{H}^{p}_{c}(U \cap V,F) \to \mathcal{H}^{p}_{c}(U,F) \oplus \mathcal{H}^{p}_{c}(V,F) \to
+\mathcal{H}^{p}_{c}(U \cup V,F)
+\]
+for any sheaf $F$ on $X$.
+\end{stmt}
+
+\textbf{Proof.} Let us put names to the inclusions
+\[
+h\colon U \cap V \to X, \quad i\colon U \to X, \quad j\colon V \to X,
+\quad k\colon U \cup V \to X.
+\]
+Consider the exact sequence of sheaves on $X$
+\[
+0 \to h_{!}h^{*}F \to i_{!}i^{*}F \oplus j_{!}j^{*}F \to k_{!}k^{*}F
+\to 0
+\]
+where the morphisms are sum and difference between adjunction
+morphisms. The exactness is established by localization. The resulting
+cohomology sequence can be identified by means of \ref{cor:III.7.3}.
+\qed
+
+Let $i\colon Z \to X$ denote the inclusion of the complement
+$Z = X-U$ in $X$. We can now use the fundamental sequence II 6.11 to
+derive a long exact sequence
+\[
+0 \longrightarrow j_{!}j^{*}F \longrightarrow F \longrightarrow
+i_{*}i^{*}F \longrightarrow 0
+\]
+\begin{iveq}\label{eq:III.7.6}
+\longrightarrow\ \mathcal{H}^{p}_{c}(U,F) \ \longrightarrow\ \mathcal{H}^{p}_{c}(X,F)
+\ \longrightarrow\ \mathcal{H}^{p}_{c}(Z,F) \ \longrightarrow
+\end{iveq}
+\textbf{Variations over \ref{eq:III.7.6}.} From the diagrams at the end of section
+II.\ref{sec:II.6} can be deduced a number of useful exact sequences. We give some
+examples.
+
+Given closed subspaces $S \subseteq Z$ of $X$ with complements $O$ and
+$U$ respectively. Then we deduce from II.\ref{eq:II.6.16} an exact commutative
+ladder of abelian groups
+\begin{iveq}\label{eq:III.7.7}
+\begin{tikzcd}[row sep=3.5em, column sep=1.6em]% ????\mathcal{H} ?? 6.0pt Overfull??2.1em ???? 1.6em
+\arrow[r] & \mathcal{H}^{p-1}_{c}(Z,F) \arrow[r] \arrow[d,"i^{*}"'] &
+\mathcal{H}^{p}_{c}(U,F) \arrow[r] \arrow[d,"j_{!}"'] & \mathcal{H}^{p}_{c}(X,F)
+\arrow[r] \arrow[d,"1"'] & H_{c} \arrow[r] \arrow[d,"i^{*}"'] & \dots \\
+\arrow[r] & \mathcal{H}^{p-1}_{c}(S,F) \arrow[r] & \mathcal{H}^{p}_{c}(O,F) \arrow[r] &
+\mathcal{H}^{p}_{c}(X,F) \arrow[r] & \mathcal{H}^{p}_{c}(S,F) \arrow[r] & \dots
+\end{tikzcd}
+\end{iveq}
+where $i\colon S \to Z$ and $j\colon U \to O$ denotes the inclusions.
+
+Let there be given a proper, continuous map $f\colon X \to Y$, a closed
+subset $B$ on $Y$ with morphism $V = Y-B$. We put $A = f^{-1}B$ and
+$U = f^{-1}(V)$. A sheaf $G$ on $Y$ will give rise to a commutative
+ladder
+\begin{iveq}\label{eq:III.7.8}
+\begin{tikzcd}[row sep=3.5em, column sep=0.8em]% ????\mathcal{H} ?? 6.0pt Overfull?????????
+\arrow[r] & \mathcal{H}^{p}_{c}(V,G) \arrow[r] \arrow[d] & \mathcal{H}^{p}_{c}(X,G)
+\arrow[r] \arrow[d] & \mathcal{H}^{p}_{c}(B,G) \arrow[r] \arrow[d] &
+\mathcal{H}^{p+1}_{c}(V,G) \arrow[r] \arrow[d] & 0 \\
+\arrow[r] & \mathcal{H}^{p}_{c}(U, f^{*}G) \arrow[r] & \mathcal{H}^{p}_{c}(X, f^{*}G)
+\arrow[r] & \mathcal{H}^{p}_{c}(A, f^{*}G) \arrow[r] & \mathcal{H}^{p+1}_{c}(U, f^{*}G)
+\arrow[r] & \dots
+\end{tikzcd}
+\end{iveq}
+\textbf{Proof.} The exact sequence of sheaves on $Y$, in notation of
+II.\ref{eq:II.6.15}
+\[
+0 \longrightarrow G_{V} \longrightarrow G \longrightarrow G_{B}
+\longrightarrow 0
+\]
+transforms under $f^{*}$ into the sequence
+\[
+0 \longrightarrow f^{*}G_{U} \longrightarrow f^{*}G \longrightarrow
+f^{*}G_{A} \longrightarrow 0
+\]
+as one sees by II.\ \ref{eq:II.6.13}. Conclusion by \ref{eq:III.1.6}.
+\qed
+% ===== make_ch03_sec08.py =====
+
+\section{Cohomology of the n-sphere}\label{sec:III.8}
+
+In this section we shall make some geometric applications of cohomology
+with constant coefficients. We consider a fixed commutative ring $k$.
+The \emph{n-sphere}
+\[
+S^{n} = \{x \in \mathbb{R}^{n+1} \mid |x| = 1\}
+\]
+has cohomology as follows
+\begin{iveq}\label{eq:III.8.1}
+\mathcal{H}^{p}(S^{n},k) = \left\{
+\begin{array}{ll}
+k & \text{for} \quad p = 0,n \\
+0 & \text{otherwise}
+\end{array}
+\right.
+\end{iveq}
+\textbf{Proof.} Let us introduce the half spheres
+\[
+S^{n}_{+} = \{x \in S^{n} \mid x_{n+1} \geq 0\} \qquad
+S^{n}_{-} = \{x \in S^{n} \mid x_{n+1} \leq 0\}
+\]
+Each of these spaces are homeomorphic to $[0,1]^{n}$, thus they have
+vanishing higher cohomology groups by \ref{ex:III.6.5}. Notice that
+$S^{n}_{+} \cap S^{n}_{-} = S^{n-1}$ and deduce the result from the
+Mayer-Vietoris sequence \ref{thm:III.1.8}
+\[
+\to \mathcal{H}^{p}(S^{n},k) \to \mathcal{H}^{p}(S^{n}_{+},k) \oplus \mathcal{H}^{p}(S^{n}_{-},k)
+\to \mathcal{H}^{p}(S^{n}_{+} \cap S^{n}_{-},k) \to
+\]
+\qed
+
+\begin{stmt}[Brouwer's fixpoint theorem]{}
+\label{thm:III.8.2}
+Any continuous selfmap of the unitball $B^{n} = \{x \in \mathbb{R}^{n}
+\mid |x| \leq 1\}$ has a fixpoint.
+\end{stmt}
+
+\textbf{Proof.} Let $f\colon B^{n} \to B^{n}$ be a continuous map
+without fixpoints. We can then construct a continuous map
+$r\colon B^{n} \to S^{n-1}$ as follows
+\begin{center}
+\begin{minipage}[c]{0.45\linewidth}
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+  \draw (0,0) circle (1.3);
+  \fill (0.62,0.50) circle (1.1pt) node[right] {$f(x)$};
+  \fill (0.10,0.16) circle (1.1pt) node[below] {$x$};
+  \fill (-1.11,-0.63) circle (1.1pt) node[left] {$r(x)$};
+  \draw[semithick] (0.62,0.50) -- (-1.11,-0.63);
+\end{tikzpicture}
+\end{center}
+\end{minipage}
+\hfill
+\begin{minipage}[c]{0.50\linewidth}
+$r(x)$ denotes the point where the oriented line from $f(x)$ to $x$
+intersects $S^{n-1}$.
+\end{minipage}
+\end{center}
+Let $i\colon S^{n-1} \to B^{n}$ denote the inclusion. Note, that
+$r \circ i = 1$. This implies that
+\[
+i^{*}\colon \mathcal{H}^{n}(B^{n}, \underline{\mathbb{Z}}) \to
+\mathcal{H}^{n}(S^{n-1}, \underline{\mathbb{Z}})
+\]
+is surjective, contradicting the calculation \ref{thm:III.8.2}.
+\qed
+\begin{iveq}\label{eq:III.8.3}
+\mathcal{H}^{p}_{c}(\mathbb{R}^{n},k) = \left\{
+\begin{array}{ll}
+k & \text{for} \quad p = n \\
+0 & \text{otherwise}
+\end{array}
+\right.
+\end{iveq}
+\textbf{Proof.} Let $N = (0, \dots, 0, 1)$ denote the northpole of
+$S^{n+1}$. Stereographic projection from $N$ will map
+$S^{n+1} - \{N\}$ homeomorphically onto $\mathbb{R}^{n}$. The result
+follows from the exact sequence
+\[
+\to \mathcal{H}^{p}_{c}(S^{n+1} - \{N\}, k) \to \mathcal{H}^{p}_{c}(S^{n+1},k) \to
+\mathcal{H}^{p}_{c}(\{N\},k) \longrightarrow
+\]
+and the formula \ref{eq:III.8.1}.
+\qed
+
+\textbf{Cohomology of a closed halfspace}
+$\mathbb{R}^{n}_{+} = \{x \in \mathbb{R}^{n} \mid x_{n} \geq 0\}$
+\begin{iveq}\label{eq:III.8.4}
+\mathcal{H}^{p}_{c}(\mathbb{R}^{n}_{+},k) = 0 \qquad \text{for all} \quad
+p \in \mathbb{N}
+\end{iveq}
+\textbf{Proof.} Use stereographic projection to see that
+$\mathbb{R}^{n}_{+}$ is homeomorphic to one half of the sphere
+$S^{n+1}$ minus $N$, i.e.\ homeomorphic to $[0,1]^{n} - \{0\}$. The
+long exact sequence
+\[
+\mathcal{H}^{p}_{c}([0,1]^{n} - \{0\}, k) \to \mathcal{H}^{p}([0,1]^{n},k) \to
+\mathcal{H}^{p}(\{0\},k) \to
+\]
+allow us to make the conclusion.
+\qed
+
+\textbf{The inclusion} $j\colon D \to \mathbb{R}^{n}$ \textbf{of an
+open disc} in $\mathbb{R}^{n}$ induces an isomorphism
+\begin{iveq}\label{eq:III.8.5}
+j_{!}\colon \mathcal{H}^{\bullet}_{c}(D,k) \ \simeq\ \mathcal{H}^{\bullet}_{c}(\mathbb{R}^{n},k)
+\end{iveq}
+\textbf{Proof.} Consider the exact sequence
+\[
+\to \mathcal{H}^{p}_{c}(D,k) \to \mathcal{H}^{p}_{c}(\mathbb{R}^{n},k) \to
+\mathcal{H}^{p}_{c}(\mathbb{R}^{n} - D,k) \to
+\]
+to see that it suffices to prove that
+$\mathcal{H}^{\bullet}_{c}(\mathbb{R}^{n} - D,k) = 0$. This can be seen by the
+method used in the proof of \ref{eq:III.8.4}.
+\qed
+
+\textbf{The degree of a proper map} $f\colon \mathbb{R}^{n} \to
+\mathbb{R}^{n}$ is by definition the integer $\mathrm{deg}(f)$
+characterized by the formula
+\begin{iveq}\label{eq:III.8.6}
+f^{*}\alpha = \mathrm{deg}(f)\,\alpha \qquad ; \quad \alpha \in
+\mathcal{H}^{n}_{c}(\mathbb{R}^{n}, \underline{\mathbb{Z}})\ .
+\end{iveq}
+\begin{proposition}\label{prop:III.8.7}
+A proper map $f\colon \mathbb{R}^{n} \to \mathbb{R}^{n}$ whose degree
+is different from zero is surjective.
+\end{proposition}
+
+\textbf{Proof.} The image $Z = f(\mathbb{R}^{n})$ is a closed subset of
+$\mathbb{R}^{n}$. Assume $Z \neq \mathbb{R}^{n}$ and let $i\colon Z \to
+\mathbb{R}^{n}$ denote the inclusion. Consider the exact sequence where
+$j$ denotes the inclusion of $U = \mathbb{R}^{n} - Z$ in
+$\mathbb{R}^{n}$
+\[
+\mathcal{H}^{n}_{c}(U, \underline{\mathbb{Z}})
+\xrightarrow{\;j_{!}\;}
+\mathcal{H}^{n}_{c}(\mathbb{R}^{n}, \underline{\mathbb{Z}})
+\xrightarrow{\;i^{*}\;}
+\mathcal{H}^{n}_{c}(Z, \underline{\mathbb{Z}})
+\]
+The map $j_{!}$ is surjective as one sees by considering an open disc
+$D$ contained in $U$ and noticing that the inclusion $k\colon D \to
+\mathbb{R}^{n}$ induces an isomorphism
+\[
+k_{!}\colon \mathcal{H}^{n}_{c}(D, \underline{\mathbb{Z}}) \longrightarrow
+\mathcal{H}^{n}_{c}(\mathbb{R}^{n}, \underline{\mathbb{Z}})
+\]
+It follows that $i^{*}$ is zero. Since $f\colon \mathbb{R}^{n} \to
+\mathbb{R}^{n}$ can be factored through $i$ it follows that
+$f^{*} = 0$.
+\qed
+
+\begin{proposition}\label{prop:III.8.8}
+A complex polynomial, $n \geq 1$
+\[
+f(z) = z^{n} + a_{1}z^{n-1} + \dots + a_{n}
+\]
+defines a proper map $f\colon \mathbb{C} \to \mathbb{C}$ of degree $n$.
+\end{proposition}
+
+\textbf{Proof.} Let us first show that $f$ is properly homotopic to the
+map $z \longmapsto z^{n}$. The formula
+\[
+F(z,t) = z^{n} + ta_{1}z^{n-1} + \dots + ta_{n}
+\]
+defines a continuous map $F\colon \mathbb{C} \times [0,1] \to
+\mathbb{C}$. To see that $F$ is proper, notice the inequality
+\[
+|F(z,t)| \geq |z^{n}|\ (1 - |a_{1}z^{-1}| \ \dots \ -|a_{n}z^{-n}|)
+\]
+and use this to find a constant $r$ such that
+\[
+|F(z,t)| \geq \tfrac{1}{2}|z^{n}| \qquad ; \quad t \in [0,1], \quad
+|z| \geq r.
+\]
+From this follows that $F\colon \mathbb{C} \times [0,1] \to
+\mathbb{C}$ is proper.
+
+To see that $z \longmapsto z^{n}$ has degree $n$ it suffices to
+calculate the action on the open unit disc $D^{2}$. The exact sequence
+\[
+\mathcal{H}^{1}_{c}(B^{2}, \underline{\mathbb{Z}}) \to \mathcal{H}^{1}_{c}(S^{1},
+\underline{\mathbb{Z}}) \to \mathcal{H}^{2}_{c}(D^{2}, \underline{\mathbb{Z}})
+\to \mathcal{H}^{2}_{c}(B^{2}, \underline{\mathbb{Z}})
+\]
+shows that $\mathcal{H}^{1}(S^{1}, \underline{\mathbb{Z}}) \simeq
+\mathcal{H}^{2}_{c}(D^{2}, \underline{\mathbb{Z}})$. The action of $z \longmapsto
+z^{n}$ on $\mathcal{H}^{1}(S^{1}, \underline{\mathbb{Z}})$ is multiplication by
+$n$ as it follows from \ref{eq:III.4.15}.
+\qed
+
+\begin{stmt}[Fundamental theorem of algebra]{}
+\label{thm:III.8.9}
+Any non constant complex polynomial has a root in $\mathbb{C}$.
+\end{stmt}
+
+\textbf{Proof.} Combine \ref{prop:III.8.7}. and \ref{prop:III.8.8}.
+\qed
+
+\begin{proposition}\label{prop:III.8.10}
+A transformation $\sigma \in \mathrm{Gl}_{n}(\mathbb{R})$ has degree
+$\mathrm{sign}(\mathrm{det}(\sigma))$, the sign of the determinant.
+\end{proposition}
+
+\textbf{Proof.} The automorphism group of
+$\mathcal{H}^{n}_{c}(\mathbb{R}^{n}, \underline{\mathbb{Z}})$ is cyclic of order
+2: multiplication with $+1$ or multiplication with $-1$. Using the fact
+that the commutator group of $\mathrm{Gl}_{n}(\mathbb{R})$ is
+$\mathrm{Sl}_{n}(\mathbb{R})$ we find that $\mathrm{deg}(\sigma)$
+depends only on $\mathrm{det}(\sigma)$. Thus it suffices to treat the
+case of a diagonal matrix of the form
+\[
+\sigma = \left\{
+\begin{array}{ccc}
+1 & & 0 \\
+& \ddots\ \ 1 & \\
+0 & & r
+\end{array}
+\right\}
+\]
+This will be done by induction on the dimension. The case $n = 1$ has
+been treated in \ref{eq:III.4.10}. The inductive step is accomplished by the
+Mayer-Vietoris sequence \ref{thm:III.1.8}
+\[
+\to \mathcal{H}^{p}_{c}(\mathbb{R}^{n}, \underline{\mathbb{Z}}) \to
+\mathcal{H}^{p}_{c}(\mathbb{R}^{n}_{+}, \underline{\mathbb{Z}}) \oplus
+\mathcal{H}^{p}_{c}(\mathbb{R}^{n}_{-}, \underline{\mathbb{Z}}) \to
+\mathcal{H}^{p}_{c}(\mathbb{R}^{n}_{+} \cap \mathbb{R}^{n}_{-},
+\underline{\mathbb{Z}}) \to
+\]
+and the result \ref{eq:III.8.4}.
+\qed
+
+\begin{corollary}\label{cor:III.8.11}
+An orthogonal transformation $\sigma \in O_{n+1}(\mathbb{R})$ acts on
+$\mathcal{H}^{n}(S^{n}, \underline{\mathbb{Z}})$ as multiplication by
+$\mathrm{det}(\sigma)$, the determinant of $\sigma$.
+\end{corollary}
+
+\textbf{Proof.} Let $D^{n+1}$ denote the open unit disc in
+$\mathbb{R}^{n+1}$. It follows from \ref{eq:III.8.5} that $O_{n+1}(\mathbb{R})$ acts
+on $\mathcal{H}^{n+1}_{c}(D^{n+1}, \underline{\mathbb{Z}})$ through the
+determinant. The exact sequence
+\[
+\to \mathcal{H}^{n}_{c}(B^{n+1}, \underline{\mathbb{Z}}) \to
+\mathcal{H}^{n}_{c}(S^{n}, \underline{\mathbb{Z}}) \to
+\mathcal{H}^{n+1}_{c}(D^{n+1}, \underline{\mathbb{Z}}) \to
+\mathcal{H}^{n+1}_{c}(B^{n+1}, \underline{\mathbb{Z}})
+\]
+allows us to make the final conclusion.
+\qed
+
+By a \emph{tangent vector field} on a sphere $S^{p}$ we understand a
+continuous map $v\colon S^{p} \to \mathbb{R}^{p+1}$ such that $x$ and
+$v(x)$ are orthogonal for all $x \in S^{p}$. As an example, the sphere
+$S^{2n-1}$ admits the tangent vector field
+\[
+(-x_{2}, x_{1}, -x_{4}, x_{3}, \dots, -x_{2n}, x_{2n-1}) \qquad ; \quad
+x \in S^{2n-1}
+\]
+Notice that each tangent vector is a unit vector.
+
+\begin{stmt}[The hairy ball theorem]{}
+\label{thm:III.8.12}
+Any continuous tangent vector field on an even dimensional sphere
+$S^{2n}$ has a zero.
+\end{stmt}
+
+\textbf{Proof.} Assume to the contrary that $v\colon S^{2n} \to
+\mathbb{R}^{2n+1}$ represents a zero free tangent-vectorfield. By
+normalization we can assume that $v(x)$ is a unit vector for all
+$x \in S^{2n}$. Consider the homotopy $f\colon S^{2n} \times [0,1] \to
+S^{2n}$ given by
+\[
+f(x,t) = \cos(\pi t)x + \sin(\pi t)v(x)
+\]
+Notice, that $f(x,0) = x$ and $f(x,1) = -x$, $x \in S^{2n}$. This
+shows that the \emph{antipodal} map is homotopic to the identity,
+contradicting \ref{cor:III.8.11}.
+\qed
+
+\textbf{Topological manifolds}
+
+A topological space $X$ is called a \emph{topological n-manifold}, if
+it is a Hausdorff space, and each point $x$ of $X$ has an open
+neighbourhood homeomorphic to $\mathbb{R}^{n}$ or
+$\mathbb{R}^{n}_{+}$. In the first case $x$ is called an
+\emph{interior} point, otherwise a \emph{boundary point}. The set of
+boundary points forms the boundary $\partial X$ of $X$.
+
+In order to distinguish the two sets of points we shall introduce a
+presheaf $o_{\mathcal{r}}$ on $X$. For the inclusion $j\colon V \to U$
+of two open subsets of $X$ consider
+\[
+j_{!}\colon \mathcal{H}^{n}_{c}(V,k) \longrightarrow \mathcal{H}^{n}_{c}(U,k)
+\]
+and the linear transposed map
+\begin{iveq}\label{eq:III.8.13}
+\mathrm{Hom}_{k}(\mathcal{H}^{n}_{c}(U,k),k) \to
+\mathrm{Hom}_{k}(\mathcal{H}^{n}_{c}(V,k),k)
+\end{iveq}
+The presheaf $o_{\mathcal{r}}$ on $X$ defined by \ref{eq:III.8.13} is called the
+\emph{orientation presheaf} on $X$ relative to $k$. From \ref{eq:III.8.4} and \ref{eq:III.8.5} we
+find
+\begin{iveq}\label{eq:III.8.14}
+{o_{\mathcal{r}}}_{x} \ \simeq\ \left\{
+\begin{array}{ll}
+0 & \text{if} \quad x \in \partial X \\
+k & \text{if} \quad x \in X - \partial X
+\end{array}
+\right.
+\end{iveq}
+\begin{proposition}\label{prop:III.8.15}
+A homemorphism between topological manifolds will transform boundary
+points into boundary points.
+\end{proposition}
+
+\textbf{Proof.} Follows from \ref{eq:III.8.14}.
+\qed
+
+\begin{example}\label{ex:III.8.16}
+A M\"obius band $M$ is not homeomorphic to an ordinary band
+$S^{1} \times [0,1]$ since $\partial M$ is connected while the ordinary
+band has a disconnected boundary.
+\end{example}
+% ===== make_ch03_sec09.py =====
+
+\section{Dimension of locally compact spaces}\label{sec:III.9}
+
+In this section we shall prove a number of vanishing theorems for
+cohomology with compact support. A basic such result is
+\begin{iveq}\label{eq:III.9.1}
+\mathcal{H}^{2}_{c}(\mathbb{R},F) = 0 \qquad \text{for all sheaves } F \text{ on }
+\mathbb{R}
+\end{iveq}
+We shall derive this from the following general principle.
+
+\begin{stmt}[Minimality principle]{}
+\label{thm:III.9.2}
+Let $F$ be a sheaf on the locally compact space $X$ and let $Z$ denote
+a family of closed subsets of $X$ stable under arbitrary intersections,
+in particular $X \in Z$. Let $\alpha \in \mathcal{H}^{p}_{c}(X,F)$ be a non
+vanishing cohomology class. For $Z \in Z$ let $\alpha\vert_{Z} \in
+\mathcal{H}^{p}_{c}(Z,F)$ denote the restriction of $\alpha$ to $Z$. The ordered
+set
+\[
+\{Z \in Z \mid \alpha\vert_{Z} \neq 0\}
+\]
+contains minimal elements.
+\end{stmt}
+
+\textbf{Proof.} Follows immediately from Zorn's lemma and lemma \ref{lem:III.9.3}
+below.
+\qed
+
+\begin{lemma}\label{lem:III.9.3}
+Let $F$ denote a sheaf on the locally compact space $X$ and $Z$ a
+downward directed family of subsets of $X$ with intersection $W$. We
+have
+\[
+\dlim\ \mathcal{H}^{p}_{c}(Z,F) \ \simeq\ \mathcal{H}^{p}_{c}(W,F)
+\]
+the limit taken over $Z \in Z$.
+\end{lemma}
+
+\textbf{Proof.} For a closed subset $Y$ of $X$, let $i\colon Y
+\longrightarrow X$ denote the inclusion and put $F_{Y} = i_{*}i^{*}F$.
+For closed sets $Z \supseteq Y$, the adjunction morphism,II.\ref{lem:II.5.5}, will
+induce a morphism
+\[
+F_{Z} \longrightarrow F_{Y}
+\]
+and thereby create a \emph{direct system of sheaves on the set of
+closed subsets of} $X$. With the notation above, we find by
+localization, that
+\[
+\dlim\ F_{Z} \ \simeq\ F_{W}
+\]
+Conclusion by \ref{thm:III.5.1} and \ref{cor:III.7.3}.
+\qed
+
+\textbf{Proof of \ref{eq:III.9.1}.} Given $\alpha \in \mathcal{H}^{2}_{c}(\mathbb{R},F)$ with
+$\alpha \neq 0$. Choose a closed subset $Z$ of $\mathbb{R}$ such that
+$\alpha\vert_{Z} \neq 0$ and which is minimal with that property. Let
+$z$ be a point of $Z$ which separates two points of $Z$ and put
+\[
+Z_{-} =\ ]-\infty, z] \cap Z, \qquad Z_{+} = [\ z, +\infty[ \cap Z
+\]
+Use the Mayer-Vietoris sequence \ref{thm:III.1.8}
+\[
+\to \mathcal{H}^{1}_{c}(\{z\},F) \to \mathcal{H}^{2}_{c}(Z,F) \to \mathcal{H}^{2}_{c}(Z_{-},F)
+\oplus \mathcal{H}^{2}_{c}(Z_{+},F) \to
+\]
+to obtain a contradiction.
+\qed
+
+\begin{definition}\label{def:III.9.4}
+Let $X$ be a locally compact space. The \emph{dimension} of $X$,
+$\mathrm{dim}\ X$, is the smallest integer $n$ for which
+\[
+\mathcal{H}^{n+1}_{c}(X,F) = 0 \quad \text{for all sheaves} \quad F \quad
+\text{on} \quad X
+\]
+\end{definition}
+
+Using imbedding into injective sheaves it is easy to deduce that for
+any sheaf $F$ on $X$
+\[
+\mathcal{H}^{i}_{c}(X,F) = 0 \quad \text{for} \quad i > \mathrm{dim}\ X.
+\]
+
+\begin{proposition}\label{prop:III.9.5}
+For a locally compact space $X$ we have
+\[
+\mathrm{dim}\ X \times \mathbb{R} \ \leq\ \mathrm{dim}\ X + 1
+\]
+\end{proposition}
+
+\textbf{Proof.} Let $X$ have finite dimension $n$, and let $Z$ denote
+the set of closed subsets of $X \times \mathbb{R}$ of the form
+$X \times Z$, where $Z$ is a closed subset of $\mathbb{R}$. For a sheaf
+$F$ on $X \times \mathbb{R}$ and a non trivial cohomology class
+\[
+\alpha \in \mathcal{H}^{n+2}_{c}(X \times \mathbb{R},F) \qquad ; \alpha \neq 0
+\]
+use the minimality principle \ref{thm:III.9.2} and a Mayer-Vietoris sequence similar
+to the one used in the proof of \ref{eq:III.9.1} to deduce a contradiction.
+\qed
+
+\begin{example}\label{ex:III.9.6}
+$\mathrm{dim}\ \mathbb{R}^{n} = n$.
+\end{example}
+
+\begin{proposition}\label{prop:III.9.7}
+A locally closed subspace $W$ of the locally compact space $X$
+satisfies $\mathrm{dim}\ W \leq \mathrm{dim}\ X$
+\end{proposition}
+
+\textbf{Proof.} This is a consequence of \ref{cor:III.7.3}.
+\qed
+
+\begin{example}\label{ex:III.9.8}
+For a proper closed subset $Z$ of $\mathbb{R}^{n}$
+\[
+\mathcal{H}^{n}_{c}(Z,k) = 0
+\]
+for any constant sheaf $k$. - Let $j\colon U \longrightarrow
+\mathbb{R}^{n}$ denote the inclusion of the complement and consider the
+exact sequence.
+\[
+\mathcal{H}^{n}_{c}(U,k) \xrightarrow{\;j_{!}\;} \mathcal{H}^{n}_{c}(\mathbb{R}^{n},k)
+\longrightarrow \mathcal{H}^{n}_{c}(Z,k) \longrightarrow \mathcal{H}^{n+1}_{c}(U,k)
+\]
+The last group is zero by \ref{prop:III.9.7}. The map $j_{!}$ is surjective as it
+follows by considering an open disc $D \subseteq U$ and using \ref{eq:III.8.5}.
+\end{example}
+
+\begin{proposition}\label{prop:III.9.9}
+Let $X$ be a locally compact space of dimension $\leq n$. Given an
+exact sequence
+\[
+0 \to F \to S^{0} \to S^{1} \to \dots \to S^{n-1} \to S^{n} \to 0
+\]
+If $S^{0}, S^{1}, \dots, S^{n-1}$ are soft sheaves, then $S^{n}$ is
+soft.
+\end{proposition}
+
+\textbf{Proof.} It follows from the long exact sequence III.\ref{sec:III.7} and the
+material in III.\ref{sec:III.2}, that
+\begin{quote}
+A sheaf $G$ on $X$ is soft if and only if $\mathcal{H}^{1}_{c}(U,G) = 0$ for all
+open subsets $U$ of $X$.
+\end{quote}
+By splitting the complex into short exact sequences one sees that for
+any open set $U$
+\[
+\mathcal{H}^{1}_{c}(U, S^{n}) = \mathcal{H}^{n+1}_{c}(U,F).
+\]
+The last group is zero by \ref{prop:III.9.7}.
+\qed
+
+\begin{definition}\label{def:III.9.10}
+For a point $x$ of the locally compact space $X$, we put
+\[
+\mathrm{dim}_{x}X = \mathrm{inf}\ \mathrm{dim}\ U
+\]
+where $U$ varies over open neighbourhoods of $x$ in $X$.
+\end{definition}
+
+The concept of dimension is local in the sense made precise by the
+formula
+\begin{iveq}\label{eq:III.9.11}
+\mathrm{dim}\ X = \underset{x \in X}{\mathrm{sup}}\ \mathrm{dim}_{x}X
+\end{iveq}
+\textbf{Proof.} It follows from \ref{prop:III.9.7} that
+\[
+\mathrm{sup}\ \mathrm{dim}_{x}X \ \leq\ \mathrm{dim}\ X
+\]
+Put $n = \mathrm{sup}\ \mathrm{dim}_{x}X$. For a given sheaf $F$ on $X$
+choose a resolution
+\[
+0 \to F \to S^{0} \to S^{1} \to \dots \to S^{n-1} \to S^{n} \to 0
+\]
+where $S^{0}, \dots, S^{n-1}$ are soft sheaves. For each point $x$ of
+$X$ choose an open neighbourhood $U_{x}$ of $x$ with
+$\mathrm{dim}\ U_{x} = \mathrm{dim}_{x}X$. According to \ref{prop:III.9.9} the
+restriction of $S^{n}$ to $U_{x}$ is soft. It follows from \ref{prop:III.2.8} that
+$S^{n}$ is a soft sheaf on $X$. This proves that
+$\mathcal{H}^{n+1}_{c}(X,F) = 0$.
+\qed
+% ===== make_ch03_sec10.py =====
+
+\section{Wilder's finiteness theorem}\label{sec:III.10}
+
+In this section we shall use a Mayer-Vietoris technique to establish a
+basic finiteness result.
+
+\begin{theorem}\label{thm:III.10.1}
+Let $X$ be a compact topological manifold with boundary and $k$ a
+noetherian ring. Each cohomology module $\mathcal{H}^{i}(X,k)$ is finitely
+generated over $k$.
+\end{theorem}
+
+We shall prove a theorem which is both more general and contains more
+information in the concrete case.
+
+\begin{theorem}\label{thm:III.10.2}
+Let $X$ be a locally compact space, $k$ a noetherian ring and $F$ a
+$k$-sheaf on $X$. Suppose that for any $i \in \mathbb{N}$, any
+$x \in X$ and any compact neighbourhood $N$ of $x$, there exists a
+compact neighbourhood $M \subseteq N$ of $x$ such that the map
+$\mathcal{H}^{i}(N,F) \to \mathcal{H}^{i}(M,F)$ has finitely generated image. Then for any
+pair of compact subsets $L$ and $K$ of $X$ with $\dot{L} \supseteq K$
+the restriction map
+\[
+\mathcal{H}^{i}(L,F) \longrightarrow \mathcal{H}^{i}(K,F) \qquad ; \quad i \in \mathbb{Z}
+\]
+has finitely generated image.
+\end{theorem}
+
+\textbf{Proof.} This is done by increasing induction on $i \in
+\mathbb{Z}$. To accomplish the inductive step, let us fix $L$ and let
+$\mathcal{l}$ denote the set of compact subsets $A$ for which there
+exists a compact subset $C$ with $A \subseteq \dot{C} \subseteq C
+\subseteq \dot{L}$ such that $\mathcal{H}^{i}(L,F) \to \mathcal{H}^{i}(C,F)$ has finitely
+generated image. The set $\mathcal{l}$ has the following properties.
+
+\par\noindent 1) Every point $x$ has a compact neighbourhood
+$M \in \mathcal{l}$.
+
+\par\noindent 2) If $B \in \mathcal{l}$ then any compact subset of $B$
+belongs to $\mathcal{l}$.
+
+\par\noindent 3) If $A \in \mathcal{l}$ and $R \in \mathcal{l}$, then
+$A \cup R \in \mathcal{l}$. Only 3) needs a proof which will be given
+below. It follows from Borel-Heine and 1), 2), 3) that every compact
+subset $K$ of $\dot{L}$ belongs to $\mathcal{l}$.
+
+\par\noindent 3) To see this choose for $A$ compact sets $B$ and $C$
+with $A \subseteq \dot{B} \subseteq B \subseteq \dot{C} \subseteq C
+\subseteq \dot{L}$ such that $\mathcal{H}^{i}(L,F) \to \mathcal{H}^{i}(C,F)$ has finite
+generated image. Choose similar data $S$ and $T$ for $R$. Consider the
+following
+commutative diagram constructed on the basis of Mayer-Vietoris
+sequences II.\ref{thm:II.5.6}
+\[
+\begin{tikzcd}[row sep=2.8em]
+ & \mathcal{H}^{i}(L,F) \arrow[rr,"\binom{1}{1}"'] \arrow[dd] & &
+\mathcal{H}^{i}(L,F) \oplus \mathcal{H}^{i}(L,F) \arrow[dd] \\
+ \\
+\mathcal{H}^{i-1}(C \cap T,F) \arrow[r] & \mathcal{H}^{i}(C \cup T,F)
+\arrow[rr,"\binom{1}{1}"'] \arrow[dd] & &
+\mathcal{H}^{i}(C,F) \oplus \mathcal{H}^{i}(T,F) \\
+ \\
+\mathcal{H}^{i-1}(B \cap S,F) \arrow[r] & \mathcal{H}^{i}(B \cup S,F)
+\end{tikzcd}
+\]
+and conclude on the basis of the lemma below that the map
+$\mathcal{H}^{i}(L,F) \to \mathcal{H}^{i}(B \cup S,F)$ has finitely generated image.
+\qed
+
+\begin{lemma}\label{lem:III.10.3}
+\par\noindent
+\begin{minipage}[c]{0.52\linewidth}
+Given a commutative diagram of modules over a noetherian ring. Suppose
+that $CDE$ is exact and that $CE$ and $BE$ have finitely generated
+image. Then the composite $AE$ of $AD$ and $DE$ has finitely generated
+image.
+\end{minipage}
+\hfill
+\begin{minipage}[c]{0.40\linewidth}
+\centering
+\begin{tikzcd}[row sep=1.8em, column sep=1.8em, cramped]
+ & A \arrow[r] \arrow[d] & B \arrow[d] \\
+C \arrow[r] \arrow[d] & D \arrow[r] \arrow[d] & E \\
+E \arrow[r] & E &
+\end{tikzcd}
+\end{minipage}
+\end{lemma}
+
+\textbf{Proof.} Left to the reader with the recommendation to reduce
+to the case where $A = B$ and $B = E$.
+\qed
