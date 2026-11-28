@@ -1,0 +1,1303 @@
+\bookpart[part:2]{Part 2, basic}
+\bookchapterafterpart[chap:3]{CHAPTER III}{HOMOLOGICAL CONCEPTS}{HOMOLOGICAL CONCEPTS (GENERAL PROPERTIES)}
+
+% === SOURCE PAGE P149 (printed 132) ===
+As we now have tensor products in our armoury we can proceed with a definition of the homological invariants that are our basic object of study. The basic credit for their discovery, and equally for the creation of the powerful methods for investigating them (primarily the technique of resolutions and long exact sequences) is due to H. Cartan, Eilenberg and MacLane. The discipline they created, in a purely algebraic context, was given the name of ``homological algebra'' and is the subject of the widely known monographs [\hyperref[bib:4]{4}, \hyperref[bib:5]{5} and \hyperref[bib:19]{19}, Ch.I].
+
+In this chapter we present a version of homological algebra which is suitable for categories of locally convex modules and is ``correct'' in the sense that the relevant theory includes the concepts which have already been introduced --- cohomology groups and so on. The comparatively experienced reader may possibly notice that a considerable part of the material (including projective and free objects, resolutions, derived functor, Ext and global dimension) could be presented in the context of a general theory for homology in an abstract relative category. Such a scheme would generalize slightly the constructions for Abelian categories due to MacLane [\hyperref[bib:5]{5}, Ch.IX] However, such a presentation would require a greater knowledge of category theory than we have assumed (cf. \hyperref[subsec:0.4.1]{0.\S 4.1}); so we have preferred to restrict ourselves to specific categories, sometimes indicating in the remarks the general idea of what is going on.
+
+WARNING. Throughout the whole of this chapter $\Phi$ is a fixed category of locally convex spaces satisfying the conditions listed at the beginning of \hyperref[sec:2.5]{II.\S 5}. Moreover it makes no difference what is taken as the basic type of topological tensor product: to be definite we write $\hatotimes$, although all that has been said remains valid for the categories $(\Phi, \barotimes)$, in particular, for $\cat{Lin}$. In future, for brevity, the case of unital (bi)modules over unital algebras will be called the unital case and the case of arbitrary (bi)modules over arbitrary algebras will be called the general case. Unless explicitly stated otherwise, we consider the unital case everywhere throughout \hyperref[sec:3.1]{III.\S 1} and \hyperref[sec:3.2]{III.\S 2} and take $\cat{A-unmod}$ as the standard category for which the account is presented (it was shown in \hyperref[subsec:2.5.3]{II.\S 5.3} and \hyperref[sec:0.4]{0.\S 4}, that this involves no loss of generality). On the other hand, in \hyperref[sec:3.3]{III.\S 3}--\S 5 it is best, bearing in mind the specific classes of algebras and modules studied in the
+% === SOURCE PAGE P150 (printed 133) ===
+following chapters, for us to present everywhere the general case and consider $\cat{A-mod}$ as the standard category (but to be particular in specifying the unital case whenever we are talking about it).
+
+\booksection[sec:3.1]{\S1.}{Projective Banach and locally convex modules}
+\booksubsection[subsec:3.1.1]{1.1.}{Homotopy and the splitting of complexes}
+So, $A$ is a fixed unital algebra in the class $\Phi$. Let $\mathcal{X} = \{X, d\}$ and $\mathcal{Y} = (Y, d')$ be complexes of unital modules, and let $\underline{\varphi}, \underline{\psi} : \mathcal{X} \to \mathcal{Y}$ be two morphisms between them.
+
+\begin{definition}{1.1}\label{def:3.1.1}
+A family of morphisms of $A$-modules $s = \{s_n : X_n \to Y_{n+1}; \; n \in \mathbb{Z}\}$ is called a \emph{homotopy} between $\underline{\varphi}$ and $\underline{\psi}$ if $d'_n s_n + s_{n-1} d_{n-1} = \varphi_n - \psi_n$ for any $n$. Two morphisms between complexes are said to be \emph{homotopic} if a homotopy exists between them.
+\end{definition}
+
+\begin{definition}{1.2}\label{def:3.1.2}
+A morphism between complexes $\underline{\varphi}: \mathcal{X} \to \mathcal{Y}$ is called a \emph{homotopy equivalence} if there exists $\underline{\psi}: \mathcal{Y} \to \mathcal{X}$ such that $\underline{\psi} \circ \underline{\varphi}$ and $\underline{\varphi} \circ \underline{\psi}$ are homotopic to the identities in $\mathcal{X}$ and $\mathcal{Y}$ respectively. The complexes $\mathcal{X}$ and $\mathcal{Y}$ are said to be \emph{homotopically equivalent} if there exists a homotopy equivalence between them.
+\end{definition}
+
+Obviously homotopy is an equivalence relation on the set of morphisms between fixed complexes, and homotopy equivalence is an equivalence relation on the class of complexes.
+
+These concepts provide an important means of calculating the $n$-dimensional homology functor (see \hyperref[sec:0.4]{0.\S 4}).
+
+\begin{proposition}{1.3}\label{prop:3.1.3}
+If the complex morphisms $\underline{\varphi}, \underline{\psi}: \mathcal{X} \to \mathcal{Y}$ are homotopic, then for any $n \in \mathbb{Z}$ the module morphisms $H_n(\underline{\varphi}), H_n(\underline{\psi}): H_n(\mathcal{X}) \to H_n(\mathcal{Y})$ coincide.\immediateproof
+\end{proposition}
+
+\begin{corollary}{1.4}\label{cor:3.1.4}
+If $\mathcal{X}$ and $\mathcal{Y}$ are homotopically equivalent, then there exists a topological isomorphism between $H_n(\mathcal{X})$ and $H_n(\mathcal{Y})$ (as objects of $\langle\cat{A-unmod}\rangle$; see \hyperref[sec:0.4]{0.\S 4}).
+\end{corollary}
+
+If the morphisms $\underline{\mathbf{1}}, \underline{\mathbf{0}}: \mathcal{X} \to \mathcal{X}$ are homotopic, or what is obviously the same thing, if $\mathcal{X}$ is homotopically equivalent to zero in $\cat{A-unmod}$, then the complex $\mathcal{X}$ is said to be \emph{contractible}. In this case all the $H_n(\mathcal{X})$ are trivial, that is, such a complex is automatically exact. A homotopy between $\underline{\mathbf{1}}$ and $\underline{\mathbf{0}}$ is called a \emph{contracting homotopy} (for $\mathcal{X}$); thus we are talking about a family of morphisms $s_n: X_n \to X_{n+1}$ such that $d_n s_n + s_{n-1} d_{n-1} = \mathbf{1}_{X_n}$ for all $n$.
+
+We make two useful observations.\footnote{Their analogue, of course, is true in any additive category.}
+
+% === SOURCE PAGE P151 (printed 134) ===
+\begin{proposition}{1.5}\label{prop:3.1.5}
+Any additive (co)functor between two categories of locally convex modules preserves the homotopy relation between complex morphisms and, as a consequence, preserves the relation of homotopy equivalence between complexes and the property of a complex being contractible.\immediateproof
+\end{proposition}
+
+\begin{proposition}{1.6}\label{prop:3.1.6}
+If $\underline{\varphi} = \{\varphi_n\} : \mathcal{X} \to \mathcal{Y}$ is a retraction in $\underline{\cat{A-unmod}}$ and $\mathcal{X}$ is contractible, then so is $\mathcal{Y}$.
+\end{proposition}
+\begin{hproof}
+Let $\underline{\psi} = \{\psi_n\}$ be a right inverse morphism to $\underline{\varphi}$ and let $s = \{s_n\}$ be a contracting homotopy for $\mathcal{X}$. Then it is elementary to verify that $t = \{t_n = \varphi_{n+1} s_n \psi_n\}$ is a contracting homotopy for $\mathcal{Y}$.
+\end{hproof}
+
+Let us show that the contractible complexes are, from various points of view, better organised than others. As a basis we take the following definition.\footnote{According to Eilenberg and Moore [\hyperref[bib:219]{219}].}
+
+\begin{definition}{1.7}\label{def:3.1.7}
+The complex $\mathcal{X}$ is said to be \emph{split} if for any $n$ the corestriction of the differential $d_n$ on $\Kerop d_{n-1} \subseteq X_n$ is a retraction in $\cat{A-unmod}$.
+\end{definition}
+
+When comparing the various properties of $\mathcal{X}$ it is useful first to consider a short complex and only then a long (arbitrary) complex.
+
+\begin{proposition}{1.8}\label{prop:3.1.8}
+The following properties of a short complex $0 \leftarrow X \xleftarrow{\varphi} Y \xleftarrow{\psi} Z \leftarrow 0$ ($\underline{\mathcal{S}}$) are equivalent:
+
+(I) $\underline{\mathcal{S}}$ splits;
+
+(II) $\underline{\mathcal{S}}$ is exact, $\varphi$ is a retraction and $\psi$ is topologically injective;
+
+(III) $\underline{\mathcal{S}}$ is exact, $\psi$ is a coretraction and $\varphi$ is open;
+
+(IV) there exist morphisms $\rho: X \to Y$ and $\sigma: Y \to Z$ such that $\varphi\rho = \mathbf{1}_X$, $\sigma\psi = \mathbf{1}_Z$ and $\rho\varphi + \psi\sigma = \mathbf{1}_Y$ (in other words $\underline{\mathcal{S}}$ is contractible);
+
+(V) $\underline{\mathcal{S}}$ is isomorphic to the complex (``direct sum'') $0 \leftarrow X \xleftarrow{j} X \oplus Z \xleftarrow{i} Z \leftarrow 0$, where $i$ and $j$ are the natural embedding and projection.
+
+When $\Phi \subseteq \cat{Fr}$ we can add to the above properties:
+
+(VI) $\underline{\mathcal{S}}$ is exact and in $Y$ there exists a closed submodule $X'$ such that $Y = \Kerop \varphi \oplus X'$.
+\end{proposition}
+\begin{hproof}
+Obviously (I) $\Leftrightarrow$ (II), (IV) $\Leftrightarrow$ (V) and (II), (III) and (VI) follow from (V). In deducing (IV) from (II) we are justified in identifying $Z$ with $\Kerop \varphi$ and put $\sigma = \mathbf{1}_Y - \rho\varphi$, where $\rho$ is the given right inverse to $\varphi$. In deducing (IV) from (III) we are justified in identifying $X$ with $Y / \Kerop \varphi$ and taking $\rho$ to be the morphism generated by $\mathbf{1}_Y - \psi\sigma$, where $\sigma$ is the given left inverse to $\psi$. Finally the deduction of (II) from (VI) is obviously provided by Banach's theorem.
+\end{hproof}
+
+\begin{theorem}{1.9}\label{thm:3.1.9}
+The following properties of the (long) complex $\mathcal{X} = \{X, d\}$ are equivalent:
+
+% === SOURCE PAGE P152 (printed 135) ===
+(I) $\mathcal{X}$ splits;
+
+(II) $\mathcal{X}$ is contractible;
+
+(III) $\mathcal{X}$ is exact and each of the short component complexes splits (see \hyperref[subsec:0.5.3]{0.\S 5.3});
+
+(IV) $\mathcal{X}$ is isomorphic to a complex of the form
+\[
+\dots \leftarrow Y_{n-1} \oplus Y_n \xleftarrow{d'_{n-1}} Y_n \oplus Y_{n+1} \xleftarrow{d'_n} Y_{n+1} \oplus Y_{n+2} \leftarrow \dots
+\]
+where $d'_n$ is the identity morphism on $Y_{n+1}$ and the zero morphism on $Y_{n+2}$; $n \in \mathbb{Z}$.
+
+If, in addition $\Phi \subseteq \cat{Fr}$, then the above properties are equivalent to:
+
+(V) $\mathcal{X}$ is exact, and in each $X_n$ there exists a closed submodule $Z_n$ such that $X_n = \Kerop d_{n-1} \oplus Z_n$.\immediateproof
+\end{theorem}
+
+\begin{exercise}{1.10}\label{exer:3.1.10}
+Prove that the property of a complex being splittable is equivalent to the property of its being ``cosplittable'': for any $n \in \mathbb{Z}$ the morphism $X_n / \overline{\Imop d_n} \to X_{n-1}$ generated by the differential $d_n$ is a coretraction.
+\end{exercise}
+
+\booksubsection[subsec:3.1.2]{1.2.}{Projective and injective modules}
+\begin{definition}{1.11}\label{def:3.1.11}
+A complex of $A$-modules $\mathcal{X}$ is said to be \emph{admissible} if it splits as a complex of locally convex spaces (that is, the complex $\square\mathcal{X}$ splits where $\square: \cat{A-unmod} \to \Phi$ is the forgetful functor; see \hyperref[subsec:0.4.2]{0.\S 4.2}).
+\end{definition}
+
+Obviously there is a hierarchy of possible properties of a complex as follows: (I) splittability $\Rightarrow$ (II) admissibility $\Rightarrow$ (III) topological exactness $\Rightarrow$ (IV) exactness. These four properties are, in general, not equivalent, at the same time (I) $\Leftrightarrow$ (II) when $A = \mathbb{C}$, (III) $\Leftrightarrow$ (IV) when $\Phi \subseteq \cat{Fr}$ and (II) $\Leftrightarrow$ (III) $\Leftrightarrow$ (IV) when $\Phi \subseteq \cat{Lin}$. If we suppose that $A = \mathbb{C}$, \hyperref[thm:3.1.9]{Theorem III.1.9} gives a number of equivalent definitions of an admissible complex; we leave these to be formulated by the reader.
+
+A morphism $\varphi: X \to Y$ is said to be \emph{admissible} if it is one of the morphisms of a certain admissible complex. We note the following obvious proposition.
+
+\begin{proposition}{1.12}\label{prop:3.1.12}
+For $\varphi$ to be admissible it is necessary, and when $\Phi \subseteq \cat{Fr}$ it is also sufficient, that its kernel has, as a locally convex space, a topological direct complement in $X$ and that the image is closed and also has a topological direct complement in $Y$. If $\varphi$ is an epimorphism (monomorphism), then it is admissible $\Leftrightarrow \square\varphi$ is a retraction (coretraction, respectively) in $\Phi$.\immediateproof
+\end{proposition}
+
+The concept of a projective module introduced below is one of the most important concepts in the book: all the subsequent homology theory will be based upon it. It is convenient for us to take as the initial definition one that is apparently different from that mentioned in the Introduction; the equivalence of both approaches and also of a number of others will be shown in the following section. The dual concept of
+% === SOURCE PAGE P153 (printed 136) ===
+injective modules is defined in parallel but, on the whole, plays a less significant role, as we shall see.
+
+Let us recall something about the functor ${}_A\funh(X, ?)$ and the cofunctor ${}_A\funh(?, Y)$ introduced, among others, in \hyperref[subsec:0.4.2]{0.\S 4.2}. The first of these generates the functor ${}_A\underline{\funh(X, ?)} : \underline{\cat{A-unmod}} \to \underline{\cat{Lin}}$ and the second ${}_A\overline{\funh(?, Y)} : \underline{\cat{A-unmod}} \to \overline{\cat{Lin}}$ (see \hyperref[subsec:0.5.3]{0.\S 5.3}).
+
+\begin{definition}{1.13}\label{def:3.1.13}
+The $A$-module $P$ is said to be \emph{projective} if the functor ${}_A\underline{\funh(P, ?)}$ takes every admissible complex of $A$-modules into an exact complex of linear spaces. The $A$-module $J$ is said to be \emph{injective} if the cofunctor ${}_A\overline{\funh(?, J)}$ has the same property.
+\end{definition}
+
+\begin{proposition}{1.14}\label{prop:3.1.14}
+(I) $P$ is projective $\Leftrightarrow$ for any short admissible $\underline{\mathcal{S}} \in \underline{\cat{A-unmod}}$ the complex ${}_A\underline{\funh(P, \underline{\mathcal{S}})}$ is exact $\Leftrightarrow$ for any admissible epimorphism $\sigma: X \to Y$ and any morphism $\varphi: P \to Y$ there exists a morphism $\psi: P \to X$ such that the diagram
+\[
+\begin{tikzcd}[row sep=2.2em, column sep=2.2em]
+ & P \ar[dl,"\psi"'] \ar[d,"\varphi"] \\
+X \ar[r,"\sigma"] & Y
+\end{tikzcd}
+\]
+is commutative.
+
+(II) $J$ is injective $\Leftrightarrow$ for the same $\underline{\mathcal{S}}$ the complex ${}_A\overline{\funh(\underline{\mathcal{S}}, J)}$ is exact $\Leftrightarrow$ for any admissible monomorphism $\rho: X \to Y$ and any morphism $\varphi: X \to J$ there exists a morphism $\psi: Y \to J$ such that the diagram
+\[
+\begin{tikzcd}[row sep=2.2em, column sep=2.2em]
+X \ar[r,"\rho"] \ar[d,"\varphi"'] & Y \ar[dl,"\psi"] \\
+J &
+\end{tikzcd}
+\]
+is commutative.\immediateproof
+\end{proposition}
+
+\begin{example}{1.15}\label{ex:3.1.15}
+When $A = \mathbb{C}$, that is, $\cat{A-unmod} = \Phi$, all $A$-modules are projective and injective.
+\end{example}
+
+\begin{proposition}{1.16}\label{prop:3.1.16}
+The retract of a projective module is projective and that of an injective module is injective.\immediateproof
+\end{proposition}
+
+\begin{proposition}{1.17}\label{prop:3.1.17}
+If $P$ is projective ($J$ is injective), then any admissible epimorphism $\varphi : X \to P$ (any admissible monomorphism $\psi : J \to Y$) is a retraction (coretraction) of $A$-modules.\immediateproof
+\end{proposition}
+
+\hyperref[prop:3.1.17]{Propositions III.1.17} and III.1.18 immediately imply the following corollary.
+
+\begin{corollary}{1.18}\label{cor:3.1.18}
+If either $X$ is projective or $Z$ is injective, then any admissible short complex $0 \leftarrow X \leftarrow Y \leftarrow Z \leftarrow 0$ splits.
+\end{corollary}
+
+% === SOURCE PAGE P154 (printed 137) ===
+\booksubsection[subsec:3.1.3]{1.3.}{Free modules. Lifting problems characterizing projectivity. Free modules over \texorpdfstring{$\mathcal{O}(U)$}{O(U)}}
+\begin{definition}{1.19}\label{def:3.1.19}
+An $A$-module is said to be \emph{free} if it is of the form $A \hatotimes E$ for a certain $E \in \Phi$ (in other words it belongs to the image of the freedom functor $A \hatotimes ? : \Phi \to \cat{A-mod}$; see \hyperref[subsec:2.5.3]{II.\S 5.3}.2$^{\circ}$).
+\end{definition}
+
+The locally convex space $E$ is called the \emph{base space} of the corresponding free module.
+
+The role played by free modules is based on the following theorem.
+
+\begin{theorem}{1.20}\label{thm:3.1.20}
+Let $E \in \Phi$, $X \in \cat{A-unmod}$. Then for each operator $\eta : E \to \square X$ there exists a unique $A$-module morphism $\psi : A \hatotimes E \to X$ taking $a \otimes x$ into $a \cdot \eta(x)$ $\forall a \in A, \, x \in X$. The map $\alpha_{E,X} : \mathcal{B}(E, \square X) \xrightarrow{\sim} {}_A\funh(A \hatotimes E, X)$ given by $\eta \mapsto \psi$ is an isomorphism between linear spaces and, when $\Phi = \cat{Ban}$, it is a topological isomorphism between Banach spaces (an isometry if we assume that $\|a \cdot x\| \leq \|a\| \cdot \|x\|$ and $\|e_A\| = 1$). The collection $\alpha = \{\alpha_{E,X}\}$ taken over all pairs $(E, X)$ is a functorial isomorphism between the bifunctors $\mathcal{B}(?, \square ?)$ and ${}_A\funh(A \hatotimes ?, ?)$ from $\Phi \times \cat{A-unmod}$ into $\cat{Lin}$ or, when $\Phi = \cat{Ban}$, into $\cat{Ban}$.
+\end{theorem}
+\begin{hproof}
+We take $\psi$ to be the operator associated with the bi-operator $(a, x) \mapsto a \cdot \eta(x)$; obviously this is a morphism. This gives a well-defined map $\alpha_{E,X}$ whose inverse is the map taking the operator $\eta : E \to \square X$ given by $x \mapsto \psi(e_A \otimes x)$ to the morphism $\psi : A \hatotimes E \to X$. The rest is easily verified.
+\end{hproof}
+
+Given an $A$-module $X$, we let $\pi_X: A \hatotimes X \to X$ denote the morphism determined uniquely by $\pi_X(a \otimes x) = a \cdot x$; $a \in A$, $x \in X$ (we write $A \hatotimes X$ instead of $A \hatotimes \square X$). For $E \in \Phi$ we introduce the operator $\zeta_E: E \to A \hatotimes E$ given by $x \mapsto e \otimes x$. We note that $\pi_X = \alpha_{\square X, X}(\mathbf{1}_{\square X})$ whereas $\zeta_E = \alpha_{E, A \hatotimes E}^{-1}(\mathbf{1}_{A \hatotimes E})$.
+
+\begin{proposition}{1.21}\label{prop:3.1.21}
+$\pi_X$ is an admissible epimorphism.
+\end{proposition}
+\begin{hproof}
+The right inverse to $\square \pi_X$ is $\zeta_{\square X}$.
+\end{hproof}
+
+\begin{definition}{1.22}\label{def:3.1.22}
+The morphism $\pi_X$ is called the \emph{canonical projection} for $X$.
+\end{definition}
+
+\begin{proposition}{1.23}\label{prop:3.1.23}
+The morphisms $\pi_X$, taken over all $X$, form a functorial morphism between the functors $(A \hatotimes ?) \circ \square$ and $\mathbf{1}$ from $\cat{A-unmod}$ into $\cat{A-unmod}$, and the operators $\zeta_E$, taken over all $E$, form a functorial morphism between $\mathbf{1}$ and $\square \circ (A \hatotimes ?)$ from $\Phi$ into $\Phi$.\immediateproof
+\end{proposition}
+
+We shall often write $\pi$ instead of $\pi_X$ if $X$ is fixed.
+
+We illustrate these concepts by an important specific example.
+
+\begin{example}{1.24}\label{ex:3.1.24}
+Let $\Phi \subseteq \cat{Fr}$ and $A = \mathcal{O}(U)$, where $U$ is a polydomain in $\mathbb{C}^n$.\footnote{In fact, the prefix ``poly'' can be discarded; cf. \hyperref[subsec:2.4.2]{II.\S 4.2}.} Then \hyperref[thm:2.4.14]{Theorem II.4.14} implies that free unital modules are, up to a topological isomorphism, of the form $\mathcal{O}(U,E)$; $E \in \Phi$ (see \hyperref[subsec:0.3.3]{0.\S 3.3}). The canonical projection $\pi_X: \mathcal{O}(U,X) \to X$ is uniquely determined by
+% === SOURCE PAGE P155 (printed 138) ===
+letting it take the ``one-dimensional'' vector-function $w(z)x$; $w \in \mathcal{O}(U)$, $x \in X$ into $w \cdot x$. In particular, $\pi_{\mathcal{O}(U)} : \mathcal{O}(U \times U) \to \mathcal{O}(U)$ is ``taking the diagonal'' $u \mapsto u \circ \Delta$ where $\Delta(z) = (z, z)$. The operator $\zeta_E$ takes the constant vector function $\overline{w}(z) \equiv x$ to the vector $x$.
+\end{example}
+
+We shall meet other specific examples later in \hyperref[subsec:4.2.2]{IV.\S 2.2}.
+
+Let us turn to an explanation of the relation between free and projective modules and also to lifting problems.
+
+\begin{proposition}{1.25}\label{prop:3.1.25}
+A free $A$-module is projective.
+\end{proposition}
+\begin{hproof}
+Let $\sigma$ and $\varphi$ be the morphisms indicated in \hyperref[prop:3.1.14]{Proposition III.1.14}(I) for the case $P = A \hatotimes E$. Then the diagram appearing there is obviously commutative when $\psi = \alpha_{E,X}(\eta \circ \square \varphi \circ \zeta_E)$, where $\eta$ is the right inverse operator to $\square \sigma$.
+\end{hproof}
+
+\hyperref[prop:3.1.25]{Propositions III.1.25} and \hyperref[prop:3.1.21]{III.1.21} imply the following.
+
+\begin{corollary}{1.26}\label{cor:3.1.26}
+Every $A$-module is the quotient module of some projective module and, further, the corresponding natural projection is admissible.
+\end{corollary}
+
+This fact is usually expressed by saying that there are \emph{sufficiently many projective} $A$-modules.
+
+\begin{theorem}{1.27}\label{thm:3.1.27}
+The following properties of an $A$-module $P$ are equivalent:
+
+(I) $P$ is projective;
+
+(II) for a certain $A$-module $Q$ the module $P \oplus Q$ is topologically isomorphic to a free module;
+
+(III) $P$ is a retract of a certain free $A$-module;
+
+(IV) the canonical projection $\pi_P: A \hatotimes P \to P$ is a retraction into $\cat{A-unmod}$;
+
+(V) if the diagram
+\[
+\begin{tikzcd}[row sep=2.0em, column sep=2.4em]
+ & P \ar[d,"\varphi"] \\
+X \ar[r,"\sigma"] & Y
+\end{tikzcd}
+\]
+where $\sigma$ is surjective and $\varphi$ is an arbitrary module morphism of the modules, can be made into a commutative diagram by adding an operator $\xi: P \to X$, then it may also be made into a commutative diagram by adding an $A$-module morphism $\psi: P \to X$;
+
+(VI) the property obtained from the preceding by considering $\sigma$ to be arbitrary instead of surjective.
+\end{theorem}
+\begin{hproof}
+The equivalence of (I) -- (IV) is implied by \hyperref[prop:3.1.25]{Propositions III.1.25}, \hyperref[prop:3.1.16]{III.1.16} and III.1.17 and the implications (VI) $\Rightarrow$ (V) $\Rightarrow$ (IV) are obvious. It remains to deduce (VI) from (IV), that is, to show that in the corresponding commutative diagram (see Diag. 7), where $\rho$ is a right inverse morphism to $\pi$, we can, without loss of commutativity, replace $\xi$ by a certain $A$-module morphism $\psi$. As is easily verified, the latter turns out to be $\psi = \rho \circ \alpha_{P,X}(\xi \circ \pi \circ \zeta_P) \circ \rho$.
+\end{hproof}
+
+% === SOURCE PAGE P156 (printed 139) ===
+\begin{nameddiagram}{Diagram 7}{diag:7}
+\begin{tikzcd}[row sep=2.4em, column sep=2.6em]
+A \hatotimes P \ar[r,shift left=0.5ex,"\pi"] & P \ar[l,shift left=0.5ex,"\rho"] \ar[dl,"\xi"] \ar[d,"\varphi"] \\
+X \ar[r,"\sigma"'] & Y
+\end{tikzcd}
+\end{nameddiagram}
+
+We recall that in \hyperref[prop:3.1.14]{Proposition III.1.14}(I) the concept of projectivity has already been characterized by a certain class of lifting problems. Now we see that any other class of test lifting problems (in particular, the class of all lifting problems; cf. Introduction) leads to the same concept, provided only that it contains the retraction problem corresponding to (IV) in the theorem proved above.
+
+\begin{example}{1.28}\label{ex:3.1.28}
+Let $A$ decompose into the topological direct sum of two closed left ideals. Then each of them is a projective, but not a free, $A$-module.
+\end{example}
+
+\booksubsection[subsec:3.1.4]{1.4.}{Co-free Banach modules and their relation with injective modules. Non-unital projective modules and bimodules}
+We turn our attention to the fact that, up to the beginning of the previous section, projective and injective modules have been found to be on an equal footing. However, an attempt to construct a class of modules that would play the same role among the injective modules as the free modules play among the projective modules comes up against considerable difficulties unless there are some restrictions on the class $\Phi$. Fortunately, for Banach modules -- and this fact will play an important role in applications to \hyperref[chap:7]{Ch.VII} -- the desired symmetry can be brought to a successful consummation.
+
+From now on and up to \hyperref[rem:3.1.32]{Remark III.1.32}, $\Phi = \cat{Ban}$; the reader will see that all that is said below is also valid for the purely algebraic case.
+
+\begin{definition}{1.29}\label{def:3.1.29}
+A (Banach) $A$-module is said to be \emph{co-free} if it is of the form $\mathcal{B}(A, E)$ for a certain $E \in \cat{Ban}$ with outer multiplication $[a \cdot \varphi](b) = \varphi(ba)$, that is, it belongs to the image of the functor $\funh(A, ?): \cat{Ban} \to \cat{A-unmod}$ (``type 8'' from \hyperref[subsec:0.4.2]{0.\S 4.2}).
+\end{definition}
+
+All the assertions about free modules obtained above have their analogue for co-free modules. In particular, the following corresponds to \hyperref[thm:3.1.20]{Theorem III.1.20}.
+
+\begin{proposition}{1.30}\label{prop:3.1.30}
+Let $X \in \cat{A-unmod}$, $E \in \cat{Ban}$. Then there exists a topological isomorphism
+\[
+\beta_{X, E}: \mathcal{B}(\square X, E) \longrightarrow {}_A\funh(X, \mathcal{B}(A, E))
+\]
+given by $\eta \mapsto \psi$ where $[\psi(x)](a) = \eta(a \cdot x)$.
+
+The collection $\beta = \{\beta_{X,E}\}$, taken over all pairs $(X,E)$, is a
+% === SOURCE PAGE P157 (printed 140) ===
+functorial isomorphism between bifunctors from $\cat{A-unmod}$ into $\cat{Ban}$.\immediateproof
+\end{proposition}
+
+The role of the canonical projection is now played by the morphism $\boxedpi_X = \beta_{X,\square X}(\mathbf{1}_{\square X}): X \to \mathcal{B}(A,X)$ which is defined for every $A$-module $X$ and is an admissible monomorphism. It is called the \emph{canonical embedding} for $X$. It is easy to verify that if $\|a \cdot x\| \leq \|a\| \cdot \|x\|$ and $\|e\| = 1$, then $\beta_{X,E}$ is an isometric isomorphism and $\boxedpi_X$ is an isometric embedding. \hyperref[prop:3.1.30]{Proposition III.1.30} implies that every co-free module is injective. As a consequence every $A$-module is a submodule, which is complemented as a Banach space, in a certain injective module (``there are sufficiently many injective Banach modules'').
+
+The injective version of this can be established without difficulty by analogy with \hyperref[thm:3.1.27]{Theorem III.1.27}. For brevity we only give part of the second assertion leaving the reader to establish it in full.
+
+\begin{proposition}{1.31}\label{prop:3.1.31}
+An $A$-module $J$ is injective $\Leftrightarrow$ it is a retract of a co-free $A$-module $\Leftrightarrow \boxedpi_J: J \to \mathcal{B}(A, J)$ is a coretraction.\immediateproof
+\end{proposition}
+
+\begin{remark}{1.32}\label{rem:3.1.32}
+The definition of a co-free module does not make sense, in general, for classes $\Phi$ wider than $\cat{Ban}$: there may exist no topology in an algebraic $A$-module $\mathcal{B}(A,E)$ that will convert it into an object in the category we need (cf. the argument in \hyperref[subsec:0.4.2]{0.\S 4.2}). Clearly, this does not in itself provide a negative answer to the question of whether there are sufficiently many injective $A$-modules; if $\Phi = \cat{Fr}$ or $\cat{LCS}$ then, as far as we know, the question remains open. There is a certain class of locally convex modules for which the concept of a co-free module makes sense and also continues to have some advantages, as was shown --- in other terminology --- by Taylor [\hyperref[bib:177]{177}, \S 3], cf. \hyperref[subsec:0.4.2]{0.\S 4.2} (at the end).
+\end{remark}
+
+Up to now all the definitions and facts have been related only to the category $\cat{A-unmod}$. However, in view of the identifications that can be made between certain types of modules as indicated in \hyperref[subsec:0.4.2]{0.\S 4.2} and \hyperref[subsec:2.5.3]{II.\S 5.3}, they all carry over automatically to the remaining categories of (bi)modules. For example, a \emph{projective object in} $\cat{A-mod}$ is by definition a projective object in $\cat{A}_+\text{-}\cat{unmod}$, a projective object in $\cat{A-unmod-A}$ is one in $\cat{A}_{\un}^{\mathrm{e}}\text{-}\cat{unmod}$, and so on. Such a definition of ``projective'' (and also ``injective'') can obviously be obtained by simply replacing, in the original definition, objects from $\cat{A-unmod}$ by modules from the relevant category under consideration. As for free objects, for example for algebras $A$ and $B$ which are now no longer necessarily unital, these are (bi)modules in $\cat{A-mod}$, $\cat{mod-A}$ and $\cat{A-mod-B}$ of the form $A_+ \hatotimes E$, $E \hatotimes A_+$ and $A_+ \hatotimes E \hatotimes B_+$; $E \in \Phi$. In these categories the canonical projection for a (bi)module $X$ takes the form, respectively,
+\[
+\pi_X: A_+ \hatotimes X \text{ (or } X \hatotimes A_+ \text{ or } A_+ \hatotimes X \hatotimes B_+) \longrightarrow X
+\]
+given by $a \otimes x$ (or $x \otimes a$ or $a \otimes x \otimes b$) $\longmapsto a \cdot x$ (or $x \cdot a$ or $a \cdot x \cdot b$).
+
+It should be noted that there is no ambiguity when we consider the various categories of (bi)modules over a unital algebra.
+
+% === SOURCE PAGE P158 (printed 141) ===
+\begin{proposition}{1.33}\label{prop:3.1.33}
+Let $A$ be unital. Then $X$ is a projective object in $\cat{A-unmod}$ (in $\cat{A-unmod-A}$ respectively) $\Leftrightarrow$ it is projective in $\cat{A-mod}$ (in $\cat{A-mod-A}$ respectively).
+\end{proposition}
+\begin{hproof}
+If the canonical projection for $P$ is a retraction in the category of unital (bi)modules, then obviously so is the canonical projection for $P$ in the category of all (bi)modules. In view of \hyperref[thm:3.1.27]{Theorem III.1.27}(IV) this proves ``$\Rightarrow$''. ``$\Leftarrow$'' follows immediately from \hyperref[def:3.1.13]{Definition III.1.13}.
+\end{hproof}
+
+The same \hyperref[thm:3.1.27]{Theorem III.1.27}(IV) implies the following useful proposition.
+
+\begin{proposition}{1.34}\label{prop:3.1.34}
+An annihilator (bi)module over a unital algebra is projective.
+\end{proposition}
+\begin{hproof}
+We put $p = e_+ - e_A$. If we associate with an element $x \in X$ the tensor $p \otimes x$ (or in the case of the bimodule $p \otimes x \otimes p$) we obviously get a (bi)module morphism and this is the right inverse to the canonical projection.
+\end{hproof}
+
+\booksection[sec:3.2]{\S2.}{Resolutions}
+\booksubsection[subsec:3.2.1]{2.1.}{Projective resolutions and the comparison theorem}
+Let us agree to identify a given module $X$ with the complex that has $X$ at the zero place and zero at all other places. According to this, being given a morphism between complexes $\varepsilon : \mathcal{X} \to X$, where $\mathcal{X} = \{X, d\}$ is a positive chain complex, is equivalent to being given a complex
+\[
+0 \leftarrow X \xleftarrow{\varepsilon} X_0 \xleftarrow{d_0} X_1 \leftarrow \dots \quad (0 \leftarrow X \xleftarrow{\varepsilon} \mathcal{X}).
+\]
+In both cases we say that the complex is \emph{over} $X$. In a similar way a morphism between complexes $\varepsilon : X \to \mathcal{X}$, where $\mathcal{X}$ is a positive cochain complex, defines a ``complex under $X$''.
+
+\begin{definition}{2.1}\label{def:3.2.1}
+A complex $\varepsilon : \mathcal{X} \to X$ over $X$ is called a \emph{resolution} of the $A$-module $X$ if the complex $0 \leftarrow X \xleftarrow{\varepsilon} \mathcal{X}$ is admissible. The resolution is said to be \emph{projective} if all the modules in $\mathcal{X}$ are projective.
+\end{definition}
+
+Similarly by using complexes under $X$ we introduce \emph{coresolutions} which are said to be \emph{injective} if their modules are injective (except, perhaps, $X$).
+
+The fact that any $A$-module has projective resolutions plays a fundamental role in what follows. This is ensured by the fact that there are sufficiently many projective modules (\hyperref[cor:3.1.26]{Corollary III.1.29}).
+
+\begin{proposition}{2.2}\label{prop:3.2.2}
+Let $\varepsilon : P_0 \to X$, $\partial_0 : P_1 \to \Kerop \varepsilon, \dots, \partial_{n+1} : P_n \to \Kerop \partial_{n-1}$ be admissible epimorphisms and let the modules $P_n$; $n \geq 0$, be projective. Then
+\[
+0 \leftarrow X \xleftarrow{\varepsilon} P_0 \xleftarrow{i_0 \partial_0} P_1 \xleftarrow{i_1 \partial_1} \dots,
+\]
+where $i_n$, $n \geq 0$ are the natural embeddings, is a projective resolution of the $A$-module $X$.\immediateproof
+\end{proposition}
+
+% === SOURCE PAGE P159 (printed 142) ===
+From what has been proved it can be seen that every module has sufficiently many projective resolutions. However, as we now show, in essence they are the same.
+
+\begin{theorem}[(``Comparison theorem'')]{2.3}\label{thm:3.2.3}
+Let $\varepsilon: \mathcal{P} \to X$ be a projective resolution and $\varepsilon': \mathcal{Q} \to Y$ be an arbitrary resolution of the relevant modules. Then for any morphism $\varphi: X \to Y$ there exists a morphism $\underline{\varphi}$ between complexes such that the diagram
+\[
+\begin{tikzcd}[row sep=2.2em, column sep=2.4em]
+\mathcal{P} \ar[r,"\varepsilon"] \ar[d,"\underline{\varphi}"'] & X \ar[d,"\varphi"] \\
+\mathcal{Q} \ar[r,"\varepsilon'"] & Y
+\end{tikzcd}
+\]
+is commutative. Any two morphisms with this property are homotopic.
+\end{theorem}
+\begin{hproof}
+We shall construct the morphisms $\varphi_n$; $n = -1, 0, 1, \dots$ by induction. We put $\varphi_{-1} = \varphi$. Now let us construct $\varphi_n: P_n \to Q_n$; $n \leq k$ such that the diagram
+\[
+\begin{tikzcd}[column sep=1.9em, row sep=2.2em]
+0 & X \ar[l] \ar[d,"\varphi_{-1}"'] & \dots \ar[l,"\varepsilon"'] & P_{k-1} \ar[l] \ar[d,"\varphi_{k-1}"'] & P_k \ar[l,"d_{k-1}"'] \ar[d,"\varphi_k"'] & P_{k+1} \ar[l,"d_k"'] & \dots \ar[l] \\
+0 & Y \ar[l] & \dots \ar[l,"\varepsilon'"'] & Q_{k-1} \ar[l] & Q_k \ar[l,"d'_{k-1}"'] & Q_{k+1} \ar[l,"d'_k"'] & \dots \ar[l]
+\end{tikzcd}
+\]
+is commutative. Since the lower complex is admissible there is an operator $\eta: \Kerop d'_{k-1} \to Q_{k+1}$ such that $d'_k \eta$ is the identity on $\Kerop d'_{k-1}$. Further since $d'_{k-1}\varphi_k d_k = \varphi_{k-1} d_{k-1} d_k = 0$, the operator
+\[
+\xi : P_{k+1} \longrightarrow Q_{k+1} \text{ given by } x \mapsto \eta \varphi_k d_k(x),
+\]
+is well defined without violating the commutativity of the diagram. But then if we consider \hyperref[thm:3.1.27]{Theorem III.1.27}.(VI) with $P_{k+1}$, $d'_k$ and $\varphi_k d_k$ instead of $P$, $\sigma$ and $\varphi$, we obtain a morphism $\varphi_{k+1}: P_{k+1} \to Q_{k+1}$ with the same property.
+
+All we have to do now is to put $\underline{\varphi} = \{\varphi_n; \; n \geq 0\}$. The assertion about homotopy is proved similarly.
+\end{hproof}
+
+If we take two projective resolutions of the same module $X$ and put $\varphi = \mathbf{1}_X$, we immediately get the following.
+
+\begin{corollary}{2.4}\label{cor:3.2.4}
+Any two projective resolutions of the same module are homotopically equivalent.
+\end{corollary}
+
+The comparison theorem and its corollary obviously translate to injective coresolutions (provided there are any; cf. \hyperref[rem:3.1.32]{Remark III.1.32}).
+
+\booksubsection[subsec:3.2.2]{2.2.}{Normalized bar-resolution}
+Let us turn to a description of certain specific methods for constructing projective resolutions. For any $A$ in $\cat{A-unmod}$ there exist several methods which are fairly similar and reduce to versions of the so-called standard, or bar-, resolution. We shall devote most of our
+% === SOURCE PAGE P160 (printed 143) ===
+attention to one of them -- ``the normalized'' resolution.
+
+For each $A$-module $X$ we put $K(X) = \Kerop \pi_X \subset A \hatotimes X$ and for each morphism $\varphi : X \to Y$ we introduce the (obviously well-defined) morphism $K(\varphi) : K(X) \to K(Y)$ given by $u \mapsto (\mathbf{1}_A \hatotimes \varphi)u$. It is easy to verify that this gives a functor $K : \cat{A-unmod} \to \cat{A-unmod}$ (``the kernel functor''). We now construct by induction the functors $K_n = K \circ K_{n-1}$; $n \geq 1$, where $K_0 = K$, and we consider the functors $\mathbf{B}_n = (A \hatotimes ?) \circ \square \circ K_{n-1}$; $n > 0$ and $\mathbf{B}_0 = (A \hatotimes ?) \circ \square$. Thus $\mathbf{B}_n(X) = A \hatotimes K_{n-1}(X)$ when $n > 0$ and $\mathbf{B}_0(X) = A \hatotimes X$.
+
+Finally let us introduce the morphisms $d_n = d_n(X) : \mathbf{B}_{n+1}(X) \to \mathbf{B}_n(X)$ given by $u \mapsto \pi_{K_n(X)}(u)$. We construct, in this way, a complex of $A$-modules over $X$, $\pi : \mathbf{B}(X) \to X$, where $\mathbf{B}(X)$ is the notation for $0 \leftarrow \mathbf{B}_0(X) \xleftarrow{d_0} \mathbf{B}_1(X) \xleftarrow{d_1} \dots$; this is obviously a projective resolution of our module.
+
+\begin{definition}{2.5}\label{def:3.2.5}
+$\pi: \mathbf{B}(X) \to X$ (and sometimes $\mathbf{B}(X)$, according to context) is called the \emph{normalized bar-resolution} of the $A$-module $X$.
+\end{definition}
+
+If to each $X$ we associate the complex $\mathbf{B}(X)$, and if to each $A$-module morphism $\varphi$ we associate the morphism $\mathbf{B}(\varphi) = \{\mathbf{B}_n(\varphi); \; n \geq 0\}$ between complexes, we get a functor $\mathbf{B}: \cat{A-unmod} \to \underline{\cat{A-unmod}}$. It is called \emph{the normalized bar-resolution functor}.
+
+We note the following useful proposition.
+
+\begin{proposition}{2.6}\label{prop:3.2.6}
+If the complex $\mathcal{X}$ is admissible, then so is $K(\mathcal{X})$.
+\end{proposition}
+\begin{hproof}
+Obviously it is sufficient to prove the assertion for the component short complexes. Let
+\[
+\begin{tikzcd}[column sep=2.6em]
+0 & X \ar[l] \ar[r,dotted,shift right=0.5ex,"\rho"'] & Y \ar[l,shift right=0.5ex,"\varphi"'] \ar[r,dotted,shift right=0.5ex,"\sigma"'] & Z \ar[l,shift right=0.5ex,"\psi"'] & 0 \ar[l]
+\end{tikzcd}
+\]
+be one of these together with operators $\rho$ and $\sigma$ such that the whole diagram satisfies the conditions of \hyperref[prop:3.1.8]{Proposition III.1.8}.(IV). Then obviously the operator
+\[
+(\mathbf{1}_{A \hatotimes Y} - \zeta_Y \pi_Y) \circ (\mathbf{1}_A \hatotimes \rho): A \hatotimes X \longrightarrow A \hatotimes Y
+\]
+maps $K(X)$ into $K(Y)$ and the operator
+\[
+(\mathbf{1}_{A \hatotimes Z} - \zeta_Z \pi_Z) \circ (\mathbf{1}_A \hatotimes \sigma): A \hatotimes Y \longrightarrow A \hatotimes Z
+\]
+maps $K(Y)$ into $K(Z)$. Letting $\alpha$ and $\beta$ denote the operators which thus arise (the restriction of the corestrictions), we leave the reader to verify that the diagram
+\[
+\begin{tikzcd}[column sep=2.6em]
+0 & K(X) \ar[l] \ar[r,dotted,shift right=0.5ex,"\alpha"'] & K(Y) \ar[l,shift right=0.5ex,"K(\varphi)"'] \ar[r,dotted,shift right=0.5ex,"\beta"'] & K(Z) \ar[l,shift right=0.5ex,"K(\psi)"'] & 0 \ar[l]
+\end{tikzcd}
+\]
+satisfies the conditions of \hyperref[prop:3.1.8]{Proposition III.1.8}.(IV).
+\end{hproof}
+
+Combining \hyperref[prop:3.2.6]{Proposition III.2.6} with \hyperref[thm:3.1.9]{Theorem III.1.9}.(II) and with \hyperref[prop:3.1.5]{Proposition III.1.5} applied to the freedom functor we obtain the following.
+
+% === SOURCE PAGE P161 (printed 144) ===
+\begin{corollary}{2.7}\label{cor:3.2.7}
+For any admissible complex of $A$-modules $\mathcal{X}$ and any $n$, the complex $\mathbf{B}_n(\mathcal{X})$ splits.
+\end{corollary}
+
+Besides the above inductive definition of the normalized bar-resolution there also exists a ``simultaneous'' description which is often convenient.
+
+Let $\hat{A} = A / \{\lambda e : \lambda \in \mathbb{C}\}$; the coset of $a$ will be denoted by $\hat{a}$. We put
+\[
+\mathbf{B}'_n(X) = A \hatotimes (\underbrace{\hat{A} \hatotimes \dots \hatotimes \hat{A}}_n \hatotimes X); \quad n \geq 0
+\]
+and we consider the formula
+\begin{equation*}\label{eq:3.2.1}
+\begin{aligned}
+d'_n(a \otimes \hat{a}_1 \otimes \dots \otimes \hat{a}_{n+1} \otimes x) &= a a_1 \otimes \hat{a}_2 \otimes \dots \otimes \hat{a}_{n+1} \otimes x + \\
+&\quad + \sum_{k=1}^n (-1)^k a \otimes \hat{a}_1 \otimes \dots \otimes \widehat{a_k a_{k+1}} \otimes \dots \otimes x + \\
+&\quad + (-1)^{n+1} a \otimes \hat{a}_1 \otimes \dots \otimes \hat{a}_n \otimes a_{n+1} \cdot x;
+\end{aligned}\tag{1}
+\end{equation*}
+the right hand side obviously does not depend on the choice of $a_k$ in $\hat{a}_k$. So, because of the universality property of the tensor product, this formula defines uniquely an operator $d'_n: \mathbf{B}'_{n+1}(X) \longrightarrow \mathbf{B}'_n(X)$, which, as is easily seen, is an $A$-module morphism. An elementary computation verifies that we have constructed a complex
+\[
+0 \leftarrow \mathbf{B}'_0(X) = A \hatotimes X \xleftarrow{d'_0} \mathbf{B}'_1(X) \xleftarrow{d'_1} \dots \quad (\mathbf{B}'(X)).
+\]
+
+\begin{proposition}{2.8}\label{prop:3.2.8}
+$\mathbf{B}'(X)$ coincides, up to an isomorphism in $\underline{\cat{A-unmod}}$,\allowbreak with $\mathbf{B}(X)$.
+\end{proposition}
+\begin{hproof}
+It is easy to see that, for any $A$-module, there is a well-defined operator $\chi_Y: \hat{A} \hatotimes Y \to K(Y) \subseteq A \hatotimes Y$ given by $\hat{a} \otimes y \mapsto a \otimes y - e \otimes a \cdot y$. It has an inverse; this is just the restriction to $K(Y)$ of the operator $\tau: A \hatotimes Y \to \hat{A} \hatotimes Y$ given by $a \otimes y \mapsto \hat{a} \otimes y$. Now, for a given $X$ we define the operators $\chi_n: \underbrace{\hat{A} \hatotimes \dots \hatotimes \hat{A}}_n \hatotimes X \to K_{n-1}(X)$; $n \geq 1$, by induction, putting $\chi_1 = \chi_X$ and putting $\chi_n$ equal to the composition of
+\[
+\mathbf{1}_{\hat{A}} \hatotimes \chi_{n-1}: \underbrace{\hat{A} \hatotimes \hat{A} \hatotimes \dots \hatotimes \hat{A}}_n \hatotimes X \longrightarrow \hat{A} \hatotimes K_{n-2}(X)
+\]
+and
+\[
+\chi_{K_{n-2}(X)}: \hat{A} \hatotimes K_{n-2}(X) \longrightarrow K(K_{n-2}(X)) = K_{n-1}(X).
+\]
+Since every $\chi_n$ is a topological isomorphism of locally convex spaces, every $\mathbf{1}_A \hatotimes \chi_n: \mathbf{B}'_n(X) \to \mathbf{B}_n(X)$ is an isomorphism in $\cat{A-unmod}$. The fact that these, together with the identity morphism $\mathbf{B}'_0(X) = \mathbf{B}_0(X)$, form a morphism in $\underline{\cat{A-unmod}}$ (that is, the relevant diagram is commutative), can be verified immediately on the elementary tensors by induction with respect to $n$.
+\end{hproof}
+
+% === SOURCE PAGE P162 (printed 145) ===
+\booksubsection[subsec:3.2.3]{2.3.}{Non-normalized bar-resolution. Versions of the standard resolutions for non-unital modules and bimodules}
+By reducing arbitrary (bi)modules to left unital modules (compare the end of \hyperref[sec:3.1]{III.\S 1}) we can extend all the definitions and facts concerning resolutions to the general case. Moreover, if we consider the concept of the normalized bar-resolution arising in $\cat{A-mod}$ (not necessarily with unital $A$), we can see that the explicit description of it given in \hyperref[prop:3.2.8]{Proposition III.2.8} may be simplified a little. In fact, passing from $\cat{A-mod}$ to $\cat{A}_+\text{-}\cat{unmod}$ and using the LCS isomorphism between $A_+ / \{\lambda e_+\}$ and $A$ we see that this resolution can be written as $\pi : \mathbf{B}''(X) \to X$, where $\mathbf{B}''(X)$ denotes the complex
+\[
+0 \leftarrow A_+ \hatotimes X \xleftarrow{d''_0} A_+ \hatotimes A \hatotimes X \leftarrow \dots \leftarrow A_+ \hatotimes \underbrace{A \hatotimes \dots \hatotimes A}_n \hatotimes X \xleftarrow{d''_n} \dots,
+\]
+and the formula for the differentials is the same as \eqref{eq:3.2.1} in \hyperref[sec:3.2]{III.\S 2} with the simplification that now, instead of cosets, we use the elements of $A$. (Where there is no possibility of confusion we shall write $\mathbf{B}(X)$ instead of $\mathbf{B}''(X)$.)
+
+Returning to the unital case, it is possible, using the above observation, to introduce another version of the standard resolution.
+
+Let $A$ be a unital algebra, $X \in \cat{A-unmod}$. We put $\beta_n(X) =\allowbreak \underbrace{A \hatotimes \dots \hatotimes A}_{n+1} \hatotimes X$; $n \geq 0$ and let $d_n: \beta_{n+1}(X) \to \beta_n(X)$ be given by
+\begin{equation*}\label{eq:3.2.2}
+\begin{aligned}
+d_n(a_0 \otimes \dots \otimes a_{n+1} \otimes x) &= \sum_{k=0}^n (-1)^k a_0 \otimes \dots \otimes a_k a_{k+1} \otimes \dots \otimes a_{n+1} \otimes x + \\
+&\quad + (-1)^{n+1} a_0 \otimes \dots \otimes a_n \otimes a_{n+1} \cdot x.
+\end{aligned}\tag{2}
+\end{equation*}
+
+\begin{proposition}{2.9}\label{prop:3.2.9}
+The complex over $X$, $\pi : \beta(X) \to X$, where $\beta(X)$ denotes
+\[
+0 \leftarrow \beta_0(X) \xleftarrow{d_0} \dots \leftarrow \beta_n(X) \xleftarrow{d_n} \dots,
+\]
+is a projective resolution of the module $X$.
+\end{proposition}
+\begin{hproof}
+The operator $\sigma: A_+ \to A$ given by $a \mapsto e_A a$ is obviously a retraction in $\cat{A-mod} \supset \cat{A-unmod}$. We put $\sigma_n = \sigma \hatotimes \mathbf{1}: \mathbf{B}''_n(X) \to \beta_n(X)$, where $\mathbf{1}$ is given in $\underbrace{A \hatotimes \dots \hatotimes A}_{n+1} \hatotimes X$; then it is easy to see that
+\[
+\underline{\sigma} = \{\sigma_n; \; n \geq 0\}: \mathbf{B}''(X) \longrightarrow \beta(X) \quad \text{is a retraction in } \underline{\cat{A-mod}}.
+\]
+But the complex $\mathbf{B}''(X)$ is automatically admissible (see above), therefore \hyperref[prop:3.1.6]{Proposition III.1.6}, taking $\mathbb{C}$ as the algebra, implies that $\beta(X)$ is also admissible. The rest is clear.
+\end{hproof}
+
+$\beta(X)$ is said to be the \emph{non-normalized} or the \emph{simplicial bar-resolution} of the module $X$; we can use this to introduce a functor $\beta: \cat{A-unmod} \to \underline{\cat{A-unmod}}$ that is the ``non-normalized'' analogue of $\mathbf{B}$. We leave it to the reader to discover the precise form of the resolution that is constructed in $\cat{A-mod-A}$ when $A$ is not necessarily unital.
+
+The following exercise shows that there is a certain canonical way of defining the non-normalized bar-resolution without depending on the normalized resolution.
+
+% === SOURCE PAGE P163 (printed 146) ===
+\begin{exercise}{2.10}\label{exer:3.2.10}
+Show that for $X \in \cat{A-unmod}$ there exists a unique resolution $\pi: \tilde{\beta}(X) \to X$ such that its modules are $\beta_n(X)$ and the family $\zeta_n: \zeta_n = \zeta_{\beta_n(X)}$ when $n \geq 0$ and $\zeta_{-1} = \zeta_X$ (see \hyperref[subsec:3.1.3]{III.\S 1.3}) is a contracting homotopy of the complex $\square\pi: \square\tilde{\beta}(X) \to \square X$ (in $\Phi$). This resolution is precisely $\beta(X)$ (that is, the differentials necessarily act like (2) in \hyperref[sec:3.2]{III.\S 2}).
+\end{exercise}
+
+We single out particularly the case $X = A$. Obviously $\mathbf{B}'(A)$ and $\beta(A)$ are projective resolutions for $A$ not only in $\cat{A-unmod}$ but in $\cat{A-unmod-A}$. These complexes, when considered as being in the latter category, are called the \emph{normalized} and \emph{non-normalized bimodular bar-resolutions}\footnote{Their name and notation should not lead to error: for example $\beta(A)$ does not coincide with the non-normalized bar-resolution of the left $A_{\un}^{\mathrm{e}}$-module $A$ if we identify the categories $\cat{A-unmod-A}$ and $A_{\un}^{\mathrm{e}}\text{-}\cat{mod}$. The possibility of writing this last resolution in an explicit form is left to the reader.} respectively (we note that the second one has a particularly simple form
+\[
+0 \leftarrow A \leftarrow A \hatotimes A \leftarrow \dots \leftarrow \underbrace{A \hatotimes \dots \hatotimes A}_{n+1} \xleftarrow{d_n} \dots).
+\]
+Similarly, if we replace $X$ in $\mathbf{B}''(X)$ by $A_+$ we get the normalized bimodular bar-resolution $\mathbf{B}''(A_+)$ (of the bimodule $A_+$ in $\cat{A-mod-A}$). The bimodular resolutions will play a very important role later on (see \hyperref[sec:3.3]{III.\S 3.4}).
+
+All that has been said concerns the arbitrary class $\Phi$. In the case when $\Phi = \cat{Ban}$ (or $\cat{Lin}$) the construction of a co-free module enables one to construct injective analogues of the standard resolutions. In the ``normalised'' case we put
+\[
+C(X) = \mathcal{B}(A, X) / \Imop \boxedpi_X
+\]
+and define the terms $J_n(X)$ of an injective coresolution, together with the subsidiary modules $C_n(X)$; $n \geq 0$ by induction so that $J_0(X) = \mathcal{B}(A, X)$, $C_0(X) = C(X)$ and $J_n(X) = \mathcal{B}(A, C_{n-1}(X))$, $C_n = C(C_{n-1}(X))$. In the ``non-normalized'' case we define $J_n(X)$ as $\mathcal{B}(A, \mathcal{B}(A, \dots \mathcal{B}(A, X)\dots))$, where the functor $\mathcal{B}(A, ?)$ is applied $n+1$ times. We leave the formulae for the differentials and the details of the proof to the reader.
+
+\booksection[sec:3.3]{\S3.}{Derived functors}
+WARNING (concerning the rest of the chapter). Recall that from now on we are considering the general (and not the unital) case. Later on we consider, besides $\Phi$ and $A$, yet another subcategory $\Psi$ of $\cat{LCS}$, another algebra $B$ from $\Psi$ (like $A$, not necessarily unital) and another category of locally convex (either $\hatotimes$- or $\barotimes$-, it does not matter) modules over $B$, with underlying spaces in $\Psi$, which we denote by $\cat{B-mod}$. Let us
+% === SOURCE PAGE P164 (printed 147) ===
+agree, for definiteness, that if $\Psi = \Phi$ then $\cat{B-mod}$ consists of $\hatotimes$-modules, and if $\Psi = \cat{Lin}$, then it consists of $\barotimes$-modules.
+
+\booksubsection[subsec:3.3.1]{3.1.}{Definition of derived functors and the long exact sequence}
+Let $F$ be an additive functor from $\cat{A-mod}$ into $\cat{B-mod}$. Using the functors $\mathbf{B} : \cat{A-mod} \to \underline{\cat{A-mod}}$ (the normalized bar-resolution in $\cat{A-mod} \simeq \cat{A}_+\text{-}\cat{unmod}$; see \hyperref[subsec:3.2.2]{III.\S 2.2} -- \hyperref[subsec:3.2.3]{III.\S 2.3}) and $H_n : \underline{\cat{B-mod}} \to \langle\cat{B-mod}\rangle$ (the $n$-dimensional homology, see \hyperref[subsec:0.5.3]{0.\S 5.3} and the beginning of \hyperref[sec:2.5]{II.\S 5}), we consider, for every $n = 0, 1, 2, \dots$, the functor $H_n \circ \underline{F} \circ \mathbf{B}$ and denote it by $F_n$.
+
+\begin{definition}{3.1}\label{def:3.3.1}
+$F_n: \cat{A-mod} \to \langle\cat{B-mod}\rangle$ is called the $n$-th (projective) \emph{derived functor} of $F$.
+\end{definition}
+
+Similarly, if we are given a cofunctor $F$, there is a cofunctor $F^n = H^n \circ \overline{F} \circ \mathbf{B}: \cat{A-mod} \to \langle\cat{B-mod}\rangle$. It is called the $n$-th \emph{derived cofunctor} of $F$.
+
+The definition of a derived (co)functor can be carried over, word for word, to the unital case. We emphasize that the definition is given with the help of the projective resolutions. In a situation where the modules have injective coresolutions, primarily when $\Phi = \cat{Ban}$ or $\cat{Lin}$, one can consider another derived functor of $F$, the so-called $n$-th \emph{injective derived functor}, which is the composition $H_n \circ \underline{F} \circ J$, where $J$ is the injective analogue of $\mathbf{B}$ (cf. \hyperref[subsec:3.2.3]{III.\S 2.3}); we leave a detailed definition to the reader.\footnote{Sometimes both versions of the concept of a derived functor crop up in close connection; one important example will be mentioned in \hyperref[sec:3.4]{III.\S 4}.}
+
+The following theorem describes the most important property of derived functors and at the same time gives an effective method for computing them.
+
+\begin{theorem}{3.2}\label{thm:3.3.2}
+Let $0 \leftarrow X \xleftarrow{j} Y \xleftarrow{i} Z \leftarrow 0$ be an admissible short complex of $A$-modules. If $F$ is an additive functor $\cat{A-mod} \to \cat{B-mod}$, then there exist algebraic $B$-module morphisms $\xi_n: F_{n+1}(X) \to F_n(Z)$; $n \geq 0$, such that the sequence
+\[
+0 \leftarrow F_0(X) \xleftarrow{F_0(j)} F_0(Y) \xleftarrow{F_0(i)} F_0(Z) \xleftarrow{\xi_0} F_1(X) \xleftarrow{F_1(j)} \dots
+\]
+is exact. If $F$ is an additive cofunctor, then there exist algebraic $B$-module morphisms $\xi^n: F^n(Z) \to F^{n+1}(X)$; $n \geq 0$, such that the sequence
+\[
+0 \longrightarrow F^0(X) \xrightarrow{F^0(j)} F^0(Y) \xrightarrow{F^0(i)} F^0(Z) \xrightarrow{\xi^0} F^1(X) \xrightarrow{F^1(j)} \dots
+\]
+is exact. In both cases, if $\Psi \subseteq \cat{Fr}$, then the morphisms $\xi_n (\xi^n)$ are continuous.
+\end{theorem}
+\begin{hproof}
+We limit ourselves to the case when $F$ is a functor. \hyperref[cor:3.2.7]{Corollary III.2.7} and \hyperref[prop:3.1.5]{Proposition III.1.5} imply that the short sequence
+% === SOURCE PAGE P165 (printed 148) ===
+\[
+0 \leftarrow \underline{F}(\mathbf{B}(X)) \xleftarrow{\underline{F}(\mathbf{B}(j))} \underline{F}(\mathbf{B}(Y)) \xleftarrow{\underline{F}(\mathbf{B}(i))} \underline{F}(\mathbf{B}(Z)) \leftarrow 0
+\]
+of complexes of $B$-modules is automatically exact. We now only have to apply \hyperref[thm:0.5.7]{Theorem 0.5.7}.
+\end{hproof}
+
+It is easy to verify that the morphisms $\xi_n (\xi^n)$ are natural, that is, when considered simultaneously for all admissible short complexes in $\cat{A-mod}$, they form a functor morphism of suitably defined (co)functors. We leave the details to the reader.
+
+Let us consider the functor $F_n$ when $n = 0$. Since for $X \in \cat{A-mod}$ and $F_0(X) = F(\mathbf{B}_0(X)) / \Imop F(d_0)$, the morphism $F(\pi_X): F(\mathbf{B}_0(X)) \to F(X)$ is zero on $\Imop F(d_0)$, it generates a (continuous) morphism $\alpha_X: F_0(X) \to F(X)$. These $\alpha_X$, considered for all $X$, obviously form a functor morphism $\alpha: F_0 \to F$, where we suppose that $F$, as well as $F_0$, has values in $\langle\cat{B-mod}\rangle$. In the case when $F$ is a cofunctor the morphisms $\alpha^X: F(X) \to F^0(X)$ and the cofunctor morphism $\alpha: F \to F^0$ arise in a similar way.
+
+\begin{definition}{3.3}\label{def:3.3.3}
+$F$ is said to be \emph{exact on the left}, if for any admissible complex of $A$-modules
+\[
+0 \leftarrow X \leftarrow X_0 \leftarrow X_1 \leftarrow \dots \quad (\mathcal{X})
+\]
+the complex $F(\mathcal{X})$ is exact at the terms $F(X)$ and $F(X_0)$.
+\end{definition}
+
+Let us describe immediately an important example. The following can be easily verified.
+
+\begin{proposition}{3.4}\label{prop:3.3.4}
+For any $Y \in \cat{A-mod}$ the cofunctor ${}_A\funh(?, Y)$ is exact on the left.\immediateproof
+\end{proposition}
+
+\begin{proposition}{3.5}\label{prop:3.3.5}
+The following properties of a (co)functor $F$ are equivalent to exactness on the left:
+
+(I) for any short admissible complex of $A$-modules $\underline{\mathcal{S}}$ the complex $F(\underline{\mathcal{S}})$ is exact at the left hand and middle terms;
+
+(II) for any $X$, $\alpha_X$ is an algebraic isomorphism of $B$-modules.
+
+If, in addition, $\Psi \subseteq \cat{Fr}$ or $\Psi \subseteq \cat{Lin}$, then to these properties we can add
+
+(IIa) $\alpha$ is a (co)functor isomorphism between the (co)functors from $\cat{A-mod}$ into $\cat{B-mod}$.
+\end{proposition}
+\begin{hproof}
+Let $F$ be a functor and let (II) be satisfied. Then for any $X$, $\alpha_X$ is a continuous bijection onto a Hausdorff space; therefore $F_0(X)$ is Hausdorff and belongs to $\Psi$. Therefore, if $\Psi \subseteq \cat{Fr}$, the conditions of the Banach theorem are satisfied for $\alpha_X$. In this way, under the stated conditions, (II) implies (IIa). The rest of the argument is obvious.
+\end{hproof}
+
+We now select a class of functors whose derived functors have the best kind of construction.
+
+\begin{definition}{3.6}\label{def:3.3.6}
+$F$ is said to be \emph{exact} if for any admissible $\mathcal{X} \in \underline{\cat{A-mod}}$ the complex $\underline{F}(\mathcal{X})$ is exact.
+\end{definition}
+
+In fact we already know certain examples: the functor ${}_A\funh(P, ?)$ is
+% === SOURCE PAGE P166 (printed 149) ===
+exact $\Leftrightarrow P$ is projective, and the cofunctor ${}_A\funh(?, J)$ is exact $\Leftrightarrow J$ is injective.
+
+\begin{proposition}{3.7}\label{prop:3.3.7}
+The following properties are equivalent to the (co)functor $F$ being exact:
+
+(I) for any short admissible $\underline{\mathcal{S}} \in \underline{\cat{A-mod}}$, $F(\underline{\mathcal{S}})$ is exact;
+
+(II) $F$ is exact on the left and $F_1(X) = 0$ ($F^1(X) = 0$) for all $X \in \cat{A-mod}$;
+
+(III) $F$ is exact on the left and $F_n(X) = 0$ ($F^n(X) = 0$) for all $X \in \cat{A-mod}$ and $n > 0$.
+\end{proposition}
+\begin{hproof}
+If $F$ is exact then, if we take $\mathcal{X}$ to be $\pi: \mathbf{B}(X) \to X$, we get (III). If (II) is satisfied then, if we apply \hyperref[thm:3.3.2]{Theorem III.3.2} to the given short complex, we get (I). The rest is clear.
+\end{hproof}
+
+We turn to arbitrary additive (co)functors. Let us agree that, if $F_n(X) = 0$ ($F^n(X) = 0$) for all $n = 0,1,\dots$, then we write $F \perp X$. Later on the following will be useful.
+
+\begin{proposition}{3.8}\label{prop:3.3.8}
+Let $0 \leftarrow X_0 \leftarrow \dots \leftarrow X_m \leftarrow 0$ be an admissible complex of $A$-modules. If $F \perp X_k$ for all $k = 0, \dots, m$, except, perhaps just one value of $k$, then this relation holds for this $k$ also.
+\end{proposition}
+\begin{hproof}
+For a short complex the assertion follows directly from \hyperref[thm:3.3.2]{Theorem III.3.2}, for a long complex it follows from its decomposition into short component complexes.
+\end{hproof}
+
+Let us give an illustration.
+
+\begin{exercise}{3.9}\label{exer:3.3.9}
+Let $\Phi \subseteq \cat{Fr}$ and let $A = \mathcal{O}(U)$, where $U$ is a simply-connected domain. Show that for the one-dimensional $A$-modules $\mathbb{C}(\lambda)$ and $\mathbb{C}(\lambda')$, $\lambda, \lambda' \in U$ (see \hyperref[sec:0.3]{0.\S 3}) ${}_A\funh(?, \mathbb{C}(\lambda)) \perp \mathbb{C}(\lambda') \iff \lambda \neq \lambda'$.
+\end{exercise}
+
+Other examples of the relation ``$\perp$'' will be indicated later on in \hyperref[sec:6.3]{VI.\S 3}.
+
+\booksubsection[subsec:3.3.2]{3.2.}{Independence of the choice of resolutions}
+In this section we shall only talk about functors; all that is said can be carried over automatically to cofunctors.
+
+\begin{theorem}{3.10}\label{thm:3.3.10}
+Let
+\[
+\begin{tikzcd}[row sep=2.2em, column sep=2.4em]
+\mathcal{P} \ar[r] \ar[d,"\underline{\psi}"'] & X \ar[d,"\psi"] \\
+\mathcal{Q} \ar[r] & Y
+\end{tikzcd}
+\]
+be a commutative diagram in $\underline{\cat{A-mod}}$ in which the horizontal arrows represent projective resolutions of the corresponding $A$-modules (see \hyperref[subsec:3.2.1]{III.\S 2.1}). Then for any (additive) $F: \cat{A-mod} \to \cat{B-mod}$ and $n \geq 0$ there exists a commutative diagram
+% === SOURCE PAGE P167 (printed 150) ===
+\[
+\begin{tikzcd}[row sep=2.2em, column sep=2.6em]
+H_n \circ \underline{F}(\mathcal{P}) \ar[r,"\sim"] \ar[d,"H_n \circ \underline{F}(\underline{\psi})"'] & F_n(X) \ar[d,"F_n(\psi)"] \\
+H_n \circ \underline{F}(\mathcal{Q}) \ar[r,"\sim"] & F_n(Y),
+\end{tikzcd}
+\]
+in which the horizontal arrows represent isomorphisms in $\langle\cat{B-mod}\rangle$.
+\end{theorem}
+\begin{hproof}
+There is a ``three-dimensional'' diagram (see Diag. 8) based on \hyperref[thm:3.2.3]{Theorem III.2.3} with left-hand face which is ``almost commutative''
+\begin{nameddiagram}{Diagram 8}{diag:8}
+\begin{tikzcd}[row sep=1.7em, column sep=2.0em]
+\mathbf{B}(X) \ar[rr,"\pi_X"] \ar[dd,"\mathbf{B}(\underline{\psi})"'] & & X \ar[dd,"\psi"' near end] \ar[dr,equal] & \\
+ & \mathcal{P} \ar[ul,"\underline{\varphi}_1"'] \ar[rr,crossing over] & & X \ar[dd,"\psi"] \\
+\mathbf{B}(Y) \ar[rr,"\pi_Y"' near start] & & Y \ar[dr,equal] & \\
+ & \mathcal{Q} \ar[from=uu,crossing over,"\underline{\psi}" near start] \ar[ul,"\underline{\varphi}_2"] \ar[rr] & & Y
+\end{tikzcd}
+\end{nameddiagram}
+in the sense that the morphisms $\mathbf{B}(\underline{\psi}) \circ \underline{\varphi}_1$ and $\underline{\varphi}_2 \circ \underline{\psi}$ are homotopic and further, by \hyperref[cor:3.2.4]{Corollary III.2.4}, $\underline{\varphi}_1$ and $\underline{\varphi}_2$ are homotopy equivalences. We now only have to apply the functor $F$ to the left hand face and use \hyperref[prop:3.1.5]{Proposition III.1.5} and, after this, apply $H_n$ to the same face and use \hyperref[prop:3.1.3]{Proposition III.1.3} and its \hyperref[cor:3.1.4]{Corollary III.1.4}.
+\end{hproof}
+
+In this way we can compute an arbitrary functor using arbitrary projective resolutions of the corresponding modules (and we shall see -- in the last section -- that the choice of $\mathbf{B}(X)$ in the original definition was dictated only by reasons of convenience). We show now that, if the underlying spaces of the $B$-modules are metrizable or have the strongest topology, we can compute an arbitrary functor using what is, in general, an even wider class of resolutions.
+
+\begin{definition}{3.12}\label{def:3.3.12}
+An $A$-module $Q$ is said to be \emph{$F$-acyclic} if $F_n(Q) = 0$ when $n > 0$ and $\alpha_Q: F_0(Q) \to F(Q)$ is an algebraic isomorphism. A resolution $\varepsilon: \mathcal{Q} \to X$ of the module $X$ is said to be \emph{$F$-acyclic} if all the modules in $\mathcal{Q}$ are acyclic.
+\end{definition}
+
+\begin{proposition}{3.13}\label{prop:3.3.13}
+A projective $A$-module $P$ is $F$-acyclic for any $F$.
+\end{proposition}
+\begin{hproof}
+The preceding theorem enables us to write down $F_n(P)$; $n \geq 0$ using the resolution $\mathbf{1}_P: P \to P$.
+\end{hproof}
+
+In particular \hyperref[prop:3.3.13]{Proposition III.3.13} is valid for the modules in the standard resolutions and so there exists an algebraic isomorphism between the complexes $F_0(\mathbf{B}(X))$ and $F(\mathbf{B}(X))$ (which, by Banach's theorem, turns out to be topological when $\Psi \subseteq \cat{Fr}$). This establishes the following.
+
+% === SOURCE PAGE P168 (printed 151) ===
+\begin{corollary}{3.14}\label{cor:3.3.14}
+Let $\Psi \subseteq \cat{Lin}$. Then $F_0$ is exact on the left\footnote{Since $F_0$ takes values in $\langle\cat{B-mod}\rangle$, it is impossible to talk about its derived functor, in the sense of \hyperref[def:3.3.1]{Definition III.3.1}, without making some assumption about $\Psi$. If we widen this definition somewhat (see Notes) it is possible to carry \hyperref[cor:3.3.14]{Corollary III.3.14} over to the case $\Psi \subseteq \cat{Fr}$ also.} and, for any $n > 0$ the functors $(F_0)_n$ and $F_n$ are isomorphic.
+\end{corollary}
+
+In the next theorem we limit ourselves for simplicity to the action of the functors $F_n$ on the objects; we leave the reader to analyse their action on the morphisms.
+
+\begin{theorem}{3.15}\label{thm:3.3.15}
+Let $\varepsilon: \mathcal{Q} \to X$ be an $F$-acyclic $A$-module resolution of $X$. Then for every $n \geq 0$ there exists an algebraic isomorphism between the $B$-modules $F_n(X)$ and $H_n(\underline{F}(\mathcal{Q}))$ which, when $\Psi \subseteq \cat{Fr}$, is topological (that is, it is an isomorphism in $\langle\cat{B-mod}\rangle$).
+\end{theorem}
+\begin{hproof}
+We consider the diagram (see Diag. 9)
+\Needspace{18\baselineskip}
+\begin{nameddiagram}{Diagram 9}{diag:9}
+\begin{tikzcd}[row sep=2.2em, column sep=2.3em]
+ & \dots \ar[d,"d"'] & \dots \ar[d,shift right=0.4ex,"d"'] & \dots \ar[d,shift right=0.4ex,"d"'] & \\
+0 & F(\mathbf{B}_1(X)) \ar[l] \ar[d,"d"'] \ar[r,dotted,shift right=0.4ex,"s"'] & F(\mathbf{B}_1(Q_0)) \ar[l,shift right=0.4ex,"\partial"'] \ar[u,dotted,shift right=0.4ex,"t"'] \ar[d,shift right=0.4ex,"d"'] \ar[r,dotted,shift right=0.4ex,"s"'] & F(\mathbf{B}_1(Q_1)) \ar[l,shift right=0.4ex,"\partial"'] \ar[u,dotted,shift right=0.4ex,"t"'] \ar[d,shift right=0.4ex,"d"'] \ar[r,dotted,shift right=0.4ex,"s"'] & \dots \ar[l,shift right=0.4ex,"\partial"'] \\
+0 & F(\mathbf{B}_0(X)) \ar[l] \ar[d] \ar[r,dotted,shift right=0.4ex,"s"'] & F(\mathbf{B}_0(Q_0)) \ar[l,shift right=0.4ex,"\partial"'] \ar[u,dotted,shift right=0.4ex,"t"'] \ar[d,shift right=0.4ex,"d"'] \ar[r,dotted,shift right=0.4ex,"s"'] & F(\mathbf{B}_0(Q_1)) \ar[l,shift right=0.4ex,"\partial"'] \ar[u,dotted,shift right=0.4ex,"t"'] \ar[d,shift right=0.4ex,"d"'] \ar[r,dotted,shift right=0.4ex,"s"'] & \dots \ar[l,shift right=0.4ex,"\partial"'] \\
+0 & F(X) \ar[l] \ar[d] \ar[r,dotted,shift right=0.4ex,"s"'] & F(Q_0) \ar[l,shift right=0.4ex,"\partial"'] \ar[u,dotted,shift right=0.4ex,"t"'] \ar[d] \ar[r,dotted,shift right=0.4ex,"s"'] & F(Q_1) \ar[l,shift right=0.4ex,"\partial"'] \ar[u,dotted,shift right=0.4ex,"t"'] \ar[d] \ar[r,dotted,shift right=0.4ex,"s"'] & \dots \ar[l,shift right=0.4ex,"\partial"'] \\
+ & 0 & 0 & 0 &
+\end{tikzcd}
+\end{nameddiagram}
+that, if we omit the arrows pointing to the right or upwards, is the bicomplex $\underline{F}(\mathbf{B}(\mathcal{Q}))$ (the vertical differentials are denoted everywhere by $d$ and the horizontal ones by $\partial$; this does not cause confusion). \hyperref[cor:3.2.7]{Corollary III.2.7} and \hyperref[prop:3.1.5]{Proposition III.1.5} imply that all the $\underline{F}(\mathbf{B}_n(\mathcal{Q}))$; $n \geq 0$ (rows), have a contracting homotopy in $\underline{\cat{B-mod}}$; its morphisms are denoted by $s$. Further, because of the conditions on $\mathcal{Q}$, all the $\underline{F}(\mathbf{B}(Q_n))$; $n \geq 0$ (columns) are exact, that is, have a contracting homotopy in $\cat{Lin}$; its operators are denoted by $t$.
+
+The maps we have introduced are connected by the relations
+\[
+dd = 0, \quad \partial\partial = 0, \quad d\partial = \partial d, \quad \partial s + s\partial = 1 \quad \text{and} \quad dt + td = 1
+\]
+% === SOURCE PAGE P169 (printed 152) ===
+(here and later the meaning of such formulae is obvious). We introduce another two relations using the symbolic notation $(ds)^k$ for $(ds)\dots (ds)$ and $(\partial t)^k$ for $(\partial t)\dots (\partial t)$ (the domain of the maps and the number, $k$, of factors is arbitrary). Consider the equations $\partial (ds)^k = \partial ds(ds)^{k-1} = d(1 - s\partial)(ds)^{k-1} = -ds[\partial (ds)^{k-1}]$. By induction on $k$, it obviously follows that, on any one of the modules in the left-hand column of the diagram and for any $k$,
+\begin{equation*}\label{eq:3.3.star}
+\partial (ds)^k = \pm (ds)^{k-1} d.\tag{*}
+\end{equation*}
+Similarly
+\[
+(\partial t)^k \partial d = (\partial t)^{k-1} \partial t d \partial = (\partial t)^{k-1} \partial (1 - dt) \partial = - [(\partial t)^{k-1} \partial d] t \partial
+\]
+implies that
+\begin{equation*}\label{eq:3.3.starstar}
+(dt)^k \partial d = \pm d (\partial t)^k \partial\tag{**}
+\end{equation*}
+(for any domain and any $k$).
+
+(*) implies that, if for every $n \geq 0$ we put
+\[
+\varphi_n = \pm (ds)^{n+1}: F(\mathbf{B}_n(X)) \longrightarrow F(Q_n)
+\]
+with the appropriate sign, we get a morphism
+\[
+\underline{\varphi} = \{\varphi_n\}: \underline{F}(\mathbf{B}(X)) \longrightarrow \underline{F}(\mathcal{Q})
+\]
+in $\underline{\cat{B-mod}}$. Analogous arguments, in which $\partial$, $d$ and $s$ are replaced everywhere (including (*)) by $d$, $\partial$ and $t$ provide the morphism $\underline{\xi} = \{\xi_n = \pm (\partial t)^{n+1}\} : \underline{F}(\mathcal{Q}) \to \underline{F}(\mathbf{B}(X))$ in $\Phi$.
+
+Consider, for any $k$, the morphism $(\partial t)^k (ds)^k$ defined on one of the modules $F(\mathbf{B}_n(X))$; $n \geq 0$. In view of (*) and (**) this is equal to
+\begin{gather*}
+(\partial t)^{k-1} \partial (1 - dt) s (ds)^{k-1} = \\
+= (\partial t)^{k-1} (1 - s\partial) (ds)^{k-1} - (\partial t)^{k-1} \partial d t s (ds)^{k-1} = \\
+= (\partial t)^{k-1} (ds)^{k-1} \pm (\partial t)^{k-1} s (ds)^{k-1} d \pm d (\partial t)^{k-1} \partial t s (ds)^{k-1}.
+\end{gather*}
+This means that, if $x \in \Kerop d$, then $(\partial t)^k (ds)^k x = (\partial t)^{k-1}(ds)^{k-1}x + dy_1$ for some $y_1$. Hence it follows easily by induction that when $x \in \Kerop d$
+\[
+(\partial t)^k (ds)^k x = x + dy
+\]
+for a certain $y$.
+
+When $k = n$ this last equation means that for the morphism
+\[
+H_n(\underline{\varphi}): F_n(X) = H_n(\underline{F}(\mathbf{B}(X))) \longrightarrow H_n(\underline{F}(\mathcal{Q}))
+\]
+in $\langle\cat{B-mod}\rangle$ the operator $H_n(\underline{\xi})$ acts in the opposite direction and $H_n(\underline{\xi}) \circ H_n(\underline{\varphi})$ is the identity on $F_n(X)$. An analogous argument shows that $H_n(\underline{\varphi}) \circ H_n(\underline{\xi})$ is the identity on $H_n(\underline{F}(\mathcal{Q}))$. Thus $H_n(\underline{\varphi})$ is an algebraic isomorphism and we now only have to use \hyperref[thm:0.5.10]{Theorem 0.5.10}.
+\end{hproof}
+
+Certain examples of $F$-acyclic (not projective) modules and resolutions for special $F$ will be introduced later in \hyperref[sec:7.1]{VII.\S 1}.
+
+% === SOURCE PAGE P170 (printed 153) ===
+We recommend the reader to formulate and prove analogues of \hyperref[thm:3.3.10]{Theorems III.3.10} and \hyperref[thm:3.3.15]{III.3.15} for injective derived functors (assuming $\Phi = \cat{Ban}$ or $\cat{Lin}$).
+
+\booksection[sec:3.4]{\S4.}{Ext and Tor}
+\booksubsection[subsec:3.4.1]{4.1.}{Ext and its connection with lifting and extension problems}
+We turn to a definition of the most important of the derived functors. Let us remind ourselves about the morphism bifunctor ${}_A\funh$ and its numerous versions (see \hyperref[subsec:0.4.2]{0.\S 4.2} and the beginning of \hyperref[sec:2.5]{II.\S 5}). In accordance with what has been said about the possible categories in which its values lie, we limit ourselves to the following.
+
+WARNING. In \hyperref[subsec:3.4.1]{III.\S 4.1} -- \hyperref[subsec:3.4.3]{III.\S 4.3} there is a parallel presentation of two cases: (I) arbitrary $\Phi$ and $\Psi = \cat{Lin}$; (II) $\Phi = \Psi = \cat{Ban}$.
+
+We consider the cofunctor ${}_A\funh(?, Y)$ obtained from ${}_A\funh$ by fixing the second argument. All possible types of such cofunctors are covered by the following.
+
+\begin{stmt}{``DEFINITION''}{4.1}\label{def:3.4.1}
+We use the notation $\Ext_A^n(X, Y)$ for the $n$-th derived cofunctor of ${}_A\funh(?, Y)$ applied to $X$ (and so the cofunctor itself is denoted by $\Ext_A^n(?, Y)$).
+\end{stmt}
+
+Further, for simplicity, we limit ourselves to the case $X, Y \in \cat{A-mod}$, in other words, to the cofunctor ${}_A\funh(?, Y) : \cat{A-mod} \to \Psi$; accordingly the $\Ext$ functors act from $\cat{A-mod}$ into $\langle\Psi\rangle$ (that is, into $\langle\cat{Ban}\rangle$ or $\cat{Lin}$, according to the context). All that is said below about these $\Ext$ functors can be carried over without difficulty to the other versions also.
+
+\begin{proposition}{4.2}\label{prop:3.4.2}
+$\Ext_A^n(X, Y) = \Ext_{A_+}^n(X, Y)$, where $X$ and $Y$ in the right-hand side are considered as being in $\cat{A}_+\text{-}\cat{unmod} \subset \cat{A}_+\text{-}\cat{mod}$.
+\end{proposition}
+\begin{hproof}
+If we identify $\cat{A-mod}$ and $\cat{A}_+\text{-}\cat{unmod}$, the bifunctor ${}_A\funh(?, ?)$ becomes ${}_{A_+}\funh(?, ?)$.
+\end{hproof}
+
+\begin{proposition}{4.3}\label{prop:3.4.3}
+Up to an isomorphism in $\langle\Psi\rangle$
+\[
+\Ext_A^0(X, Y) = {}_A\funh(X, Y).
+\]
+\end{proposition}
+\begin{hproof}
+This follows from \hyperref[prop:3.3.4]{Propositions III.3.4} and \hyperref[prop:3.3.5]{III.3.5}.
+\end{hproof}
+
+\begin{theorem}{4.4}\label{thm:3.4.4}
+Let $0 \leftarrow X'' \leftarrow X \xleftarrow{i} X' \leftarrow 0$ (respectively, $0 \leftarrow Y'' \xleftarrow{\sigma} Y \leftarrow Y' \leftarrow 0$) be a short admissible complex of $A$-modules. Then for any $A$-module $Y$ (respectively, $X$) in $\langle\Psi\rangle$ there exists an exact sequence
+\begin{gather*}
+0 \longrightarrow {}_A\funh(X'', Y) \longrightarrow {}_A\funh(X, Y) \longrightarrow {}_A\funh(X', Y) \longrightarrow \Ext_A^1(X'', Y) \longrightarrow \dots \\
+\dots \longrightarrow \Ext_A^n(X', Y) \longrightarrow \Ext_A^{n+1}(X'', Y) \longrightarrow \dots
+\end{gather*}
+(respectively,
+% === SOURCE PAGE P171 (printed 154) ===
+\begin{gather*}
+0 \longrightarrow {}_A\funh(X, Y') \longrightarrow {}_A\funh(X, Y) \longrightarrow {}_A\funh(X, Y'') \longrightarrow \Ext_A^1(X, Y') \longrightarrow \dots \\
+\dots \longrightarrow \Ext_A^n(X, Y'') \longrightarrow \Ext_A^{n+1}(X, Y') \longrightarrow \dots).
+\end{gather*}
+\end{theorem}
+\begin{hproof}
+The first sequence is provided by \hyperref[thm:3.3.2]{Theorem III.3.2} (in the ``cofunctor'' formulation) taking $F = {}_A\funh(?, Y)$. The second is provided by \hyperref[thm:0.5.7]{Theorem 0.5.7} applied to the short sequence of complexes
+\[
+0 \leftarrow {}_A\funh(\mathbf{B}(X), Y'') \leftarrow {}_A\funh(\mathbf{B}(X), Y) \leftarrow {}_A\funh(\mathbf{B}(X), Y') \leftarrow 0,
+\]
+which is exact because the modules $\mathbf{B}_n(X)$; $n \geq 0$ are projective.
+\end{hproof}
+
+\begin{proposition}{4.5}\label{prop:3.4.5}
+The $A$-module $P$ is projective $\iff \Ext_A^1(P, Y) = 0$ for all $Y \in \cat{A-mod} \iff \Ext_A^n(P, Y) = 0$ for all $Y \in \cat{A-mod}$ and $n > 0$.
+
+The $A$-module $J$ is injective $\Leftrightarrow \Ext_A^1(X, J) = 0$ for all $X \in \cat{A-mod} \Leftrightarrow \Ext_A^n(X, J) = 0$ for all $X \in \cat{A-mod}$ and $n > 0$.
+\end{proposition}
+\begin{hproof}
+The third property of $P$ above is implied by the first using \hyperref[prop:3.3.13]{Proposition III.3.13} with $F = {}_A\funh(?, Y)$; the first is implied by the second in view of \hyperref[thm:3.4.4]{Theorem III.4.4} (with $P$ instead of $X$ in the second exact sequence) and \hyperref[prop:3.1.14]{Proposition III.1.14}(I). The assertion concerning $J$ is implied by \hyperref[prop:3.3.8]{Propositions III.3.8}, \hyperref[prop:3.3.7]{III.3.7}, taking $F = {}_A\funh(?, J)$ and the definition of an injective module.
+\end{hproof}
+
+We now show in what way the $\Ext$ functors are connected with the question of the solvability of the test problems (cf. \hyperref[sec:intro.4]{Intro.\S 4}). Suppose we are given, in $\cat{A-mod}$, an admissible epimorphism $\sigma: Y \to Y''$ and a morphism $\varphi: X \to Y''$. Can $\varphi$ be lifted to a certain morphism $\psi: X \to Y$, in other words, does $\varphi$ belong to the image of ${}_A\funh(X, \sigma)$? Putting $Y' = \Kerop \sigma$, we consider for the consequent short complex and the given $X$ the section
+\[
+{}_A\funh(X, Y) \xrightarrow{{}_A\funh(X, \sigma)} {}_A\funh(X, Y'') \xrightarrow{\xi} \Ext_A^1(X, Y')
+\]
+of the long exact sequence provided by \hyperref[thm:3.4.4]{Theorem III.4.4}. The element $\xi(\varphi) \in \Ext_A^1(X, Y')$ is called the \emph{obstruction to lifting the morphism} $\varphi$; the exactness implies immediately that the lifting problem can be solved positively $\Leftrightarrow$ the corresponding obstruction is zero.
+
+Similarly, using the first exact sequence from \hyperref[thm:3.4.4]{Theorem III.4.4}, we arrive at the concept of the ``obstruction to extending a morphism'' (assuming that the monomorphism $i: X' \to X$ appearing in the corresponding extension problem is admissible). These obstructions lie in the space $\Ext_A^1(X'', Y)$, where $X'' = X / \Imop i$. We leave the details of the argument to the reader.
+
+\begin{exercise}{4.6}\label{exer:3.4.6}
+Let
+\[
+0 \leftarrow Z'' \leftarrow Z \leftarrow Z' \leftarrow 0 \qquad (\underline{\mathcal{S}})
+\]
+be an admissible short exact complex of $A$-modules. Prove that the obstruction to lifting the morphism $\mathbf{1}_{Z''}$ (to a morphism from $Z''$ into $Z$) and the obstruction to extending the morphism $\mathbf{1}_{Z'}$ (to a morphism from $Z$ into $Z'$) is the same element of the space $\Ext_A^1(Z'', Z')$. (In view of \hyperref[prop:3.1.8]{Proposition III.1.8} such an element is naturally called the ``obstruction to splitting of the complex $\underline{\mathcal{S}}$''.)
+\end{exercise}
+
+% === SOURCE PAGE P172 (printed 155) ===
+\begin{smallblock}
+\begin{remark}{4.7}\label{rem:3.4.7}
+The spaces $\Ext^1(\cdot, \cdot)$ have an interpretation reminiscent of the interpretation of $\mathcal{H}^2(\cdot, \cdot)$ (in a simplified form) as sets of equivalence classes of singular extensions of the algebras (see \hyperref[chap:1]{Ch.I}). Admissible complexes such as $\underline{\mathcal{S}}$ are also called \emph{singular}, or \emph{admissible}, \emph{extensions} of the module $Z''$ by $Z'$ (cf. \hyperref[thm:1.1.10]{Definition I.1.10}); in the class of such extensions we introduce a natural equivalence relation of type considered in \hyperref[def:1.1.4]{Definition I.1.4} for extensions of algebras. If we associate with every extension $\underline{\mathcal{S}}$ the element of $\Ext_A^1(Z'', Z')$ indicated in the above exercises, it is not difficult to show that we get a 1-1 correspondence between the set of equivalence classes of singular extensions (with fixed $Z''$ and $Z'$) and the corresponding $\Ext$. According to the algebraic ideas of Yoneda and MacLane [\hyperref[bib:5]{5}, Ch.III.\S 5] it is possible to go further and obtain an interpretation of $\Ext^n(Z'', Z')$ as sets of equivalence classes (defined in a reasonable way) of admissible exact complexes of the form
+\[
+0 \leftarrow Z'' \leftarrow Z_1 \leftarrow \dots \leftarrow Z_{n-1} \leftarrow Z' \leftarrow 0.
+\]
+\end{remark}
+
+\begin{remark}{4.8}\label{rem:3.4.8}
+One of the applications of the $\Ext$ functors is that their triviality ensures well-determined stability properties for small perturbations (see \hyperref[subsec:1.2.2]{I.\S 2.2}). For example by combining \hyperref[ass:1.2.9]{Assertion I.2.9} with the future \hyperref[thm:3.4.12]{Theorem III.4.12} we get the following: if $\Ext_A^1(X, X) = \Ext_A^2(X, X) = 0$, for a Banach $A$-module $X$, then $X$ is stable (Pugach).
+\end{remark}
+\end{smallblock}
+
+\booksubsection[subsec:3.4.2]{4.2.}{Expressing cohomology groups in terms of Ext}
+We are now in a position to return to the cohomology groups introduced in \hyperref[chap:1]{Ch.I} and show that they can be defined as a particular case of the $\Ext$ functors (cf. \hyperref[sec:intro.5]{Intro.\S 5}) for modules over the enveloping algebra -- and in certain situations for modules over the original algebra. The theorems proved below will have numerous applications later on.
+
+\begin{theorem}{4.9}\label{thm:3.4.9}
+Let $X$ be an $A$-bimodule, and take $n \geq 0$. Then to within an isomorphism in $\langle\Psi\rangle$
+\[
+\mathcal{H}^n(A, X) = \Ext_{A^{\mathrm{e}}}^n(A_+, X),
+\]
+where $A_+$ and $X$ on the right-hand side are considered as left $A^{\mathrm{e}}$-modules. In the unital case we also have $\mathcal{H}^n(A, X) = \Ext_{A_{\un}^{\mathrm{e}}}^n(A, X)$, where this has the analogous meaning.
+\end{theorem}
+\begin{hproof}
+By \hyperref[thm:3.3.10]{Theorem III.3.10} the spaces $\Ext_{A^{\mathrm{e}}}^n(A_+, X)$ can be computed by using the resolution $\mathbf{B}''(A_+)$ from \hyperref[subsec:3.2.3]{III.\S 2.3}; consequently they are the cohomology groups of the complex ${}_{A^{\mathrm{e}}}\funh(\mathbf{B}''(A_+), X)$. But this complex, by \hyperref[thm:3.1.20]{Theorem III.1.22}, where we take $A^{\mathrm{e}}$ in place of $A$ and $\underbrace{A \hatotimes \dots \hatotimes A}_n$ in place of $E$, is isomorphic to a complex with terms $C^n(A, X)$ which, as is
+% === SOURCE PAGE P173 (printed 156) ===
+easily verified, is none other than the standard cohomology complex. In the unital case we arrive at the same standard complex starting from the resolution $\beta(A)$.
+\end{hproof}
+
+\begin{smallblock}
+\begin{exercise}{4.10}\label{exer:3.4.10}
+Prove that in the unital case every cocycle in $C^n(A, X)$ is cohomologous to a normalized cocycle and $\mathcal{H}^n(A, X) = \{$the space of normalized cocycles$\} / \{$the space of normalized coboundaries$\}$ (cf. what was promised in \hyperref[sec:1.3]{I.\S 3}).
+\end{exercise}
+
+HINT. By using a homotopy equivalence between the non-normalized and the normalized resolution, compare the complexes ${}_A\funh_A(\beta(A), X)$ and ${}_A\funh_A(\mathbf{B}'(A), X)$.
+\end{smallblock}
+
+\hyperref[thm:3.4.9]{Theorems III.4.9} and \hyperref[thm:3.3.2]{III.3.2} imply the following.
+
+\begin{corollary}{4.11}\label{cor:3.4.11}
+Let $0 \to X' \to X \to X'' \to 0$ be an admissible short complex of $A$-bimodules. Then there exists a long exact sequence
+\[
+0 \to \mathcal{H}^0(A, X') \to \mathcal{H}^0(A, X) \to \dots \to \mathcal{H}^n(A, X'') \to \mathcal{H}^{n+1}(A, X') \to \dots
+\]
+\end{corollary}
+
+\begin{theorem}{4.12}\label{thm:3.4.12}
+Let $X$ and $Y$ be left $A$-modules, $n \geq 0$. If $\Phi = \Psi = \cat{Ban}$ (or $\cat{Lin}$) then, to within an isomorphism in $\langle\Psi\rangle$, $\mathcal{H}^n(A, \mathcal{B}(X, Y)) = \Ext_A^n(X, Y)$, where $\mathcal{B}(X, Y)$ is considered as an $A$-bimodule (see \hyperref[subsec:0.4.2]{0.\S 4.2}). In the case of arbitrary $\Phi$ and $\Psi = \cat{Lin}$ the same equality (with analogous meaning) holds under the additional assumption that $X$ is finite-dimensional.
+\end{theorem}
+\begin{hproof}
+The spaces $\Ext_A^n(X, Y)$ may be calculated as the cohomology of the complex ${}_A\funh(\mathbf{B}''(X), Y)$, where $\mathbf{B}''(X)$ is the resolution constructed in \hyperref[subsec:3.2.3]{III.\S 2.3}. Applying in turn \hyperref[thm:3.1.20]{Theorem III.1.20} and the formula for conjugate associativity (see \hyperref[sec:2.2]{II.\S 2} and \hyperref[subsec:2.5.3]{II.\S 5.3}) we see that this complex is isomorphic to the standard cohomology complex for the bimodule $\mathcal{B}(X, Y)$.
+\end{hproof}
+
+We note another useful fact.
+
+\begin{proposition}{4.13}\label{prop:3.4.13}
+Let $X$ be a left and $Y$ a right Banach module over the Banach algebra $A$, $n \geq 0$. Then to within an isomorphism in $\langle\cat{Ban}\rangle$
+\[
+\Ext^n(X, Y^*) = \Ext_{A^{\op}}^n(Y, X^*),
+\]
+where $X^*$ and $Y^*$ are considered as left modules over the relevant algebras.
+\end{proposition}
+\begin{hproof}
+By the preceding theorem, the first $\Ext$ coincides with $\mathcal{H}^n(A, \mathcal{B}(X, Y^*))$ and the second with $\mathcal{H}^n(A^{\op}, \mathcal{B}(Y, X^*))$. The Banach space isomorphisms $\mathcal{B}(X, Y^*) \simeq (X \otimes Y)^* \simeq\allowbreak (Y \otimes X)^* \simeq \mathcal{B}(Y, X^*)$ imply that, when we identify $A$-bimodules with $A^{\op}$-bimodules the first coefficient bimodule goes over to the second. The rest is clear.
+\end{hproof}
+
+\begin{smallblock}
+Recall that in \hyperref[def:3.4.1]{Definition III.4.1} the modules $X$ and $Y$ are not equivalent: the second is ``fixed'' and the first is ``free''. Nevertheless by developing this definition we see that $\Ext_A^n(?, Y)$ (and
+% === SOURCE PAGE P174 (printed 157) ===
+similarly ${}_A\funh(?, Y)$) can be obtained by fixing the second argument in the bifunctor $H^n(\mathbf{B}(?), ?): \cat{A-mod} \times \cat{A-mod} \to \langle\Psi\rangle$. The latter is naturally denoted by $\Ext_A^n(?, ?)$; fixing the first argument in it provides the (covariant) functor $\Ext_A^n(X, ?)$. Having given them a functorial flavour, we can now strengthen \hyperref[thm:3.4.9]{Theorems III.4.9} and \hyperref[thm:3.4.12]{III.4.12}.
+
+\begin{exercise}{4.14}\label{exer:3.4.14}
+Show that to within a (bi)functor isomorphism
+\[
+\mathcal{H}^n(A, ?) = \Ext_{A^{\mathrm{e}}}^n(A_+, ?)
+\]
+and
+\[
+\mathcal{H}^n(A, \mathcal{B}(?, ?)) = \Ext_A^n(?, ?).
+\]
+\end{exercise}
+
+Is it not possible to obtain $\Ext_A^n(X, ?)$ directly as the derived functor of a certain functor, let us say, from (as suggested by formal analogy) ${}_A\funh(X, ?)$ ? If we take the projective derived functors we arrive, as the reader can ascertain, at fairly strange objects which at present have, as far as the author knows, no reasonable interpretation. However, the injective derived functors (see \hyperref[subsec:3.3.1]{III.\S 3.1}), where they are defined, of course, provide precisely the result required.
+
+\begin{exercise}{4.15}\label{exer:3.4.15}
+Let $\Phi = \Psi = \cat{Ban}$ (or $\cat{Lin}$), $X \in \cat{A-mod}$. Show that the $n$-th injective derived functor of ${}_A\funh(X, ?)$ coincides, up to an isomorphism, with $\Ext_A^n(X, ?)$.
+\end{exercise}
+
+For an axiomatic description of the cohomology functor, see Craw [\hyperref[bib:122]{122}, \hyperref[bib:123]{123}].
+\end{smallblock}
+
+\booksubsection[subsec:3.4.3]{4.3.}{Applications: cohomology and derivations of operator algebras}
+Before continuing the exposition of the general theory we enliven it with an example of an application, in operator theory, of the results already obtained.
+
+In this subsection $\Phi = \cat{Ban}$, $X$ is a fixed Banach space, $A$ is an operator (Banach) algebra on $X$. Recall that, in such a situation, $A$ has the natural structure of a Banach $A$-module and $\mathcal{B}(X)$ is a Banach $A$-module (see \hyperref[subsec:0.3.3]{0.\S 3.3}).
+
+It is assumed everywhere in this subsection that $A$ contains all the operators on $X$ of rank one (and therefore also all those of finite rank). We note that this property holds for $\mathcal{B}(X), \mathcal{K}(X), \mathcal{N}(X)$ and, if $X$ is a Hilbert space, $\Schatten_p(X)$; $1 \leq p < \infty$ (see \hyperref[subsec:0.2.3]{0.\S 2.3}).
+
+\begin{proposition}{4.16}\label{prop:3.4.16}
+The $A$-module $X$ is projective.
+\end{proposition}
+\begin{hproof}
+Whether $A$ has an identity or not, we consider $X$ to be in $\cat{A}_+\text{-}\cat{unmod}$ ($\simeq \cat{A-mod}$). We fix $x_0 \in X$ and $f \in X^*$ such that $f(x_0) = 1$. We introduce the operator $\sigma: A_+ \to X$, given by $a \mapsto a \cdot x$, and the operator $\rho: X \to A_+$, taking $x \in X$ into the one-dimensional operator $\langle f, \cdot \rangle x \in A_+$. It is easy to verify that $\sigma$ and $\rho$ are morphisms of Banach $A$-modules and $\sigma \circ \rho = \mathbf{1}_X$. Hence $X$ is a retract of the free module $A_+$ in $\cat{A}_+\text{-}\cat{unmod}$ and consequently (\hyperref[thm:3.1.27]{Theorem III.1.27}) is projective.
+\end{hproof}
+
+An important role in the study of the derivations of operator
+% === SOURCE PAGE P175 (printed 158) ===
+algebras has been played by Kaplansky's theorem: every derivation of the algebra $\mathcal{B}(H)$, where $H$ is a Hilbert space, is inner. The following result generalizes this theorem in two directions.
+
+\begin{theorem}[(Kaliman-Selivanov)]{4.17}\label{thm:3.4.17}
+For any $n > 0$, $\mathcal{H}^n(A, \mathcal{B}(X)) = 0$.
+\end{theorem}
+\begin{hproof}
+The $A$-bimodule $\mathcal{B}(X) = \mathcal{B}(X, X)$ belongs to precisely the type of bimodule that we were talking about in \hyperref[thm:3.4.12]{Theorem III.4.12}; therefore the spaces that interest us coincide with $\Ext_A^n(X, X)$. We now only have to use \hyperref[prop:3.4.16]{Propositions III.4.16} and \hyperref[prop:3.4.5]{III.4.5}.
+\end{hproof}
+
+Combining this theorem with the interpretation of the small dimensional cohomology groups that were the subject of Ch.\hyperref[sec:1.1]{I.\S 1} and \hyperref[sec:1.2]{I.\S 2} we immediately get the following.
+
+\begin{corollary}{4.18}\label{cor:3.4.18}
+(I) Every continuous derivation of $A$ with coefficients in $\mathcal{B}(X)$, in particular every continuous derivation of $\mathcal{B}(X)$ (with coefficients in $\mathcal{B}(X)$), is inner.
+
+(II) Every singular extension of $A$ with kernel $\mathcal{B}(X)$ splits.
+\end{corollary}
+
+We suggest in the form of exercises two curious facts that can be proved with the help of \hyperref[thm:3.4.17]{Theorem III.4.17}. Their conditions are, of course, again satisfied by $\mathcal{B}(X)$, $\mathcal{K}(X)$, $\mathcal{N}(X)$ and $\Schatten_p(H)$ (cf. Question 3 in \hyperref[subsec:1.3.1]{I.\S 3.1}).
+
+\begin{exercise}{4.19}\label{exer:3.4.19}
+Let $A$ be a bi-ideal in $\mathcal{B}(X)$, where the multiplication bi-operator $A \times \mathcal{B}(X) \to A$ is continuous (with the operator norm in $\mathcal{B}(X)$ and the given norm in $A$). Show that then
+\[
+\mathcal{H}^1(A, A) \simeq \mathcal{B}(X) / \{a + \lambda \mathbf{1}: a \in A, \; \lambda \in \mathbb{C}\}.
+\]
+\end{exercise}
+
+HINT. Every $f \in Z^1(A, A)$ has the form $\delta a$ for $a \in \mathcal{B}(X)$. Further, if $\delta a = \delta b$, then $b - a$ commutes with all the operators of the irreducible algebra $A$ and hence is a multiple of $\mathbf{1}$ (``Schur's lemma'', see for example [\hyperref[bib:1]{1}, \S 24 and \S 25]).
+
+\begin{exercise}{4.20}\label{exer:3.4.20}
+Let $A$ be a bi-ideal in $\mathcal{B}(X)$ coinciding with its topological square (taken with respect to the given norm in $A$). Show that then $\mathcal{H}^2(A, A) = 0$.
+\end{exercise}
+
+HINT. Every $f \in Z^2(A, A)$ has the form $\delta g$ for some $g \in C^1(A, \mathcal{B}(X))$. The formula for $\delta g$ implies that, when $a, b \in A$, $g(ab) \in A$.
+
+\begin{remark}{4.21}\label{rem:3.4.21}
+According to the definition of the one-dimensional cohomology of Banach algebras we are talking in \hyperref[cor:3.4.18]{Corollary III.4.18}(I) about continuous derivations. However in the theory of Banach algebras the phenomenon of so-called \emph{automatic continuity} is well known: in certain specific situations continuity is the consequence of the purely algebraic properties of the operator under consideration (for example the property of being a homomorphism or a derivation). An extensive literature is devoted to problems of automatic continuity: a good presentation of the results concerning this is given in the surveys of Sinclair [\hyperref[bib:167]{167}] and, especially, Dales [\hyperref[bib:104]{104}]. The theorems of Johnson-Sinclair and Ringrose, formulated in \hyperref[subsec:1.2.1]{I.\S 2.1}, serve as examples of results about the automatic continuity of derivations. Each of the theorems, of course, covers the case of the algebra $\mathcal{B}(H)$ (cf.
+
+% === SOURCE PAGE P176 (printed 159) ===
+Kaplansky's theorem). The question of the automatic continuity of cocycles of dimension $>1$ has not, as far as we know, been studied very much.
+\end{remark}
+
+The application of the theorem we have proved to questions of stability in conjunction with \hyperref[ass:1.2.7]{Assertion I.2.7} and what was said in \hyperref[rem:3.4.8]{Remark III.4.8} establishes the following.
+
+\begin{assertion}{4.21}\label{ass:3.4.21}
+(I). The algebra $\mathcal{B}(X)$ is stable for any $X$.
+
+(II). Any $A$-module $X$ (for any $A$ in the class under consideration) is stable.
+\end{assertion}
+
+\booksubsection[subsec:3.4.4]{4.4.}{Tor and its connection with homology groups}
+Just as the $\Ext$ functors are constructed from the bifunctor ${}_A\funh$, one can define a class of derived functors, which is of importance second only to $\Ext$, in whose definition a similar role is played by the bifunctor $? \hatotimessub{A} ?$ in all the versions considered in \hyperref[subsec:2.5.3]{II.\S 5.3}. In view of what has been said (\emph{ibid.}) about the categories in which the values of this bifunctor lie we make the following warning.
+
+WARNING. In this subsection $\Phi$ is arbitrary and $\Psi = \Phi$.
+
+First we fix the first argument in $? \hatotimessub{A} ?$. All the possible types of functor that could arise are included in the following.
+
+\begin{stmt}{``DEFINITION''}{4.23}\label{def:3.4.23}
+The notation $\Tor_n^A(X, Y)$ is used for the $n$-th derived functor of $X \hatotimessub{A} ?$ applied to $Y$ (and so this functor itself is denoted by $\Tor_n^A(X, ?)$).
+\end{stmt}
+
+For the sake of what follows (\hyperref[chap:6]{Ch.VI}) we note the following example.
+
+\begin{example}{4.24}\label{ex:3.4.24}
+Let $X \in \cat{B-mod-A}$ and $X \hatotimessub{A} ? : \cat{A-mod} \to \cat{B-mod}$ (``type $4^{\circ}$'' in \hyperref[subsec:2.5.3]{II.\S 5.3}). Then $\Tor_n^A(X, ?)$; $n \geq 0$ acts from $\cat{A-mod}$ into $\langle\cat{B-mod}\rangle$. Moreover if $\Phi \subseteq \cat{Fr}$, then $\Tor_n^A(X, Y) \in \cat{B-mod} \iff Y$ is Hausdorff.
+\end{example}
+
+From now on, for simplicity, we limit ourselves to the case $X \in \cat{mod-A}$ and $X \hatotimessub{A} ? : \cat{A-mod} \to \Phi$. What is said below about these $\Tor$ functors carries over immediately to the other versions also.
+
+Like $\Ext$, $\Tor$ is not changed by replacing the algebra $A$ by $A_+$ (cf. \hyperref[prop:3.4.2]{Proposition III.4.2}); the details are left to the reader.
+
+With the help of the $\Tor$ functors we can redefine the invariant introduced earlier -- the homology groups (see \hyperref[subsec:2.5.5]{II.\S 5.5}). \hyperref[thm:3.4.9]{Theorem III.4.9} (about cohomology and $\Ext$) is parallel to the following.
+
+\begin{theorem}{4.25}\label{thm:3.4.25}
+Let $X$ be an $A$-bimodule, $n \geq 0$. Then, up to an isomorphism in $\langle\Psi\rangle$, $\mathcal{H}_n(A, X) = \Tor_n^{A^{\mathrm{e}}}(X, A_+)$, where on the right-hand side $X$ is considered as a right, and $A_+$ as a left $A^{\mathrm{e}}$-module. In the unital case we also have $\mathcal{H}_n(A, X) = \Tor_n^{A_{\un}^{\mathrm{e}}}(X, A)$ with the analogous meaning.
+\end{theorem}
+% === SOURCE PAGE P177 (printed 160) ===
+\begin{hproof}
+Our $\Tor$ is the homology of the complex $X \hatotimessub{A^{\mathrm{e}}} \mathbf{B}''(A_+)$, or -- in the unital case -- $X \hatotimessub{A_{\un}^{\mathrm{e}}} \beta(A)$ (cf. the proof of \hyperref[thm:3.4.9]{Theorem III.4.9}). By ``reducing to $A^{\mathrm{e}}$ or $A_{\un}^{\mathrm{e}}$'' (see the formulae in \hyperref[subsec:2.5.3]{II.\S 5.3}.3$^{\circ}$) we get the standard homology complex for $X$.
+\end{hproof}
+
+The following result enables us to kill two birds with one stone: we shall obtain an analogue to \hyperref[thm:3.4.12]{Theorem III.4.12} and at the same time remove the initial disparity between $X$ and $Y$ in the definition of the $\Tor$ functors. We let $\widetilde{\Tor}_n^A(?, Y)$ denote (temporarily) the $n$-th (projective) derived functor of $? \hatotimessub{A} Y: \cat{mod-A} \to \Phi$.
+
+\begin{theorem}{4.26}\label{thm:3.4.26}
+Up to an isomorphism in $\langle\Psi\rangle$,
+\[
+\Tor_n^A(X, Y) = \mathcal{H}_n(A, Y \hatotimes X) = \widetilde{\Tor}_n^A(X, Y)
+\]
+for any $n \geq 0$, where $Y \hatotimes X$ is considered as an $A$-bimodule (``type $5^{\circ}$'' in \hyperref[subsec:2.5.3]{II.\S 5.3}).
+\end{theorem}
+\begin{hproof}
+The spaces on the left-hand side are the homology of the complex $X \hatotimessub{A} \mathbf{B}''(Y)$ and those on the right-hand side are the homology of the complex $\mathbf{B}''(X) \hatotimessub{A} Y$, where $\mathbf{B}''(X)$ is the normalized bar-resolution for $X$ in $\cat{mod-A}$ (cf. \hyperref[subsec:3.2.3]{III.\S 2.3}). It is easy to see that each of these complexes is isomorphic to the standard homology complex for $Y \hatotimes X$.
+\end{hproof}
+
+In accordance with what has been proved we shall omit the tilde in the notation $\widetilde{\Tor}_n^A(\cdot, \cdot)$ from now on.
+
+Let us now consider what form the functor morphism $\alpha: F_0 \to F$ will take when the functors $X \hatotimessub{A} ?$ and $? \hatotimessub{A} Y$ are taken as $F$ (see \hyperref[subsec:3.3.1]{III.\S 3.1}). We compare the operators $\alpha_Y$ for the first and $\alpha_X$ for the second functor; according to \hyperref[thm:3.4.25]{Theorem III.4.25} each of them maps $\Tor_0^A(X, Y)$ into $X \hatotimessub{A} Y$. We consider the operators $\tau: X \hatotimes Y \to X \hatotimessub{A} Y$, given by $x \otimes y \mapsto x \otimessub{A} y$, (cf. \hyperref[subsec:2.4.1]{II.\S 4.1}) and $d: X \hatotimes A \hatotimes Y \to X \hatotimes Y$, given by $x \otimes a \otimes y \mapsto x \cdot a \otimes y - x \otimes a \cdot y$. Since it is obvious that $\Imop d \subseteq \Kerop \tau$, then $\tau$ generates an operator
+\[
+\gamma : (X \hatotimes Y) / \Imop d \longrightarrow X \hatotimessub{A} Y.
+\]
+
+\begin{proposition}{4.27}\label{prop:3.4.27}
+Up to a topological isomorphism, $\Tor_0^A(X, Y) = (X \hatotimes Y) / \Imop d$, and under the corresponding identification $\alpha_Y = \alpha_X = \gamma$. The kernel of these (coinciding) operators is the space of points adherent to $\{0\}$ in $\Tor_0^A(X, Y)$, and their image is dense in $X \hatotimessub{A} Y$ and coincides with the latter when $\Phi \subseteq \cat{Fr}$. As a consequence, when $\Phi \subseteq \cat{Fr}$, $\alpha_Y = \alpha_X$ is an isomorphism $\Leftrightarrow \Tor_0^A(X, Y)$ is Hausdorff.
+\end{proposition}
+\begin{hproof}
+We get the first assertion by calculating $\Tor$ with the help of the standard homology complex for $X \hatotimes Y$ (\hyperref[thm:3.4.26]{Theorem III.4.26}): the latter contains the section $0 \leftarrow X \hatotimes Y \xleftarrow{d} X \hatotimes A \hatotimes Y$. The assertion about the kernel is implied by the fact that $\Imop d$ is dense in $\Kerop \tau$. The rest is clear.
+\end{hproof}
+
+% === SOURCE PAGE P178 (printed 161) ===
+The connection between $\Tor$ in various dimensions is given by the following.
+
+\begin{theorem}{4.28}\label{thm:3.4.28}
+Let $0 \leftarrow X'' \leftarrow X \leftarrow X' \leftarrow 0$ ($0 \leftarrow Y'' \leftarrow Y \leftarrow Y' \leftarrow 0$, respectively) be a short admissible complex of right (left, respectively) $A$-modules. Then for any $Y \in \cat{A-mod}$ ($X \in \cat{mod-A}$, respectively) in $\langle\Phi\rangle$ there exists an exact sequence of the form
+\begin{gather*}
+0 \leftarrow \Tor_0^A(X'', Y) \leftarrow \Tor_0^A(X, Y) \leftarrow \Tor_0^A(X', Y) \leftarrow \Tor_1^A(X'', Y) \leftarrow \dots \\
+\dots \leftarrow \Tor_n^A(X', Y) \leftarrow \Tor_{n+1}^A(X'', Y) \leftarrow \dots
+\end{gather*}
+(respectively
+\begin{gather*}
+0 \leftarrow \Tor_0^A(X, Y'') \leftarrow \Tor_0^A(X, Y) \leftarrow \Tor_0^A(X, Y') \leftarrow \Tor_1^A(X, Y'') \leftarrow \dots \\
+\dots \leftarrow \Tor_n^A(X, Y') \leftarrow \Tor_{n+1}^A(X, Y'') \leftarrow \dots).
+\end{gather*}
+\end{theorem}
+\begin{hproof}
+This follows from \hyperref[thm:3.3.2]{Theorem III.3.2}, when we take $F = ? \hatotimessub{A} Y$ (respectively $F = X \hatotimessub{A} ?$).
+\end{hproof}
+
+\begin{remark}{4.29}\label{rem:3.4.29}
+Thus both arguments in $\Tor(?, ?)$ are completely equivalent; it is impossible to say this about $\Ext(?, ?)$ without some additional assumptions (see \hyperref[subsec:3.4.2]{III.\S 4.2}). On the other hand the latter are better in that they always coincide with the initial cofunctor in dimension 0 (cf. \hyperref[prop:3.4.3]{III.4.3} and \hyperref[prop:3.4.27]{III.4.27}). Both inconsistencies result from the topological nature of the modules under consideration; there are none when $\Phi = \cat{Lin}$.
+\end{remark}
+
+\booksection[sec:3.5]{\S5.}{Homological dimensions of modules and algebras}
+We mentioned in \hyperref[sec:intro.4]{Intro.\S 4} that the homological dimension of a module is a number that measures how much our module is ``homologically worse'' than projective. Now we turn to the exact definitions.
+
+We consider some category of locally convex modules, for definiteness let us take $\cat{A-mod}$ ($\Phi$ is arbitrary).
+
+\begin{definition}{5.1}\label{def:3.5.1}
+Let $\{X, d\}$ be a positive cochain complex of $A$-modules. Its \emph{length} is said to be the smallest $n \geq -1$ such that $X_k = 0$ when $k > n$, or $\infty$ if there are no such $n$.
+\end{definition}
+
+\begin{definition}{5.2}\label{def:3.5.2}
+The \emph{projective homological dimension} of a module $X$ is the length of its ``shortest'' projective resolution.
+\end{definition}
+
+The homological dimension (from here on we omit the word ``projective'') of the module $X$ is denoted by $\dhdim_A X$ or, for fixed $A$, by $\dhdim X$. Obviously $\dhdim X = 0 \Leftrightarrow X$ is projective and not zero (since $\dhdim(0) = -1$).
+
+\begin{proposition}{5.3}\label{prop:3.5.3}
+Let $k > \dhdim X$. Then for any (co)functor $F$ acting on $\cat{A-mod}$, $F_k(X) = 0$ ($F^k(X) = 0$).
+\end{proposition}
+\begin{hproof}
+This is implied by \hyperref[thm:3.3.10]{Theorem III.3.10}.
+\end{hproof}
+
+\begin{theorem}{5.4}\label{thm:3.5.4}
+The following properties of an $A$-module $X$ are equivalent:
+
+% === SOURCE PAGE P179 (printed 162) ===
+(I) $\dhdim_A X \leq n$;
+
+(II) for any $A$-module $Y$, $\Ext_A^{n+1}(X, Y) = 0$;
+
+(III) if
+\[
+0 \leftarrow X \leftarrow P_0 \leftarrow \dots \leftarrow P_{n-1} \leftarrow Q \leftarrow 0 \quad (\mathcal{P})
+\]
+is a resolution of the module $X$ in which $P_0, \dots, P_{n-1}$ are projective, then so is $Q$.
+\end{theorem}
+\begin{hproof}
+Since it is obvious how to deduce (II) from (I) and how to deduce (I) from (III), it is sufficient to deduce (III) from (II). Let
+\[
+0 \leftarrow K_{m-1} \leftarrow P_m \leftarrow K_m \leftarrow 0; \quad m = 0, \dots, n - 1,
+\]
+where $K_{-1} = X$ and $K_{n-1} = Q$ are component (admissible) short complexes of the resolution $\mathcal{P}$. We consider the long exact sequences for $\Ext(\cdot, Y)$; $Y \in \cat{A-mod}$, given by \hyperref[thm:3.4.4]{Theorem III.4.4}. Since $\Ext_A^k(P_m, Y) = 0$, $\forall k > 0$, we obtain a chain of algebraic isomorphisms
+\[
+\Ext_A^1(Q, Y) \simeq \Ext_A^2(K_{n-2}, Y) \simeq \dots \simeq \Ext_A^n(K_0, Y) \simeq \Ext_A^{n+1}(X, Y) = 0.
+\]
+Since $Y$ is arbitrary we now only have to apply \hyperref[prop:3.4.5]{Proposition III.4.5}.
+\end{hproof}
+
+\begin{proposition}{5.5}\label{prop:3.5.5}
+(I) $\dhdim(X \oplus Y) = \max\{\dhdim X, \dhdim Y\}$;
+
+(II) if $0 \leftarrow X'' \leftarrow X \leftarrow X' \leftarrow 0$ is an admissible short complex of $A$-modules, then
+\begin{gather*}
+\dhdim X \leq \max\{\dhdim X'', \dhdim X'\}, \\
+\dhdim X'' \leq \max\{\dhdim X, \dhdim X' + 1\}, \\
+\dhdim X' \leq \max\{\dhdim X, \dhdim X'' - 1\}.
+\end{gather*}
+\end{proposition}
+\begin{hproof}
+(I) follows from the preceding theorem and the additivity of $\Ext$. (II) follows from the same theorem and the form of the long exact sequence for $\Ext(\cdot, Y)$.
+\end{hproof}
+
+The definition and the above properties of the homological dimension are automatically carried over from left $A$-modules to the remaining types of (bi)modules. The homological dimension of a right $A$-module $Y$ will be denoted (by considering $Y$ as being in $\cat{A}^{\op}\text{-}\cat{mod}$) by $\dhdim_{A^{\op}} Y$, that of an $A$-bimodule $Z$ by $\dhdim_{A^{\mathrm{e}}} Z$ (or sometimes -- in the unital case -- by $\dhdim_{A_{\un}^{\mathrm{e}}} Z$) and so on. Moreover, there are no subtle points which arise in the unital case; this is borne out by the following.
+
+\begin{proposition}{5.6}\label{prop:3.5.6}
+Let $A$ be unital and let $X$ be a unital $A$-(bi)module. Then its homological dimension is also the length of its shortest projective resolution in $\cat{A-unmod}$ (or, according to the context, in $\cat{A-unmod-A}$).
+\end{proposition}
+\begin{hproof}
+The first of the two comparable numbers is no greater than the second by virtue of \hyperref[prop:3.1.33]{Proposition III.1.33}. The opposite inequality is implied by the existence of projective resolutions in $\cat{A-unmod}$ (\hyperref[subsec:3.2.1]{III.\S 2.1}) and \hyperref[thm:3.5.4]{Theorem III.5.4}.(III).
+\end{hproof}
+
+An analogous argument shows that the homological dimension of a (bi)module does not vary if we change the class ($\Phi$) in which the
+% === SOURCE PAGE P180 (printed 163) ===
+underlying locally convex space is given; we leave the details to the reader.
+
+Now, starting from the modules, we introduce a few more important numerical invariants of the algebras themselves.
+
+\begin{definition}{5.7}\label{def:3.5.7}
+The left projective \emph{global homological dimension} of the algebra $A$ is $\sup \dhdim_A X$, where the upper bound is taken over all $X \in \cat{A-mod}$.
+\end{definition}
+
+The above number is denoted by $\dgdim A$. Similarly, if we take the upper bound of $\dhdim_A X$ over all finite-dimensional (or over all irreducible, respectively) $X \in \cat{A-mod}$, we get the definition of the left projective \emph{small} (or \emph{mean}, respectively) \emph{global dimension} of the algebra $A$; the corresponding notations are $\dsdim A$ and $\dmdim A$. Later on $\dgdim A$, $\dsdim A$ and $\dmdim A$ will be called, for brevity, the global, small and mean dimension of the algebra $A$.
+
+Besides the projective dimension there are other versions of the homological dimension of a module such as, the injective dimension (defined in terms of an injective resolution), the weak dimension (defined by replacing $\Ext$ by $\Tor$ in condition (II) of \hyperref[thm:3.5.4]{Theorem III.5.4}) and certain others. They have been greatly studied in a purely algebraic context (see for example [\hyperref[bib:5]{5}], [\hyperref[bib:42]{42}] and the references they contain.)
+
+\begin{proposition}{5.8}\label{prop:3.5.8}
+$\dgdim A = \min \{n: \Ext_A^{n+1}(X, Y) = 0 \; \forall X, Y \in \cat{A-mod}\}$.
+\end{proposition}
+\begin{hproof}
+This is implied by \hyperref[thm:3.5.4]{Theorem III.5.4}.
+\end{hproof}
+
+\begin{definition}{5.9}\label{def:3.5.9}
+The homological dimension of $A_+$, considered as an $A$-bimodule (that is, $\dhdim_{A^{\mathrm{e}}} A_+$) is called the \emph{homological bi-dimension}\footnote{Sometimes: cohomological dimension (see later \hyperref[thm:3.5.15]{Theorem III.5.15}.(I)).} (later simply the bi-dimension) of the algebra $A$.
+\end{definition}
+
+This is denoted by $\dbdim A$.
+
+In the unital case, there arise no new versions of the definitions.
+
+\begin{proposition}{5.10}\label{prop:3.5.10}
+Let $A$ be unital. Then
+
+(I) in the definition of $\dgdim A$ ($\dsdim A$, $\dmdim A$ respectively) the upper bound could be taken only over all unital (over all unital finite-dimensional, or over all unital irreducible, respectively) modules;
+
+(II) $\dbdim A$ is equal to the homological dimension of $A$ considered as an $A$-bimodule (that is, $\dhdim_{A^{\mathrm{e}}} A$ and --- by \hyperref[prop:3.5.6]{Proposition III.5.6} --- $\dhdim_{A_{\un}^{\mathrm{e}}} A$).
+\end{proposition}
+\begin{hproof}
+The assertion about the ``left'' dimensions is implied by the decomposition $X = X_{\un} \oplus X_{\mathrm{ann}}$ (see \hyperref[subsec:0.3.1]{0.\S 3.1}) and \hyperref[prop:3.1.34]{Propositions III.1.34} and \hyperref[prop:3.5.5]{III.5.5}. Further, for unital $A$, $A_+$ is the direct sum of $A$ and an annihilator $A$-bimodule; hence the same propositions applied to bimodules imply the assertion about the bi-dimension.
+\end{hproof}
+
+\begin{corollary}{5.11}\label{cor:3.5.11}
+For any $A$ we have $\dgdim A = \dgdim A_+$, $\dbdim A = \dbdim A_+$, $\dsdim A = \dsdim A_+$ and $\dmdim A = \dmdim A_+$.
+\end{corollary}
+
+% === SOURCE PAGE P181 (printed 164) ===
+\begin{proposition}{5.12}\label{prop:3.5.12}
+For any $A$ we have $\dsdim A \leq \dmdim A$.
+\end{proposition}
+\begin{hproof}
+If an $A$-module $X$ is finite-dimensional (as a linear space), then it contains a chain of submodules
+\[
+0 = X_0 \subset X_1 \subset \dots \subset X_{n-1} \subset X_n = X,
+\]
+such that every $X_k / X_{k-1}$; $1 \leq k \leq n$, is irreducible. Since the complexes
+\[
+0 \leftarrow X_k / X_{k-1} \leftarrow X_k \leftarrow X_{k-1} \leftarrow 0
+\]
+are admissible, \hyperref[prop:3.5.5]{Proposition III.5.5}(II), applied first for the case $k = n$, and then with $k = n - 1$, and so on, implies that $\dhdim_A X = \max \{\dhdim_A(X_k / X_{k-1}) : 1 \leq k \leq n\}$. The rest is clear.
+\end{hproof}
+
+If $A$ is a commutative Banach algebra, then there is another interesting invariant.
+
+\begin{definition}{5.13}\label{def:3.5.13}
+The function $\underline{d}: \Omega_+ \to \mathbf{N}_+$ ($\Omega_+$ is the spectrum of the commutative Banach algebra $A_+$; see \hyperref[subsec:0.1.4]{0.\S 1.4}) that sends the point $t$ to the integer $\dhdim_A(A_+ / I_t)$, where $I_t$ is the corresponding maximal ideal, is called the \emph{(homological) dimension function} of the commutative Banach algebra $A$.
+\end{definition}
+
+\begin{proposition}{5.14}\label{prop:3.5.14}
+If $A$ is a commutative Banach algebra, then $\dsdim A = \dmdim A = \sup \{\dhdim_A X : \dim X = 1\} = \sup \{\underline{d}(t) : t \in \Omega_+\}$.
+\end{proposition}
+\begin{hproof}
+This is implied by Propositions 0.3.13 (about the general form of irreducible modules over a commutative Banach algebra) and III.5.12.
+\end{hproof}
+
+The homological dimensions of the algebras we have introduced (and the global and mean dimensions -- under certain conditions) may be expressed in the language of cohomology groups:
+
+\begin{theorem}{5.15}\label{thm:3.5.15}
+(I) for all $\Phi$,
+\[
+\dbdim A = \min \{n : \mathcal{H}^{n+1}(A, X) = 0 \quad \forall X \in \cat{A-mod-A}\};
+\]
+(II) when $\Phi = \cat{Ban}$ or $\cat{Lin}$,
+\[
+\dgdim A = \min \{n : \mathcal{H}^{n+1}(A, \mathcal{B}(X, Y)) = 0 \quad \forall X, Y \in \cat{A-mod}\},
+\]
+and for $\dmdim A$ a similar equation holds, with ``for all $X, Y \in \cat{A-mod}$'' changed to ``for all irreducible $X \in \cat{A-mod}$ and all $Y \in \cat{A-mod}$'';
+
+(III) for all $\Phi$,
+\[
+\dsdim A = \min \{n : \mathcal{H}^{n+1}(A, \mathcal{B}(X, Y)) = 0 \; \forall X, Y \in \cat{A-mod} \text{ with } \dim X < \infty\}.
+\]
+If in addition $A$ is a commutative Banach algebra, then
+\[
+\dsdim A = \min \{n : \mathcal{H}^{n+1}(A, Z) = 0 \text{ for all semiscalar } Z \in \cat{A-mod-A}\}.
+\]
+\end{theorem}
+\begin{hproof}
+This is implied by \hyperref[thm:3.5.4]{Theorem III.5.4} which is combined with \hyperref[thm:3.4.9]{Theorem III.4.9} to prove (I), with \hyperref[thm:3.4.12]{Theorem III.4.12} to prove (II); and finally, with the same \hyperref[thm:3.4.12]{Theorem III.4.12}, \hyperref[prop:3.5.14]{Proposition III.5.14} and \hyperref[prop:0.4.5]{Proposition 0.4.5} to prove (III).
+\end{hproof}
+
+% === SOURCE PAGE P182 (printed 165) ===
+\begin{corollary}{5.16}\label{cor:3.5.16}
+For all $\Phi$, $\dsdim A \leq \dmdim A \leq \dgdim A$ and $\dsdim A \leq \dbdim A$. When $\Phi = \cat{Ban}$ or $\cat{Lin}$, $\dsdim A \leq \dmdim A \leq \dgdim A \leq \dbdim A$.\footnote{The last bound is also valid for general $\Phi$, however it is more complicated to establish. We recommend the reader to prove the corresponding assertion, paying attention to the fact that the standard bimodule resolutions split in $\underline{\cat{mod-A}}$. This means that their component short complexes also split; the rest of the argument uses \hyperref[thm:3.5.4]{Theorem III.5.4} and the future \hyperref[prop:4.1.5]{Proposition IV.1.5}.}
+\end{corollary}
+
+A classic example of an algebra with zero homological dimension is provided by the following.
+
+\begin{theorem}{5.17}\label{thm:3.5.17}
+Let $A$ be a finite-dimensional classically semisimple algebra. Then (for any $\Phi$) $\dbdim A = \dgdim A = \dmdim A = \dsdim A = 0$.
+\end{theorem}
+\begin{hproof}
+According to \hyperref[subsec:0.1.1]{0.\S 1.1}, $A$ has the form $\bigoplus_{k=1}^n \mathcal{M}_k$, where $\mathcal{M}_k$ is the full algebra of matrices of dimension $m_k \times m_k$ with complex coefficients. Let $e_{ij}^k \in \mathcal{M}_k$ be the matrix with $1$ in the ``$ij$-th'' place and zero elsewhere. If we take $X \in \cat{A-unmod}$, we let $\rho: X \to A \hatotimes X$ be given by $x \mapsto \sum_{k=1}^n \sum_{i=1}^{m_k} e_{i1}^k \otimes e_{1i}^k \cdot x$. It is easy to verify that $\rho(e_{ij}^k \cdot x) = e_{ij}^k \cdot \rho(x)$ for all $x \in X$, $i$, $j$ and $k$; hence $\rho$ is a module morphism. Since, in addition,
+\[
+\pi_X \rho(x) = \sum_{k=1}^n \sum_{i=1}^{m_k} e_{ii}^k \cdot x = x,
+\]
+$X$ is a retract of $A \hatotimes X$, that is, $X$ is projective. Since it is arbitrary then by \hyperref[cor:3.5.11]{Proposition III.5.11}, this means that $\dgdim A = 0$; hence also $\dmdim A = \dsdim A = 0$.
+
+Now we put $X = A$; in this case it is easy to confirm that $\rho$ is an $A$-bimodule morphism. This means that $A$ is a projective $A$-bimodule, that is, in view of \hyperref[cor:3.5.11]{Proposition III.5.11}, $\dbdim A = 0$.
+\end{hproof}
+
+Are there any other examples? It turns out that the answer depends on the choice of the class $\Phi$ of the underlying spaces; we discuss this in \hyperref[sec:4.4]{IV.\S 4} and \hyperref[sec:4.5]{IV.\S 5}.
+
+The equation $\dbdim A = 0$ means, in particular, that all the groups $\mathcal{H}^2(A, Z)$; $Z \in \cat{A-mod-A}$, are trivial. Thus we get a proof of the Wedderburn theorem as promised at the end of \hyperref[subsec:0.1.1]{0.\S 1.1} and \hyperref[prop:1.1.19]{Remark I.1.19}.
+
+\begin{exercise}{5.18}\label{exer:3.5.18}
+Let $\dgdim A^{\op} = 0$. Show that in this case $\Ext_{A^{\mathrm{e}}}^n(X, Y) \simeq \mathcal{H}^n(A, \funh_A(X, Y))$ whenever $X, Y \in \cat{A-mod-A}$, $n \geq 0$, and as a consequence, $\dgdim A^{\mathrm{e}} = \dbdim A$.
+\end{exercise}
+
+HINT. Having calculated $\Ext$, use the conjugate associativity (see Problem II.5.22) and the fact that in the given situation $\mathbf{B}(A_+) \hatotimessub{A} X \simeq \mathbf{B}(X)$ is a projective resolution of $X$ in $\cat{A-mod-A}$.
+
+% === SOURCE PAGE P183 (printed 166) ===
+\notessection[sec:3.notes]
+For the whole chapter. We shall not, apart from a few exceptions, mention the history of the topic in a purely algebraic context; see the corresponding Notes in the books [\hyperref[bib:4]{4}] and [\hyperref[bib:5]{5}]. The majority of basic homological concepts -- projectivity, resolutions, $\Ext$, homological dimension and so on were carried over to the category of locally convex modules by the author [\hyperref[bib:194]{194}] for $\Phi = \cat{Ban}$ and then, independently, by Taylor [\hyperref[bib:177]{177}] for $\Phi = \cat{LCS}$. In [\hyperref[bib:194]{194}] the basic aim that we had in mind was to apply this to cohomology groups and the extensions of Banach algebras (using techniques based on \hyperref[thm:3.4.12]{Theorem III.4.12} and similar results); the aim in [\hyperref[bib:177]{177}] was to create the apparatus for solving important problems in functional calculus (see later \hyperref[chap:6]{Ch.VI}). In the approach, essentially the same, of both these papers the ideas of relative homological algebra were used (cf. \hyperref[sec:intro.4]{Intro.\S 4} and the beginning of the \hyperref[chap:3]{Ch.III}) which were first stated by Hochschild [\hyperref[bib:209]{209}] and developed by Heller [\hyperref[bib:228]{228}], MacLane [\hyperref[bib:5]{5}, Ch.IX] and Eilenberg-Moore [\hyperref[bib:219]{219}].
+
+\S 1.4. The ``asymmetry'' between projectivity and injectivity for $\Phi$ wider than $\cat{Ban}$ was indicated by Taylor [\hyperref[bib:177]{177}]. This was not the first case of this kind for versions of homology in the categories of functional analysis. There are categories in which, on the contrary, there are sufficiently many of only the injective objects. These are the categories of Polish topological Abelian groups, for which a homology was constructed by Moore [\hyperref[bib:141]{141}], [\hyperref[bib:142]{142}] and also the category of locally convex spaces, considered by Palamodov in the context of the ``absolute'' homological algebra in semi-Abelian categories [\hyperref[bib:145]{145}].
+
+\S 2.2. This material (of course, in the context of locally convex modules) is published for the first time. The preference, for the described normalized resolution, is connected with applications to the computation of arbitrary functors in the non-unital case (cf. \hyperref[thm:3.4.9]{Theorems III.4.9}, \hyperref[thm:3.4.12]{III.4.12} and III.4.25). Non-normalized resolutions were considered in [\hyperref[bib:194]{194}] and [\hyperref[bib:177]{177}].
+
+\S 2.3. The standard injective resolutions of Banach modules were considered by Duzhin (not published).
+
+\S 3. The general concept of a derived functor in the context of locally convex modules was defined in [\hyperref[bib:202]{202}]. The relation ``$\perp$'' is taken from Taylor [\hyperref[bib:7]{7}], where he was talking about functors of the tensor product (see \hyperref[sec:6.3]{VI.\S 3} later on). \hyperref[thm:3.3.15]{Theorem III.3.15} (for categories of locally convex modules) is published for the first time; in pure algebra the simplest method is to prove the analogous assertions with the help of the long exact sequences for $F_n$ (see for example [\hyperref[bib:41]{41}, Proposition 7.18]).
+
+\S\S 4.1 -- 3. In pure algebra, the groups $\Ext$ were introduced for $n = 1$ by Eilenberg and MacLane (as groups of extensions) [\hyperref[bib:218]{218}], and for all $n$ by Cartan and Eilenberg (with the help of resolutions) [\hyperref[bib:4]{4}]. The ``Banach'' part of \hyperref[thm:3.4.12]{Theorem III.4.12} is Lemma 6.1 from [\hyperref[bib:194]{194}]; \hyperref[prop:3.4.13]{Proposition III.4.13} is taken from [\hyperref[bib:204]{204}]. The question of whether it is possible to define $\Ext$ as an injective derived functor and also whether it has an axiomatic description was investigated by Taylor [\hyperref[bib:177]{177}].
+
+% === SOURCE PAGE P184 (printed 167) ===
+\hyperref[thm:3.4.17]{Theorem III.4.17}, which is basic to subsection 3, is due to Kaliman and Selivanov [\hyperref[bib:106]{106}]. Johnson, starting from this theorem, obtained the assertion about the stability of the algebra $\mathcal{B}(X)$ [\hyperref[bib:97]{97}]. The results of exercises III.4.19 and III.4.20 were obtained in [\hyperref[bib:106]{106}] for $A = \mathcal{K}(E)$ (for the second exercise -- under the assumption that $E$ has a basis); they are given for the first time in the present form.
+
+\S 4.4. The functors $\Tor$, discovered in the context of pure algebra by Cartan and Eilenberg are defined for Banach modules by the author [\hyperref[bib:197]{197}], [\hyperref[bib:198]{198}], and for general locally convex modules by Taylor [\hyperref[bib:177]{177}]; it should be noted that in the last paper the definitions of a tensor product and $\Tor_0$ coincide.
+
+\S 5. Apparently it is possible to assume that the concept of homological dimension (as well as resolutions) arose as a result of understanding and developing ideas going back to the Hilbert syzygy theorem (see [\hyperref[bib:82]{82}] and [\hyperref[bib:5]{5}, Ch.VII.\S 6]). Our definition follows [\hyperref[bib:4]{4}] and [\hyperref[bib:5]{5}] apart from the ``topological'' modifications made in [\hyperref[bib:194]{194}] and [\hyperref[bib:177]{177}]. The dimension function appeared, in a non-explicit form, in [\hyperref[bib:195]{195}] where it was computed for certain algebras of analytic functions.

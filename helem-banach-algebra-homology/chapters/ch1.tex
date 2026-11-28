@@ -1,0 +1,637 @@
+\clearpage
+\bookchapter[chap:1]{CHAPTER I}{COHOMOLOGY GROUPS}{COHOMOLOGY GROUPS AND PROBLEMS GIVING RISE TO THEM}
+
+% === SOURCE PAGE P73 (printed 56) ===
+This chapter is about cohomology groups, the "oldest" of the homological concepts. We pay tribute to the history of the topic by introducing some facts about cohomology in the preparatory part of the book. At the same time the concepts and methods in the main part of the book illustrate an important area where cohomology is applied. The motivation for this was discussed in more detail in the \hyperref[sec:intro.5]{Intro.\S 5}.
+
+The cohomology groups of (pure) associative algebras were introduced in 1945 by Hochschild [\hyperref[bib:206]{206}]. Many years later, after the theory of Banach algebras had "ripened" suitably, Kamowitz ([\hyperref[bib:107]{107}] in 1962) gave appropriate definitions in this theory as well (with certain limitations which were later removed by Guichardet [\hyperref[bib:83]{83}]). These definitions are given in terms of standard complexes and form the basis of this chapter.
+
+First of all we talk about those intrinsic problems in the theory of locally convex (primarily Banach) algebras that lead to the appearance of cohomology groups. For pure, as well as for Banach, algebras the biggest role has been played by problems connected with extensions and in the first instance, the splittability problem. It was precisely this problem that motivated Hochschild (and arose in the context of group theory even earlier; it also motivated Eilenberg and MacLane [\hyperref[bib:218]{218}], who gave the original model for cohomological constructions). We begin with this very problem.
+
+\booksection[sec:1.1]{\S1.}{Extensions}
+\booksubsection[subsec:1.1.1]{1.1.}{General concepts}
+In the general-categoric situation the extension of an object $X$ is another object $Y$, together with an epimorphism $\sigma: Y \to X$; however, in each specific branch of mathematics one usually imposes additional requirements reflecting the specific characteristics of that branch. The extension problem is to study the properties of $Y$, or possibly of certain sub-objects in $Y$ associated with $\sigma$ (for example, $\Kerop \sigma$ if the morphisms of our category have kernels), starting from those of $X$. In the theory of locally convex algebras we take the following as the basic definition.
+
+% === SOURCE PAGE P74 (printed 57) ===
+\begin{definition}{1.1}\label{def:1.1.1}
+Let $A$ and $I$ be two locally convex algebras. An \emph{extension} of $A$ by $I$ is a triple $(\algU, \sigma, i)$ consisting of a locally convex algebra and two homomorphisms such that there is an exact topological sequence (see \hyperref[subsec:0.5.1]{0.\S 5.1})
+\begin{equation}\label{eq:1.1.E}
+0 \to I \xrightarrow{i} \algU \xrightarrow{\sigma} A \to 0.\tag{$\mathcal{E}$}
+\end{equation}
+\end{definition}
+Thus $\algU$ is a "large" algebra in which $I$ may be identified with a certain closed bi-ideal and $A$ may be identified with the quotient algebra of $\algU$ with respect to this ideal. Allowing some freedom of speech we often call the algebra $\algU$ itself an extension.
+
+If we are talking about Fréchet algebras, in particular Banach algebras, then the topological exactness of $\mathcal{E}$ is equivalent to algebraic exactness (cf. \hyperref[subsec:0.5.1]{0.\S 5.1}).
+
+The extension is said to be \emph{finite-dimensional} or \emph{nilpotent}, respectively, if $I$ has the relevant property; an extension is \emph{commutative} if $\algU$ is commutative.
+
+Suppose we know all about $A$ and $I$; what can we say about $\algU$? For us this question is particularly interesting when $A$ is semisimple and $I$ is radical; such extensions are called \emph{radical extensions}.\footnote{We do not touch the theory of extensions of $C^*$-algebras which has developed rapidly in recent years and has close connections with homotopy, topology and $K$-theory (Kasparov, Brown-Douglas-Fillmore, Voiculescu and others). In this theory the case studied most often is when $A = C(\Omega)$ and $I = \mathcal{K}(H)$ (or more generally, $I = C(\Omega', \mathcal{K}(H))$; where $\Omega$ and $\Omega'$ are compact metric spaces). The methods and results are in themselves very deep and rich in applications but go beyond the limits of our book. The monograph [\hyperref[bib:29]{29}] is devoted to the results known before 1980 (now there are considerably more).} The reason is that for every Banach algebra $\algU$ there is an obvious radical extension $0 \to R \to \algU \to A \to 0$, where $R = \Rad \algU$ and $A = \algU/R$. So an investigation of radical extensions is an attempt to reduce the study of arbitrary algebras (or at least the class of Banach algebras) to a study of the two most important classes - the semisimple algebras and the radical algebras.
+
+An ideal form of answer to the question posed above would be a description of all extensions up to the following equivalence relation.
+
+\begin{definition}{1.2}\label{def:1.1.2}
+Two extensions $(\algU, \sigma, i)$ and $(\algU', \sigma', i')$ of $A$ by $I$ are \emph{equivalent} if there is a commutative diagram
+\[
+\begin{tikzcd}[column sep=large, row sep=large]
+  & \algU \arrow[rd, "\sigma"] \arrow[dd, "k"] & \\
+I \arrow[ru, "i"] \arrow[rd, "i'"'] & & A \\
+  & \algU' \arrow[ru, "\sigma'"'] &
+\end{tikzcd}
+\]
+% === SOURCE PAGE P75 (printed 58) ===
+in which\footnote{In the theory of extensions of $C^*$-algebras (see the previous footnote) one takes a specific equivalence relation which is less "rigorous" than that given here.} $k$ is a topological isomorphism between locally convex algebras.
+\end{definition}
+
+\begin{exercise}{1.3}\label{exer:1.1.3}
+Show that for Fréchet algebras any continuous homomorphism $k$ making the diagram commutative is a topological isomorphism.
+\end{exercise}
+However, up to now, a significant amount of information about the structure of the set of equivalence classes has only been obtained for the special classes of extensions that we shall talk about below; as for a complete description of this set, such a problem has been solved only with specific and very strong assumptions about $A$ and $I$ (cf. Notes). At the same time the Wedderburn principal theorem (see \hyperref[subsec:0.1.1]{0.\S 1.1}) suggests a more "obvious" question about extensions that it is natural to deal with first.
+
+\begin{definition}{1.4}\label{def:1.1.4}
+The extension $(\algU, \sigma, i)$ \emph{splits} (it is also said to be "strongly decomposable") if there is a subalgebra $B$ of $\algU$ (necessarily closed) such that $\sigma|_{B}: B \to A$ is a topological isomorphism.
+\end{definition}
+Obviously $(\algU, \sigma, i)$ splits $\Leftrightarrow$ there is a continuous homomorphism $\rho: A \to \algU$ that is a right inverse to $\sigma$; it is called a \emph{splitting homomorphism} of the given extension. For Fréchet algebras, obviously, the existence of a closed subalgebra $B$ of $\algU$, such that $\algU = B \oplus \Imop i$, is sufficient for $\algU$ to split.
+
+A weaker version of the concept of splitting is \emph{algebraic splitting}, that is, the existence of a, generally speaking non-closed, subalgebra $B$ of $\algU$ with $\algU = B \oplus \Imop i$. This is obviously equivalent to the existence of a, generally speaking discontinuous, algebra homomorphism that is a right inverse to $\sigma$.
+
+\begin{smallblock}
+The question of when radical extensions of commutative Banach algebras split deserves special mention. In the finite-dimensional case - for a matrix algebra $\algU$ with $\algU / \Rad \algU$ commutative - the Wedderburn theorem becomes, as is easily seen, a theorem on the simultaneous reduction of all the matrices in $\algU$ to triangular form; the question above is whether there exists an infinite-dimensional analogue of this last theorem. Here the role of diagonal matrices is played by the elements of the complementing algebra $B$, that is, by the continuous functions (\hyperref[subsec:0.1.4]{0.\S 1.4}.$2^{\circ}$), and the role of nilpotent matrices is played by the quasi-nilpotent elements which form the radical. We are indebted to Dunford's work "Spectral Operators" [\hyperref[bib:91]{91}] for initiating this approach; and there, among other things, it is shown that the algebra of
+% === SOURCE PAGE P76 (printed 59) ===
+operators generated by a spectral operator has "triangular form", that is, it splits.
+\end{smallblock}
+
+\booksubsection[subsec:1.1.2]{1.2.}{Singular extensions and the space \texorpdfstring{$\mathcal{H}^2(A, X)$}{H2(A, X)}}
+We pass to the class of extensions that can be studied effectively by the later homological methods.
+
+If $(\algU, \sigma, i)$ is a (for the moment, arbitrary) locally convex algebra extension of $A$ by a locally convex algebra $I$, then $I$ is a bimodule over $\algU$ ($\hatotimes$- or $\barotimes$-bimodule depending on what class of locally convex algebras is under discussion) with operations $i(a \cdot x) = ai(x)$ and $i(x \cdot a) = i(x)a$.
+
+\begin{proposition}{1.5}\label{prop:1.1.5}
+The $\algU$-bimodule $I$ has the form $\sigma^* X$ for a certain $A$-bimodule $X$ (see \hyperref[sec:0.4]{0.\S 4.3}) $\Leftrightarrow I^2 = 0$, that is, multiplication in $I$ is trivial. If this is so, then the operation in $X$ is uniquely defined by $a \cdot x = b \cdot x$ and $x \cdot a = x \cdot b$, where $b \in \algU$ is any element with $\sigma(b) = a$.\immediateproof
+\end{proposition}
+Further, assuming that $I^2 = 0$, we say that $(\algU, \sigma, i)$ is an extension of the algebra $A$ by the (locally convex) $A$-bimodule $X$.
+
+\begin{definition}{1.6}\label{def:1.1.6}
+An extension $(\algU, \sigma, i)$ of $A$ by $X$ is said to be \emph{singular} if $\sigma$ has as a right inverse a continuous operator $\rho: A \to \algU$. Here $\rho$ is called a \emph{splitting operator} (of the singular extension).
+\end{definition}
+Assuming that $A$ and $X$ are locally convex spaces, we let $i_0$ denote the natural embedding of $X$ into the topological direct sum $A \oplus X$ and $\sigma_0$ denote the natural projection of $A \oplus X$ onto $A$. Obviously \hyperref[def:1.1.6]{Definition I.1.6} has the equivalent formulation: $(\algU, \sigma, i)$ is singular if there is a topological isomorphism $l$ of locally convex spaces such that the diagram
+\[
+\begin{tikzcd}[column sep=large, row sep=large]
+  & \algU \arrow[rd, "\sigma"] \arrow[dd, "l"'] & \\
+X \arrow[ru, "i"] \arrow[rd, "i_0"'] & & A \\
+  & A \oplus X \arrow[ru, "\sigma_0"'] &
+\end{tikzcd}
+\]
+is commutative. For this, if $\algU$ is a Fréchet space, it is sufficient that $\Imop i$ have a closed complementing subspace in $\algU$. Obviously an extension equivalent to a singular extension is itself singular.
+
+The set of equivalence classes of singular extensions of $A$ by $X$ is denoted by $\operatorname{Ex}(A, X)$. It has a natural distinguished point $\theta$ - the class consisting of all splittable extensions.
+
+In future when we are talking about a singular extension $(\algU, \sigma, i)$ we shall identify $X$ with $\Imop i$. We fix a splitting operator $\rho$ and for each $a, b \in A$ we put $f_{\rho}(a, b) = \rho(a)\rho(b) - \rho(ab)$. Obviously
+
+% === SOURCE PAGE P77 (printed 60) ===
+$f_{\rho}(a, b) \in X$ and therefore $f_{\rho} \in C^2(A, X)$, where the latter notation is used either for $\mathcal{B}^{\mathrm{j}}(A \times A, X)$ or, according to the sense, for $\mathcal{B}^{\mathrm{s}}(A \times A, X)$.
+
+Consider the subspace $Z^2(A, X)$ in $C^2(A, X)$ consisting of those $f$ that satisfy
+\begin{equation}\label{eq:1.1.1}
+a \cdot f(b, c) - f(ab, c) + f(a, bc) - f(a, b) \cdot c = 0;\tag{1}
+\end{equation}
+$\forall a, b, c \in A$, and consider also the space $B^2(A, X)$ consisting of the $f$ having the form
+\begin{equation}\label{eq:1.1.2}
+f(a, b) = g(ab) - a \cdot g(b) - g(a) \cdot b\tag{2}
+\end{equation}
+for some continuous operator $g: A \to X$. The elements of $C^2(A, X)$, $Z^2(A, X)$ and $B^2(A, X)$ are called \emph{two-dimensional cochains}, \emph{cocycles} and \emph{coboundaries} respectively. The trilinear operator on the left hand side of \eqref{eq:1.1.1} is denoted by $\delta^2 f$ and the bi-operator on the right hand side of \eqref{eq:1.1.2} is denoted by $\delta^1 g$.
+
+\begin{proposition}{1.7}\label{prop:1.1.7}
+$B^2(A, X)$ is a subspace of $Z^2(A, X)$.
+\end{proposition}
+\begin{hproof}
+This is implied by $\delta^2(\delta^1 g) = 0$, which can be verified by an elementary calculation.
+\end{hproof}
+
+The meaning of \eqref{eq:1.1.1} and \eqref{eq:1.1.2} begins to be clarified by the following proposition.
+
+\begin{proposition}{1.8}\label{prop:1.1.8}
+For any splitting operator $\rho$, $f_{\rho} \in Z^2(A, X)$. If $\rho$ and $\rho'$ are two splitting operators, then $f_{\rho} - f_{\rho'} \in B^2(A, X)$.
+\end{proposition}
+\begin{hproof}
+Since multiplication is associative,
+\begin{multline*}
+\rho(a)\rho(b)\rho(c) = \rho(a)f(b, c) + f(a, bc) + \rho(abc) = \\
+= f(a, b)\rho(c) + f(ab, c) + \rho(abc);
+\end{multline*}
+taking into account $\sigma\rho(a) = a$ and \hyperref[prop:1.1.5]{Proposition I.1.5}, this implies the identity \eqref{eq:1.1.1}. The second assertion is easily verified if we put $g: a \mapsto \rho'(a) - \rho(a)$.
+\end{hproof}
+
+Now for any $f \in C^2(A, X)$ we introduce a continuous bi-operator $m: (A \oplus X) \times (A \oplus X) \to A \oplus X$ by putting $m(a, b) = ab + f(a, b)$, $m(a, x) = a \cdot x$, $m(x, a) = x \cdot a$ and $m(x, y) = 0$ where $a, b \in A$; $x, y \in X$.
+
+\begin{proposition}{1.9}\label{prop:1.1.9}
+$m$ is a multiplication in $A \oplus X \Leftrightarrow f \in Z^2(A, X)$ and in this case $(A \oplus X, \sigma_0, i_0)$ is a singular extension of $A$ by $X$. If $f, f' \in Z^2(A, X)$ are such that $f' - f \in B^2(A, X)$, then the corresponding extensions are equivalent.
+\end{proposition}
+\begin{hproof}
+The condition on $m$ is implied by
+\begin{gather*}
+m(m(a + x, b + y), c + z) - m(a + x, m(b + y, c + z)) = \delta^2 f(a, b, c), \\
+\forall a, b, c \in A,\quad x, y, z \in X,
+\end{gather*}
+which can be verified by an elementary calculation; when this is satisfied, the properties of the singular extension are obvious. If $f' - f \in B^2(A, X)$, then it is clearly possible to take $k: a + x \mapsto a - g(a) + x$, where $a \in A$, $x \in X$, as the isomorphism $k$ in \hyperref[def:1.1.2]{Definition I.1.2}.
+\end{hproof}
+
+% === SOURCE PAGE P78 (printed 61) ===
+Let us introduce into the discussion the quotient space $Z^2(A, X) / B^2(A, X)$, denoted by $\mathcal{H}^2(A, X)$; this is a locally convex space, although it is not always Hausdorff. When $\Phi = \cat{Ban}$, $\mathcal{H}^2(A, X)$ is a complete seminormed space.
+
+\begin{theorem}{1.10}\label{thm:1.1.10}
+Let $(\algU, \sigma, i)$ be a singular extension of $A$ by $X$ and let $\rho$ be its splitting operator. Then the coset of the two-dimensional cocycle $f_{\rho}$ in $\mathcal{H}^2(A, X)$ depends only on the equivalence class of the extension $(\algU, \sigma, i)$. The map $\omega: \operatorname{Ex}(A, X) \to \mathcal{H}^2(A, X)$, constructed in this way, is a 1-1 correspondence taking the distinguished point of the first set to the zero of the second set.
+\end{theorem}
+\begin{hproof}
+Let $(\algU', \sigma', i')$ be an extension equivalent to the original extension and let $\rho'$ be its splitting operator. Then $\rho'' = k \circ \rho$ (see the diagram in \hyperref[def:1.1.2]{Definition I.1.2}) is also a splitting operator where $f_{\rho} = f_{\rho''}$. Therefore the first assertion in the theorem is implied by \hyperref[prop:1.1.8]{Proposition I.1.8}, and $\omega$ is well-defined.
+
+We now introduce the map $\omega': \mathcal{H}^2(A, X) \to \operatorname{Ex}(A, X)$ by associating with each cocycle the extension with $\algU = A \oplus X$ (see above) and using \hyperref[prop:1.1.9]{Proposition I.1.9}. If $f_\rho$ is constructed from $(\algU, \sigma, i)$ and then $(A \oplus X, \sigma_0, i_0)$ is constructed starting from $f_\rho$, then $k: \algU \to A \oplus X$, given by $b \mapsto (\sigma(b), b - \rho\sigma(b))$, satisfies \hyperref[def:1.1.2]{Definition I.1.2}; this means that $\omega' \circ \omega$ is the identity on $\operatorname{Ex}(A, X)$. If $(A \oplus X, \sigma_0, i_0)$ is constructed from $f$ and we then take $\rho: A \to A \oplus X$, given by $a \mapsto (a, 0)$, then obviously $f_\rho = f$; this means that $\omega \circ \omega'$ is the identity on $\mathcal{H}^2(A, X)$.
+
+Thus $\omega$ is a 1-1 correspondence. Further, if we take a split extension and take $\rho$ to be a splitting homomorphism, we get $f_{\rho} \equiv 0$; hence $\omega(\theta) = 0$.
+\end{hproof}
+
+\begin{corollary}{1.11}\label{cor:1.1.11}
+All the singular extensions of $A$ by $X$ split $\Leftrightarrow \mathcal{H}^2(A, X) = 0$.
+\end{corollary}
+The question of whether singular extensions split algebraically can also be interpreted in similar terms. We let $\widetilde{B}^2(A, X)$ denote the subspace in $Z^2(A, X)$ consisting of those cocycles that have the form $\delta^1 g$ (that is, those expressed by \eqref{eq:1.1.2}) for a certain, not necessarily continuous, operator $g: A \to X$.
+
+\begin{proposition}{1.12}\label{prop:1.1.12}
+A singular extension with splitting operator $\rho$ splits algebraically $\Leftrightarrow f_{\rho} \in \widetilde{B}^2(A, X)$.
+\end{proposition}
+\begin{hproof}
+If $f_{\rho} = \delta^1 g$, then $B = \{\rho(a) + g(a); a \in A\}$ is a subalgebra in $\algU$ with $\algU = B \oplus X$. Conversely, if $B$ is such a subalgebra, then $f_{\rho} = \delta^1 g$, where $g(a) \in X$ is well-defined by putting $\rho(a) = b + g(a)$ for any $a \in A$, $b \in B$.
+\end{hproof}
+
+Thus, in questions of algebraic splittability, the role of the condition $\mathcal{H}^2(A, X) = 0$ is played by $Z^2(A, X) = \widetilde{B}^2(A, X)$.
+
+Whether nilpotent extensions, which in particular include all finite-dimensional radical extensions (see \hyperref[subsec:0.1.1]{0.\S 1.1}) split, depends in many respects on whether singular extensions split.
+
+\begin{proposition}{1.13}\label{prop:1.1.13}
+(i) Suppose $\mathcal{H}^2(A, X) = 0$ for every $A$-bimodule $X$. Then every nilpotent extension $\algU$ of the algebra $A$ by $I$, such that $I$ and all powers of $I^2$ are complemented in $\algU$, splits.
+
+% === SOURCE PAGE P79 (printed 62) ===
+(ii) Suppose $\mathcal{H}^2(A, X) = 0$ for every finite-dimensional $X$. Then every finite-dimensional nilpotent extension of the algebra $A$ splits.
+\end{proposition}
+\begin{hproof}
+We limit ourselves to the first assertion (its proof, as will be seen, also applies, with obvious simplifications, to the second assertion).
+
+We carry out an induction on the nilpotency index of the ideal $I$ (see \hyperref[subsec:0.1.1]{0.\S 1.1}). The basic assertion is obvious, so let us deal with the inductive step. Let $\algU' = \algU/I^2$, let $\tau = \algU \to \algU'$ be the natural projection, and let $I' = \tau(I)$. Obviously $\algU'$ is a singular extension of $A$ by $I'$; hence, in view of \hyperref[cor:1.1.11]{Corollary I.1.11}, $\algU' = B' \oplus I'$ for a closed subalgebra $B'$ in $\algU'$. But then $\algU'' = \tau^{-1}(B')$ is a nilpotent extension of $A$ by $I^2$ and so the inductive assumption is satisfied for this; hence $\algU'' = B \oplus I^2$ for a closed subalgebra $B$ in $\algU$. We now have only to note that $\algU = B \oplus I$.
+\end{hproof}
+
+\begin{remark}{1.14}\label{rem:1.1.14}
+Later on (see \hyperref[thm:3.5.17]{Theorem III.5.17}) it will be shown that, if $A$ is classically semisimple, then $\mathcal{H}^2(A, X) = 0$ for all $X$. Wedderburn's theorem is a corollary of this fact and \hyperref[prop:1.1.13]{Proposition I.1.13}(ii).
+\end{remark}
+
+\booksubsection[subsec:1.1.3]{1.3.}{Annihilator and finite-dimensional extensions; connection with the geometry of the unit ball}
+In this section we show, by taking the simplest class of extensions as an example, the kind of functional-analytic properties of a given algebra $A$ on which the question of whether its extensions split may depend.
+
+A singular extension $(\algU, \sigma, i)$ such that $\Imop i \subseteq \Ann \algU$, in other words, a singular extension of an algebra $A$ by the annihilator $A$-bimodule $X$ (see \hyperref[subsec:0.3.1]{0.\S 3.1}) will be called an \emph{annihilator extension}. For such extensions the space $\mathcal{H}^2(A, X)$ can be described fairly simply in terms of certain spaces connected with $A$ and $X$. The corresponding general result involves tensor products so we postpone it until the next chapter.\footnote{See \hyperref[prop:2.3.19]{Corollary II.3.19} and \hyperref[cor:2.3.20]{Remark II.3.20}.} But now we give certain facts and examples that can be obtained with the help of the methods already available.
+
+In the case of an annihilator extension, the cocycle identity \eqref{eq:1.1.1} obviously takes the form $f(ab, c) = f(a, bc)$ and the coboundary identity \eqref{eq:1.1.2} takes the form $f(a, b) = g(ab)$.
+
+\begin{proposition}{1.15}\label{prop:1.1.15}
+Let $A$ have either a left or right approximate identity (see \hyperref[subsec:0.1.3]{0.\S 1.3}). Then for any annihilator $X$, $Z^2(A, X) = \widetilde{B}^2(A, X)$; in other words (see \hyperref[prop:1.1.12]{Proposition I.1.12}), every annihilator extension of the algebra $A$ algebraically splits.
+\end{proposition}
+\begin{hproof}
+For example, let $(e_{\nu}; \nu \in \Lambda)$ be a left approximate identity in $A$ and let $f \in Z^2(A, X)$. For any $a \in A^{[2]}$ with $a = \sum_{k=1}^{n} b_k c_k$, the separate
+% === SOURCE PAGE P80 (printed 63) ===
+continuity of $f$ and the cocycle identities imply that
+\[
+\sum_{k=1}^{n} f(b_k, c_k) = \lim_{\nu} \sum_{k=1}^{n} f(e_{\nu} b_k, c_k) = \lim_{\nu} f\biggl(e_{\nu}, \sum_{k=1}^{n} b_k c_k\biggr).
+\]
+Hence the operator $a \mapsto \lim_{\nu} f(e_{\nu}, a)$ is well-defined on the algebraic square of $A$. By extending this arbitrarily to give a (not necessarily continuous) operator $g: A \to X$ we see that $f = \delta^1 g$. The rest is clear.
+\end{hproof}
+
+We give two examples of annihilator extensions of Banach algebras that do not split algebraically. In view of \hyperref[prop:1.1.12]{Proposition I.1.12} it is sufficient to show there is some $f \in Z^2(A, X)$ that does not belong to $\widetilde{B}^2(A, X)$. In both examples $x \neq 0$ is a fixed vector of an arbitrary annihilator $A$-bimodule $X$.
+
+\begin{example}{1.16}\label{ex:1.1.16}
+Let $A$ be the ideal in $\mathcal{A}(\mathbf{D}_{1,2})$ (\hyperref[subsec:0.2.1]{0.\S 2.1}.$3^{\circ}$) consisting of those $w$ for which $w(0) = 0$. We let $f: A \times A \to X$ be given by $(w_1, w_2) \mapsto \frac{\partial w_1}{\partial z_1}(0) \frac{\partial w_2}{\partial z_2}(0)x$. Since for any $w \in A^2$ we have $\frac{\partial w}{\partial z_1}(0) = \frac{\partial w}{\partial z_2}(0) = 0$ then $f \in Z^2(A, X)$. Further, for any $f' \in \widetilde{B}^2(A, X)$, say $f' = \delta g$, we have $f'(z_1, z_2) = g(z_1 z_2) = g(0) = 0$. But $f(z_1, z_2) = x$, so $f \notin \widetilde{B}^2(A, X)$.
+\end{example}
+
+\begin{example}{1.17}\label{ex:1.1.17}
+Let $A$ be the ideal in the "disc algebra" (as before) consisting of those $w$ for which $w(0) = w'(0) = 0$. We put $f(w_1, w_2) = \frac{\partial^3 w_1}{\partial z^3}(0)\frac{\partial^3 w_2}{\partial z^3}(0)x$; since for any $w \in A^2$ we have $\frac{\partial^3 w}{\partial z^3}(0) = 0$, then $f \in Z^2(A, X)$. Further for any $f' \in \widetilde{B}^2(A, X)$, where $f' = \delta g$, we have $f'(z^2, z^4) = g(z^6) = f'(z^3, z^3)$. But $f(z^2, z^4) = 0$ and $f(z^3, z^3) = 36x$; so $f \notin \widetilde{B}^2(A, X)$.
+\end{example}
+Up to now we have compared the sets $Z^2(A, X)$ and $\widetilde{B}^2(A, X)$. Now we shall deal with the question of when $\widetilde{B}^2(A, X) = B^2(A, X)$, that is, for which pairs $(A, X)$ the properties of splittability and algebraic splittability are equivalent. It turns out that for annihilator extensions of Banach algebras the answer depends on how strongly the unit ball in $A$ "bunches together" on taking its square.
+
+Up to the end of this section $A$ is a Banach algebra and $X$ is a nontrivial annihilator $A$-bimodule. We introduce the notation: $S_A$ is the unit ball in $A$, $S = S_A \cap A^{[2]}$, $T$ is the convex hull of the set $\{ab : a, b \in S_A\}$. Besides the original norm $\| \cdot \|$ (= the Minkowski gauge function of the set $S$) we also consider in $A^{[2]}$ the norm $\| \cdot \|_T$ - the Minkowski gauge function of the (convex, balanced, absorbing) set $T$. We note that the new norm majorizes the original norm and can be expressed as $\| a \|_T = \inf \sum_{k=1}^{n} \| b_k \| \cdot \| c_k \|$, where the lower bound is taken over all possible representations of $a \in A^{[2]}$ in the form $a = \sum_{k=1}^{n} b_k c_k$.
+
+% === SOURCE PAGE P81 (printed 64) ===
+\begin{lemma}{1.18}\label{lem:1.1.18}
+Let the bilinear operator $f: A \times A \to X$ have the form $f = \delta^1 g$, where $g: A \to X$. Then $f$ is continuous $\Leftrightarrow g$ is bounded on $T$.
+\end{lemma}
+\begin{hproof}
+If $f$ is continuous, then for any $a \in T$; $a = \sum_{k=1}^{n} \lambda_k b_k c_k$, $b_k, c_k \in S_A$; $1 \leq k \leq n$, $\lambda_k \geq 0$, $\sum_{k=1}^{n} \lambda_k = 1$, we have
+\[
+\| g(a) \| = \left\| \sum_{k=1}^{n} \lambda_k g(b_k c_k) \right\| \leq \sum_{k=1}^{n} \lambda_k \| f(b_k, c_k) \| \leq \| f \| \sum_{k=1}^{n} \lambda_k \| b_k \| \cdot \| c_k \| \leq \| f \|,
+\]
+and so $g$ is bounded. The converse is obvious.
+\end{hproof}
+
+We shall say that the pair $(A, X)$ is \emph{good for extension} if any continuous operator from $A^2 = \overline{A^{[2]}}$ in $X$ can be extended to a continuous operator on the whole of $A$. For example, this is automatically so if at least one of the spaces $X$ or $A / A^2$ is finite-dimensional.
+
+\begin{proposition}{1.19}\label{prop:1.1.19}
+$\widetilde{B}^2(A, X) = B^2(A, X) \Leftrightarrow$ the following properties are satisfied:
+
+(i) for a certain constant $C > 0$, $S \subseteq CT$ (in other words, the norms $\| \cdot \|$ and $\| \cdot \|_T$ on $A^{[2]}$ are equivalent);
+
+(ii) the pair $(A, X)$ is good for extension.
+\end{proposition}
+\begin{hproof}
+"$\Rightarrow$". Obviously both properties are satisfied if every operator $\tilde{g}: A^{[2]} \to X$ that is bounded on $T$ may be extended to a continuous (in the original norm) operator from $A$ into $X$.
+
+Let $g$ be an arbitrary linear extension of some given $\tilde{g}$ over $A$; then, according to the lemma, $\delta^1 g \in \widetilde{B}^2(A, X)$. But then, according to the condition, if the operator $\overline{g}: A \to X$ is continuous with respect to the norm in $A$, we must have $\delta^1 g = \delta^1 \overline{g}$. This means that $\overline{g}$ coincides with $g$ on $A^{[2]}$, that is, it coincides with $\tilde{g}$.
+
+"$\Leftarrow$". Let $f = \delta^1 g \in \widetilde{B}^2(A, X)$ and $\tilde{g} = g|_{A^{[2]}}$. Then the lemma together with (i) show that $\tilde{g}$ is continuous in the original norm. If we extend $\tilde{g}$, by continuity, to $A^2$ and then use (ii) on $A$, we obtain a continuous $\overline{g}: A \to X$ such that $\delta^1 \overline{g} = \delta^1 g = f$.
+\end{hproof}
+
+\begin{example}{1.20}\label{ex:1.1.20}
+Let $A = l_p$, $1 \leq p < \infty$ (see \hyperref[subsec:0.2.1]{0.\S 2.1}.$4^{\circ}$). For any $q$; $0 < q \leq p$ we put $S_q = \left\{\xi \in l_p : \sum_{n=1}^{\infty} |\xi_n|^q \leq 1\right\}$; we note that $S_q$ is convex $\Leftrightarrow q \geq 1$ and in this case $S_q$ is the unit ball in $l_q \subseteq l_p$. It is easy to see that $A^{[2]} = l_{p/2}$, $S = S_p \cap l_{p/2}$ and $\{\xi \eta : \xi, \eta \in S_p\} = S_{p/2}$. Therefore, when $p \geq 2$, $T = S_{p/2}$ and, when $1 \leq p < 2$, $T \subseteq S_1 \cap l_{p/2} \subseteq CT$ for any $C > 1$ (this is easily deduced by making an estimate of $\| \xi \|_T$; $\xi \in l_{p/2}$, using a representation of $\xi$ as $\sum_{n=1}^{N} \xi_n \mathbf{p}^n \mathbf{p}^n + \eta^{(N)} \eta^{(N)}$; $\eta^{(N)} \in l_p$ for any $N$). Thus comparing $S$ and $T$ when $A = l_p$ we see that the conditions of \hyperref[prop:1.1.19]{Proposition I.1.19} are satisfied only for $p = 1$. Hence taking into account \hyperref[prop:1.1.15]{Proposition I.1.15} and the fact that $l_p$ has an
+% === SOURCE PAGE P82 (printed 65) ===
+approximate identity, we get for any $X$: $Z^2(A, X) = \widetilde{B}^2(A, X)$ for all $p$; $1 \leq p < \infty$, but $\mathcal{H}^2(A, X) = 0 \Leftrightarrow p = 1$.
+\end{example}
+
+\begin{exercise}{1.21}\label{exer:1.1.21}
+To verify the analogous fact for the algebras $\Schatten_p(H)$; $1 \leq p < \infty$ (see \hyperref[subsec:0.2.3]{0.\S 2.3}).
+\end{exercise}
+The following important condition is sufficient to ensure splittability.
+
+\begin{proposition}{1.22}\label{prop:1.1.22}
+Let $A$ have either a left or a right bounded approximate identity (see \hyperref[subsec:0.1.4]{0.\S 1.4}.$1^{\circ}$). Then $\mathcal{H}^2(A, X) = 0$ for every annihilator $X$.
+\end{proposition}
+\begin{hproof}
+In view of \hyperref[prop:1.1.15]{Proposition I.1.15} and the fact that $A^2 = A$ it is sufficient to verify (i) in \hyperref[prop:1.1.19]{Proposition I.1.19}.
+
+For example let $(e_{\nu}; \nu \in \Lambda)$ be a left bounded approximate identity in $A$ and let $\sup_{\nu} \| e_{\nu} \| = C < \infty$. Representing $a = \sum_{k=1}^{n} b_k c_k \in A^{[2]}$ in the form $a = \sum_{k=1}^{n} (e_{\nu} b_k - b_k) c_k + e_{\nu} a$, we get
+\[
+\| a \|_T \leq \sum_{k=1}^{n} \| e_{\nu} b_k - b_k \| \cdot \| c_k \| + C \| a \|
+\]
+for any $\nu \in \Lambda$; and so $\|a\|_T \leq C \|a\|$ since $\|e_{\nu} b_k - b_k\| \to 0$. The rest is clear.
+\end{hproof}
+
+In its time the interest in annihilator extensions was due to the fact that it seemed possible, for a wide class of finite-dimensional extensions, to reduce the splittability question to a discussion of such extensions.
+
+\begin{exercise}{1.23}\label{exer:1.1.23}
+Let $A$ be a locally convex algebra such that every closed bi-ideal $M$ with finite codimension has the following properties:
+
+(i) $\mathcal{H}^2(M, X) = 0$ for every finite-dimensional annihilator $M$-bimodule $X$;
+
+(ii) $M^2 = M$.
+
+Show that all finite-dimensional extensions of such an algebra split.
+\end{exercise}
+HINT. Let $\algU$ be an extension of $A$ by $I$, let $\algU'$ be the annhilator of $I$ in $\algU$ and put $I' = \algU' \cap I$. Then for a certain bi-ideal $M$ in $A$; $\dim A/M < \infty$, the algebra $\algU'$ is an annihilator extension of $M$ by $I'$. By property (i) there is an extension $\algU' = B' \oplus I'$ and property (ii) shows that $B'$ is a bi-ideal in $\algU$. Further, $\algU'' = \algU/B'$ is finite-dimensional and $I'' = \tau(I)$ is a bi-ideal in $\algU''$, where $\tau: \algU \to \algU''$ is the natural projection. The algebra $\algU''/I''$ is isomorphic to a certain quotient algebra of $A$ by an essential bi-ideal (property (ii)) and consequently it is semisimple. Therefore from Wedderburn's theorem and the structure of finite-dimensional semisimple algebras (see \hyperref[subsec:0.1.1]{0.\S 1.1}) we get an extension $\algU'' = B'' \oplus I''$, where $B''$ is a subalgebra. Hence $\algU = B \oplus I$, where $B = \tau^{-1}(B'')$.
+
+\begin{remark}{1.24}\label{rem:1.1.24}
+In view of \hyperref[prop:1.1.22]{Proposition I.1.22}, the conditions in the exercise are satisfied by any Banach algebra in which each bi-ideal with finite codimension has a bounded approximate identity. All $C^*$-algebras have these properties (see \hyperref[subsec:0.1.4]{0.\S 1.4}.$3^{\circ}$) and so do the algebras $L^1(G)$ when
+% === SOURCE PAGE P83 (printed 66) ===
+the group $G$ is amenable (for these see \hyperref[chap:7]{Ch.VII}).
+\end{remark}
+
+\begin{exercise}{1.25}\label{exer:1.1.25}
+Let $A$ be a commutative Banach algebra such that $\mathcal{H}^2(M, X) = 0$ for every maximal ideal $M$ in $A_+$ and every one-dimensional $M$-bimodule $X$. Show that all commutative finite-dimensional extensions of such an algebra split.
+\end{exercise}
+HINT. If $\algU$ is an extension of $A$ by $I$, then $\algU_+$ is an extension of $A_+$ by $I$. First let $\dim I = 1$; then $\algU' = \Ann I$ (in $\algU_+$) is, when $I^2 = 0$ (the other case is obvious), an annihilator extension of a certain maximal ideal $M$ in $A_+$ by $I$; hence $\algU' = B' \oplus I$ and $\algU = B \oplus I$, where $B = A \cap (B' \oplus \{\lambda e_+\})$. This gives a basis for induction on $\dim I$. The inductive step is based on the fact that $I$ contains a one-dimensional bi-ideal $I' = \{\lambda x\}$ of $\algU$, where $x$ is a common eigenvector of the (commuting) operators corresponding to multiplication by $a \in \algU$ in $I$. The argument then repeats the proof of \hyperref[prop:1.1.13]{Proposition I.1.13}, the only difference being that now the inductive assumption is applied to the algebra $\algU/I'$.
+
+The "disc algebra" $\mathcal{A}(\mathbf{D})$ is an example of an algebra satisfying the conditions of this (but not the previous) exercise.
+
+\booksection[sec:1.2]{\S2.}{Derivations and other questions}
+\booksubsection[subsec:1.2.1]{2.1.}{Derivations and the space \texorpdfstring{$\mathcal{H}^1(A, X)$}{H1(A, X)}}
+Another traditional range of questions that reduce to cohomology groups arises in the study of the so-called derivations (another terminology is "crossed homomorphisms").
+
+\begin{definition}{2.1}\label{def:1.2.1}
+An operator $D: A \to X$, where $A$ is an algebra and $X$ an $A$-bimodule, is called a \emph{derivation of $A$ with values in $X$} if it satisfies $D(ab) = a \cdot D(b) + D(a) \cdot b$ for all $a, b \in A$.
+\end{definition}
+If we talk about a derivation of an algebra $A$ without mentioning $X$ we usually intend the important particular case $X = A$. Derivations of Banach algebras are of interest to a large extent because of their close connection with automorphisms.
+
+\begin{exercise}{2.2}\label{exer:1.2.2}
+(i) Let $D$ be a continuous derivation of a Banach algebra. Show that the operator $e^D = \sum_{n=0}^{\infty} \frac{D^n}{n!}$ is an automorphism of this algebra.
+
+(ii) Let $U$ be an automorphism of a Banach algebra where the norm of the operator $V = U - 1$ is less than 1. Show that the operator $\log U = \sum_{n=1}^{\infty} \frac{(-1)^{n+1}}{n} V^n$ is a derivation.
+\end{exercise}
+HINT. If we represent $e^D(ab)$ by the series $\sum_{k,l} \lambda_{kl} D^k a D^l b$ and represent $(e^D a)(e^D b)$ by the series $\sum_{k,l} \mu_{kl} D^k a D^l b$ it can be seen that
+% === SOURCE PAGE P84 (printed 67) ===
+\begin{gather*}
+\sum_{k,l} \lambda_{kl} x^k y^l = \sum_{n=0}^{\infty} \frac{(x + y)^n}{n!} = e^{(x+y)}, \\
+\sum_{k,l} \mu_{kl} x^k y^l = \left(\sum_{n=0}^{\infty} \frac{x^n}{n!}\right)\left(\sum_{n=0}^{\infty} \frac{y^n}{n!}\right) = e^x e^y; \\
+\forall x, y \in \mathbb{R}.
+\end{gather*}
+If we represent $\ln U(ab)$ by the series $\sum_{k,l} \lambda_{kl} V^k a V^l b$ and represent $a[\ln U(b)] + [\ln U(a)]b$ by $\sum_{k,l} \mu_{kl} V^k a V^l b$ it can be seen that
+\[
+\sum_{k,l} \lambda'_{kl} x^k y^l = \sum_{n=1}^{\infty} \frac{(-1)^{n+1}}{n}(x + y + xy) = \ln[(1 + x)(1 + y)],
+\]
+and
+\begin{gather*}
+\sum_{k,l} \mu'_{kl} x^k y^l = \sum_{n=1}^{\infty} \frac{(-1)^{n+1}}{n}x + \sum_{n=1}^{\infty} \frac{(-1)^{n+1}}{n}y = \ln(1 + x) + \ln(1 + y); \\
+-1 < x, y < 1.
+\end{gather*}
+
+Some facts about derivations of Banach algebras deserve mention.
+
+Loosely speaking, the presence of meaningful derivations is a "non-commutative" property. The following theorem of Singer - Wermer is evidence of this (see [\hyperref[bib:1]{1}]): the image of any continuous derivation of a commutative Banach algebra lies in its radical.\footnote{In fact M.P. Thomas has proved recently that this result also holds for a (possibly discontinuous) derivation. (Translator)} This, together with the theorem of Johnson and Sinclair asserting that all derivations of a semisimple Banach algebra are continuous [\hyperref[bib:100]{100}] means that Banach function algebras never have nonzero derivations (a fact established by Johnson [\hyperref[bib:93]{93}]).
+
+We recall also the following important result due to Ringrose [\hyperref[bib:154]{154}]: every derivation of a $C^*$-algebra $A$ with values in any Banach $A$-bimodule is continuous.
+
+Some questions, including that of the presence of an analytic structure on subsets of the spectrum of a given commutative Banach algebra demand a study of derivations with values in one-dimensional bimodules. These are called point derivations; see Wermer [\hyperref[bib:78]{78}], Browder [\hyperref[bib:69]{69}], Pugach [\hyperref[bib:149]{149}].
+
+We now show that the discussion of split extensions reduces to that of derivations.
+
+\begin{proposition}{2.3}\label{prop:1.2.3}
+Let $(\algU, \sigma, i)$ be a split singular extension of a locally convex algebra $A$ by a locally convex bimodule $X$, let $\rho$ be a fixed splitting homomorphism. Then the operator $\rho': A \to X$ is a splitting homomorphism $\Leftrightarrow \rho' = \rho + D$ for some continuous derivation $D: A \to X$.
+\end{proposition}
+\begin{hproof}
+If $\rho' = \rho + g$ where $g: A \to X$, one can verify immediately that
+% === SOURCE PAGE P85 (printed 68) ===
+$\rho'(ab) = \rho'(a) - a \cdot g(b) + g(ab) - g(a) \cdot b$ for all $a, b \in A$. The rest is clear.
+\end{hproof}
+
+As a consequence, the continuous derivations from $A$ into $X$ are in 1-1 correspondence with the splitting homomorphisms from $A$ into $\algU$ and - in the case of Banach algebras - also with the closed subalgebras complementing $X$ in $\algU$.
+
+We now note that $g: A \to X$ is a derivation $\Leftrightarrow \delta^1 g = 0$, where $\delta^1 g$ is the bi-operator \eqref{eq:1.1.2} in \hyperref[subsec:1.1.2]{I.\S 1.2}. By analogy with the two-dimensional cocycles introduced there, we shall, given a locally convex algebra $A$ and a locally convex $A$-bimodule $X$, also call the continuous derivations from $A$ into $X$ the \emph{one-dimensional cocycles} and use $Z^1(A, X)$ to denote the subspace that they form in $\mathcal{B}(A, X)$; in this situation $\mathcal{B}(A, X)$ itself is denoted by $C^1(A, X)$ and its elements are called \emph{one-dimensional cochains}.
+
+Each $x \in X$ generates an operator, denoted by $\delta^0 x$, taking $a \in A$ into $a \cdot x - x \cdot a \in X$; obviously $\delta^0 x \in Z^1(A, X)$. Operators of the form $\delta^0 x$, where $x \in X$, are called \emph{inner derivations} or \emph{one-dimensional coboundaries}; they form a subspace of $Z^1(A, X)$ denoted by $B^1(A, X)$.
+
+A standard question is whether there exist continuous derivations from $A$ to $X$ that are not inner; such derivations are called \emph{outer derivations} (they are the "really interesting" ones). The quotient space $Z^1(A, X) / B^1(A, X)$, denoted by $\mathcal{H}^1(A, X)$, is an indication of how many there are.
+
+Obviously the space $\{x \in X : \delta^0 x = 0\}$ denoted by $Z^0(A, X)$ or $\mathcal{H}^0(A, X)$ is the centre of the bimodule $X$.
+
+\begin{proposition}{2.4}\label{prop:1.2.4}
+In a split singular extension of $A$ by $X$ the splitting homomorphism is unique $\Leftrightarrow \mathcal{H}^1(A, X) = 0$ and $\mathcal{H}^0(A, X) = X$.\immediateproof
+\end{proposition}
+If information about the complexity of the structure of the derivations is contained in $\mathcal{H}^1(A, X)$, then in questions about their so-called liftings it is $\mathcal{H}^2(A, X)$ that turns out to be useful.
+
+Let $I$ be a closed bi-ideal in the locally convex algebra $A$ and let $D$ and $\hat{D}$ be derivations of $A$ and $A / I$ respectively. $D$ is called a \emph{lifting} of $\hat{D}$ if the diagram
+\[
+\begin{tikzcd}[column sep=large, row sep=large]
+A \arrow[r, "D"] \arrow[d, "\tau"'] & A \arrow[d, "\tau"] \\
+A/I \arrow[r, "\hat{D}"] & A/I
+\end{tikzcd}
+\]
+in which $\tau$ is the natural projection, is commutative.
+
+\begin{exercise}{2.5}\label{exer:1.2.5}
+Let $I$ be complemented in $A$ and $\mathcal{H}^2(A, X) = 0$. Show that in this case every continuous derivation of the algebra $A / I$ admits a continuous lifting.
+\end{exercise}
+HINT. If $\alpha: A / I \to A$ is a right inverse to $\tau$ and if $\xi = \alpha \hat{D} \tau: A \to A$, then $\delta^1 \xi \in Z^2(A, I)$. For $D$ one should take $\xi - g$ where $g: A \to I$ is such that $\delta^1 g = \delta^1 \xi$.
+
+The converse is true with additional assumptions.
+
+% === SOURCE PAGE P86 (printed 69) ===
+\begin{assertion}{2.6}\label{ass:1.2.6}
+Let $\mathcal{H}^2(A, A) = 0$ and $I^2 = I$. If every continuous derivation of the algebra $A / I$ lifts, then $\mathcal{H}^2(A, I) = 0$.
+\end{assertion}
+
+\booksubsection[subsec:1.2.2]{2.2.}{Perturbation of algebras and modules. The space \texorpdfstring{$\mathcal{H}^3(A, X)$}{H3(A, X)}}
+\begin{smallblock}
+Let $A$ be a Banach algebra with multiplication $m: A \times A \to A$. We let $(A, m')$ denote the Banach algebra with the same underlying space but with multiplication $m'$. A property of the algebra $A$ is called \emph{stable} if there exists $\varepsilon > 0$, such that all algebras $(A, m')$ with $\|m' - m\| < \varepsilon$ have the given property. The algebra $A$ itself is \emph{stable} if there exists $\varepsilon > 0$ such that every $(A, m')$ with $\|m' - m\| < \varepsilon$ is topologically isomorphic to $A$.
+
+We define similarly the stability (under small perturbations) of properties of a Banach left (right, bi-) module over $A$\footnote{The multiplication in $A$ is fixed and the "perturbed" outer multiplications in $X$ are compared with the original.} and also of the module itself. A homomorphism $\varphi: A \to B$ between two Banach algebras, the second of which is unital, is \emph{stable} if there exists $\varepsilon > 0$ such that any homomorphism $\psi: A \to B$ with $\|\varphi - \psi\| < \varepsilon$ has the form $\psi(a) = b^{-1} \varphi(a) b$ for all $a \in A$ and some invertible $b \in B$. Obviously the stability of the left $A$-module $X$ with the action $\dot{m}: A \times X \to X$ is equivalent to the stability of the corresponding representation, that is, of the homomorphism $\varphi: A \to \mathcal{B}(X)$, where $[\varphi(a)](x) = \dot{m}(a, x)$ for all $a \in A$, $x \in X$.
+
+A number of questions about stability can be solved using the spaces $\mathcal{H}^n(A, X)$ defined earlier for $n = 1$ and 2, and also $\mathcal{H}^3(A, X)$ defined below. This was shown by Raeburn and Taylor [\hyperref[bib:158]{158}] and (simultaneously and independently) by Johnson [\hyperref[bib:97]{97}]. We give only a few results from these papers.
+
+Let $X$ be a Banach $A$-bimodule. Recalling equation \eqref{eq:1.1.1} in \hyperref[subsec:1.1.2]{I.\S 1.2} we let $B^3(A, X)$ denote the set of trilinear operators of the form $\delta^2 f$ for $f \in C^2(A, X)$. $B^3(A, X)$ is a subspace of the Banach space $C^3(A, X)$ consisting of all trilinear operators from $A \times A \times A$ into $X$, with norm $\| h \| = \sup \{ \| h(a, b, c) \| : \| a \| = \| b \| = \| c \| = 1 \}$. The condition that $B^3(A, X)$ be closed can obviously be expressed conveniently as: if we define $Z^3(A, X)$ to consist of those $h \in C^3(A, X)$ for which
+\begin{multline*}
+a \cdot h(b, c, d) - h(ab, c, d) + h(a, bc, d) \\
+- h(a, b, cd) + h(a, b, c) \cdot d = 0 \qquad \forall a, b, c, d \in A,
+\end{multline*}
+the quotient space $\mathcal{H}^3(A, X) = Z^3(A, X) / B^3(A, X)$ is Hausdorff (that is, it is a Banach space with respect to the quotient seminorm). Note that we can be sure that $B^3(A, X)$ is closed if it is known somehow or other
+% === SOURCE PAGE P87 (printed 70) ===
+that $\mathcal{H}^3(A, X) = 0$.
+
+\begin{assertion}{2.7}\label{ass:1.2.7}
+Let $\mathcal{H}^2(A, A) = 0$ and $\mathcal{H}^3(A, A)$ be Hausdorff. Then $A$ is stable.
+\end{assertion}
+These conditions can be weakened if we restrict ourselves to the stability of individual algebraic properties. The following is an example.
+
+\begin{assertion}{2.8}\label{ass:1.2.8}
+Let $A$ be a commutative Banach algebra such that $\mathcal{H}^2(A, A) = 0$. Then commutativity is a stable property of $A$.
+\end{assertion}
+\begin{assertion}{2.9}\label{ass:1.2.9}
+Let $\chi: A \to B$ be a (continuous) unital homomorphism of unital Banach algebras, where $\mathcal{H}^2(A, B_\chi) = 0$ and $\mathcal{H}^3(A, B_\chi)$ is Hausdorff; (here $B_\chi$ is the $A$-bimodule $\chi^*(B)$; see \hyperref[sec:0.4]{0.\S 4.3}). Then $\chi$ is stable.
+\end{assertion}
+We say something about some other results on stability later (see \hyperref[rem:3.4.8]{Remark III.4.8} and \hyperref[cor:7.2.36]{Assertion VII.2.36}).
+
+Where do cocycles and coboundaries arise in stability problems? We describe only the general outlines of the relevant ideas and limit ourselves to questions about the stability of a given algebra (see \hyperref[ass:1.2.7]{Assertion I.2.7}).
+
+Consider the sequence of (non-linear) maps
+\begin{equation}\label{eq:1.2.1}
+\Inv \mathcal{B}(A) \xrightarrow{\alpha} C^2(A, A) \xrightarrow{\beta} C^3(A, A),\tag{1}
+\end{equation}
+\begin{gather*}
+\text{where}\quad \alpha(\varphi): (a, b) \mapsto \varphi^{-1}(m(\varphi(a), \varphi(b))), \\
+\text{and}\quad \beta(\psi): (a, b, c) \mapsto \psi(\psi(a, b), c) - \psi(a, \psi(b, c)).
+\end{gather*}
+Obviously $\beta^{-1}(0)$ is the set of all (continuous) multiplications in $A$ and $\Imop \alpha$ is the set of those multiplications $m'$ for which $(A, m')$ is topologically isomorphic to $A$. Therefore the stability of the given multiplication $m = \alpha(1)$ is expressed by the fact that, if the bi-operator $\psi$ is sufficiently near $m$, then $\beta(\psi) = 0$ implies $\psi \in \Imop \alpha$; that is to say, the sequence \eqref{eq:1.2.1} has the "local exactness" property. Since both maps $\alpha$ and $\beta$ are smooth it is natural to be interested in the "infinitesimal picture of what is going on", that is, to consider the complex
+\begin{equation}\label{eq:1.2.2}
+\mathcal{B}(A) = C^1(A, A) \xrightarrow{\alpha'(1)} C^2(A, A) \xrightarrow{\beta'(m)} C^3(A, A),\tag{2}
+\end{equation}
+where a dash means the Fréchet derivative; further, simple calculations show that $\alpha'(1) = \delta^1$, and $\beta'(m) = \delta^2$. It turns out that, if $B^2(A, A) = Z^2(A, A)$ (the "infinitesimal" complex \eqref{eq:1.2.2} is exact) and at the same time $B^3(A, A)$ is closed, then this ensures that \eqref{eq:1.2.1} is "locally exact", that is, the multiplication $m$ is stable. (To transfer "from the infinitesimal to the local" like this is in itself nontrivial; it is shown to be possible in [\hyperref[bib:158]{158}] as a corollary of a new version of the implicit function theorem.)
+\end{smallblock}
+
+% === SOURCE PAGE P88 (printed 71) ===
+\booksection[sec:1.3]{\S3.}{Standard complexes and cohomology groups}
+\booksubsection[subsec:1.3.1]{3.1.}{Definitions and the basic questions}
+Let $A$ and $X$ be a locally convex algebra and a locally convex $A$-bimodule. For $n = 1, 2, \ldots$ we let $C^n(A, X)$ denote the linear space of continuous $n$-linear operators from $\underbrace{A \times \ldots \times A}_n$ into $X$, these are also called $n$-dimensional cochains. Here, if we are talking about a $\hatotimes$-algebra and a $\hatotimes$-bimodule, we mean joint continuity, and if we are talking about a $\barotimes$-algebra and a $\barotimes$-bimodule, we mean separate continuity. If $A$ and $X$ are Banach spaces, then $C^n(A, X)$ is a Banach space with norm $\| f \| = \sup \{ \| f(a_1, \ldots, a_n) \| : a_k \in S_A \}$. We also put $C^0(A, X) = X$.
+
+For $n > 0$ we consider the map $\delta^n: C^n(A, X) \to C^{n+1}(A, X)$ given by $f \mapsto \delta^n f$, where
+\begin{multline*}
+\delta^n f(a_1, \ldots, a_{n+1}) = a_1 \cdot f(a_2, \ldots, a_{n+1}) + \\
++ \sum_{k=1}^{n} (-1)^k f(a_1, \ldots, a_{k-1}, a_k a_{k+1}, \ldots, a_{n+1}) + \\
++ (-1)^{n+1} f(a_1, \ldots, a_n) \cdot a_{n+1}, \quad \forall a_k \in A.
+\end{multline*}
+We also put
+\[
+\delta^0: C^0(A, X) \longrightarrow C^1(A, X) \text{ given by } x \mapsto \delta^0 x; \quad \delta^0 x(a) = a \cdot x - x \cdot a.
+\]
+
+Obviously $\delta^n$ (sometimes written simply as $\delta$ if it is clear which $n$ is intended) is an operator that, for Banach structures, is continuous; we call it the $n$-dimensional coboundary operator. One can verify immediately (we leave the reader to make the relevant calculations) that, for all $n$, $\delta^{n+1}\delta^n = 0$. This enables us to give the following definition.
+
+\begin{definition}{3.1}\label{def:1.3.1}
+The complex of linear (or, according to the context, Banach) spaces
+\[
+0 \longrightarrow C^0(A, X) \xrightarrow{\delta^0} C^1(A, X) \xrightarrow{\delta^1} \dots \qquad (\widetilde{\St}_A(X))
+\]
+is called the \emph{standard cohomology complex}, or the \emph{Hochschild-Kamowitz complex} for $A$ and $X$.
+\end{definition}
+
+Let $\varphi: X \to Y$ be a morphism of $A$-bimodules; then it is easy to see that the morphisms $\varphi^n: C^n(A, X) \to C^n(A, Y)$ given by $f \mapsto \varphi \circ f$; $n = 0, 1, \ldots$ together form a morphism $\widetilde{\St}_A(\varphi): \widetilde{\St}_A(X) \to \widetilde{\St}_A(Y)$ in $\overline{\cat{Lin}}$ (or in $\overline{\cat{Ban}}$). Obviously the association $X \mapsto \widetilde{\St}_A(X)$; $\varphi \mapsto \widetilde{\St}_A(\varphi)$ gives a functor from $\cat{A-mod-A}$ into $\overline{\cat{Lin}}$ (into $\overline{\cat{Ban}}$) which is denoted by $\widetilde{\St}_A$.
+
+We now recall the $n$-dimensional cohomology functor $H^n: \overline{\cat{Lin}} \to \cat{Lin}$ and its Banach analogue $H^n: \overline{\cat{Ban}} \to \langle \cat{Ban} \rangle$, and we introduce one of the most important concepts of our study.
+
+\begin{definition}{3.2}\label{def:1.3.2}
+The linear (for Banach structures, the complete seminormed) space $H^n \circ \widetilde{\St}_A(X)$ is denoted by $\mathcal{H}^n(A, X)$ and called the
+% === SOURCE PAGE P89 (printed 72) ===
+\emph{$n$-dimension cohomology group}\footnote{The name "cohomology space" would of course be more exact, however it is this phrase - "cohomology group" - which, for historical reasons, is generally accepted.} of the algebra $A$ with coefficients in $X$. The functor $H^n \circ \widetilde{\St}_A$ from $\cat{A-mod-A}$ into $\cat{Lin}$ (or, according to the context, into $\langle \cat{Ban} \rangle$) is denoted by $\mathcal{H}^n(A, ?)$ and called the \emph{$n$-dimensional cohomology functor} of the algebra $A$.
+\end{definition}
+
+The spaces $\Kerop \delta^n$ and $\Imop \delta^{n-1}$ are denoted also by $Z^n(A, X)$ and $B^n(A, X)$, respectively, and their elements are called \emph{$n$-dimensional cocycles} and \emph{$n$-dimensional coboundaries}, respectively. Thus
+\[
+\mathcal{H}^n(A, X) = Z^n(A, X) / B^n(A, X).
+\]
+
+We note that \hyperref[def:1.3.2]{Definition I.3.2} also contains a purely algebraic definition of the Hochschild cohomology groups (for the basic field $\mathbb{C}$): it corresponds to the case of $\barotimes$-algebras and $\barotimes$-bimodules with the underlying locally convex spaces having the strongest topology (see \hyperref[subsec:0.3.1]{0.\S 3.1}).
+
+\begin{remark}{3.3}\label{rem:1.3.3}
+We have given the earliest and most direct definition of cohomology groups, although, possibly, not the most instructive. We still have to give the equivalent definition in terms of the functor $\Ext$ which is going to play a basic role. There is also a third definition - the axiomatic definition - which will also be mentioned in \hyperref[chap:3]{Ch.III} (see Assertion III.4.17).
+\end{remark}
+If we are considering cohomology groups of "small dimensions" $0 \leq n \leq 3$, we get the objects already known from \hyperref[sec:1.1]{I.\S 1}, 2. Thus the results of that section mean that the zero-dimensional cohomology group is the centre of the $A$-bimodule $X$, the one-dimensional cohomology group is the space of continuous derivations of $A$ with values in $X$ "modulo the inner derivations", and the two-dimensional cohomology group is identified with equivalence classes of singular extensions of $A$ by $X$; moreover the latter (cf. \hyperref[prop:1.1.15]{Corollary I.1.15}) is often expressed by saying that "the obstructions to the splitting of singular extensions" lie in the two-dimensional cohomology group.
+
+\begin{remark}{3.4}\label{rem:1.3.4}
+The three-dimensional cohomology groups are important, not only for their applications to perturbations (see \hyperref[subsec:1.2.2]{I.\S 2.2}), but also because they contain the obstructions to constructing non-singular extensions of the algebra $A$ with the properties given earlier; a similar interpretation of these groups in the purely algebraic situation is given by Hochschild [\hyperref[bib:208]{208}].
+\end{remark}
+For $n > 3$ there are no known interpretations of cohomology groups similar to those indicated above for small $n$. However, the groups of various dimensions are interconnected and the knowledge of some is useful in studying others. The following serves as an illustration.
+
+\begin{exercise}{3.5}\label{exer:1.3.5}
+Let $A$ be a Banach algebra, $X$ a Banach $A$-bimodule and let $Y$ be the $A$-bimodule with underlying space $\mathcal{B}(A, X)$ and operations
+% === SOURCE PAGE P90 (printed 73) ===
+$[a \cdot \varphi](b) = a \cdot \varphi(b)$ and $[\varphi \cdot a](b) = \varphi(ab) - \varphi(a) \cdot b$. Then for all $n > 0$ $\mathcal{H}^n(A, X) \simeq \mathcal{H}^{n-1}(A, Y)$.
+\end{exercise}
+HINT. The natural isomorphisms $C^n(A, X) \xrightarrow{\sim} C^{n-1}(A, Y)$ commute with the coboundary operators in $\widetilde{\St}_A(X)$ and $\widetilde{\St}_A(Y)$.
+
+The theorem on long exact sequences also provides an important connection between the cohomology groups of different dimensions, but it will be more convenient for us to put off a discussion of this until \hyperref[chap:3]{Ch.III} (see \hyperref[cor:3.4.11]{Corollary III.4.11}).
+
+Digressing a moment from interpretations and applications, the cohomology groups of a given locally convex algebra can be considered as a special kind of indicator of the complexity of its structure: in principle, the simpler the structure of the algebra $A$, the greater the supply of coefficients (= $A$-bimodules) and the dimensions $n$ for which the groups $\mathcal{H}^n(A, X)$ are trivial. However the mechanism of such a dependence is far from being always simple; we have already observed this in \hyperref[subsec:1.1.3]{I.\S 1.3} where an example was the simplest class of coefficients, an annihilator algebra (and $n = 2$).
+
+As a rule, we shall be interested later in wider classes of coefficients. Let us pose a problem that we shall discuss again and again throughout a large part of the book.
+
+QUESTION 1. What are the locally convex algebras (within a given class $\Phi$) that have trivial cohomology groups in some given dimension $n$\footnote{And therefore in all larger dimensions; see Problem I.3.5.} for all coefficients (from $\Phi$)?
+
+Of course (cf. \S\S 1 and 2) such a question is more important for the small dimensions, 1, 2 and 3.
+
+In connection with problems about radical extensions we would like especially to single out a specific part of this question. Following Hochschild, we say that a locally convex algebra $A$ is \emph{completely segregated}\footnote{This was the original terminology in [\hyperref[bib:206]{206}].} if $\mathcal{H}^2(A, X) = 0$ for all $X \in \Phi$ (that is, all its singular extensions split).
+
+QUESTION 2. What are the semisimple, completely segregated Banach (primarily function) algebras?
+
+Obviously the first of these questions also covers the purely algebraic situation where it has been thoroughly studied; it is useful to recall how matters stand. For $n = 1$ the question is solved by the following classic assertion.
+
+\begin{assertion}{3.7}\label{ass:1.3.7}
+Let $\Phi = \cat{Lin}$ (that is, we are talking about $\barotimes$-algebras and $\barotimes$-modules with the underlying locally convex spaces having the strongest topology; see above). Then $\mathcal{H}^1(A, X) = 0$ for all
+% === SOURCE PAGE P91 (printed 74) ===
+$X \in \cat{A-mod-A} \Leftrightarrow A$ is classically semisimple and finite-dimensional.
+\end{assertion}
+
+(The class of pure algebras with trivial $\mathcal{H}^2(A, X)$ is already wider than this: for example the completely segregated algebras include the algebras $P$ and $c_{00}$.)
+
+The situation is not so clear for the topologically meaningful classes of underlying spaces (including our standard $\cat{Ban}$, $\cat{Fr}$ and $\cat{LCS}$). Running ahead, we note that partial answers to these questions will be given in \hyperref[thm:4.4.11]{Theorem IV.4.11} and \hyperref[thm:4.5.27]{Theorem IV.5.27} for $n = 1$ and in \hyperref[ass:5.2.21]{Assertion V.2.21} for $n = 2$ (moreover the first of these results agrees with what is known in the algebraic case whereas the other two do not). We shall discuss the case $n = 3$ in \hyperref[subsec:5.2.4]{V.\S 2.4}. Examples will be given in \hyperref[sec:5.1]{V.\S 1} of locally convex algebras whose cohomology groups are trivial from (any) given dimension on.
+
+Question 1 was about all bimodules over a given algebra. There are similar questions also if we suppose that the coefficients lie in a specific class, for example the semiscalars (see IV.\S\S 1, 3 later on) or, let us say, those of the form $\mathcal{B}(X, Y)$ where $X, Y \in \cat{A-mod}$. We shall give a lot of attention, when $\Phi = \cat{Ban}$, to the case when $n = 1$ and the coefficient bimodule is a dual bimodule (see \hyperref[sec:7.2]{VII.\S 2}).
+
+Here we remind the reader (cf. Introduction) that we are not setting out to throw light on a fairly complete range of cohomology problems; there is a whole lot of questions, including some of those on which there has been much intensive work, that remain to a large extent outside the framework of our account. All the same, some of them deserve at least a mention. Thus, for example, when considering derivations and perturbations one can check that the following question arises.
+
+QUESTION 3. What are the locally convex (primarily Banach) algebras $A$ for which $\mathcal{H}^n(A, A) = 0$ when $n = 1, 2$ and/or 3?; for all $n$?
+
+There are certain interesting variations on this question that are obtained by replacing $A$ as the coefficient bimodule by some algebra containing $A$, such as when $\Phi = \cat{Ban}$, the algebra of double centralizers $\Delta(A)$, the second dual algebra $A^{**}$ with the Arens multiplication (see [\hyperref[bib:23]{23}] about both, and the relations between them) and so on. If $A$ is a Banach operator algebra on the Banach space $E$ (for example the realization of a $C^*$-algebra), then one can consider a similar question about the groups $\mathcal{H}^n(A, \mathcal{B}(E))$.
+
+Separate results about Question 3 and its variations will be given in \hyperref[subsec:3.4.3]{III.\S 4.3}; see the end of the next section and also the Notes to this chapter for some other results.
+
+\booksubsection[subsec:1.3.2]{3.2.}{Some remarks on "direct methods"}
+\begin{smallblock}
+\begin{proposition}{3.8}\label{prop:1.3.8}
+Let $A$ be a Banach algebra with a left bounded approximate identity $(e_{\nu}; \nu \in \Lambda)$, let $X$ be a right annihilator Banach $A$-bimodule and $X^*$ be its dual bimodule (see \hyperref[subsec:0.3.2]{0.\S 3.2}). Then for all $n > 0$, $\mathcal{H}^n(A, X^*) = 0$.
+\end{proposition}
+% === SOURCE PAGE P92 (printed 75) ===
+\begin{hproof}
+Given a cocycle $f \in Z^n(A, X^*)$ we consider $g_{\nu} \in C^{n-1}(A, X^*)$ where \allowbreak$g_{\nu}(a_1, \ldots, a_{n-1}) = f(e_{\nu}, a_1, \ldots, a_{n-1})$ $\forall a_1, \ldots, a_{n-1} \in A$, $\nu \in \Lambda$. Since the Banach space $C^{n-1}(A, X^*)$ is obviously dual to $C^{n-1}(A, X)$ and the net $(g_{\nu}; \nu \in \Lambda)$ is bounded with respect to the norm, it has a subnet $(g_{\mu}; \mu \in \Lambda')$ that is weak $*$-convergent to a certain cochain $g$. Further $X$ being right annihilator implies that $X^*$ is left annihilator; therefore
+\begin{multline*}
+\delta g_{\nu}(a_1, \ldots, a_n) = \sum_{k=1}^{n-1} (-1)^k g_{\nu}(a_1, \ldots, a_k a_{k+1}, \ldots, a_n) + \\
++ (-1)^n g_{\nu}(a_1, \ldots, a_{n-1}) \cdot a_n = \\
+= -\delta f(e_{\nu}, a_1, \ldots, a_n) - f(e_{\nu} a_1, a_2, \ldots, a_n) = \\
+= -f(e_{\nu} a_1, a_2, \ldots, a_n).
+\end{multline*}
+The form of the right outer multiplication on the dual bimodule implies that
+\[
+\lim_{\mu} \langle \delta g_{\mu}(a_1, \ldots, a_n), x \rangle = \langle \delta g(a_1, \ldots, a_n), x \rangle
+\]
+for any $x \in X$; hence $\lim_{\mu} \delta g_{\mu} = \delta g$ in the weak $*$-topology on the space $C^n(A, X^*)$ dual to $C^n(A, X)$. Since $\lim_{\mu} e_{\mu} a_1 = a_1$ in $A$, this means that $f = \delta(-g)$.
+\end{hproof}
+
+Although the fact that we have just established is, possibly, not so interesting in itself, we have given the relevant argument for two reasons. Firstly, it is already clear that the assumption that the coefficient bimodule is a dual bimodule noticeably facilitates the proof that certain cohomology groups are trivial (for more details about the homological invariants of dual (bi)modules see \hyperref[chap:7]{Ch.VII}). Secondly, this is the simplest example of a proof that these groups are trivial by "direct methods" working with the cocycles in the standard complex (cf. Introduction).
+
+More complicated results can be obtained by "direct methods" using more refined techniques for working with cocycles. Although any detailed account of this is not the aim of our study (in this connection see the monograph by Johnson [\hyperref[bib:3]{3}] and the survey by Ringrose [\hyperref[bib:155]{155}]), we nevertheless mention several typical methods.
+
+\degsub{1^{\circ}.}{deg:1.3.2.1}\textit{Normalization}
+
+In solving the equation $f = \delta g$ it is obviously all right to replace a given cocycle by one homologous to it that may turn out to be more convenient. Let $A$ be an algebra with an identity; we say that the cochain $f \in C^n(A, X)$ is \emph{normalized} (\emph{centrally normalized}, respectively) if $f(a_1, \ldots, a_n) = 0$, whenever one of the arguments is a multiple of the identity (belongs to the centre of $A$, respectively). Further, Hochschild proved that every cocycle is cohomologous to a normalized cocycle (see Problem III.4.10 later on, where it is suggested that this assertion could be obtained as a consequence of certain general constructions). The following is due to Kadison and Ringrose.
+
+% === SOURCE PAGE P93 (printed 76) ===
+\begin{assertion}{3.9}\label{ass:1.3.9}
+Let $A$ be a $C^*$-algebra with an identity and let $X$ be a dual $A$-bimodule. Then every $f \in Z^n(A, X)$, $n > 0$ is cohomologous to a centrally normalized cocycle.
+\end{assertion}
+
+\degsub{2^{\circ}}{deg:1.3.2.2}\textit{Reduction to a functional equation on a group and fixed-point theorems} (Johnson [\hyperref[bib:3]{3}, \S\S 2, 3])
+
+Let $G$ be a bounded subset in the Banach algebra $A$ which is a multiplicative group and has a linear span that is dense in $A$. For example, a "sufficiently large" subgroup of the group of unitary elements in a $C^*$-algebra or the "natural basis" in $l_1(\Gamma)$ where $\Gamma$ is discrete. Then it can be shown by simple calculations that a one-dimensional cochain $D: A \to X$, where $X$ is a Banach $A$-bimodule, is a cocycle $\Leftrightarrow$ the function $\Phi: G \to X$ given by $s \mapsto D(s) \cdot s^{-1}$, satisfies the identity
+\begin{equation}\label{eq:1.3.1p}
+\Phi(st) = \Phi(s) + s \circ \Phi(t),\tag{$1'$}
+\end{equation}
+where $s \circ x = s \cdot x \cdot s^{-1}$, $\forall s, t \in G$, $x \in X$. Moreover $D$ has the form $\delta x$ for a certain $x \in A \Leftrightarrow$ this function has the form
+\begin{equation}\label{eq:1.3.2p}
+\Phi(s) = s \circ x - x; \quad s \in G.\tag{$2'$}
+\end{equation}
+Thus, in this situation, the conclusion $D = \delta x$ can be obtained from $\delta D = 0$, by deducing ($2'$) from ($1'$). For each $s \in G$ we consider further the map $T_s: X \to X$ given by $y \mapsto s \circ y - \Phi(s)$. It is easy to verify that $\{T_s: s \in G\}$ is a subgroup of the group of affine (preserving convex combinations) transformations of the space $X$, and $\Phi$ satisfies ($2'$) for $x \in X \Leftrightarrow x$ is a common fixed point of this subgroup. This enables us to prove that $\mathcal{H}^n(A, X) = 0$ when $n = 1$ and as a consequence (cf. Problem I.3.5) for large $n$, for certain $A$ and dual $X$ by using fixed-point theorems of the type proved by Ryll-Nardzewski [\hyperref[bib:159]{159}].
+
+\degsub{3^{\circ}.}{deg:1.3.2.3}\textit{Reduction to normal cohomologies}
+
+This method is effective for $C^*$-algebras and especially effective for von Neumann algebras.
+
+Let $A$ be a $C^*$-algebra realized on $H$ (\hyperref[subsec:0.1.4]{0.\S 1.4}.$3^{\circ}$) and let $X$ be a dual $A$-bimodule; we say $X$ is \emph{normal} if for each $x \in X$ the operators $a \mapsto a \cdot x$ and $a \mapsto x \cdot a$ from $A$ into $X$ are continuous in the ultra-weak topology in $A$ (\emph{ibid.}) and the weak $*$-topology in $X$. The (continuous) cochain $f \in C^n(A, X)$, where $X$ is a normal bimodule, is said to be \emph{normal} if this $n$-linear operator is separately continuous with respect to these same topologies on $A$ and $X$.
+
+The normal cochains form a subspace $C_w^n(A, X)$ in $C^n(A, X)$. All these, together with the coboundary operators, form a subcomplex
+\[
+0 \longrightarrow X = C_w^0(A, X) \longrightarrow C_w^1(A, X) \longrightarrow \dots \qquad (\widetilde{\St}_A^w(X))
+\]
+of the standard complex $\widetilde{\St}_A(X)$. Kadison and Ringrose suggested the following.
+
+\begin{definition}{3.10}\label{def:1.3.10}
+The $n$-dimensional cohomology of the complex $\widetilde{\St}_A^w(X)$ is denoted by $\mathcal{H}_w^n(A, X)$ and called the \emph{$n$-dimensional normal
+% === SOURCE PAGE P94 (printed 77) ===
+cohomology group} of the (operator) algebra $A$ with coefficients in the (normal) $A$-bimodule $X$.
+\end{definition}
+
+The usefulness of normal cohomology depends on the fact that, on the one hand, it is sometimes easier to work with than with the "usual" cohomology and, on the other, that the "usual" cohomology is often expressed as a normal cohomology. This is obvious from the following assertion.
+
+\begin{assertion}{3.11}\label{ass:1.3.11}
+Let $\overline{A}$ be the closure of $A$ in the weak operator topology on the space $\mathcal{B}(H)$, let $i: A \to \overline{A}$ be the natural embedding and let $X$ be a normal $\overline{A}$-bimodule. Then for any $n > 0$ there exist isomorphisms
+\[
+\mathcal{H}_w^n(A, i^*(X)) \simeq \mathcal{H}^n(A, i^*(X)) \simeq \mathcal{H}_w^n(\overline{A}, X).\footnotemark
+\]
+\footnotetext{In fact, it was recently proved by the author that $\mathcal{H}_w^n(A, X) = \mathcal{H}^n(A, X)$ for all $A$-bimodules $X$ (submitted to Mat. Sbornik in March 1988).}
+\end{assertion}
+Among the results that can be obtained by this method we indicate the following.
+
+\begin{assertion}{3.12}\label{ass:1.3.12}
+Let $A$ be a von Neumann algebra of type I. Then $\mathcal{H}^n(A, X) = 0$, for any normal $A$-bimodule $X$ and all $n > 0$; in particular $\mathcal{H}^n(A, A) = 0$.
+\end{assertion}
+Certain other results about normal coefficients will be mentioned at the end of \hyperref[chap:7]{Ch.VII}.
+\end{smallblock}
+
+\notessection[sec:1.notes]
+\S 1.\quad The Wedderburn theorem (1905) lies at the heart of all extension problems. The first work on extensions of (infinite-dimensional) Banach algebras was apparently the paper by Feldman [\hyperref[bib:180]{180}] (1951) in which, among other results, an example was constructed of an extension that does not split, namely a one-dimensional annihilator extension of the algebra $l_2$. Subsequently Bade and Curtis [\hyperref[bib:65]{65}] introduced the concept of an algebraically split (in their terminology - decomposable) extension and remarked that the extension constructed by Feldman nevertheless splits algebraically.
+
+A notable advance was the next paper by Bade and Curtis [\hyperref[bib:66]{66}] in which a whole series of results on splittability was obtained - positive and negative - by a single method based on estimating the norms of idempotents in the algebra $\algU$ in question. There, in particular, it was shown that, for commutative radical extensions of the algebra $C(\Omega)$ (where $\Omega$ is compact), the properties of splittability and algebraic splittability are equivalent and both hold in any of the following situations: (i) $\Omega$ is extremely disconnected; (ii) $\Omega$ is completely disconnected and the extension is nilpotent; (iii) the extension is
+% === SOURCE PAGE P95 (printed 78) ===
+finite-dimensional. In this same paper two examples were constructed of extensions that were not algebraically split; in one of them the quotient algebra $A = c$ and in the other $(\Rad \algU)^3 = 0$.
+
+The finite-dimensional extensions of certain Banach algebras, including $C(\Omega)$ and $\mathcal{A}(\mathbf{D})$ were described in [\hyperref[bib:190]{190}, Theorem 3].
+
+The results of \hyperref[subsec:1.1.2]{I.\S 1.2} (where most of the basic ideas are concentrated) were obtained by Hochschild [\hyperref[bib:206]{206}] in the purely algebraic context and by Kamowitz [\hyperref[bib:107]{107}] for Banach algebras; later on Johnson [\hyperref[bib:94]{94}] essentially reached the same conclusions as Kamowitz independently.
+
+The results of \hyperref[subsec:1.1.3]{I.\S 1.3} were obtained by the author (see [\hyperref[bib:191]{191}, \hyperref[bib:192]{192}, \hyperref[bib:193]{193}] where always $\Phi = \cat{Ban}$). The theorem about algebras with bounded approximate identities in bi-ideals of finite codimension (see \hyperref[exer:1.1.23]{Exercise I.1.23} and \hyperref[rem:1.1.24]{Remark I.1.24}) that generalizes the above-mentioned result of Bade and Curtis about the algebras $C(\Omega)$ was proved in [\hyperref[bib:193]{193}], and independently by Johnson [\hyperref[bib:94]{94}]. Exercise I.1.29 is Theorem 9 in [\hyperref[bib:192]{192}]. The property of the unit ball in $A$, indicated in \hyperref[prop:1.1.19]{Proposition I.1.19}, was called the $S$-property in [\hyperref[bib:191]{191}]. Subsequently this same property (together with the same $l_p$ as the "standard" example) flared up again when considering those algebras with bounded approximate identities in which the bi-ideals of finite codimension have closed complementary subalgebras (Johnson [\hyperref[bib:94]{94}, p.874 - 875]).
+
+\S 2.\quad Derivations served as the basic stimulus for studying cohomology groups in the paper by Kadison and Ringrose [\hyperref[bib:127]{127}] and this initiated a series of papers on the cohomology of operator algebras; see also the report of Kadison [\hyperref[bib:125]{125}] at the Congress in 1970 and the survey by Ringrose [\hyperref[bib:155]{155}].
+
+The majority of the results about derivations of Banach algebras mentioned in \hyperref[subsec:1.2.1]{I.\S 2.1} are set out (often in greater generality) in [\hyperref[bib:1]{1}]. The material about lifting derivations was taken, with inessential modifications, from Ringrose [\hyperref[bib:155]{155}].
+
+The question of the stability of perturbations (sometimes, however, used in a somewhat different sense) was apparently first raised in the paper of Kadison and Kastler [\hyperref[bib:125]{125}]. It was then investigated in a number of papers, among which (along with those mentioned in the basic text) we select the articles by Christensen [\hyperref[bib:226]{226}, \hyperref[bib:227]{227}]
+
+Some applications of the one-dimensional cohomology groups of operator algebras to the study of semigroups, that are important for the mathematical apparatus of Quantum Mechanics, were described in the papers by Lindblad [\hyperref[bib:132]{132}] and Christensen and Evans [\hyperref[bib:119]{119}].
+
+\S 3.\quad The first substantial result, in an explicit form, on the cohomology groups of Banach algebras was Kamowitz's theorem on the triviality of the groups $\mathcal{H}^n(A, X)$ for $A = C(\Omega)$, $n = 1$ and 2 and commutative $X$. While speaking of early results we ought also to mention the work of Guichardet [\hyperref[bib:84]{84}] in which a similar fact was established with specific assumptions about $A$ (automatically satisfied by separable $C^*$-algebras) for reflexive semiscalar $X$ and the same $n$.
+
+Now we give some results about cohomology groups that are basically about the third of the questions posed in \hyperref[subsec:1.3.1]{I.\S 3.1} and are obtained by "direct methods".
+
+The triviality of the groups $\mathcal{H}^n(A, A)$ for all $n > 0$ was also
+% === SOURCE PAGE P96 (printed 79) ===
+established, apart from the cases noted in the main text of this and the third chapter, for a number of algebras including $C(\Omega)$, where $\Omega$ is a metrizable compact space, and $M(G)$, where $G$ is an amenable group (see \hyperref[chap:appB]{Appendix B}). A similar fact holds in the classes $l_p$ and $\Schatten_p \Leftrightarrow p = 1$. All these results are due to Johnson [\hyperref[bib:97]{97}].
+
+Question 3 for operator algebras and $n = 1$ (derivations) has a fairly rich history. At the heart is Kaplansky's theorem which asserts that all derivations of von Neumann algebras of type 1 are inner [\hyperref[bib:108]{108}]. The important problem of extending this theorem to all von Neumann algebras was solved (positiviely) by Sakai [\hyperref[bib:160]{160}] and Kadison [\hyperref[bib:124]{124}]; however, it is not known whether $\mathcal{H}^n(A, A) = 0$ is always true for an arbitrary von Neumann algebra and $n > 1$ (cf. \hyperref[ass:1.3.12]{Assertion I.3.12}). There are, of course, $C^*$-algebras $A$ with $\mathcal{H}^1(A, A) \neq 0$; such as, for example, $\mathcal{K}(H)$; however $\mathcal{H}^n(\mathcal{K}(H), \mathcal{K}(H)) = 0$ when $n > 1$ (Johnson [\hyperref[bib:95]{95}]). At the same time for a wide class of $C^*$-algebras $A$ the group $\mathcal{H}^n(A, \Delta(A))$ is always trivial, where $\Delta(A)$ is the algebra of double centralizers. Akemann, Elliott, Pedersen and Tomijama [\hyperref[bib:221]{221}] established this fact for the so-called continuous trace $C^*$-algebras with paracompact spectrum (see also the recent paper by Phillips and Raeburn [\hyperref[bib:184]{184}]). It is not known whether $\mathcal{H}^1(A, \mathcal{B}(H)) = 0$ is always true for a $C^*$-subalgebra of $\mathcal{B}(H)$; it has been established for a wide class of algebras by Christensen [\hyperref[bib:117]{117}, \hyperref[bib:118]{118}].
+
+\hyperref[ass:1.3.9]{Assertion I.3.9} about central normalization is Theorem 3.4 from [\hyperref[bib:127]{127}]. \hyperref[ass:1.3.11]{Assertion I.3.11} was obtained simultaneously by Johnson, Kadison and Ringrose [\hyperref[bib:99]{99}], (see also [\hyperref[bib:155]{155}, Lemma 6.1 and Theorem 6.6]; another proof was given by Craw [\hyperref[bib:123]{123}]. \hyperref[ass:1.3.12]{Assertion I.3.12} is Corollary 6.5 from [\hyperref[bib:99]{99}].
