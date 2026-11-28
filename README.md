@@ -8,6 +8,7 @@ This repository collects high-fidelity LaTeX retypesettings of mathematics textb
 
 | 目录 / Directory | 书名 / Title | 原作者 / Authors |
 |---|---|---|
+| [`helem-banach-algebra-homology/`](helem-banach-algebra-homology/README.md) | The Homology of Banach and Topological Algebras | A. Ya. Helemskii |
 | `atiyah-macdonald/` | Introduction to Commutative Algebra（交换代数导引） | Atiyah & Macdonald |
 | `yosida-functional-analysis/` | Functional Analysis（泛函分析） | Kōsaku Yosida |
 | `conway-gtm96/` | A Course in Functional Analysis（泛函分析教程，GTM 96） | John B. Conway |
