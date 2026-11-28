@@ -1,7 +1,6 @@
 \documentclass[11pt,a4paper,openright,twoside]{book}
 
 % ============ 宏包 ============
-\usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage{xcolor}
@@ -16,9 +15,16 @@
 \usepackage{thmtools}
 \usepackage{tikz-cd}
 \usepackage{etoolbox}
+\usepackage{needspace}
 \usepackage{hyperref}
 \usepackage{cleveref}
 \usepackage{chngcntr}
+
+% bibliography/index environments normally create unnumbered headings themselves;
+% References is headed in the main file, while the Index entry belongs at its start.
+\makeatletter
+\patchcmd{\thebibliography}{\chapter*{\bibname}}{}{}{\PackageError{main}{Could not suppress bibliography heading}{}}
+\makeatother
 
 % 设置英文名称
 \ctexset{
@@ -71,6 +77,20 @@
 \newtheorem{example}{Example}[section]
 \renewcommand{\theexample}{\arabic{example}} % 原书 Example 按节独立编号
 \newtheorem*{example*}{Example}
+% 计数器按节重置，PDF 锚点也必须包含节号，避免同编号对象互相覆盖。
+\renewcommand*{\theHtheorem}{\theHchapter.\arabic{section}.\arabic{theorem}}
+\renewcommand*{\theHcorollarynum}{\thesection.\arabic{corollarynum}}
+\renewcommand*{\theHlemma}{\thesection.\arabic{lemma}}
+\renewcommand*{\theHexercise}{\thesection.\arabic{exercise}}
+\renewcommand*{\theHexample}{\thesection.\arabic{example}}
+% Keep a numbered heading and its hyperlink anchor together when a page is nearly full.
+\AtBeginEnvironment{theorem}{\Needspace{3\baselineskip}}
+\AtBeginEnvironment{proposition}{\Needspace{3\baselineskip}}
+\AtBeginEnvironment{corollary}{\Needspace{3\baselineskip}}
+\AtBeginEnvironment{corollarynum}{\Needspace{3\baselineskip}}
+\AtBeginEnvironment{lemma}{\Needspace{3\baselineskip}}
+\AtBeginEnvironment{exercise}{\Needspace{3\baselineskip}}
+\AtBeginEnvironment{example}{\Needspace{3\baselineskip}}
 \theoremstyle{remark}
 \newtheorem*{remark}{Remark}
 \newtheorem*{remarks}{Remarks}
@@ -84,7 +104,6 @@
 \hypersetup{
     colorlinks=true,
     linkcolor=linkblue,
-    hyperindex=true,
     pdfauthor={Hideyuki Matsumura},
     pdftitle={Commutative Ring Theory},
     pdfsubject={Commutative Algebra}
@@ -152,7 +171,8 @@
 \providecommand{\blank}{{-}}
 
 % 索引
-\makeindex
+\makeindex[intoc]
+\indexprologue[\bigskip]{\small\textbf{Bold page numbers indicate definitions.}}
 
 % ============ 文档开始 ============
 \begin{document}
@@ -182,12 +202,14 @@
 \begin{center}
     \small
     \noindent\textbf{关于本重排版 / About this edition}\\[0.5em]
-    本文件为《Commutative Ring Theory》一书的中文非官方 \LaTeX{} 重排版, 内容忠实于\\
-    Cambridge University Press 1986 年英文版 (Miles Reid 翻译), 未作任何内容删改.\\
+    本文件为《Commutative Ring Theory》一书的中文非官方 \LaTeX{} 重排版, 以\\
+    Cambridge University Press 英文版 (Miles Reid 翻译) 为底本; 扫描版权页载 1986 年初版、\\
+    1989 年平装修订版、2006 年第九次印刷及 2008 年数字印刷.\\
     重排版仅用于学习交流, 原书版权归 Hideyuki Matsumura 与 Cambridge University Press 所有.\\
     \vspace{0.5cm}
     Original edition: \textit{Commutative ring theory}, translated by M.\ Reid,\\
-    Cambridge Studies in Advanced Mathematics 8, Cambridge University Press, 1986.
+    Cambridge Studies in Advanced Mathematics 8, Cambridge University Press, 1986;\\
+    paperback revised edition, 1989; ninth printing, 2006; digital printing, 2008.
 \end{center}
 
 % 重排前言
@@ -201,14 +223,14 @@
 
 本次重排工作的要点如下:
 \begin{enumerate}
-  \item \textbf{完全忠于原书内容}: 节 (§) 的划分、定理编号 (如 Theorem~\ref{thm:7.1} 指 §7 的第 1 个定理)、证明过程、习题安排与解答均严格遵从 1986 年英文版, 未作任何删改.
+  \item \textbf{以原书为底本}: 节 (§) 的划分、定理编号 (如 Theorem~\ref{thm:7.1} 指 §7 的第 1 个定理)、证明过程、习题安排与解答均按 1986 年英文版重排, 并校正核实的转录差异.
   \item \textbf{采用 \LaTeX{} 专业排版}: 数学公式清晰锐利, 正文行距与页边距经过仔细调整, 适合屏幕阅读和打印.
-  \item \textbf{补充超链接}: 在 PDF 版本中, 目录、交叉引用、定理编号、参考文献与索引页码均为可点击超链接.
-  \item \textbf{分章推进}: 全书共 11 章、33 节及 3 个附录, 每章开头附有原书的章节引言, 本重排版按章节逐次完成.
+  \item \textbf{补充超链接}: 在 PDF 版本中, 目录、带标签交叉引用、命令型文献引用与索引页码均可点击跳转.
+  \item \textbf{全书结构}: 共 11 章、33 节及 3 个附录, 每章开头附有原书的章节引言.
 \end{enumerate}
 
 \noindent\textbf{关于版权}\\
-本项目严格遵循"只重排形式、不改变内容"的原则:
+本项目以忠实重排原书内容为目标, 并根据原书页图校正已核实的转录错误:
 \begin{itemize}
   \item 原书版权归作者及原出版社所有, 本重排版并非官方版本, 也不声称拥有任何内容版权.
   \item 重排版的 \LaTeX{} 源码开源共享, 其目的仅在于提供一种现代化的排版实现, 方便数学爱好者自行打印和学习.
@@ -252,8 +274,9 @@
 
 % ============ 习题解答 ============
 \backmatter
-\chapter*{Solutions and hints for exercises}
-\addcontentsline{toc}{chapter}{Solutions and hints for exercises}
+\chapter*{Solutions and hints for the exercises}
+\markboth{Solutions and hints for the exercises}{Solutions and hints for the exercises}
+\addcontentsline{toc}{chapter}{Solutions and hints for the exercises}
 \input{solutions1}
 \input{solutions2}
 \input{solutions3}
@@ -267,11 +290,11 @@
 
 % ============ 参考文献 ============
 \chapter*{References}
+\markboth{References}{References}
 \addcontentsline{toc}{chapter}{References}
 \input{references}
 
 % 索引
 \printindex
-\addcontentsline{toc}{chapter}{Index}
 
 \end{document}
