@@ -1,0 +1,479 @@
+% Chapter Six, section 7. Source physical 339 (section heading) through 345 (above section 8).
+\SpanSection{7}{sec:6.7}{Presheaves}
+\setcounter{footnote}{0}
+
+In this section the Čech construction will be introduced. Because of the
+ultimate applications, we define the Čech cohomology of a space not merely
+for coefficients in a module, but, more generally, for coefficient modules
+which may vary from one point of $X$ to another. This leads to the concepts
+of presheaf and sheaf. We shall introduce these and give the definition of
+the Čech cohomology of a space with coefficients in a presheaf. Applications
+will be given in the next two sections.
+
+A \SpanAnchor{idx:presheaf}\emph{presheaf} $\Gamma$ of $R$ modules on a
+topological space $X$ is a contravariant functor from the category of open
+subsets $U$ of $X$ and inclusion maps $U\subset V$ to the category of
+$R$ modules such that $\Gamma(\varnothing)=0$. Thus $\Gamma$ assigns to
+every open subset $U\subset X$ an $R$ module $\Gamma(U)$ and to every
+inclusion map $U\subset V$ a homomorphism
+$\rho_{UV}\colon\Gamma(V)\to\Gamma(U)$, called the
+\SpanAnchor{idx:presheaf-restriction}\emph{restriction map}, such that
+\[
+  \begin{aligned}
+  \rho_{UU}&=1_{\Gamma(U)}\\
+  \rho_{UW}&=\rho_{UV}\circ\rho_{VW}\colon\Gamma(W)\to\Gamma(U)
+  \qquad U\subset V\subset W
+  \end{aligned}
+\]
+Given $\gamma\in\Gamma(V)$ and $U\subset V$, we use $\gamma\mid U$ to
+denote the image $\rho_{UV}(\gamma)\in\Gamma(U)$.
+
+In a similar manner, we define presheaves on $X$ with values in any
+category. We are interested primarily in the case of a presheaf of modules
+or of cochain complexes. Following are some examples.
+
+\SpanItem{1}{item:6.7.1}{}
+Given an $R$ module $G$, the \SpanAnchor{idx:constant-presheaf}\emph{constant
+presheaf $G$} on $X$ assigns to every nonempty open $U\subset X$, the
+module $G$ (and to $\varnothing$ the trivial module).
+
+\SpanItem{2}{item:6.7.2}{}
+Given a subset $A\subset X$, the
+\SpanAnchor{idx:relative-alexander-presheaf}\emph{relative Alexander presheaf
+of $(X,A)$ with \SpanSource{340}coefficients $G$}, denoted by
+$C^*(\cdot,\cdot\cap A;G)$, assigns to an open $U\subset X$ the cochain
+complex $C^*(U,U\cap A;G)$.
+
+\SpanItem{3}{item:6.7.3}{}
+The \SpanAnchor{idx:relative-singular-presheaf}\emph{relative singular
+presheaf of $(X,A)$ with coefficients $G$}, denoted by
+$\Delta^*(\cdot,\cdot\cap A;G)$, assigns to an open $U\subset X$ the
+cochain complex $\Delta^*(U,U\cap A;G)$ equal to the subcomplex of
+$\operatorname{Hom}(\Delta_*(U),G)$ of cochains locally zero on $U\cap A$
+(i.e. cochains that are zero on $\Delta_*(\mathfrak U)$ for some open
+covering $\mathfrak U$ of $U\cap A$).
+
+Given two presheaves $\Gamma$ and $\Gamma'$ on $X$ taking values in the
+same category, a \SpanAnchor{idx:presheaf-homomorphism}\emph{homomorphism}
+$\alpha\colon\Gamma\to\Gamma'$ is defined to be a natural transformation
+from $\Gamma$ to $\Gamma'$. It is then clear that there is a category of
+presheaves on $X$ with values in any fixed category and homomorphisms
+between them. In particular, there is a category of presheaves of modules
+and a category of presheaves of cochain complexes. If
+$\alpha\colon\Gamma\to\Gamma'$ is a homomorphism of presheaves of modules
+(or cochain complexes), it is clear how to define $\ker\alpha$,
+$\operatorname{im}\alpha$, and $\operatorname{coker}\alpha$ so as to be
+presheaves of modules (or cochain complexes) on $X$. Therefore it is
+meaningful to consider exact sequences of presheaves of modules
+(or cochain complexes) on $X$.
+
+If $\Gamma$ and $\Gamma'$ are presheaves of modules (or cochain complexes)
+on $X$, their \SpanAnchor{idx:presheaf-tensor-product}\emph{tensor product}
+$\Gamma\otimes\Gamma'$ is the presheaf of modules (or cochain complexes)
+on $X$ such that for open $U\subset X$
+\[
+  (\Gamma\otimes\Gamma')(U)=\Gamma(U)\otimes\Gamma'(U)
+\]
+
+Consider two examples.
+
+\SpanItem{4}{item:6.7.4}{}
+There is a homomorphism
+\[
+  \tau\colon C^*(\cdot,\cdot\cap A;G)\to\Delta^*(\cdot,\cdot\cap A;G)
+\]
+such that if $\varphi\in C^q(U,U\cap A;G)$ and $\sigma\colon\Delta^q\to U$,
+then $\tau(\varphi)(\sigma)={}$\hfill\break
+$\varphi(\sigma(p_0),\ldots,\sigma(p_q))$, where
+$p_0,\ldots,p_q$ are the vertices of $\Delta^q$.
+
+\SpanItem{5}{item:6.7.5}{}
+There is a homomorphism
+\[
+  \tau\colon C^*(\cdot,\cdot\cap A;R)\otimes G\to C^*(\cdot,\cdot\cap A;G)
+\]
+such that if $\varphi\in C^q(U,U\cap A;R)$ and $g\in G$, then
+\[
+  \tau(\varphi\otimes g)(x_0,\ldots,x_q)=\varphi(x_0,\ldots,x_q)g
+  \qquad x_i\in U
+\]
+
+Similar to the concept of presheaf on $X$ with values in a category is
+the concept of sheaf on $X$ with values in a category. We are interested
+only in sheaves of modules, and for this case the following formulation
+will do.
+
+Let $\Gamma$ be a presheaf of modules on $X$. If $\mathfrak U=\{U\}$ is a
+collection of open subsets of $X$, a
+\SpanAnchor{idx:compatible-presheaf-family}\emph{compatible $\mathfrak U$ family
+of $\Gamma$} is an indexed family $\{\gamma_U\in\Gamma(U)\}_{U\in\mathfrak U}$
+such that
+\[
+  \gamma_U\mid U\cap U'=\gamma_{U'}\mid U\cap U'\qquad U,U'\in\mathfrak U
+\]
+The presheaf $\Gamma$ is said to be a \SpanAnchor{idx:sheaf}\emph{sheaf} if
+both the following conditions hold:
+\begin{SpanLetterList}
+\item \SpanSource{341}\SpanAnchor{presheaf:sheaf-separation}%
+Given a collection $\mathfrak U$ of open subsets of $X$ with
+$V=\bigcup_{U\in\mathfrak U}U$ and given $\gamma\in\Gamma(V)$ such that
+$\gamma\mid U=0$ for all $U\in\mathfrak U$, then $\gamma=0$.
+\item \SpanAnchor{presheaf:sheaf-gluing}%
+Given a collection $\mathfrak U$ of open subsets of $X$ with
+$V=\bigcup_{U\in\mathfrak U}U$ and given a compatible $\mathfrak U$ family
+$\{\gamma_U\}_{U\in\mathfrak U}$, there is an element $\gamma\in\Gamma(V)$
+such that $\gamma\mid U=\gamma_U$ for all $U\in\mathfrak U$.
+\end{SpanLetterList}
+It follows from \SpanPendingLink{presheaf:sheaf-separation}{(a)} that the
+element $\gamma$ in \SpanPendingLink{presheaf:sheaf-gluing}{(b)} is unique.
+
+We now associate to every presheaf $\Gamma$ of modules another presheaf
+$\hat\Gamma$, called its completion, whose elements are compatible
+families of $\Gamma$. Given a collection of open sets $\mathfrak U=\{U\}$,
+let $\Gamma(\mathfrak U)$ be the module of compatible $\mathfrak U$ families
+of $\Gamma$. If $\mathfrak V$ is another collection of open sets which
+refines $\mathfrak U$, there is a homomorphism
+$\Gamma(\mathfrak U)\to\Gamma(\mathfrak V)$ which assigns to a compatible
+$\mathfrak U$ family $\{\gamma_U\}$ the compatible $\mathfrak V$ family
+$\{\gamma'_V\}$ such that if $V\in\mathfrak V$ is contained in $U\in\mathfrak U$,
+then $\gamma'_V=\gamma_U\mid V$ ($\gamma'_V$ is uniquely defined by this
+condition because of the compatibility of $\{\gamma_U\}$). As $\mathfrak U$
+varies over the family of open coverings of a fixed open set $W\subset X$,
+the collection $\{\Gamma(\mathfrak U)\}$ is a direct system of modules,
+and we define
+\[
+  \SpanAnchor{sym:presheaf-completion}\hat\Gamma(W)=\lim\nolimits_{\to}\{\Gamma(\mathfrak U)\}
+\]
+If $W'\subset W$ and $\mathfrak U$ is an open covering of $W$, then
+$\mathfrak U'=\{U\cap W'\mid U\in\mathfrak U\}$ is an open covering of $W'$
+which refines $\mathfrak U$. Hence there is a homomorphism
+$\Gamma(\mathfrak U)\to\Gamma(\mathfrak U')$ which defines (by passage to the
+limit) a homomorphism $\hat\Gamma(W)\to\hat\Gamma(W')$. A trivial verification
+shows that $\hat\Gamma$ is a presheaf [if $\mathfrak U=\{\varnothing\}$, then
+trivially $\Gamma(\mathfrak U)=0$, and so $\hat\Gamma(\varnothing)=0$].
+There is a natural homomorphism $\alpha\colon\Gamma\to\hat\Gamma$ such
+that $\alpha$ assigns to $\gamma\in\Gamma(V)$ the element of $\hat\Gamma(V)$
+represented by the compatible $\mathfrak V$ family $\{\gamma\}$, where
+$\mathfrak V$ consists solely of $V$. The presheaf $\hat\Gamma$ is called
+the \SpanAnchor{idx:presheaf-completion}\emph{completion} of $\Gamma$. It
+depends only on the values $\Gamma(U)$ for small open sets $U\subset X$.
+
+\SpanItem{6}{item:6.7.6}{Lemma}
+\emph{A presheaf $\Gamma$ is a sheaf if and only if}
+\[
+  \alpha\colon\Gamma\approx\hat\Gamma
+\]
+
+\smallskip\noindent\textbf{\textsc{Proof}}\quad
+In fact, condition \SpanPendingLink{presheaf:sheaf-separation}{(a)} above
+is satisfied if and only if $\alpha$ is a monomorphism. If condition
+\SpanPendingLink{presheaf:sheaf-gluing}{(b)} is satisfied, $\alpha$ is an
+epimorphism. If $\alpha$ is an isomorphism, then
+\SpanPendingLink{presheaf:sheaf-gluing}{(b)} is satisfied.\quad\(\blacksquare\)\SpanAnchor{idx:sheaf-end}
+
+\SpanItem{7}{item:6.7.7}{Example}
+The constant presheaf $G$ defined by a module $G$ is not generally a
+sheaf [if $U$ is a disconnected open set, $G(U)\not\approx\hat G(U)$].
+
+\SpanItem{8}{item:6.7.8}{Example}
+If $C^*$ is the relative Alexander presheaf of $(X,A)$ (with some coefficient
+module $G$), the kernel of $\alpha\colon C^*\to\hat C^*$ is $C_0^*$ (the
+locally zero functions). To show that $\alpha$ satisfies condition
+\SpanPendingLink{presheaf:sheaf-gluing}{(b)} (and hence induces an isomorphism
+$\bar C^*\approx\hat C^*$), let $\varphi'\in\hat C^q(V,V\cap A)$ and assume
+$\varphi'$ represented by a compatible $\mathfrak U$ family
+$\{\varphi_U\}_{U\in\mathfrak U}$, where $\mathfrak U$ is an open covering of
+$V$. Then $\varphi_U\colon U^{q+1}\to G$ for $U\in\mathfrak U$ is locally
+zero on $U\cap A$ and
+\[
+  \varphi_U\mid(U\cap U')^{q+1}=\varphi_{U'}\mid(U\cap U')^{q+1}
+  \qquad U,U'\in\mathfrak U
+\]
+\leavevmode\SpanSource{342}%
+Therefore there is a function $\varphi\colon V^{q+1}\to G$ such that
+$\varphi\mid U^{q+1}=\varphi_U$ for $U\in\mathfrak U$ and
+$\varphi(x_0,\ldots,x_q)=0$ if $x_0,\ldots,x_q$ do not all lie in some
+element of $\mathfrak U$. Then $\varphi$ is locally zero on $A$, whence
+$\varphi\in C^q(V,V\cap A)$ and $\alpha(\varphi)=\varphi'$.
+
+This example shows that, in general, $H^*(C^*)\ne H^*(\hat C^*)$, so it is
+not generally true that a presheaf of cochain complexes and its completion
+have isomorphic cohomology.
+
+\SpanItem{9}{item:6.7.9}{Example}
+If $\Delta^*$ is the relative singular presheaf of $(X,A)$ (with some
+coefficient module $G$), the kernel of $\alpha\colon\Delta^*\to\hat\Delta^*$
+is the subcomplex of locally zero cochains [that is,
+$c^*\in\operatorname{Hom}(\Delta_q(V),G)$ is in the kernel of $\alpha$ if
+and only if there is some open covering $\mathfrak U$ of $V$ such that
+$c^*$ is zero on $\Delta_q(\mathfrak U)\subset\Delta_q(V)$]. Also $\alpha$
+satisfies condition \SpanPendingLink{presheaf:sheaf-gluing}{(b)} (as can
+be shown by an argument similar to that of
+\SpanPendingLink{item:6.7.8}{example~8}). If $\mathfrak U$ is an open
+covering of $X$, it is clear that $\Delta^*(\mathfrak U)=
+\bigcup\operatorname{Hom}(\Delta_*(\mathfrak U)/\Delta_*(\mathfrak U'),G)$
+where the union is over all open coverings $\mathfrak U'$ of $A$ that
+refine $\mathfrak U\cap A$. As $\mathfrak U$ and $\mathfrak U'$ vary over
+open coverings, respectively, of $X$ and $A$ such that $\mathfrak U'$
+refines $\mathfrak U\cap A$, there is an inverse system of chain complexes
+$\{\Delta_*(\mathfrak U)/\Delta_*(\mathfrak U')\}$ and a direct system
+of cochain complexes
+\[
+  \{\operatorname{Hom}(\Delta_*(\mathfrak U)/\Delta_*(\mathfrak U'),G)\}
+\]
+Therefore there is an isomorphism
+\[
+  \lim\nolimits_{\to}\{\operatorname{Hom}(\Delta_*(\mathfrak U)/\Delta_*(\mathfrak U'),G)\}
+  \approx\hat\Delta^*(\cdot,\cdot\cap A;G)(X)
+\]
+It follows from \SpanPendingLink{item:4.4.14}{theorem~4.4.14} that
+\[
+  \operatorname{Hom}(\Delta_*(X)/\Delta_*(A),G)\to
+  \lim\nolimits_{\to}\{\operatorname{Hom}(\Delta_*(\mathfrak U)/\Delta_*(\mathfrak U'),G)\}
+\]
+induces isomorphisms of the cohomology modules. Therefore $\alpha$ induces
+an isomorphism
+\[
+  H^*(\Delta^*(\cdot,\cdot\cap A;G)(X))
+  \approx H^*(\hat\Delta^*(\cdot,\cdot\cap A;G)(X))
+\]
+
+\SpanItem{10}{item:6.7.10}{Example}
+Let $\xi$ be an $n$-sphere bundle with base space $B$ and let $R$ be fixed.
+A presheaf $\Gamma$ on $B$ is defined by
+$\Gamma(V)=H^{n+1}(p_\xi^{-1}(V),p_\xi^{-1}(V)\cap\dot E_\xi;R)$
+for an open $V\subset B$. $\Gamma$ is called the
+\SpanAnchor{idx:orientation-presheaf}\emph{orientation presheaf} of $\xi$
+over $R$. It can be verified that if $B$ is connected, $\xi$ is orientable
+over $R$ if and only if $\hat\Gamma(B)\ne0$.
+
+\SpanItem{11}{item:6.7.11}{Example}
+Let $X$ be an $n$-manifold with boundary $\dot X$ and let $R$ be fixed.
+Define a presheaf $\Gamma$ on $X-\dot X$ such that
+$\Gamma(V)=H_n(X,X-V;R)$ for open $V\subset X-\dot X$. $\Gamma$ is called
+the \SpanAnchor{idx:fundamental-presheaf}\emph{fundamental presheaf} of $X$
+over $R$. It can be verified (using \SpanPendingLink{item:6.3.2}{lemma~6.3.2})
+that $\hat\Gamma(X)\approx H_n^c(X,\dot X;R)$. By
+\SpanPendingLink{item:6.3.5}{theorem~6.3.5}, it follows that if $X$ is
+connected, it is orientable over $R$ if and only if $\hat\Gamma(X)\ne0$.
+
+There are cohomology modules of $X$ with coefficients in sheaves,\footnote{See
+R. Godement, ``Théorie des faisceaux,'' Hermann et Cie, Paris, 1958.}
+and cohomology modules with coefficients in presheaves. For paracompact spaces
+\SpanSource{343}%
+these theories are equivalent. We now define the Čech cohomology with
+coefficients in a presheaf of modules.
+
+Let $\Gamma$ be a presheaf of modules on a space $X$ and let $\mathfrak U$
+be an open covering of $X$. For $q\geq0$ define $C^q(\mathfrak U;\Gamma)$
+to be the module of functions $\psi$ which assign to an ordered
+$(q+1)$-tuple $U_0,U_1,\ldots,U_q$ of elements of $\mathfrak U$ an element
+$\psi(U_0,\ldots,U_q)\in\Gamma(U_0\cap\cdots\cap U_q)$. A coboundary operator
+\[
+  \delta\colon C^q(\mathfrak U;\Gamma)\to C^{q+1}(\mathfrak U;\Gamma)
+\]
+is defined by
+\[
+  \begin{aligned}
+  &(\delta\psi)(U_0,\ldots,U_{q+1})\\
+  &\qquad=\sum_{0\leq i\leq q+1}(-1)^i
+  \psi(U_0,\ldots,\hat U_i,\ldots,U_{q+1})\mid(U_0\cap\cdots\cap U_{q+1})
+  \end{aligned}
+\]
+Then $\delta\delta=0$ and
+$C^*(\mathfrak U;\Gamma)=\{C^q(\mathfrak U;\Gamma),\delta\}$ is a cochain
+complex. Its cohomology module is denoted by $H^*(\mathfrak U;\Gamma)$.
+
+\SpanItem{12}{item:6.7.12}{Example}
+It is an immediate consequence of the definition that
+$H^0(\mathfrak U;\Gamma)=\Gamma(\mathfrak U)$ (the module of compatible
+$\mathfrak U$ families).
+
+Let $\mathfrak V$ be a refinement of $\mathfrak U$ and let
+$\lambda\colon\mathfrak V\to\mathfrak U$ be a function such that
+$V\subset\lambda(V)$ for all $V\in\mathfrak V$. There is a cochain map
+$\lambda^*\colon C^*(\mathfrak U;\Gamma)\to C^*(\mathfrak V;\Gamma)$
+defined by
+\[
+  (\lambda^*\psi)(V_0,\ldots,V_q)
+  =\psi(\lambda(V_0),\ldots,\lambda(V_q))\mid(V_0\cap\cdots\cap V_q)
+\]
+If $\mu\colon\mathfrak V\to\mathfrak U$ is another function such that
+$V\subset\mu(V)$ for all $V\in\mathfrak V$, a cochain homotopy
+$D\colon C^q(\mathfrak U;\Gamma)\to C^{q-1}(\mathfrak V;\Gamma)$
+from $\lambda^*$ to $\mu^*$ is defined by
+{\fontsize{9}{11}\selectfont
+\[
+  \begin{aligned}
+  &(D\psi)(V_0,\ldots,V_{q-1})\\
+  &\quad=\sum_{0\leq j\leq q-1}(-1)^j
+  \psi(\lambda(V_0),\ldots,\lambda(V_j),\mu(V_j),\ldots,\mu(V_{q-1}))
+  \mid(V_0\cap\cdots\cap V_{q-1})
+  \end{aligned}
+\]}
+It follows that there is a well defined homomorphism
+\[
+  \lambda^*\colon H^*(\mathfrak U;\Gamma)\to H^*(\mathfrak V;\Gamma)
+\]
+such that $\lambda^*\{\varphi\}=\{\lambda^*\varphi\}$ that is independent
+of the particular choice of $\lambda$. As $\mathfrak U$ varies over open
+coverings of $X$, the collection $\{H^*(\mathfrak U;\Gamma)\}$ is a direct
+system, and the
+\SpanAnchor{idx:cech-presheaf-cohomology}\emph{Čech cohomology of $X$ with
+coefficients $\Gamma$} is defined by
+\[
+  \SpanAnchor{sym:cech-presheaf-cohomology}\check H^*(X;\Gamma)
+  =\lim\nolimits_{\to}\{H^*(\mathfrak U;\Gamma)\}
+\]
+
+\SpanItem{13}{item:6.7.13}{Example}
+For any presheaf $\Gamma$, $\check H^0(X;\Gamma)=\hat\Gamma(X)$.
+
+\SpanItem{14}{item:6.7.14}{Example}
+The \SpanAnchor{idx:cech-cohomology}\emph{Čech cohomology of $X$ with
+coefficients $G$}, denoted by $\check H^*(X;G)$, is defined to be the
+cohomology of $X$ with coefficients the constant presheaf $G$.
+
+We now establish some basic properties of the cohomology with
+coefficients in a presheaf.
+
+\SpanItem{15}{item:6.7.15}{Theorem}
+\SpanSource{344}%
+\begingroup\itshape
+There is a covariant functor from the category of short exact sequences of
+presheaves on $X$ to the category of exact sequences which assigns to a short
+exact sequence $0\to\Gamma'\to\Gamma\to\Gamma''\to0$ of presheaves on $X$
+an exact sequence
+\[
+  \cdots\to\check H^q(X;\Gamma')\to\check H^q(X;\Gamma)\to
+  \check H^q(X;\Gamma'')\to\check H^{q+1}(X;\Gamma')\to\cdots
+\]
+\par\endgroup
+
+\smallskip\noindent\textbf{\textsc{Proof}}\quad
+For any open covering $\mathfrak U$ there is a short exact sequence of
+cochain complexes
+\[
+  0\to C^*(\mathfrak U;\Gamma')\to C^*(\mathfrak U;\Gamma)
+  \to C^*(\mathfrak U;\Gamma'')\to0
+\]
+This yields an exact cohomology sequence, and the result follows from this
+on passing to the direct limit.\quad\(\blacksquare\)
+
+Given a short exact sequence of modules
+\[
+  0\to G'\to G\to G''\to0
+\]
+the corresponding constant presheaves on $X$ constitute a short exact
+sequence of presheaves. The corresponding exact cohomology sequence of
+Čech cohomology modules given by \SpanPendingLink{item:6.7.15}{theorem~15}
+is an analogue for Čech theory of the exact sequence of
+\SpanPendingLink{item:5.4.11}{theorem~5.4.11}.
+
+Given a presheaf $\Gamma$ on $X$ and given a subspace $A\subset X$, define
+a presheaf $\Gamma_A$ on $X$ by
+\[
+  \Gamma_A(U)=\begin{cases}
+  \Gamma(U)& U\cap A\ne\varnothing\\
+  0& U\cap A=\varnothing
+  \end{cases}
+\]
+Also define a presheaf $\Gamma^A$ on $X$ by
+\[
+  \Gamma^A(U)=\begin{cases}
+  \Gamma(U)& U\cap A=\varnothing\\
+  0& U\cap A\ne\varnothing
+  \end{cases}
+\]
+Then $\Gamma^A$ is a sub-presheaf of $\Gamma$, and there is a short
+exact sequence of presheaves
+\[
+  0\to\Gamma^A\to\Gamma\to\Gamma_A\to0
+\]
+The corresponding exact cohomology sequence given by
+\SpanPendingLink{item:6.7.15}{theorem~15} is an exact Čech cohomology
+sequence of the pair $(X,A)$ with coefficients $\Gamma$ when we define
+$\check H^q(A;\Gamma)=\check H^q(X,\Gamma_A)$ and
+$\check H^q(X,A;\Gamma)=\check H^q(X;\Gamma^A)$. Thus the exact sequence
+of \SpanPendingLink{item:6.7.15}{theorem~15} gives rise to exact sequences
+corresponding to a change of coefficients or to a change of space.
+
+A presheaf $\Gamma$ of modules on $X$ is said to be
+\SpanAnchor{idx:locally-zero-presheaf}\emph{locally zero} if, given
+$\gamma\in\Gamma(V)$, there is an open covering $\mathfrak U$ of $V$ such
+that $\gamma\mid U=0$ for all $U\in\mathfrak U$. This is so if and only
+if the completion $\hat\Gamma$ of $\Gamma$ is the zero presheaf and is
+equivalent to the condition that for all $x\in X$,
+$\lim\nolimits_{\to}\{\Gamma(U)\}=0$ as $U$ varies over open neighborhoods of $x$.
+
+\SpanItem{16}{item:6.7.16}{Theorem}
+\emph{If $X$ is a paracompact Hausdorff space and $\Gamma$ is a locally
+zero presheaf on $X$, then $\check H^*(X;\Gamma)=0$.}
+
+\smallskip\noindent\textbf{\textsc{Proof}}\quad
+Let $\mathfrak U$ be a locally finite open covering of $X$ and $\varphi$
+a $q$-cochain of
+\SpanSource{345}%
+$C^*(\mathcal U;\Gamma)$. Let $\mathcal W$ be a locally finite open star
+refinement of $\mathcal U$. For $x\in X$, because $\Gamma$ is locally
+zero, there is an open neighborhood $V_x$ contained in some element of
+$\mathcal W$ such that $x\in U_0\cap\cdots\cap U_q$ with
+$U_0,\ldots,U_q\in\mathcal U$ implies that $V_x\subset U_0\cap\cdots\cap U_q$
+and $\varphi(U_0,\ldots,U_q)\mid V_x=0$ (only a finite number of conditions
+because $\mathcal U$ is locally finite). Let $\mathcal V=\{V_x\}_{x\in X}$
+and define $\lambda\colon\mathcal V\to\mathcal U$ so that for each $x\in X$
+there is $W_x\in\mathcal W$ with $V_x\subset W_x\subset W_x^*\subset\lambda(V_x)$.
+Then if $V_{x_0}\cap\cdots\cap V_{x_q}\ne0$, $V_{x_0}\subset W_{x_j}$
+for each $j$ so that $V_{x_0}\subset\lambda(V_{x_j})$ for each $j$.
+Therefore, $\phi(\lambda(V_{x_0}),\ldots,\lambda(V_{x_q}))\mid V_{x_0}=0$,
+so $\lambda^*\phi=0$ in $C^*(\mathcal V;\Gamma)$. Therefore,
+$\check H^q(X;\Gamma)=0$ for all $q$.
+
+A homomorphism $\alpha\colon\Gamma\to\Gamma'$ between presheaves on $X$
+is called a \SpanAnchor{idx:presheaf-local-isomorphism}\emph{local isomorphism}
+if $\ker\alpha$ and $\operatorname{coker}\alpha$ are both locally zero.
+This is equivalent to the condition that for all $x\in X$, $\alpha$
+induces an isomorphism
+\[
+  \lim\nolimits_{\to}\{\Gamma(U)\}\approx\lim\nolimits_{\to}\{\Gamma'(U)\}
+\]
+where $U$ varies over open neighborhoods of $x$. There are short exact
+sequences of presheaves
+\[
+  0\to\ker\alpha\to\Gamma\xrightarrow{\alpha'}\operatorname{im}\alpha\to0
+\]
+\[
+  0\to\operatorname{im}\alpha\xrightarrow{\alpha''}\Gamma'
+  \to\operatorname{coker}\alpha\to0
+\]
+with $\alpha=\alpha''\alpha'$. Combining theorems
+\SpanPendingLink{item:6.7.15}{15} and \SpanPendingLink{item:6.7.16}{16},
+we obtain the following result.
+
+\SpanItem{17}{item:6.7.17}{Corollary}
+\emph{If $\alpha\colon\Gamma\to\Gamma'$ is a local isomorphism of presheaves
+on a paracompact Hausdorff space $X$, then}
+\[
+  \alpha_*\colon\check H^*(X;\Gamma)\approx\check H^*(X;\Gamma')
+  \quad\blacksquare
+\]
+
+\SpanItem{18}{item:6.7.18}{Corollary}
+\emph{If $X$ is a paracompact Hausdorff space, the natural homomorphism
+$\alpha\colon\Gamma\to\hat\Gamma$ induces isomorphisms}
+\[
+  \alpha_*\colon\check H^*(X;\Gamma)\approx\check H^*(X;\hat\Gamma)
+\]
+
+\smallskip\noindent\textbf{\textsc{Proof}}\quad
+It suffices to prove that $\alpha\colon\Gamma\to\hat\Gamma$ is a local
+isomorphism. Let $\gamma\in(\ker\alpha)(V)$. Then $\gamma\in\Gamma(V)$,
+and there is an open covering $\mathfrak U$ of $V$ such that
+$\gamma\mid U=0$ for all $U\in\mathfrak U$. Hence $\ker\alpha$ is locally zero.
+
+If $\gamma'\in(\operatorname{coker}\alpha)(V)$, there is an open covering
+$\mathfrak U$ of $V$ and a compatible $\mathfrak U$ family $\{\gamma_U\}$
+which represents $\gamma'$. For each $U\in\mathfrak U$,
+$\gamma'\mid U$ is represented by $\gamma_U\in\alpha(\Gamma(U))$.
+Therefore $\gamma'\mid U=0$, and $\operatorname{coker}\alpha$ is locally
+zero.\quad\(\blacksquare\)

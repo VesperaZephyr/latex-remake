@@ -1,0 +1,500 @@
+\SpanSection{1}{sec:9.1}{Spectral sequences}
+
+Corresponding to a subcomplex of a chain complex, there is an associated
+exact sequence of homology modules. Hence, corresponding to an increasing
+sequence of subcomplexes of a chain complex, there is an associated
+sequence of exact sequences of homology modules. This sequence of exact
+sequences constitutes a new algebraic object, known as a spectral
+sequence, which provides information about the homology of the chain
+complex in terms of the homology of the quotient complexes of the
+sequence of subcomplexes. A spectral sequence consists of a sequence
+of chain complexes each of which is the homology module of the preceding
+one. There is an associated limit module, and the spectral sequence
+itself is viewed as a sequence of approximations to this limit module.
+In this section we shall define the algebraic concepts involved. In the
+next section we shall apply these concepts to study the homology of a
+fibration.
+
+Let us consider modules over a fixed principal ideal domain $R$.
+A \SpanAnchor{idx:bigraded-module}\emph{bigraded module $E$ (over $R$)}
+is an indexed collection of $R$ modules $E_{s,t}$ for every pair of
+integers $s$ and $t$. A \SpanAnchor{idx:differential-bidegree}
+\emph{differential $d\colon E\to E$ of bidegree $(-r,r-1)$} is a
+collection of homomorphisms $d\colon E_{s,t}\to E_{s-r,t+r-1}$,
+for all $s$ and $t$, such that $d^2=0$. The
+\SpanAnchor{idx:homology-module-bigraded}\emph{homology module $H(E)$}
+is the bigraded module defined by
+\[
+ H_{s,t}(E)=[\ker(d\colon E_{s,t}\to E_{s-r,t+r-1})]/d(E_{s+r,t-r+1})
+\]
+Note that if $E_q$ is defined to equal $\bigoplus_{s+t=q}E_{s,t}$,
+the differential $d$ defines a homomorphism $\partial\colon E_q\to E_{q-1}$
+such that $\{E_q,\partial\}$ is a chain complex. Furthermore, the $q$th
+homology module of this chain complex equals $\bigoplus_{s+t=q}H_{s,t}(E)$.
+
+An \SpanAnchor{idx:e-k-spectral-sequence}\emph{$E^k$ spectral sequence $E$}
+is a sequence $\{E^r,d^r\}$ for $r\ge k$ such that
+\begin{SpanLetterList}
+\item $E^r$ is a bigraded module and $d^r$ is a differential of
+bidegree $(-r,r-1)$ on $E^r$.
+\item For $r\ge k$ there is given an isomorphism $H(E^r)\approx E^{r+1}$.
+\end{SpanLetterList}
+Note that the spectral sequence begins with $E^k$, and the only
+role of the \SpanSource{483}integer $k$ is to specify where the spectral
+sequence starts. In our applications it will usually turn out that
+$k=1$ or $2$. Clearly, any $E^k$ spectral sequence defines an $E^{k'}$
+spectral sequence for every $k'\ge k$.
+
+A \SpanAnchor{idx:homomorphism-spectral-sequences}\emph{homomorphism
+$\varphi\colon E\to E'$} from one $E^k$ spectral sequence to another is
+a collection of homomorphisms $\varphi^r\colon E^r_{s,t}\to E'{}^r_{s,t}$
+for $r\ge k$ and all $s$ and $t$ commuting with the differentials and
+such that $\varphi^r_*\colon H(E^r)\to H(E'{}^r)$ corresponds to
+$\varphi^{r+1}\colon E^{r+1}\to E'{}^{r+1}$ under the isomorphisms of
+the spectral sequence. The composite of homomorphisms is a
+homomorphism, and so there is a category of $E^k$ spectral sequences
+(for fixed $k$) and homomorphisms.
+
+To define the limit term of a spectral sequence, for $r\ge k$ we
+regard $E^{r+1}$ as identified with $H(E^r)$ by the isomorphisms of
+the spectral sequence. Let $Z^k$ be the bigraded module
+$Z^k_{s,t}=\ker(d^k\colon E^k_{s,t}\to E^k_{s-k,t+k-1})$ and
+let $B^k$ be the bigraded module $B^k_{s,t}=d^k(E^k_{s+k,t-k+1})$.
+Then $B^k\subset Z^k$ and $E^{k+1}=Z^k/B^k$.
+Let $Z(E^{k+1})$ be the bigraded module
+$Z(E^{k+1})_{s,t}=\ker(d^{k+1}\colon E^{k+1}_{s,t}\to E^{k+1}_{s-k-1,t+k})$
+and let $B(E^{k+1})$ be the bigraded module
+$B(E^{k+1})_{s,t}=d^{k+1}(E^{k+1}_{s+k+1,t-k})$.
+By the Noether isomorphism theorem, there exist bigraded submodules
+$Z^{k+1}$ and $B^{k+1}$ of $Z^k$ containing $B^k$ such that
+$Z(E^{k+1})_{s,t}=Z^{k+1}_{s,t}/B^k_{s,t}$ and
+$B(E^{k+1})_{s,t}=B^{k+1}_{s,t}/B^k_{s,t}$ for all $s$ and $t$.
+It follows that $B^{k+1}\subset Z^{k+1}$, and we have
+\[
+ B^k\subset B^{k+1}\subset Z^{k+1}\subset Z^k
+\]
+Continuing by induction, we obtain submodules for $r\ge k$
+\[
+ B^k\subset B^{k+1}\subset\cdots\subset B^r\subset\cdots\subset
+ Z^r\subset\cdots\subset Z^{k+1}\subset Z^k
+\]
+such that $E^{r+1}=Z^r/B^r$. We define bigraded modules
+$Z^\infty=\bigcap_rZ^r$, $B^\infty=\bigcup_rB^r$, and
+$E^\infty=Z^\infty/B^\infty$. The bigraded module $E^\infty$ is
+called the \SpanAnchor{idx:limit-spectral-sequence}\emph{limit} of the
+spectral sequence $E$, and the terms $E^r$ of the spectral sequence
+are successive approximations to $E^\infty$.
+
+The spectral sequence $E$ is said to
+\SpanAnchor{idx:convergent-spectral-sequence}\emph{converge} if for every
+$s$ and $t$ there exists an integer $r(s,t)\ge k$ such that for
+$r\ge r(s,t)$, $d^r\colon E^r_{s,t}\to E^r_{s-r,t+r-1}$ is trivial.
+Then $E^{r+1}_{s,t}$ is isomorphic to a quotient of $E^r_{s,t}$
+and $E^\infty_{s,t}$ is isomorphic to the direct limit of the sequence
+\[
+ E^{r(s,t)}_{s,t}\to E^{r(s,t)+1}_{s,t}\to\cdots
+\]
+It is frequently the case that the spectral sequence converges and
+for given $s$ and $t$ there exists $r(s,t)$ such that all homomorphisms
+in the sequence displayed above are isomorphisms (so
+$E^r_{s,t}\approx E^\infty_{s,t}$ for $r\ge r(s,t)$). For example,
+if $E$ has the property that for some $r$ there exist integers $N$
+and $N'$ such that $E^r_{s,t}=0$ for $s<N$ or $t<N'$, the same
+is true for $E^{r'}_{s,t}$ for $r'\ge r$. Then, given $s$ and $t$,
+if $r'\ge r$ is chosen so that $r'>\sup(s-N,t-N'+1)$, we have
+\[
+ E^{r'}_{s+r',t-r'+1}\xrightarrow{d^{r'}}E^{r'}_{s,t}
+ \xrightarrow{d^{r'}}E^{r'}_{s-r',t+r'-1}
+\]
+The first module equals 0 because $t-r'+1<N'$ and the last module
+equals 0 because $s-r'<N$. Therefore, if $r'$ is large enough,
+\[
+ E^{r'}_{s,t}\approx E^{r'+1}_{s,t}\approx\cdots\approx E^\infty_{s,t},
+\]
+and $E$ is convergent in this stronger sense.
+
+\SpanSource{484}
+A particular example of such spectral sequences is a
+\SpanAnchor{idx:first-quadrant-spectral-sequence}\emph{first-quadrant}
+spectral sequence, which is defined to be a spectral sequence $E$
+having the property that for some $r$, $E^r_{s,t}=0$ if $s<0$ or $t<0$.
+Such a spectral sequence is convergent in the strong sense, and
+for any $q$ there are only a finite number of nontrivial modules
+$E^\infty_{s,t}$ with $s+t=q$. A first-quadrant spectral sequence
+is conveniently represented by attaching $E^r_{s,t}$ to the lattice
+point $(s,t)$ in the first quadrant of the plane and representing the
+differential $d^r$ by oblique arrows:\SpanAnchor{fig:9.1.first-quadrant}
+\begin{center}
+\begin{tikzpicture}[x=0.32cm,y=0.32cm]
+ \draw[->] (0,0)--(6,0) node[right] {$s$};
+ \draw[->] (0,0)--(0,6) node[left] {$t$};
+ \foreach \s in {0,1,2,3,4}
+  \foreach \t in {0,1,2,3,4,5}
+   \fill (\s,\t) circle[radius=.45pt];
+ \foreach \s/\t in {2/0,3/0,5/0,3/1,3/2,4/2,2/3}
+  \draw[->] (\s,\t)--++(-2,1);
+ \node[below left] at (0,0) {$E^2$};
+ \node[right] at (6,5.8) {$d^2$};
+\end{tikzpicture}
+\end{center}
+Then $E^{r+1}$ is the quotient of the kernel of the arrow which
+originates at $(s,t)$ by the image of the arrow which terminates
+at $(s,t)$.
+
+A homomorphism $\varphi\colon E\to E'$ between $E^k$ spectral sequences
+induces a homomorphism $\varphi^\infty\colon E^\infty\to E'{}^\infty$
+between their limit terms. Therefore there is a covariant functor
+from the category of $E^k$ spectral sequences to the category of
+bigraded modules which assigns to every spectral sequence its limit.
+The following useful result is an easy consequence of the fact that
+a chain transformation which is an isomorphism induces an isomorphism
+of the corresponding homology modules.
+
+\SpanItem{1}{item:9.1.1}{Theorem}
+\emph{Let $\varphi\colon E\to E'$ be a homomorphism of $E^k$ spectral
+sequences which is an isomorphism for some $r\ge k$. Then $\varphi$
+is an isomorphism for all $r'\ge r$. Furthermore, if $E$ and $E'$
+converge, $\varphi^\infty$ is an isomorphism of their limits.}
+\nobreak\quad$\blacksquare$
+
+An (\emph{increasing}) \SpanAnchor{idx:increasing-filtration}
+\emph{filtration} $F$ on an $R$ module $A$ is a sequence of submodules
+$F_sA$ for all integers $s$ such that $F_sA\subset F_{s+1}A$.
+If $A$ is a graded module (that is, $A=\{A_t\}$), the filtration $F$
+is required to be compatible with the gradation (that is, $F_sA$
+is graded by $\{F_sA_t\}$). Given a filtration $F$ on $A$, the
+\SpanAnchor{idx:associated-graded-module}\emph{associated graded module}
+$G(A)$ is defined by $G(A)_s=F_sA/F_{s-1}A$. If $A$ is a graded
+module, the associated module $G(A)$ is bigraded by the modules
+$G(A)_{s,t}=F_sA_{s+t}/F_{s-1}A_{s+t}$. In this case, $s$ is called
+the \SpanAnchor{idx:filtered-degree}\emph{filtered degree}, $t$ the
+\SpanAnchor{idx:complementary-degree}\emph{complementary degree},
+and $s+t$ the \SpanAnchor{idx:total-degree}\emph{total degree} of an
+element of $G(A)_{s,t}$. The sequence
+\[
+ \cdots\subset F_{s-1}A\subset F_sA\subset F_{s+1}A\subset\cdots
+\]
+is an infinite normal series for $A$, and the associated module
+consists of the quotients of this normal series.
+
+A filtration $F$ on $A$ is said to be
+\SpanAnchor{idx:convergent-filtration}\emph{convergent} if
+$\bigcap_sF_sA=0$ and $\bigcup_sF_sA=A$. For convergent filtrations
+the associated module $G(A)$ is more closely tied to $A$ than in
+the case of an arbitrary filtration. However, even if the filtration
+is \SpanSource{485}finite in the sense that $F_sA=0$ for some $s$ and
+$F_{s'}A=A$ for some $s'$, it is not true that $G(A)$ determines $A$.
+In the latter case $G(A)$ determines $A$ up to a finite number of
+module extensions.
+
+A filtration $F$ on a chain complex $C$ is a filtration compatible
+with the gradation of $C$ and with the differential of $C$ (that is,
+$F_sC$ is a chain subcomplex of $C$ consisting of $\{F_sC_t\}$).
+The filtration $F$ on $C$ induces a filtration $F$ on $H_*(C)$
+defined by
+\[
+ F_sH_*(C)=\operatorname{im}[H_*(F_sC)\to H_*(C)]
+\]
+Because the homology functor commutes with direct limits, if $F$ is
+a convergent filtration of $C$, it follows that
+$\bigcup_sF_sH_*(C)=H_*(C)$; however, it is not generally true that
+$\bigcap_sF_sH_*(C)=0$. Thus, to ensure that $F$ be a convergent
+filtration on $H_*(C)$ we need a stronger assumption about the
+original filtration on $C$.
+
+A filtration $F$ on a graded module $A$ is said to be
+\SpanAnchor{idx:filtration-bounded-below-spectral}\emph{bounded below} if for
+any $t$ there is $s(t)$ such that $F_{s(t)}A_t=0$. It is clear that
+if $F$ is a filtration bounded below on a chain complex $C$, then
+the induced filtration on $H_*(C)$ is also bounded below. Thus,
+if $F$ is convergent and bounded below on $C$, the same is true
+of the induced filtration on $H_*(C)$.
+
+The following theorem associates a spectral sequence to a filtration
+on a chain complex.
+
+\SpanItem{2}{item:9.1.2}{Theorem}
+\emph{Let $F$ be a convergent filtration bounded below on a chain
+complex $C$. There is a convergent $E^1$ spectral sequence with}
+\[
+ E^1_{s,t}\approx H_{s+t}(F_sC/F_{s-1}C)
+\]
+\emph{[and $d^1$ corresponding to the connecting homomorphism of the triple\newline
+$(F_sC,F_{s-1}C,F_{s-2}C)$] and $E^\infty$ isomorphic to the bigraded module
+$GH_*(C)$ (associated to the filtration
+$F_sH_*(C)=\operatorname{im}[H_*(F_sC)\to H_*(C)]$).}
+
+\noindent\textbf{\scshape Proof}\quad
+For arbitrary $r$ we define
+\[
+ \begin{aligned}
+ Z_s^r&=\{c\in F_sC\mid\partial c\in F_{s-r}C\}\\
+ Z_s^\infty&=\{c\in F_sC\mid\partial c=0\}
+ \end{aligned}
+\]
+These are graded modules with
+$Z_{s,t}^r=\{c\in F_sC_{s+t}\mid\partial c\in F_{s-r}C\}$ and
+$Z_{s,t}^\infty=\{c\in F_sC_{s+t}\mid\partial c=0\}$.
+We then have a sequence of graded modules
+\begin{multline*}
+ \dotsb\subset\partial Z_{s-1}^0\subset\partial Z_s^0\subset
+ \partial Z_{s+1}^1\subset\dotsb\subset\partial C\cap F_sC
+ \subset Z_s^\infty\subset\dotsb\\
+ \dotsb\subset Z_s^1\subset Z_s^0=F_sC
+\end{multline*}
+We define
+\[
+ \begin{aligned}
+ E_s^r&=Z_s^r/(Z_{s-1}^{r-1}+\partial Z_{s+r-1}^{r-1})\\
+ E_s^\infty&=Z_s^\infty/(Z_{s-1}^\infty+\partial C\cap F_sC)
+ \end{aligned}
+\]
+The map $\partial$ sends $Z_s^r$ to $Z_{s-r}^r$ and
+$Z_{s-1}^{r-1}+\partial Z_{s+r-1}^{r-1}$ to $\partial Z_{s-1}^{r-1}$.
+Therefore it induces a homomorphism
+\[
+ d^r\colon E_s^r\to E_{s-r}^r
+\]
+
+\SpanSource{486}
+Then $E^r$ is a bigraded module and $d^r$ is a differential of
+bidegree $(-r,r-1)$ on it. For $r<0$, $d^r=0$ and $E_s^r=F_sC/F_{s-1}C$.
+Therefore
+\[
+ E_{s,t}^0=F_sC_{s+t}/F_{s-1}C_{s+t}=G(C)_{s,t}
+\]
+and $d^0\colon F_sC_{s+t}/F_{s-1}C_{s+t}\to F_sC_{s+t-1}/F_{s-1}C_{s+t-1}$
+is just the boundary operator of the quotient complex $F_sC/F_{s-1}C$.
+Furthermore,
+\[
+ E_{s,t}^1=Z_{s,t}^1/(Z_{s-1,t+1}^0+\partial Z_{s,t+1}^0),
+\]
+where $Z_{s,t}^1=\{c\in F_sC_{s+t}\mid\partial c\in F_{s-1}C_{s+t-1}\}$.
+Therefore $Z_{s,t}^1/Z_{s-1,t+1}^0$ is the module of $(s+t)$-cycles
+of $F_sC/F_{s-1}C$ and $(Z_{s-1,t+1}^0+\partial Z_{s,t+1}^0)/Z_{s-1,t+1}^0$
+is the module of $(s+t)$-boundaries of $F_sC/F_{s-1}C$. By the Noether
+isomorphism theorem, $E_{s,t}^1\approx H_{s+t}(F_sC/F_{s-1}C)$.
+The fact that under this isomorphism $d^1$ corresponds to the boundary
+operator of the triple $(F_sC,F_{s-1}C,F_{s-2}C)$ is proved by direct
+verification, using the definitions.
+
+We prove that $E=\{E^r\}_{r\ge1}$ is a spectral sequence by computing
+the homology of $E^r$ with respect to $d^r$. We have
+\[
+ \begin{aligned}
+ &\{c\in Z_s^r\mid\partial c\in Z_{s-r-1}^{r-1}+\partial Z_{s-1}^{r-1}\}\\
+ &\quad=\{c\in Z_s^r\mid\partial c\in F_{s-r-1}C\}
+       +\{c\in Z_s^r\mid\partial c\in\partial Z_{s-1}^{r-1}\}\\
+ &\quad=Z_s^{r+1}+(Z_{s-1}^{r-1}+Z_s^\infty)=Z_s^{r+1}+Z_{s-1}^{r-1}
+ \end{aligned}
+\]
+Therefore
+$\ker(d^r\colon E_s^r\to E_{s-r}^r)
+=(Z_s^{r+1}+Z_{s-1}^{r-1})/(Z_{s-1}^{r-1}+\partial Z_{s+r-1}^{r-1})$.
+By definition,
+$\operatorname{im}(d^r\colon E_{s+r}^r\to E_s^r)
+=(\partial Z_{s+r}^r+Z_{s-1}^{r-1})/(Z_{s-1}^{r-1}+\partial Z_{s+r-1}^{r-1})$.
+Hence, by the Noether isomorphism theorem, in $E_s^r$ we have
+\[
+ \begin{aligned}
+ \ker d^r/\operatorname{im}d^r
+ &\approx(Z_s^{r+1}+Z_{s-1}^{r-1})/(\partial Z_{s+r}^r+Z_{s-1}^{r-1})\\
+ &\approx Z_s^{r+1}/[Z_s^{r+1}\cap(\partial Z_{s+r}^r+Z_{s-1}^{r-1})]\\
+ &=Z_s^{r+1}/(\partial Z_{s+r}^r+Z_{s-1}^r)=E_s^{r+1}
+ \end{aligned}
+\]
+Therefore there is an isomorphism $H_*(E^r)\approx E^{r+1}$, and
+$E$ is a spectral sequence.
+
+We now compute the limit of this spectral sequence. By definition
+and the Noether isomorphism theorem,
+\[
+ E_s^r=Z_s^r/(Z_{s-1}^{r-1}+\partial Z_{s+r-1}^{r-1})
+ \approx(Z_s^r+F_{s-1}C)/(F_{s-1}C+\partial Z_{s+r-1}^{r-1})
+\]
+In the last expression the numerators decrease as $r$ increases
+and the denominators increase as $r$ increases. By definition,
+the limit equals
+\begin{multline*}
+ \bigcap_r(Z_s^r+F_{s-1}C)/\bigcup_r(F_{s-1}C+\partial Z_{s+r-1}^{r-1})\\
+ =(\bigcap_rZ_s^r+F_{s-1}C)/(F_{s-1}C+\bigcup_r\partial Z_{s+r-1}^{r-1})
+\end{multline*}
+Since $\bigcup_sF_sC=C$, then $\bigcup_r\partial Z_{s+r-1}^{r-1}=\partial C\cap F_sC$.
+For given $t$, $\bigcap_rZ_{s,t}^r=Z_{s,t}^\infty$, because $F_sC_t=0$
+for $s$ small enough. Therefore the limit term equals
+\[
+ (Z_s^\infty+F_{s-1}C)/(F_{s-1}C+\partial C\cap F_sC)
+ =Z_s^\infty/(Z_{s-1}^\infty+\partial C\cap F_sC)=E_s^\infty
+\]
+To show that the spectral sequence converges, note that because the
+filtration is bounded below, for fixed $s+t$, $E_{s,t}^r=0$ for
+$s$ small enough. Therefore, for fixed $s$ and $t$ there exists $r$
+such that for $r'\ge r$, $E_{s,t}^{r'+1}$ is a quotient of $E_{s,t}^{r'}$,
+and the spectral sequence converges.
+
+\SpanSource{487}
+To complete the proof we interpret the limit $E^\infty$ as $GH_*(C)$.
+By definition, $GH_*(C)_{s,t}=F_sH_{s+t}(C)/F_{s-1}H_{s+t}(C)$, where
+\[
+ F_sH_{s+t}(C)=\operatorname{im}[H_{s+t}(F_sC)\to H_{s+t}(C)]
+\]
+Therefore the graded module $F_sH_*(C)=Z_s^\infty/\partial C\cap F_sC$,
+and
+\[
+ \begin{aligned}
+ F_sH_*(C)/F_{s-1}H_*(C)
+ &=(Z_s^\infty/\partial C\cap F_sC)/(Z_{s-1}^\infty/\partial C\cap F_{s-1}C)\\
+ &\approx Z_s^\infty/(Z_{s-1}^\infty+\partial C\cap F_sC)\\
+ &=E_s^\infty\qquad\blacksquare
+ \end{aligned}
+\]
+
+In \SpanPendingLink{item:9.1.2}{theorem 2} note that even in the most
+favorable circumstances $E^\infty$ does not determine $H_*(C)$
+completely, but only up to module extensions. Note that we have,
+in fact, defined an $E^0$ spectral sequence. The theorem was stated
+in terms of the corresponding $E^1$ spectral sequence because
+the $E^1$ term contains more information than the $E^0$ term.
+
+It should be observed that the spectral sequence of
+\SpanPendingLink{item:9.1.2}{theorem 2} is functorial on the category of
+chain complexes with a convergent filtration bounded below.
+Combining this with \SpanPendingLink{item:9.1.1}{theorem 1}, we obtain
+the following result.
+
+\SpanItem{3}{item:9.1.3}{Theorem}
+\emph{Let $\tau\colon C\to C'$ be a chain map preserving filtration
+between chain complexes having convergent filtrations bounded below.
+If for some $r\ge1$ the induced map $\tau^r\colon E^r\to E'{}^r$ is
+an isomorphism, then $\tau$ induces an isomorphism}
+\[
+ \tau_*\colon H_*(C)\approx H_*(C')
+\]
+
+\noindent\textbf{\scshape Proof}\quad
+By \SpanPendingLink{item:9.1.1}{theorem 1}, $\tau^\infty$ is an isomorphism.
+We have a commutative diagram with exact rows\SpanAnchor{diag:9.1.filtration-comparison}
+\[
+ \begin{tikzcd}[column sep=small,row sep=large]
+ 0\arrow[r]&F_{s-1}H_n(C)\arrow[r]\arrow[d,"\tau_*"']&
+ F_sH_n(C)\arrow[r]\arrow[d,"\tau_*"']&E_{s,n-s}^\infty\arrow[r]\arrow[d,"\tau^\infty"]&0\\
+ 0\arrow[r]&F_{s-1}H_n(C')\arrow[r]&
+ F_sH_n(C')\arrow[r]&E'{}_{s,n-s}^\infty\arrow[r]&0
+ \end{tikzcd}
+\]
+For fixed $n$, $F_{s-1}H_n(C)$ and $F_{s-1}H_n(C')$ are both 0 for
+$s$ small enough (because the filtrations are bounded below).
+It follows by induction on $s$, using the five lemma and the fact
+that $\tau^\infty$ is an isomorphism, that
+$\tau_*\colon F_sH_n(C)\approx F_sH_n(C')$ for all $s$.
+Because the filtrations are convergent, $H_n(C)=\bigcup_sF_sH_n(C)$
+and $H_n(C')=\bigcup_sF_sH_n(C')$, and so
+$\tau_*\colon H_n(C)\approx H_n(C')$.\nobreak\quad$\blacksquare$
+
+We present some examples of spectral sequences.
+
+\SpanItem{4}{item:9.1.4}{}
+Let $C'$ and $C''$ be free nonnegative chain complexes with
+boundary operators $\partial'$ and $\partial''$, respectively,
+and let $C=C'\otimes C''$ be their tensor product, with boundary
+operator $\partial$. There is a convergent filtration bounded below
+on $C$ defined by $F_sC=\bigoplus_{q\le s}C'_q\otimes C''$.
+For the corresponding spectral sequence,
+\[
+ E_{s,t}^1\approx C'_s\otimes H_t(C'')
+\]
+\SpanSource{488}and for $r\ge2$, $E_{s,t}^r\approx H_s(C'\otimes H_t(C''))$.
+A similar result is obtained by filtering the tensor product by the
+gradation of the second factor.
+
+\SpanItem{5}{item:9.1.5}{}
+An (\emph{increasing}) \SpanAnchor{idx:filtration-of-a-pair}\emph{filtration}
+of a topological pair $(X,A)$ is a sequence of subspaces $X_s$ containing
+$A$ such that $X_s\subset X_{s+1}$. Such a filtration on $(X,A)$ induces
+a filtration $F$ on the chain complex $\Delta(X,A)$ by
+$F_s(\Delta(X,A))=\Delta(X_s,A)$. If $X_s=A$ for some $s$, the
+induced filtration is bounded below. If $X=\bigcup X_s$ and every
+compact subset of $X$ is contained in some $X_s$, then
+$\bigcup_sF_s(\Delta(X,A))=\Delta(X,A)$. Therefore, if the filtration
+$\{X_s\}$ has both the above properties, the induced filtration on
+$\Delta(X,A)$ is convergent and bounded below so there is a convergent
+$E^1$ spectral sequence with $E_{s,t}^1\approx H_{s+t}(X_s,X_{s-1})$
+and in which $d^1$ corresponds to the boundary operation of the triple
+$(X_s,X_{s-1},X_{s-2})$. The limit term of the spectral sequence is
+the bigraded module associated to the corresponding filtration of
+$H(X,A)$.
+
+In particular, if $(X,A)$ is a relative $CW$ complex,
+$X_s=(X,A)^s$ is the $s$-dimensional skeleton for $s\ge0$, and
+$X_s=A$ for $s<0$, then $E_{s,t}^1\ne0$ only if $t=0$, and
+$E_{s,0}^1\approx H_s(X_s,X_{s-1})$. Therefore, for $r\ge2$,
+$E_{s,0}^r$ is the homology of the chain complex $C=\{C_s,\partial\}$,
+where $C_s=H_s(X_s,X_{s-1})$, and $\partial\colon C_s\to C_{s-1}$
+is the boundary operator of the triple $(X_s,X_{s-1},X_{s-2})$.
+
+Our next example is an alternate description of the spectral sequence
+of \SpanPendingLink{item:9.1.5}{example 5} whose construction does not
+involve the chain modules. It can also be applied to obtain a spectral
+sequence corresponding to any sequence of functors having the exactness
+properties of the homology functors.
+
+\SpanItem{6}{item:9.1.6}{}
+Let $\{X_s\}$ be an increasing filtration of a pair $(X,A)$.
+For each $s$ there is an exact homology sequence of $(X_s,X_{s-1})$
+(with some coefficient module)
+\[
+ \cdots\to H_q(X_{s-1})\xrightarrow{i_*}H_q(X_s)\xrightarrow{j_*}
+ H_q(X_s,X_{s-1})\xrightarrow{\partial}H_{q-1}(X_{s-1})\to\cdots
+\]
+Therefore we have a sequence of exact sequences. These combine to
+form a commutative diagram\SpanAnchor{diag:9.1.exact-couple}
+\begingroup\small
+\[
+ \begin{tikzcd}[column sep=small,row sep=1.55em,
+   highlighted/.style={very thick,-{Stealth[length=3.3pt,width=3pt]}}]
+ &\vdots\arrow[d]&&\vdots\arrow[d]&\\
+ \cdots\arrow[r,highlighted,"\partial"]&H_q(X_{s-1})\arrow[r,"j_*"]
+  \arrow[d,highlighted,"i_*"']&
+ H_q(X_{s-1},X_{s-2})\arrow[r,"\partial"]&
+ H_{q-1}(X_{s-2})\arrow[r,"j_*"]\arrow[d,"i_*"]&\cdots\\
+ \cdots\arrow[r,"\partial"]&H_q(X_s)\arrow[r,highlighted,"j_*"]
+  \arrow[d,"i_*"']&
+ H_q(X_s,X_{s-1})\arrow[r,highlighted,"\partial"]&
+ H_{q-1}(X_{s-1})\arrow[r,"j_*"]\arrow[d,highlighted,"i_*"]&\cdots\\
+ \cdots\arrow[r,"\partial"]&H_q(X_{s+1})\arrow[r,"j_*"]\arrow[d]&
+ H_q(X_{s+1},X_s)\arrow[r,"\partial"]&
+ H_{q-1}(X_s)\arrow[r,highlighted,"j_*"]\arrow[d]&\cdots\\
+ &\vdots&&\vdots&
+ \end{tikzcd}
+\]
+\endgroup
+in which any sequence consisting of a vertical map $i_*$ followed by
+two horizontal maps $j_*$ and $\partial$ and then a vertical map $i_*$
+followed again by $j_*$ and $\partial$ and iteration of this (one possible
+such sequence is indicated by heavy arrows \SpanSource{489}in the diagram)
+is exact. From this diagram there is obtained an $E^1$ spectral sequence
+in which $E_{s,t}^1=H_{s+t}(X_s,X_{s-1})$ and for $r\ge2$, $E_{s,t}^r$
+is defined to be the quotient $Z_{s,t}^r/B_{s,t}^r$, where
+\[
+ \begin{aligned}
+ Z_{s,t}^r&=\partial^{-1}(i_*^{\,r-1}H_{s+t-1}(X_{s-r}))\\
+ B_{s,t}^r&=j_*(\ker[i_*^{\,r-1}\colon H_{s+t}(X_s)\to H_{s+t}(X_{s+r-1})])
+ \end{aligned}
+\]
+This spectral sequence converges if for fixed $q$,
+$H_q(X)\approx\lim\nolimits_{\to}\{H_q(X_s)\}$, and for $s$ small enough
+$H_q(X_s,A)=0$. In this case the limit is the bigraded module
+associated to the filtration of $H(X,A)$ defined by
+$F_sH(X,A)=\operatorname{im}[H(X_s,A)\to H(X,A)]$.
+
+It is not hard to verify that the $E^1$ spectral sequence of
+\SpanPendingLink{item:9.1.6}{example 6} is the same as the $E^1$ spectral
+sequence of \SpanPendingLink{item:9.1.5}{example 5}. The same process can be
+applied to obtain a spectral sequence from any diagram having the exactness
+properties of the diagram in \SpanPendingLink{item:9.1.6}{example 6}.
+These properties have been formalized in the concept of
+\SpanAnchor{idx:exact-couple}\emph{exact couple},%
+\footnote[1]{See W. S. Massey, Exact couples in algebraic topology,
+parts I and II, \emph{Annals of Mathematics}, vol. 56, pp. 364--396,
+1952, and parts III, IV, and V, \emph{Annals of Mathematics}, vol. 57,
+pp. 248--286, 1953.} but we omit the precise definition.

@@ -1,0 +1,125 @@
+\documentclass[11pt,oneside,openany]{book}
+
+\usepackage[paperwidth=170mm,paperheight=244mm,inner=19mm,outer=19mm,
+  top=19mm,bottom=22mm,headsep=6mm]{geometry}
+\usepackage[main=english]{babel}
+\babelprovide[import]{french}
+\usepackage{mathtools,amsthm}
+\usepackage[math-style=ISO,bold-style=ISO]{unicode-math}
+\usepackage{graphicx,enumitem,booktabs,tikz-cd,tabularx,fancyhdr,xcolor}
+\usepackage[unicode,colorlinks,linktoc=all,hypertexnames=false,hyperfootnotes=false,bookmarksopen,bookmarksdepth=2]{hyperref}
+\usepackage{bookmark}
+
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+
+\definecolor{BookBlue}{RGB}{0,0,178}
+\definecolor{DraftRed}{RGB}{132,43,32}
+\hypersetup{
+  linkcolor=BookBlue,citecolor=BookBlue,urlcolor=BookBlue,
+  pdftitle={Hodge Cycles, Motives, and Shimura Varieties},
+  pdfauthor={Pierre Deligne; James S. Milne; Arthur Ogus; Kuang-yen Shih},
+  pdfsubject={Reviewed LaTeX transcription of the 1989 corrected printing}
+}
+
+\setlength{\headheight}{14pt}
+\setlength{\parindent}{1.3em}
+\setlength{\emergencystretch}{1.5em}
+\setcounter{tocdepth}{2}
+
+\providecommand{\utilde}[1]{\underset{\raisebox{.45ex}[0pt][0pt]{\ensuremath{\scriptstyle\sim}}}{#1}}
+\fancypagestyle{mainmatter}{%
+  \fancyhf{}%
+  \fancyhead[L]{\footnotesize\nouppercase{\leftmark}}%
+  \fancyhead[R]{\small\thepage}%
+  \renewcommand{\headrulewidth}{0.3pt}%
+}
+
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[R]{\small\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
+
+\makeatletter
+% A raw destination in vertical mode does not start a new paragraph.
+\newcommand{\BookAnchor}[1]{%
+  \ifvmode\hyper@anchorstart{#1}\hyper@anchorend
+  \else\Hy@raisedlink{\hyper@anchorstart{#1}\hyper@anchorend}\fi
+  \ignorespaces
+}
+\newcommand{\SourcePage}[1]{\BookAnchor{src:#1}}
+\newcommand{\ReviewObject}[1]{\BookAnchor{obj:#1}}
+\makeatother
+
+\newcommand{\BookSection}[2]{%
+  \clearpage\pagestyle{mainmatter}\thispagestyle{plain}%
+  \phantomsection\label{#2}%
+  \addcontentsline{toc}{chapter}{#1}%
+  \markboth{#1}{#1}%
+  {\centering\Large\bfseries #1\par}%
+  \vspace{1.15\baselineskip}%
+}
+\newcommand{\BookArticle}[4]{%
+  \BookSection{#1. #2}{#4}%
+  \if\relax\detokenize{#3}\relax\else
+    {\centering #3\par}\vspace{0.85\baselineskip}%
+  \fi
+}
+\newcommand{\BookHeading}[2]{%
+  \par\addvspace{1.2\baselineskip}\noindent
+  \phantomsection
+  \if\relax\detokenize{#2}\relax\else
+    \label{#2}\addcontentsline{toc}{section}{#1}%
+  \fi
+  {\large\bfseries #1\par}%
+  \nobreak\vspace{0.45\baselineskip}\noindent\ignorespaces
+}
+\newcommand{\OCRUnclear}[1]{\textnormal{\color{DraftRed}\footnotesize [#1]}}
+\newcommand{\OCRPlate}[2]{%
+  \par\smallskip\noindent\makebox[\linewidth][c]{%
+    \includegraphics[width=#2\linewidth,height=.65\textheight,keepaspectratio,clip]{#1}}%
+  \par\smallskip
+}
+\newcommand{\DraftInput}[1]{%
+  \ifdefined\DeligneSmoke
+    \IfFileExists{#1}{\input{#1}}{}%
+  \else
+    \input{#1}%
+  \fi
+}
+
+\begin{document}
+\special{pdf:minorversion 7}
+\frontmatter
+\DraftInput{front.tex}
+
+\mainmatter
+\DraftInput{introduction.tex}
+\DraftInput{notation.tex}
+
+\clearpage
+
+\BookArticle{I}{Hodge cycles on abelian varieties}{P. Deligne (Notes by J. S. Milne)}{article:I}
+\DraftInput{generated/article-1.tex}
+
+\BookArticle{II}{Tannakian categories}{by\\P. Deligne and J. S. Milne}{article:II}
+\DraftInput{generated/article-2.tex}
+
+\BookArticle{III}{Langlands's construction of the Taniyama group}{J. S. Milne and K.-y. Shih}{article:III}
+\DraftInput{generated/article-3.tex}
+
+\BookArticle{IV}{Motifs et groupes de Taniyama}{}{article:IV}
+\begin{otherlanguage}{french}
+\DraftInput{generated/article-4.tex}
+\end{otherlanguage}
+
+\BookArticle{V}{Conjugates of Shimura varieties}{J. S. Milne and K.-y. Shih.}{article:V}
+\DraftInput{generated/article-5.tex}
+
+\BookArticle{VI}{Hodge cycles and crystalline cohomology}{Arthur Ogus}{article:VI}
+\DraftInput{generated/article-6.tex}
+
+\clearpage
+\DraftInput{back.tex}
+\end{document}

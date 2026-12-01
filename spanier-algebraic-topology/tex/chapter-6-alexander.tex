@@ -1,0 +1,358 @@
+% Source physical 322 at §4 through physical 327 above §5.
+\SpanSection{4}{sec:6.4}{The Alexander cohomology theory}
+
+We shall now describe a cohomology theory particularly suited for
+applications in which a space is mapped into polyhedra (the singular
+theory is more suitable for applications where polyhedra are mapped
+into a space). One approach to the theory, called the \v{C}ech
+construction, is based on approximating a space by nerves of open
+coverings; another approach, called the Alexander-Kolmogoroff
+construction, is based on complexes built of ``small'' simplexes
+consisting of finite sets of points. We shall begin with the Alexander
+construction, and show later in the chapter (see
+\SpanPendingLink{item:6.9.9}{corollary 6.9.9} and the following
+paragraph) that if $(A,B)$ is a closed pair in a manifold $X$, then
+$\bar H^q(A,B;G)$ as defined in \SpanPendingLink{sec:6.1}{Sec.~6.1} is
+the Alexander cohomology of $(A,B)$ with coefficients $G$.
+
+Let $G$ be an $R$ module and let $X$ be a topological space. For
+$q\geq0$ let $C^q(X;G)$ be the module of all functions $\varphi$
+from $X^{q+1}$ to $G$ with addition and scalar multiplication defined
+pointwise. Thus, if $x_0,x_1,\ldots,x_q\in X$, then
+$\varphi(x_0,x_1,\ldots,x_q)\in G$, and if
+$\varphi_1,\varphi_2\in C^q(X;G)$ and $r\in R$, then
+\begin{align*}
+ r\varphi_1(x_0,\ldots,x_q)&=r(\varphi_1(x_0,\ldots,x_q))\\
+ (\varphi_1+\varphi_2)(x_0,\ldots,x_q)&=
+ \varphi_1(x_0,\ldots,x_q)+\varphi_2(x_0,\ldots,x_q)
+\end{align*}
+We shall omit the symbol $G$ from $C^q(X;G)$ where its absence will
+not cause confusion.
+
+A coboundary homomorphism $\delta\colon C^q(X)\to C^{q+1}(X)$ is
+defined by the formula
+\SpanSource{323}
+\[
+ (\delta\varphi)(x_0,\ldots,x_{q+1})=
+ \sum_{0\le i\le q+1}(-1)^i\varphi(x_0,\ldots,\hat x_i,\ldots,x_{q+1})
+\]
+Then $\delta\delta=0$ and $C^*(X)=\{C^q(X),\delta\}$ is a cochain
+complex over $R$. If $X$ is nonempty, it is augmented over $G$ by
+$\eta\colon G\to C^0(X)$, where $(\eta(g))(x)=g$ for $g\in G$
+and all $x\in X$. So far the topology of $X$ has played no role,
+and the following result shows that $C^*(X)$ has uninteresting
+cohomology.
+
+\SpanItem{1}{item:6.4.1}{Lemma}
+\emph{If $X$ is a nonempty space, $\eta^*\colon G\approx H^*(C^*(X;G))$.}
+
+\noindent\textbf{\scshape Proof}\quad
+Let $\bar x$ be a fixed point of $X$ and define a cochain homotopy
+$D\colon C^*(X)\to C^*(X)$ by
+\[
+ (D\varphi)(x_0,\ldots,x_q)=\varphi(\bar x,x_0,\ldots,x_q)
+ \qquad q\geq0
+\]
+Then $\delta D\varphi+D\delta\varphi
+ =\begin{cases}
+   \varphi & \deg\varphi>0\\
+   \varphi-\eta(\varphi(\bar x)) & \deg\varphi=0
+  \end{cases}$
+
+Therefore, if $\tau\colon C(X;G)\to G$ is the cochain map defined by
+\[
+ \tau(\varphi)=
+ \begin{cases}
+ 0 & \deg\varphi>0\\
+ \varphi(\bar x) & \deg\varphi=0
+ \end{cases}
+\]
+then $\tau\eta=1_G$ and $D$ is a cochain homotopy from $1_{C^*(X)}$
+to $\eta\tau$. Therefore $\eta$ is a cochain equivalence, whence
+the result.\nobreak\quad$\blacksquare$
+
+We now use the topology of $X$ to pass to a more interesting
+quotient complex. An element $\varphi\in C^q(X)$ is said to be
+\emph{locally zero} if there is a covering $\mathfrak U$ of $X$
+by open sets such that $\varphi$ vanishes on any $(q+1)$-tuple
+of $X$ which lies in some element of $\mathfrak U$. Thus, if
+we define $\mathfrak U^{q+1}=\bigcup_{U\in\mathfrak U}U^{q+1}
+\subset X^{q+1}$, then $\varphi$ vanishes on $\mathfrak U^{q+1}$.
+The subset of $C^q(X)$ consisting of locally zero functions is a
+submodule, denoted by $C_0^q(X)$, and if $\varphi$ vanishes on
+$\mathfrak U^{q+1}$, then $\delta\varphi$ vanishes on
+$\mathfrak U^{q+2}$, whence $C_0^*(X)=\{C_0^q(X),\delta\}$ is a
+cochain subcomplex of $C^*(X)$. We define $\bar C^*(X)$ to be
+the quotient cochain complex of $C^*(X)$ by $C_0^*(X)$. If $X$
+is nonempty, the composite
+\[
+ G\xrightarrow{\eta} C^*(X)\to\bar C^*(X)
+\]
+is an augmentation of $\bar C^*(X)$, also denoted by $\eta$.
+The cohomology module of $\bar C^*(X)$ of degree $q$ is denoted by
+$\bar H^q(X;G)$.
+
+Given a function $f\colon X\to Y$ (not necessarily continuous),
+there is an induced cochain map
+\[
+ f^\#\colon C^*(Y;G)\to C^*(X;G)
+\]
+defined by the formula
+\[
+ (f^\#\varphi)(x_0,\ldots,x_q)=\varphi(f(x_0),\ldots,f(x_q))
+ \qquad \varphi\in C^q(Y);\ x_0,\ldots,x_q\in X
+\]
+
+If $\varphi$ vanishes on $\mathfrak V^{q+1}$, where $\mathfrak V$
+is an open covering of $Y$, and if there is an open covering
+$\mathfrak U$ of $X$ such that $f$ maps each element of $\mathfrak U$
+into some element of $\mathfrak V$, then $f^\#\varphi$ vanishes on
+$\mathfrak U^{q+1}$. In particular, if $f$ is continuous,
+$f^{-1}\mathfrak V$ is an open covering of $X$ which can be taken
+as $\mathfrak U$, and therefore $f^\#$ \SpanSource{324}maps
+$C_0^*(Y)$ into $C_0^*(X)$. It follows that if $f$ is continuous,
+there is an induced cochain map
+\[
+ f^\#\colon\bar C^*(Y;G)\to\bar C^*(X;G)
+\]
+
+Let $A$ be a subspace of $X$ and let $i\colon A\subset X$. Then
+$i^\#\colon\bar C^*(X;G)\to\bar C^*(A;G)$ is an epimorphism.
+Therefore the kernel of $i^\#$ is a cochain subcomplex of
+$\bar C^*(X;G)$, denoted by
+\SpanAnchor{sym:alexander-cochains}$\bar C^*(X,A;G)$.
+The relative module \SpanAnchor{sym:alexander-cohomology}$\bar H^q(X,A;G)$
+is defined to be the cohomology module of $\bar C^*(X,A;G)$ of degree $q$.
+
+Since there is a short exact sequence of cochain complexes
+\[
+ 0\to\bar C^*(X,A;G)\xrightarrow{j^\#}\bar C^*(X;G)
+ \xrightarrow{i^\#}\bar C^*(A;G)\to0
+\]
+it follows that there is an exact sequence
+\SpanItem{2}{item:6.4.2}{}
+{\small $\displaystyle
+ \cdots\to\bar H^q(X,A;G)\xrightarrow{j^*}\bar H^q(X;G)
+ \xrightarrow{i^*}\bar H^q(A;G)\xrightarrow{\delta^*}
+ \bar H^{q+1}(X,A;G)\to\cdots$\par}
+
+The graded module $\bar H^*(X,A)=\{\bar H^q(X,A;G)\}$ is the
+module function of the cohomology theory we are constructing, and
+the homomorphism $\delta^*\colon\bar H^q(A;G)\to\bar H^{q+1}(X,A;G)$
+is the connecting homomorphism of the theory. Given a continuous map
+$f\colon(X,A)\to(Y,B)$, there is induced by $f$ a commutative diagram
+of cochain maps\SpanAnchor{diag:6.4.naturality}
+\begingroup\small
+\[
+\begin{tikzcd}[column sep=small,row sep=large]
+ 0\arrow[r]&\bar C^*(Y,B;G)\arrow[r]\arrow[d,"f^\#"']
+ &\bar C^*(Y;G)\arrow[r]\arrow[d,"(f\mid X)^\#"']
+ &\bar C^*(B;G)\arrow[r]\arrow[d,"(f\mid A)^\#"]&0\\
+ 0\arrow[r]&\bar C^*(X,A;G)\arrow[r]
+ &\bar C^*(X;G)\arrow[r]&\bar C^*(A;G)\arrow[r]&0
+\end{tikzcd}
+\]
+\endgroup
+The homomorphism $f^*\colon\bar H^*(Y,B;G)\to\bar H^*(X,A;G)$ is
+defined to be the homomorphism induced by the cochain map $f^\#$ in
+the above diagram. It is then clear that for fixed $G$, $\bar H^*(X,A;G)$
+and $f^*$ constitute a contravariant functor from the category of
+topological pairs to the category of graded $R$ modules. Furthermore,
+the connecting homomorphism $\delta^*$ is a natural transformation
+of degree $1$ from $\bar H^*(A;G)$ to $\bar H^*(X,A;G)$. Therefore
+we have the constituents of a cohomology theory, and we shall verify
+that the axioms are satisfied. The resulting cohomology theory is
+called the \emph{Alexander} (or
+\emph{Alexander-Spanier}\setcounter{footnote}{0}\footnote{See E. Spanier,
+Cohomology theory for general spaces, \emph{Annals of Mathematics},
+vol. 49 pp. 407--427, 1948.}) \emph{cohomology theory}, and
+$\bar H^q(X,A;G)$ is called the \emph{Alexander cohomology module of
+$(X,A)$ of degree $q$ with coefficients $G$}.
+
+The exactness axiom is a consequence of the exactness of the
+\SpanPendingLink{item:6.4.2}{sequence 2}. The dimension axiom will
+follow from the next result.
+
+\SpanItem{3}{item:6.4.3}{Lemma}
+\emph{If $X$ is a one-point space, $\eta^*\colon G\approx\bar H^*(X;G)$.}
+
+\noindent\textbf{\scshape Proof}\quad
+Because $X$ is a one-point space, a locally zero function on $X$
+is zero. Therefore $\bar C^*(X;G)=C^*(X;G)$ and the result follows
+from \SpanPendingLink{item:6.4.1}{lemma 1}.\nobreak\quad$\blacksquare$
+
+Before proving the excision axiom it will be useful to introduce
+another cochain complex for the relative theory. If $A\subset X$,
+let $C^*(X,A)$ be the subcomplex \SpanSource{325}of $C^*(X)$ of
+functions $\varphi$ which are locally zero on $A$. Thus there is
+a short exact sequence
+\[
+ 0\to C^*(X,A)\to C^*(X)\to\bar C^*(A)\to0
+\]
+and $C_0^*(X)\subset C^*(X,A)$. It follows that
+$\bar C^*(X,A)=C^*(X,A)/C_0^*(X)$.
+The excision axiom follows from the next result.
+
+\SpanItem{4}{item:6.4.4}{Lemma}
+\emph{Let $U$ be a subset of $A\subset X$ such that $U$ has an open
+neighborhood $W$ with $\bar W\subset\operatorname{int} A$.
+Then the inclusion map $j\colon(X-U,A-U)\subset(X,A)$ induces
+an isomorphism}
+\[
+ j^\#\colon\bar C^*(X,A)\approx\bar C^*(X-U,A-U)
+\]
+
+\noindent\textbf{\scshape Proof}\quad
+There is a commutative diagram with exact rows\SpanAnchor{diag:6.4.excision}
+\begingroup\small
+\[
+\begin{tikzcd}[column sep=small,row sep=large]
+ 0\arrow[r] & C_0^*(X)\arrow[r]\arrow[d]
+ &C^*(X,A)\arrow[r]\arrow[d,"k^\#"]
+ &\bar C^*(X,A)\arrow[r]\arrow[d,"j^\#"]&0\\
+ 0\arrow[r]& C_0^*(X-U)\arrow[r]
+ &C^*(X-U,A-U)\arrow[r,"\lambda"]
+ &\bar C^*(X-U,A-U)\arrow[r]&0
+\end{tikzcd}
+\]
+\endgroup
+It suffices to prove that $\lambda k^\#$ is an epimorphism and that
+$(k^\#)^{-1}(C_0^*(X-U))=C_0^*(X)$. If $\varphi\in C^q(X-U,A-U)$,
+let $\bar\varphi\in C^q(X)$ be defined by
+\[
+ \bar\varphi(x_0,\ldots,x_q)=
+ \begin{cases}
+ 0 & x_i\in W\text{ for some }0\le i\le q\\
+ \varphi(x_0,\ldots,x_q) & x_0,\ldots,x_q\in X-W
+ \end{cases}
+\]
+If $\mathfrak V$ is an open covering of $A-U$ such that $\varphi$
+vanishes on $\mathfrak V^{q+1}$, then
+$\mathfrak U=\{V\cup W\mid V\in\mathfrak V\}$ is an open covering of
+$A$ such that $\bar\varphi$ vanishes on $\mathfrak U^{q+1}$.
+Therefore $\bar\varphi\in C^q(X,A)$, and from the definition of
+$\bar\varphi$, $k^\#\bar\varphi-\varphi$ vanishes on
+$\mathfrak W^{q+1}$ where
+$\mathfrak W=\{V\cap\operatorname{int} A\mid V\in\mathfrak V\}
+\cup\{X-\bar W\}$, which is an open covering of $X-U$.
+Therefore $\lambda k^\#\bar\varphi=\lambda\varphi$, and because
+$\lambda$ is an epimorphism, so is $\lambda k^\#$.
+
+Assume that $\varphi\in C^q(X,A)$ is such that
+$k^\#\varphi\in C_0^q(X-U)$. Because $\varphi$ is locally zero
+on $A$, there is an open covering $\mathfrak U_1$ of $A$ such
+that $\varphi$ vanishes on $\mathfrak U_1^{q+1}$.
+Because $k^\#\varphi\in C_0^q(X-U)$, there is an open covering
+$\mathfrak U_2$ of $X-U$ such that $\varphi$ vanishes on
+$\mathfrak U_2^{q+1}$. Let
+\[
+ \mathfrak V_1=\{U_1\cap\operatorname{int} A\mid U_1\in\mathfrak U_1\}
+ \qquad
+ \mathfrak V_2=\{U_2\cap(X-\bar U)\mid U_2\in\mathfrak U_2\}
+\]
+Then $\mathfrak V=\mathfrak V_1\cup\mathfrak V_2$ is an open covering
+of $X$ such that $\varphi$ vanishes on $\mathfrak V^{q+1}$. Therefore
+$\varphi\in C_0^q(X)$ and so
+\[
+ (k^\#)^{-1}(C_0^*(X-U))=C_0^*(X)\quad\blacksquare
+\]
+
+The homotopy axiom will be proved in the
+\SpanPendingLink{sec:6.5}{next section}. We conclude this section
+with a study of $\bar H^0$. A function $\varphi$ from a topological
+space $X$ to a set is said to be \emph{locally constant} if there
+is an open covering $\mathfrak U$ of $X$ such that $\varphi$ is
+constant on each element of $\mathfrak U$.
+
+\SpanItem{5}{item:6.4.5}{Theorem}
+\emph{If $A\subset X$, then $\bar H^0(X,A;G)$ is isomorphic to the
+module of locally constant functions from $X$ to $G$ which vanish
+on $A$.}
+
+\SpanSource{326}
+\noindent\textbf{\scshape Proof}\quad
+A locally zero function from $X$ to $G$ is zero. Therefore
+$C_0^0(X)=0$, and so
+\[
+ \bar C^0(X,A)=C^0(X,A)/C_0^0(X)=C^0(X,A)
+\]
+Therefore $\bar H^0(X,A;G)$ is the kernel of the composite
+\[
+ C^0(X,A)\xrightarrow{\delta} C^1(X,A)\to\bar C^1(X,A)
+\]
+$C^0(X,A)$ is the module of functions from $X$ to $G$ which
+vanish on $A$. If $\varphi\in C^0(X,A)$, then $\varphi$ is in
+the kernel of the above composite if and only if there is some
+open covering $\mathfrak U$ of $X$ such that $\delta\varphi$
+vanishes on $\mathfrak U^2$. Since $(\delta\varphi)(x,y)=
+\varphi(y)-\varphi(x)$, this is equivalent to the condition that
+there is an open covering $\mathfrak U$ such that $\varphi$ is
+constant on each element of $\mathfrak U$. Hence the kernel of
+the above composite equals the module of functions vanishing
+on $A$ that are locally constant on $X$.\nobreak\quad$\blacksquare$
+
+\SpanItem{6}{item:6.4.6}{Corollary}
+\emph{Let $X$ be a topological space in which every quasi-component
+is open and let $A\subset X$. Then $\bar H^0(X,A;G)$ is isomorphic
+to the module of functions from the set of those quasi-components
+of $X$ which do not intersect $A$ to $G$.}
+
+\noindent\textbf{\scshape Proof}\quad
+This follows from \SpanPendingLink{item:6.4.5}{theorem 5} and the
+fact that a locally constant function on $X$ is constant on every
+quasi-component of $X$.\nobreak\quad$\blacksquare$
+
+\SpanItem{7}{item:6.4.7}{Corollary}
+\emph{A nonempty space $X$ is connected if and only if}
+\[
+ \eta^*\colon G\approx\bar H^0(X;G)
+\]
+
+\noindent\textbf{\scshape Proof}\quad
+This follows from \SpanPendingLink{item:6.4.5}{theorem 5} and the
+trivial observation that every locally constant function on $X$
+is constant if and only if $X$ is connected.\nobreak\quad$\blacksquare$
+
+It follows that there exist spaces for which the singular cohomology
+and Alexander cohomology differ. In fact, for any connected space
+which is not path connected, \SpanPendingLink{item:6.4.7}{corollary 7}
+and \SpanPendingLink{item:5.4.10}{theorem 5.4.10} show that they
+differ in degree $0$.
+
+We now present a version of \SpanPendingLink{item:5.4.10}{theorem 5.4.10}
+valid for the Alexander theory.
+
+\SpanItem{8}{item:6.4.8}{Theorem}
+\emph{Let $\{U_j\}$ be an open covering of $X$ by pairwise disjoint
+sets. Then there is a canonical isomorphism}
+\[
+ \bar H^q(X;G)\approx\SpanProduct\bar H^q(U_j;G)
+\]
+
+\noindent\textbf{\scshape Proof}\quad
+Because $\{U_j\}$ consists of pairwise disjoint sets, the map induced
+by restriction
+\[
+ i^\#\colon C^*(X)\to\SpanProduct C^*(U_j)
+\]
+is an epimorphism. Because $\{U_j\}$ is an open covering of $X$,
+it follows that
+\[
+ (i^\#)^{-1}(\SpanProduct C_0^*(U_j))=C_0^*(X)
+\]
+Therefore $i^\#$ induces an isomorphism
+$\bar C^*(X)\approx\SpanProduct\bar C^*(U_j)$.
+\nobreak\quad$\blacksquare$
+
+\SpanSource{327}
+\SpanItem{9}{item:6.4.9}{Corollary}
+\emph{Let $\{C_j\}$ be the collection of components of a locally
+connected space $X$. Then there is a canonical isomorphism}
+\[
+ \bar H^q(X;G)\approx\SpanProduct\bar H^q(C_j;G)
+\]
+
+\noindent\textbf{\scshape Proof}\quad
+Because $X$ is locally connected, its components are open, and
+the result follows from \SpanPendingLink{item:6.4.8}{theorem 8}.
+\nobreak\quad$\blacksquare$

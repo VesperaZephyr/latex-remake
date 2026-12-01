@@ -1,0 +1,538 @@
+\SpanSection{5}{sec:5.5}{The universal-coefficient theorem for cohomology}
+
+This section is devoted to relations between cohomology and homology of
+chain complexes. In order to express the cohomology of a chain complex
+in terms of its homology it is necessary to introduce certain functors
+of modules which are associated to the module of homomorphisms of one
+module to another in much the same way that the torsion products are
+associated to the tensor product. Over a principal ideal domain there
+is one associated functor, the module of extensions. We use this to
+formulate the universal-coefficient theorems and Künneth formulas
+established in the section.
+
+Let $C$ be a free resolution of the module $A$ and let $B$ be a module.
+There is a cochain complex $\operatorname{Hom}(C,B)=\{[\operatorname{Hom}(C,B)]^q
+=\operatorname{Hom}(C_q,B),\delta^q\}$ whose cohomology module depends only
+on $A$ and $B$, up to canonical isomorphism (and not on the choice of $C$).
+Let $C$ be the canonical free resolution of $A$ and define
+$\operatorname{Ext}^q(A,B)=H^q(\operatorname{Hom}(C,B))$. Then
+$\operatorname{Ext}^q(A,B)$ is a functor of two arguments contravariant
+in $A$ and covariant in $B$, and $\operatorname{Ext}^0(A,B)$ is naturally
+equivalent to $\operatorname{Hom}(A,B)$.
+
+For the rest of this section we assume $R$ is a principal ideal domain.
+Then, $\operatorname{Ext}^q(A,B)=0$ for $q>1$, and the
+\emph{module of extensions}\SpanAnchor{sym:ext}
+$\operatorname{Ext}(A,B)$ is defined to equal $\operatorname{Ext}^1(A,B)$.
+It is characterized by the property that given any free presentation of $A$
+\[
+  0\to C_1\xrightarrow{\partial_1}C_0\to A\to0
+\]
+there is an exact sequence
+\[
+  0\to\operatorname{Hom}(A,B)\to\operatorname{Hom}(C_0,B)
+  \xrightarrow{\operatorname{Hom}(\partial_1,1)}\operatorname{Hom}(C_1,B)\to\operatorname{Ext}(A,B)\to0
+\]
+In fact, because $\operatorname{Hom}(C_2,B)=0$,
+\begin{align*}
+  \operatorname{Ext}(A,B)&=H^1(C;B)=\operatorname{Hom}(C_1,B)/\operatorname{im}[\operatorname{Hom}(\partial_1,1)]\\
+  &=\operatorname{coker}[\operatorname{Hom}(\partial_1,1)]
+\end{align*}
+Clearly, $\operatorname{Ext}(A,B)$ is contravariant in $A$ and covariant in
+$B$. Its name derives from its connection with the extensions of $B$ by
+$A$ which we describe briefly after the following examples.
+
+\SpanItem{1}{item:5.5.1}{}
+If $A$ is free, it has the free presentation
+\[
+  0\to0\to A\to A\to0
+\]
+from which it follows that $\operatorname{Ext}(A,B)=0$ for any $B$.
+
+\SpanItem{2}{item:5.5.2}{}\SpanSource{258}
+For $v\in R$, $v\neq0$ there is a short exact sequence
+\[
+  0\to R\xrightarrow{\alpha}R\to R/vR\to0
+\]
+where $\alpha(v')=vv'$ for $v'\in R$, which is a free presentation of $R/vR$.
+For any $R$ module $B$, $\operatorname{Hom}(R,B)\approx B$ and the
+homomorphism $\operatorname{Hom}(\alpha,1)\colon\operatorname{Hom}(R,B)\to
+\operatorname{Hom}(R,B)$ corresponds to $\alpha^*\colon B\to B$, where
+$\alpha^*(b)=vb$. Hence there is an isomorphism
+$\operatorname{coker}\operatorname{Hom}(\alpha,1)\approx B/vB$, and we
+have proved
+\[
+  \operatorname{Ext}(R/vR,B)\approx B/vB\approx(R/vR)\otimes B
+\]
+Since $\operatorname{Hom}$ commutes with finite direct sums, it follows
+that for any finitely generated torsion module $A$ there is an
+isomorphism (nonfunctorial)
+\[
+  \operatorname{Ext}(A,B)\approx A\otimes B
+\]
+because such a module $A$ is a finite direct sum of cyclic modules (by
+\hyperref[item:0.4.14]{theorem 4.14} in the Introduction).
+
+An \SpanAnchor{idx:extension-of-modules}\emph{extension of $B$ by $A$} is a short exact sequence
+\[
+  0\to B\to E\to A\to0
+\]
+With a suitable definition of equivalence of extensions (by a
+commutative diagram), of the sum of two extensions, and of the product
+of an extension by an element of $R$, there is obtained a module whose
+elements are equivalence classes of extensions of $B$ by $A$. This
+module is isomorphic to $\operatorname{Ext}(A,B)$. In fact, given an
+extension $0\to B\to E\to A\to0$ and a free presentation of $A$,
+$0\to C_1\to C_0\to A\to0$, there is, by
+\hyperref[item:5.2.1]{theorem 5.2.1}, a commutative diagram\SpanAnchor{fig:5.5.extension}
+\[
+  \begin{tikzcd}[column sep=small,row sep=5pt]
+    0\arrow[r]&C_1\arrow[r]\arrow[dd,"\varphi_1"']&C_0\arrow[dr]\arrow[dd,"\varphi_0"']&&\\
+    &&&A\arrow[r]&0\\
+    0\arrow[r]&B\arrow[r]&E\arrow[ur]&&
+  \end{tikzcd}
+\]
+uniquely determined up to chain homotopy. Then
+$\varphi_1\in\operatorname{Hom}(C_1,B)$ is unique up to
+$\operatorname{im}[\operatorname{Hom}(C_0,B)\to\operatorname{Hom}(C_1,B)]$,
+and so determines an element of $\operatorname{Ext}(A,B)$. This function
+from extensions of $B$ by $A$ to $\operatorname{Ext}(A,B)$ induces an
+isomorphism of the module of equivalence classes of extensions with
+$\operatorname{Ext}(A,B)$.
+
+Given a graded module $C=\{C_q\}$, there is a graded module
+$\operatorname{Ext}(C,B)=\{[\operatorname{Ext}(C,B)]^q=\operatorname{Ext}(C_q,B)\}$.
+If $C$ is a chain complex, $\operatorname{Ext}(C,B)$ is a cochain complex with
+\[
+  \delta^q=\operatorname{Ext}(\partial_{q+1},1)\colon
+  \operatorname{Ext}(C_q,B)\to\operatorname{Ext}(C_{q+1},B)
+\]
+A homomorphism
+\[
+  h\colon H^q(C;G)\to\operatorname{Hom}(H_q(C;G'),\,G\otimes G')
+\]
+natural in $C$ and $G$ is defined by
+\[
+  (h\{f\})\{\sum c_i\otimes g'_i\}=\sum f(c_i)\otimes g'_i
+\]
+for $\{f\}\in H^q(C;G)$ and $\{\sum c_i\otimes g'_i\}\in H_q(C;G')$
+[after verification that \SpanSource{259}$\sum f(c_i)\otimes g'_i$ is
+independent of the choice of $f$ in its cohomology class and
+$\sum c_i\otimes g'_i$ in its homology class]. For $u\in H^p(C;G)$ and
+$z\in H_q(C;G')$ we define $\langle u,z\rangle\in G\otimes G'$ to be $0$
+if $p\neq q$ and to be $h(u)(z)$ if $p=q$. In this notation
+\[
+  \langle\{f\},\{\sum c_i\otimes g'_i\}\rangle=\sum\langle f,c_i\rangle\otimes g'_i
+\]
+
+The homomorphism $h$ enters in the following
+\emph{universal-coefficient theorem for cohomology}.
+
+\SpanItem{3}{item:5.5.3}{Theorem}
+\textit{Given a chain complex $C$ and module $G$ such that
+$\operatorname{Ext}(C,G)$ is an acyclic cochain complex, there is a
+functorial short exact sequence}
+\[
+  0\to\operatorname{Ext}(H_{q-1}(C),G)\to H^q(C,G)
+  \xrightarrow{h}\operatorname{Hom}(H_q(C),G)\to0
+\]
+\textit{and this sequence is split.}
+
+\noindent\textsc{\textbf{Proof}}\quad
+We first consider the case in which $C$ is a free chain complex. There is
+then a short exact sequence of chain complexes
+\[
+  0\to Z\to C\to B\to0
+\]
+where $Z_q=Z_q(C)$ and $B_q=B_{q-1}(C)$. This sequence is split because
+$B$ is free, and by \hyperref[item:5.4.8]{theorem 5.4.8}, there is an exact
+cohomology sequence
+\[
+  \begin{aligned}
+    \cdots\to H^{q-1}(Z;G)\xrightarrow{\delta^*}H^q(B;G)&\to H^q(C;G)\\
+    &\to H^q(Z;G)\xrightarrow{\delta^*}H^{q+1}(B;G)\to\cdots
+  \end{aligned}
+\]
+Since $Z$ and $B$ have trivial boundary operators,
+$H^q(Z;G)=\operatorname{Hom}(Z_q(C),G)$ and
+$H^q(B;G)=\operatorname{Hom}(B_{q-1}(C),G)$. Furthermore, the homomorphism
+\[
+  \delta^*\colon H^q(Z;G)\to H^{q+1}(B;G)
+\]
+equals $\operatorname{Hom}(\gamma_q,1)\colon\operatorname{Hom}(Z_q(C),G)
+\to\operatorname{Hom}(B_q(C),G)$, where $\gamma_q\colon B_q(C)\subset Z_q(C)$.
+Hence there is a functorial short exact sequence
+\[
+  0\to\operatorname{coker}[\operatorname{Hom}(\gamma_{q-1},1)]\to H^q(C;G)
+  \to\ker[\operatorname{Hom}(\gamma_q,1)]\to0
+\]
+To interpret the modules in the above sequence we have the short exact
+sequence
+\[
+  0\to B_q(C)\xrightarrow{\gamma_q}Z_q(C)\to H_q(C)\to0
+\]
+which is a free presentation of $H_q(C)$. By the characteristic property
+of $\operatorname{Ext}$, there is an exact sequence
+\[
+  \begin{gathered}
+    0\to\operatorname{Hom}(H_q(C),G)\to\operatorname{Hom}(Z_q(C),G)
+    \xrightarrow{\operatorname{Hom}(\gamma_q,1)}\\
+    \hfill\operatorname{Hom}(B_q(C),G)\to\operatorname{Ext}(H_q(C),G)\to0
+  \end{gathered}
+\]
+Therefore,
+\[
+  \begin{aligned}
+    \ker[\operatorname{Hom}(\gamma_q,1)]&\approx\operatorname{Hom}(H_q(C),G)\\
+    \text{and}\qquad\operatorname{coker}[\operatorname{Hom}(\gamma_q,1)]&\approx
+    \operatorname{Ext}(H_q(C),G).
+  \end{aligned}
+\]
+Substituting these into the short exact sequence containing $H^q(C;G)$
+yields the desired short exact sequence
+\[
+  0\to\operatorname{Ext}(H_{q-1}(C),G)\to H^q(C;G)\to\operatorname{Hom}(H_q(C),G)\to0
+\]
+with the homomorphism $H^q(C;G)\to\operatorname{Hom}(H_q(C),G)$ easily
+verified to equal $h$.
+
+\SpanSource{260}This sequence is functorial and is split (because the
+sequence of chain complexes
+\[
+  0\to Z\to C\to B\to0
+\]
+is split).
+
+For arbitrary $C$ such that $\operatorname{Ext}(C,G)$ is acyclic, the
+result follows by using a free approximation to $C$ (as in the proof of
+\hyperref[item:5.2.14]{theorem 5.2.14}) to reduce it to the case of a
+free complex.\nobreak\quad $\blacksquare$
+
+It follows from \hyperref[item:5.5.3]{theorem 3} that if $X$ is a
+path-connected topological space, then $H^0(X;R)$ is a free $R$ module
+generated by $1$ [or, in other words, the augmentation map is an
+isomorphism $\eta\colon R\approx H^0(X;R)$]. From
+\hyperref[item:5.5.3]{theorems 3} and \hyperref[item:5.4.10]{5.4.10}, it
+follows that for any $X$, $H^0(X;G)$ is isomorphic to the direct product
+of as many copies of $G$ as path components of $X$.
+
+\SpanItem{4}{item:5.5.4}{Corollary}
+\textit{If $(X,A)$ is a topological pair such that $H_q(X,A;R)$ is
+finitely generated for all $q$, then the free submodules of $H^q(X,A;R)$
+and $H_q(X,A;R)$ are isomorphic and the torsion submodules of $H^q(X,A;R)$
+and $H_{q-1}(X,A;R)$ are isomorphic.}
+
+\noindent\textsc{\textbf{Proof}}\quad
+Let $H_q(X,A;R)=F_q\oplus T_q$, where $F_q$ is free and $T_q$ is the
+torsion module of $H_q$. Then
+\[
+  \operatorname{Hom}(H_q(X,A;R),R)\approx\operatorname{Hom}(F_q,R)\oplus
+  \operatorname{Hom}(T_q,R)\approx F_q
+\]
+and by \hyperref[item:5.5.2]{example 2},
+\[
+  \operatorname{Ext}(H_q(X,A;R),R)\approx\operatorname{Ext}(F_q,R)\oplus
+  \operatorname{Ext}(T_q,R)\approx T_q
+\]
+The result follows from \hyperref[item:5.5.3]{theorem 3}.\nobreak\quad $\blacksquare$
+
+For many purposes it would be more useful to have a formula expressing
+$H^*(C;G)$ in terms of $H^*(C;R)$. Such a formula can be proved in the
+case of $C$ or $G$ finitely generated. We begin by establishing some
+properties of finitely generated modules.
+
+Let $\mu\colon\operatorname{Hom}(A,G)\otimes G'\to\operatorname{Hom}(A,G\otimes G')$
+be the functorial homomorphism defined by $\mu(f\otimes g')(a)=f(a)\otimes g'$
+for $f\in\operatorname{Hom}(A,G)$, $g'\in G'$, and $a\in A$.
+
+\SpanItem{5}{item:5.5.5}{Lemma}
+\textit{If $A$ is a free module and $G'$ is finitely generated, then for
+any module $G$, $\mu$ is an isomorphism.}
+
+\noindent\textsc{\textbf{Proof}}\quad
+The result is trivially true if $G'=R$. Because the tensor product and
+$\operatorname{Hom}$ functors both commute with finite direct sums, it is
+also true if $G'$ is a finitely generated free module. $G'$ is assumed to
+be finitely generated, so there is a short exact sequence
+\[
+  0\to\bar{\bar G}\to\bar G\to G'\to0
+\]
+\SpanSource{261}where $\bar G$ (hence also $\bar{\bar G}$) is a finitely
+generated free module. There is a commutative diagram\SpanAnchor{fig:5.5.hom-finite}
+\[
+  \begin{tikzcd}[column sep=8pt,row sep=large]
+    \operatorname{Hom}(A,G)\otimes\bar{\bar G}\arrow[r]\arrow[d,"\bar{\bar\mu}"']&
+    \operatorname{Hom}(A,G)\otimes\bar G\arrow[r]\arrow[d,"\bar\mu"']&
+    \operatorname{Hom}(A,G)\otimes G'\arrow[r]\arrow[d,"\mu"']&0\\
+    \operatorname{Hom}(A,G\otimes\bar{\bar G})\arrow[r]&\operatorname{Hom}(A,G\otimes\bar G)\arrow[r]&
+    \operatorname{Hom}(A,G\otimes G')\arrow[r]&0
+  \end{tikzcd}
+\]
+with exact rows (exactness follows from \hyperref[item:5.1.6]{corollary 5.1.6}
+and, for the bottom row, from the fact that $A$ is free). Because
+$\bar{\bar\mu}$ and $\bar\mu$ are isomorphisms, it follows from the
+\hyperref[item:4.5.11]{five lemma} that $\mu$ is also an
+isomorphism.\nobreak\quad $\blacksquare$
+
+There is also a functorial homomorphism
+\[
+  \mu\colon\operatorname{Hom}(A,G)\otimes\operatorname{Hom}(B,G')
+  \to\operatorname{Hom}(A\otimes B,\,G\otimes G')
+\]
+defined by $\mu(f\otimes f')(a\otimes b)=f(a)\otimes f'(b)$ for
+$f\in\operatorname{Hom}(A,G)$, $f'\in\operatorname{Hom}(B,G)$, $a\in A$, and
+$b\in B$. In case $B=R$, $\operatorname{Hom}(B,G')\approx G'$, and $\mu$
+corresponds to the homomorphism in \hyperref[item:5.5.5]{lemma 5}.
+
+\SpanItem{6}{item:5.5.6}{Lemma}
+\textit{If $B$ is a finitely generated free module, for arbitrary modules
+$A$ and $G$, $\mu$ is an isomorphism}
+\[
+  \mu\colon\operatorname{Hom}(A,G)\otimes\operatorname{Hom}(B,R)
+  \approx\operatorname{Hom}(A\otimes B,\,G)
+\]
+
+\noindent\textsc{\textbf{Proof}}\quad
+The result is trivially true for $B=R$ and follows for a finite sum of
+copies of $R$ because both sides commute with finite direct
+sums.\nobreak\quad $\blacksquare$
+
+\SpanItem{7}{item:5.5.7}{Corollary}
+\textit{If $A$ and $B$ are free modules and either $A$ and $B$ or $B$
+and $G'$ are finitely generated, $\mu$ is an isomorphism}
+\[
+  \mu\colon\operatorname{Hom}(A,G)\otimes\operatorname{Hom}(B,G')
+  \approx\operatorname{Hom}(A\otimes B,\,G\otimes G')
+\]
+
+\noindent\textsc{\textbf{Proof}}\quad
+Since $A$ and $B$ are free, so is $A\otimes B$. If $A$ and $B$ are
+finitely generated, so is $A\otimes B$, and there is a commutative diagram\SpanAnchor{fig:5.5.hom-square-finite}
+\[
+  \begin{tikzcd}[column sep=large,row sep=large]
+    {\begin{gathered}
+      {}[\operatorname{Hom}(R,G)\otimes\operatorname{Hom}(A,R)]\otimes{}\\
+      {}[\operatorname{Hom}(R,G')\otimes\operatorname{Hom}(B,R)]
+    \end{gathered}}\arrow[r,"\bar\mu"]\arrow[d,"\mu\otimes\mu"']&
+    {\begin{gathered}
+      \operatorname{Hom}(R,G\otimes G')\otimes{}\\
+      \operatorname{Hom}(A\otimes B,R)
+    \end{gathered}}\arrow[d,"\mu"]\\
+    \operatorname{Hom}(A,G)\otimes\operatorname{Hom}(B,G')\arrow[r,"\mu"]&
+    \operatorname{Hom}(A\otimes B,\,G\otimes G')
+  \end{tikzcd}
+\]
+in which $\bar\mu((f_1\otimes f_2)\otimes(f_3\otimes f_4))
+=\mu(f_1\otimes f_3)\otimes\mu(f_2\otimes f_4)$. By
+\hyperref[item:5.5.6]{lemma 6}, $\bar\mu$ is an isomorphism and so are both
+vertical maps. Therefore the bottom map is also an isomorphism.
+
+If $B$ and $G'$ are finitely generated, there is a commutative diagram\SpanAnchor{fig:5.5.hom-square-module}
+\[
+  \begin{tikzcd}[column sep=large,row sep=large]
+    \operatorname{Hom}(A,G)\otimes\operatorname{Hom}(B,R)\otimes G'
+    \arrow[r,"1\otimes\mu"]\arrow[d,"\mu\otimes1"']&
+    \operatorname{Hom}(A,G)\otimes\operatorname{Hom}(B,G')\arrow[d,"\mu"]\\
+    \operatorname{Hom}(A\otimes B,G)\otimes G'\arrow[r,"\mu"]&
+    \operatorname{Hom}(A\otimes B,\,G\otimes G')
+  \end{tikzcd}
+\]
+By \hyperref[item:5.5.5]{lemma 5}, both horizontal maps are isomorphisms,
+and by \hyperref[item:5.5.6]{lemma 6}, the left-hand vertical map is an
+isomorphism. Therefore the right-hand map is also an
+isomorphism.\nobreak\quad $\blacksquare$
+
+\SpanSource{262}It follows from \hyperref[item:5.5.5]{lemma 5} that if
+$A$ is free and finitely generated, $\mu$ is an isomorphism
+\[
+  \mu\colon\operatorname{Hom}(A,R)\otimes A\approx\operatorname{Hom}(A,A)
+\]
+The following lemma is a partial converse of this result.
+
+\SpanItem{8}{item:5.5.8}{Lemma}
+\textit{If $A$ is a module such that}
+\[
+  \mu\colon\operatorname{Hom}(A,R)\otimes A\to\operatorname{Hom}(A,A)
+\]
+\textit{is an epimorphism, then $A$ is finitely generated.}
+
+\noindent\textsc{\textbf{Proof}}\quad
+By hypothesis, there exist $f_i\in\operatorname{Hom}(A,R)$ and $a_i\in A$
+for $1\leq i\leq n$ such that $\mu(\sum f_i\otimes a_i)=1_A$. Then,
+for any $a\in A$
+\[
+  a=\mu(\sum f_i\otimes a_i)(a)=\sum f_i(a)a_i
+\]
+showing that $A$ is generated by $\{a_i\}$.\nobreak\quad $\blacksquare$
+
+A graded module $\{C_q\}$ is said to be of \SpanAnchor{idx:finite-type-graded-module}%
+\emph{finite type} if $C_q$ is
+finitely generated for every $q$. Thus a graded module $C$ of finite type
+is finitely generated (as a graded module) if and only if $C_q=0$, except
+for a finite set of integers $q$. The following lemma asserts that a
+chain complex whose homology is of finite type can be approximated by a
+chain complex of finite type.
+
+\SpanItem{9}{item:5.5.9}{Lemma}
+\textit{Let $C$ be a free chain complex such that $H(C)$ is of finite
+type. Then there is a free chain complex $C'$ of finite type chain
+equivalent to $C$.}
+
+\noindent\textsc{\textbf{Proof}}\quad
+For each $q$ let $F_q$ be a finitely generated submodule of $Z_q(C)$
+such that $F_q$ maps onto $H_q(C)$ under the epimorphism
+$Z_q(C)\to H_q(C)$. Let $F'_q$ be the kernel of the epimorphism
+$F_q\to H_q(C)$. Define a chain complex $C'=\{C'_q,\partial'_q\}$ by
+$C'_q=F_q\oplus F'_{q-1}$ and $\partial'_q(c,c')=(c',0)$ for $c\in F_q$
+and $c'\in F'_{q-1}$. Then $C'$ is a free chain complex of finite type
+and $H_q(C')=F_q/F'_q\approx H_q(C)$. To define a chain equivalence
+$\tau\colon C'\to C$, choose for each $q$ a homomorphism
+$\varphi_q\colon F'_q\to C_{q+1}$ such that $\partial_{q+1}\varphi_q(c')=c'$
+for $c'\in F'_q$. Then define $\tau$ by $\tau(c,c')=c+\varphi_{q-1}(c')$
+for $c\in F_q$ and $c'\in F'_{q-1}$. $\tau$ is a chain map and induces
+an isomorphism $\tau_{\ast}\colon H(C')\approx H(C)$. Because $C'$ and
+$C$ are both free, it follows from \hyperref[item:4.6.10]{theorem 4.6.10}
+that $\tau$ is a chain equivalence.\nobreak\quad $\blacksquare$
+
+We are now ready for the universal-coefficient theorems toward which we
+have been heading.
+
+\SpanItem{10}{item:5.5.10}{Theorem}
+\textit{Let $C$ be a free chain complex and $G$ be a module such that
+either $H(C)$ is of finite type or $G$ is finitely generated. Then there
+is a functorial short exact sequence}
+\[
+  0\to H^q(C;R)\otimes G\xrightarrow{\mu}H^q(C;G)\to H^{q+1}(C;R)*G\to0
+\]
+\textit{and this sequence is split.}
+
+\noindent\textsc{\textbf{Proof}}\quad
+If $G$ is finitely generated, it follows from \hyperref[item:5.5.5]{lemma 5} that
+\[
+  \mu\colon\operatorname{Hom}(C,R)\otimes G\approx\operatorname{Hom}(C,G)
+\]
+\SpanSource{263}Because $\operatorname{Hom}(C,R)$ is without torsion,
+$\operatorname{Hom}(C,R)*G=0$, and the result follows from
+\hyperref[item:5.4.1]{theorem 5.4.1}.
+
+If $H(C)$ is of finite type, we use \hyperref[item:5.5.9]{lemma 9} to
+replace $C$ by a free chain complex $C'$ of finite type. By
+\hyperref[item:5.5.7]{corollary 7},
+$\mu\colon\operatorname{Hom}(C',R)\otimes G\approx\operatorname{Hom}(C',G)$,
+and the result again follows for $C'$ (and hence for $C$) from
+\hyperref[item:5.4.1]{theorem 5.4.1}.\nobreak\quad $\blacksquare$
+
+In a similar way we obtain the following \emph{Künneth formula for cohomology}.
+
+\SpanItem{11}{item:5.5.11}{Theorem}
+\textit{Let $C$ and $C'$ be nonnegative free chain complexes and $G$ and
+$G'$ be modules over a principal ideal domain such that $G*G'=0$ and
+either $H(C)$ and $H(C')$ are of finite type or $H(C')$ is of finite type
+and $G'$ is finitely generated. Then there is a functional short exact
+sequence}
+\[
+  \begin{gathered}
+    0\to[H^*(C;G)\otimes H^*(C';G')]^q\to H^q(C\otimes C';\,G\otimes G')\to\\
+    \hfill[H^*(C;G)*H^*(C';G')]^{q+1}\to0
+  \end{gathered}
+\]
+\textit{and this sequence is split.}
+
+\noindent\textsc{\textbf{Proof}}\quad
+If $H(C)$ and $H(C')$ are of finite type, by \hyperref[item:5.5.9]{lemma 9},
+we can replace $C$ and $C'$ by free chain complexes of finite type.
+Hence we are reduced to proving the result for the case where $C$ and
+$C'$ have finite type or where $C'$ has finite type and $G'$ is finitely
+generated. By \hyperref[item:5.5.7]{corollary 7}, there is an isomorphism
+$\mu\colon\operatorname{Hom}(C,G)\otimes\operatorname{Hom}(C',G')\approx
+\operatorname{Hom}(C\otimes C',\,G\otimes G')$. The result will now
+follow from \hyperref[item:5.4.2]{theorem 5.4.2} as soon as we have
+verified that $\operatorname{Hom}(C,G)*\operatorname{Hom}(C',G')$ is
+acyclic.
+
+We show that $\operatorname{Hom}(C,G)*\operatorname{Hom}(C',G')=0$. In
+case $C$ and $C'$ are both of finite type, $\operatorname{Hom}(C_p,G)$
+is isomorphic to a finite direct sum of copies of $G$ and
+$\operatorname{Hom}(C'_q,G')$ is isomorphic to a finite direct sum of
+copies of $G'$. Because $G*G'=0$ by hypothesis,
+$\operatorname{Hom}(C_p,G)*\operatorname{Hom}(C'_q,G')=0$, and so
+$\operatorname{Hom}(C,G)*\operatorname{Hom}(C',G')=0$ in this case.
+
+In case $C'$ is of finite type, $\operatorname{Hom}(C'_q,G')$ is
+isomorphic to a finite direct sum of copies of $G'$. Hence it suffices
+to show that $\operatorname{Hom}(C,G)*G'=0$ if $G'$ is finitely generated.
+Let
+\[
+  0\to\bar{\bar G}\to\bar G\to G'\to0
+\]
+be a free resolution of $G'$ with $\bar G$ finitely generated. Because
+$G*G'=0$, there is a short exact sequence
+\[
+  0\to G\otimes\bar{\bar G}\to G\otimes\bar G\to G\otimes G'\to0
+\]
+and a short exact sequence of cochain complexes (because $C$ is free)
+\[
+  0\to\operatorname{Hom}(C,G\otimes\bar{\bar G})\to\operatorname{Hom}(C,G\otimes\bar G)
+  \to\operatorname{Hom}(C,G\otimes G')\to0
+\]
+Using \hyperref[item:5.5.5]{lemma 5}, this implies the exactness of the sequence
+\[
+  0\to\operatorname{Hom}(C,G)\otimes\bar{\bar G}\to\operatorname{Hom}(C,G)\otimes\bar G
+  \to\operatorname{Hom}(C,G)\otimes G'\to0
+\]
+Hence $\operatorname{Hom}(C,G)*G'=0$, and so
+$\operatorname{Hom}(C,G)*\operatorname{Hom}(C',G')=0$ in either
+case.\nobreak\quad $\blacksquare$
+
+\SpanSource{264}If $A$ is a free finitely generated module, then
+\[
+  A\approx\operatorname{Hom}(\operatorname{Hom}(A,R),R)
+\]
+Since $\operatorname{Hom}(A,R)$ is also free and finitely generated, it
+follows from \hyperref[item:5.5.7]{corollary 7} that
+\[
+  A\otimes G\approx\operatorname{Hom}(\operatorname{Hom}(A,R),R)\otimes
+  \operatorname{Hom}(R,G)\approx\operatorname{Hom}(\operatorname{Hom}(A,R),G)
+\]
+We use this to express homology in terms of cohomology.
+
+\SpanItem{12}{item:5.5.12}{Theorem}
+\textit{Let $C$ be a free chain complex such that $H(C)$ is of finite
+type. For any module $G$ there is a functorial short exact sequence}
+\[
+  0\to\operatorname{Ext}(H^{q+1}(C;R),G)\to H_q(C;G)
+  \xrightarrow{h}\operatorname{Hom}(H^q(C;R),G)\to0
+\]
+\textit{and this sequence is split.}
+
+\noindent\textsc{\textbf{Proof}}\quad
+By \hyperref[item:5.5.9]{lemma 9}, we are reduced to the case where $C$
+is of finite type. Then $C\otimes G\approx\operatorname{Hom}(\operatorname{Hom}(C,R),G)$,
+and the result follows, by \hyperref[item:5.5.3]{theorem 3}, on changing
+$\operatorname{Hom}(C,R)$ to a chain complex by changing the sign of the
+degree.\nobreak\quad $\blacksquare$
+
+The following result is a version of \hyperref[item:5.5.8]{lemma 8}
+valid for homology that is a partial converse to \hyperref[item:5.5.10]{theorem 10}.
+
+\SpanItem{13}{item:5.5.13}{Theorem}
+\textit{Let $C$ be a free chain complex such that for every module $G$
+the map $\mu\colon\operatorname{Hom}(C,R)\otimes G\to\operatorname{Hom}(C,G)$
+induces isomorphisms of all cohomology modules. Then $H_{\ast}(C)$ is of
+finite type.}
+
+\noindent\textsc{\textbf{Proof}}\quad
+Because $\mu\colon H^q(\operatorname{Hom}(C,R)\otimes H_q(C))\approx
+H^q(\operatorname{Hom}(C,H_q(C)))$, it follows from
+\hyperref[item:5.5.3]{theorem 3} that there exist
+$f_i\in\operatorname{Hom}(C_q,R)$ and $z_i\in H_q(C)$ such that
+$h\mu\{\sum f_i\otimes z_i\}=1_{H_q(C)}$. Then, for any $z\in H_q(C)$
+we have
+\[
+  z=\langle\mu\{\sum f_i\otimes z_i\},z\rangle=\sum\langle f_i,z\rangle z_i
+\]
+showing that $H_q(C)$ is generated by $z_i$.\nobreak\quad $\blacksquare$
+
+Note that if the short exact sequence of \hyperref[item:5.5.10]{theorem 10}
+is valid for a given $C$ for all $G$, then the hypothesis of
+\hyperref[item:5.5.13]{theorem 13} is satisfied, and so $H(C)$ is of finite type.

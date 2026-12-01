@@ -1,0 +1,633 @@
+\SpanSection{7}{sec:5.7}{Homology of fiber bundles}
+
+Cup and cap products are used in this section to study the homology of fiber
+bundles. We shall show that in case the cohomology of the total space maps
+epimorphically onto the cohomology of each fiber, the homology (or cohomology)
+of the total space is isomorphic to the homology (or cohomology) of the
+product space of the base and the fiber. For orientable sphere bundles this
+leads to a proof of the exactness of the Thom-Gysin sequences, which will be
+applied in the \SpanPendingLink{sec:5.8}{next section} to compute the cohomology
+rings of projective spaces.
+
+We begin with some algebraic considerations. Let $M=\{M_q\}$ be a free
+finitely generated graded $R$ module and let
+$M^*=\{M^q=\operatorname{Hom}(M_q,R)\}$. Let $(X,A)$ be a topological
+pair and $f\colon X\to Y$ be a continuous map. Given a homomorphism
+(of degree $0$) $\theta\colon M^*\to H^*(X,A;R)$, there are
+homomorphisms (of degree $0$) for any $R$ module $G$
+\[
+\begin{gathered}
+  \Phi\colon H(X,A;G)\to H(Y;G)\otimes M\\
+  \Phi^*\colon H^*(Y;G)\otimes M^*\to H^*(X,A;G)
+\end{gathered}
+\]
+defined by $\Phi(z)=\sum_i f_*(\theta(m_i^*)\mathbin{\frown} z)\otimes m_i$, where
+$\{m_i\}$ is a basis of $M$ and $\{m_i^*\}$ is the dual basis of $M^*$
+($\Phi$ is uniquely defined by this formula), and
+$\Phi^*(u\otimes m^*)=f^*u\mathbin{\smile}\theta(m^*)$.
+
+\SpanItem{1}{item:5.7.1}{Lemma}
+\textit{With the notation above, if $\Phi$ is an isomorphism for $G=R$,
+then $\Phi$ and $\Phi^*$ are isomorphisms for all $R$ modules $G$.}
+
+\noindent\textbf{\textsc{Proof}}\quad
+For each $i$ let $c_i^*$ be a cocycle of
+$\operatorname{Hom}(\Delta(X)/\Delta(A);R)$ representing the class
+$\theta(m_i^*)$ and assume that $m_i$ (and hence also $m_i^*$ and $c_i^*$)
+have degree $q_i$. Let $\tau\colon\Delta(X)/\Delta(A)\to\Delta(Y)\otimes M$
+be the homomorphism (of degree $0$) defined by
+\[
+  \tau(c)=\sum_i\Delta(f)(c_i^*\mathbin{\frown} c)\otimes m_i
+\]
+\SpanSource{272}An easy computation shows that $\tau$ is a chain map and
+that the induced homomorphisms
+\[
+\begin{aligned}
+  \tau_*\colon H_*(X,A;G)&\to H_*(\Delta(Y)\otimes M;G)
+      \approx H_*(Y;G)\otimes M\\
+  \tau^*\colon H^*(Y;G)\otimes M^*
+      &\approx H^*(\operatorname{Hom}(\Delta(Y)\otimes M,G))
+      \to H^*(X,A;G)
+\end{aligned}
+\]
+equal $\Phi$ and $\Phi^*$, respectively. Since $\Phi$ is assumed to be an
+isomorphism for $G=R$, the chain map $\tau$ induces an isomorphism of
+homology. The universal-coefficient theorems for homology and cohomology
+then imply that $\Phi$ and $\Phi^*$ are isomorphisms for all
+$G$.\nobreak\quad $\blacksquare$
+
+A \SpanAnchor{idx:fiber-bundle-pair}\emph{fiber-bundle pair} with
+base space $B$ consists of a \SpanAnchor{idx:total-pair}\emph{total pair}
+$(E,\dot E)$, a \SpanAnchor{idx:fiber-pair}\emph{fiber pair} $(F,\dot F)$,
+and a \emph{projection} $p\colon E\to B$ such that there exists an open
+covering $\{V\}$ of $B$ and for each $V\in\{V\}$ a homeomorphism
+$\varphi_V\colon V\times(F,\dot F)\to(p^{-1}(V),p^{-1}(V)\cap\dot E)$
+such that the composite
+\[
+  V\times F\xrightarrow{\varphi_V}p^{-1}(V)\xrightarrow{p}V
+\]
+is the projection to the first factor. If $A\subset B$, we let
+$E_A=p^{-1}(A)$ and $\dot E_A=p^{-1}(A)\cap\dot E$, and if $b\in B$,
+then $(E_b,\dot E_b)$ is the \emph{fiber pair over $b$}.
+
+Following are some examples.
+
+\SpanItem{2}{item:5.7.2}{}
+For a space $B$ and pair $(F,\dot F)$ the
+\SpanAnchor{idx:product-bundle-pair}\emph{product-bundle pair} consists of
+the total pair $B\times(F,\dot F)$ with projection to the first factor.
+
+\SpanItem{3}{item:5.7.3}{}
+Given a bundle projection $\dot p\colon\dot E\to B$ with compact fiber
+$\dot F$, let $E$ be the mapping cylinder of $\dot p$ and
+$p\colon E\to B$ the canonical retraction. Then $(E,\dot E)$ is the
+total pair of a fiber-bundle pair over $B$ with fiber $(F,\dot F)$,
+where $F$ is the cone over $\dot F$, and projection $p$.
+
+\SpanItem{4}{item:5.7.4}{}
+If $\xi$ is a $q$-sphere bundle over $B$, then $(E_\xi,\dot E_\xi)$
+is the total pair of a fiber-bundle pair over $B$ with fiber
+$(E^{q+1},S^q)$ and projection $p_\xi\colon E_\xi\to B$.
+
+Given a fiber-bundle pair with total pair $(E,\dot E)$ and fiber pair
+$(F,\dot F)$, a \SpanAnchor{idx:cohomology-extension-of-fiber}%
+\emph{cohomology extension of the fiber} is a homomorphism
+$\theta\colon\allowbreak H^*(F,\dot F;\allowbreak R)\to H^*(E,\dot E;R)$ of graded modules
+(of degree $0$) such that for each $b\in B$ the composite
+\[
+  H^*(F,\dot F;R)\xrightarrow{\theta}H^*(E,\dot E;R)
+    \to H^*(E_b,\dot E_b;R)
+\]
+is an isomorphism. The following statements are easily verified.
+
+\SpanItem{5}{item:5.7.5}{}
+{\itshape Let $\bar p\colon B\times(F,\dot F)\to(F,\dot F)$ be the
+projection to the second factor. Then
+\[
+  \theta=\bar p^*\colon H^*(F,\dot F;R)\to H^*(B\times(F,\dot F);R)
+\]
+is a cohomology extension of the fiber of the product-bundle pair.}
+\nobreak\quad $\blacksquare$
+
+\SpanItem{6}{item:5.7.6}{}
+{\itshape Let $\theta\colon H^*(F,\dot F;R)\to H^*(E,\dot E;R)$ be a
+cohomology extension of the fiber of a fiber-bundle pair over $B$ and
+let $f\colon B'\to B$ be a map. There is an induced bundle pair over
+$B'$, with total pair $(E',\dot E')$ and fiber $(F,\dot F)$, and there
+is a map \SpanSource{273}$\bar f\colon(E',\dot E')\to(E,\dot E)$ commuting
+with projections. Then the composite
+\[
+  H^*(F,\dot F;R)\xrightarrow{\theta}H^*(E,\dot E;R)
+    \xrightarrow{\bar f^*}H^*(E',\dot E';R)
+\]
+is a cohomology extension of the fiber in the induced bundle.}
+\nobreak\quad $\blacksquare$
+
+\SpanItem{7}{item:5.7.7}{}
+\textit{Given a fiber-bundle pair over $B$ with total pair $(E,\dot E)$,
+let the path components of $B$ be $\{B_j\}$ and let $(E_j,\dot E_j)$ be
+the induced total pair over $B_j$. A cohomology extension $\theta$ of
+the fiber of the bundle pair over $B$ corresponds to a family of
+cohomology extensions $\{\theta_j\}$ of the induced bundle pairs over
+$B_j$.}\nobreak\quad $\blacksquare$
+
+We now establish the local form of the theorem toward which we are
+heading. It shows that any cohomology extension of the fiber in a
+product-bundle pair has homology properties as nice as the one given
+in \SpanPendingLink{item:5.7.5}{statement 5} above.
+
+\SpanItem{8}{item:5.7.8}{Lemma}
+{\itshape Let $(F,\dot F)$ be a pair such that $H_*(F,\dot F;R)$ is
+free and finitely generated over $R$ and let
+$\theta\colon H^*(F,\dot F;R)\to H^*(B\times(F,\dot F);R)$ be a
+cohomology extension of the fiber of the product-bundle pair. Then
+the homomorphisms
+\[
+\begin{gathered}
+  \Phi\colon H_*(B\times(F,\dot F);G)
+     \to H_*(B;G)\otimes H_*(F,\dot F;R)\\
+  \Phi^*\colon H^*(B;G)\otimes H^*(F,\dot F;R)
+     \to H^*(B\times(F,\dot F);G)
+\end{gathered}
+\]
+are isomorphisms for all $R$ modules $G$.}
+
+\noindent\textbf{\textsc{Proof}}\quad
+By \SpanPendingLink{item:5.7.1}{lemma 1}, it suffices to prove that $\Phi$
+is an isomorphism for $G=R$. If $\{B_j\}$ is the set of path components
+of $B$, then
+\[
+  H_*(B\times(F,\dot F);R)\approx\bigoplus\nolimits_j
+    H_*(B_j\times(F,\dot F);R)
+\]
+and
+\[
+  H_*(B;R)\otimes H_*(F,\dot F;R)\approx\bigoplus\nolimits_j
+    H_*(B_j;R)\otimes H_*(F,\dot F;R)
+\]
+Therefore it suffices to prove the result for a path-connected space
+$B$. For such a $B$, $R\approx H^0(B;R)$.
+
+By the \SpanPendingLink{item:5.3.1}{Künneth formula},
+\[
+  H_*(B\times(F,\dot F);R)\approx H_*(B;R)\otimes H_*(F,\dot F;R).
+\]
+We define graded submodules $N_s$ of $H_*(B;R)\otimes H_*(F,\dot F;R)$
+by
+\[
+  (N_s)_q=\bigoplus_{i+j=q,\,j\ge s}H_i(B;R)\otimes H_j(F,\dot F;R)
+\]
+Then
+\[
+  H_*(B;R)\otimes H_*(F,\dot F;R)
+    =N_0\supset N_1\supset\cdots\supset N_s\supset N_{s+1}
+\]
+and $N_s=0$ for large enough $s$. If $u\in H^s(F,\dot F;R)$, then
+$\theta(u)=1\times\lambda(u)+\bar u$, where
+$\bar u\in\bigoplus_{i+j=s,\,j<s}H^i(B;R)\otimes H^j(F,\dot F;R)$
+and $\theta(u)\mid[b\times(F,\dot F)]=1\times\lambda(u)$.
+Because $\theta$ is a cohomology extension of the fiber, $\lambda$
+is an automorphism of $H^*(F,\dot F;R)$. Let $z'\in H_s(F,\dot F;R)$
+and consider $z\times z'\in N_s$. Then
+\[
+  \Phi(z\times z')=\sum_i p_*(\theta(m_i^*)\mathbin{\frown}(z\times z'))\otimes m_i
+\]
+and if $\deg m_i<s$, then $\theta(m_i^*)\mathbin{\frown}(z\times z')\in N_1$
+and $p_*(N_1)=0$. Therefore \SpanSource{274}$\Phi(z\times z')\in N_s$,
+and so $\Phi$ maps $N_s$ into itself for all $s$. Because of the short
+exact sequences
+\[
+  0\to N_{s+1}\to N_s\to N_s/N_{s+1}\to0
+\]
+and the five lemma, it follows by downward induction on $s$ that
+$\Phi$ is an isomorphism if and only if it induces an isomorphism
+of $N_s/N_{s+1}$ onto itself for all $s$. For $z'\in H_s(F,\dot F;R)$,
+computing $\Phi(z\times z')$ in $N_s/N_{s+1}$, we obtain
+\[
+\begin{aligned}
+  \Phi(z\times z')
+   &=\sum_{\deg m_i\ge s}p_*[(1\times\lambda(m_i^*)+\bar m_i^*)
+       \mathbin{\frown}(z\times z')]\otimes m_i\\
+   &=\sum_{\deg m_i=s}p^*[1\times\lambda(m_i^*)\mathbin{\frown}(z\times z')]
+       \otimes m_i
+\end{aligned}
+\]
+because $\bar m_i^*\mathbin{\frown}(z\times z')\in N_1$ and $p_*(N_1)=0$.
+Now, by \SpanPendingLink{item:5.6.21}{properties 5.6.21},
+\SpanPendingLink{item:5.6.19}{5.6.19}, and
+\SpanPendingLink{item:5.6.17}{5.6.17},
+\[
+\begin{split}
+  \sum_{\deg m_i=s} &p_*[1\times\lambda(m_i^*)\mathbin{\frown}(z\times z')]
+       \otimes m_i\\
+   &=\sum_{\deg m_i=s}z\otimes\langle\lambda(m_i^*),z'\rangle m_i
+       =z\otimes\lambda_*(z')
+\end{split}
+\]
+where $\lambda_*\colon H_*(F,\dot F;R)\to H_*(F,\dot F;R)$ is the
+automorphism dual to $\lambda$. Hence $\Phi(z\times z')=z\otimes
+\lambda_*(z')$ in $N_s/N_{s+1}$, showing that $\Phi$ induces an
+isomorphism of $N_s/N_{s+1}$ for all $s$.\nobreak\quad $\blacksquare$
+
+The following \SpanAnchor{idx:leray-hirsch-theorem}%
+\emph{Leray-Hirsch theorem} shows that fiber-bundle pairs with cohomology
+extensions of the fiber have
+\SpanAnchor{idx:homology-of-fiber-bundles-258}homology and cohomology
+modules isomorphic to those of the product of the fiber pair and the base.
+
+\SpanItem{9}{item:5.7.9}{Theorem}
+{\itshape Let $(E,\dot E)$ be the total pair of a fiber-bundle pair with
+base $B$ and fiber pair $(F,\dot F)$. Assume that $H_*(F,\dot F;R)$
+is free and finitely generated over $R$ and that $\theta$ is a cohomology
+extension of the fiber. Then the homomorphisms
+\begingroup\small
+\[
+\begin{alignedat}{2}
+  &\Phi\colon H_*(E,\dot E;G)\to H_*(B;G)\otimes H_*(F,\dot F;R)
+    \qquad &&\Phi(z)=\sum_i p_*(\theta(m_i^*)\mathbin{\frown} z)\otimes m_i\\
+  &\Phi^*\colon H^*(B;G)\otimes H^*(F,\dot F;R)\to H^*(E,\dot E;G)
+    \qquad &&\Phi^*(u\otimes v)=p^*(u)\mathbin{\smile}\theta(v)
+\end{alignedat}
+\]
+\endgroup
+are isomorphisms (of graded modules) for all $R$ modules $G$.}
+
+\noindent\textbf{\textsc{Proof}}\quad
+By \SpanPendingLink{item:5.7.1}{lemma 1}, it suffices to prove the result
+for the map $\Phi$ in the case $G=R$. For any subset $A\subset B$ let
+$\theta_A$ be the composite
+\[
+  H^*(F,\dot F;R)\xrightarrow{\theta}H^*(E,\dot E;R)
+    \to H^*(E_A,\dot E_A;R)
+\]
+Then $\theta_A$ is a cohomology extension of the fiber in the induced
+bundle over $A$. It follows from \SpanPendingLink{item:5.7.8}{lemma 8}
+that if the induced bundle over $A$ is homeomorphic to the
+product-bundle pair $A\times(F,\dot F)$, then
+\[
+  \Phi_A\colon H_*(E_A,\dot E_A;R)
+    \approx H_*(A;R)\otimes H_*(F,\dot F;R)
+\]
+Hence $\Phi_V$ is an isomorphism for all sufficiently small open sets $V$.
+
+If $V$ and $V'$ are open sets in $B$, then
+$\{(E_V,\dot E_V),(E_{V'},\dot E_{V'})\}$ is an excisive couple of pairs
+in $E$, and it follows from \SpanPendingLink{item:5.6.20}{property 5.6.20}
+that $\Phi_V$, $\Phi_{V'}$, $\Phi_{V\cap V'}$, and $\Phi_{V\cup V'}$ map the
+exact Mayer-Vietoris sequence of $(E_V,\dot E_V)$ and $(E_{V'},\dot E_{V'})$
+into \SpanSource{275}the tensor product of the exact Mayer-Vietoris
+sequence of $V$ and $V'$ by $H_*(F,\dot F;R)$. Since $H_*(F,\dot F;R)$
+is free over $R$, its tensor product with any exact sequence is exact.
+Therefore, if $\Phi_V$, $\Phi_{V'}$, and $\Phi_{V\cap V'}$ are
+isomorphisms, it follows from the five lemma that $\Phi_{V\cup V'}$ is
+also an isomorphism. By induction, $\Phi_U$ is an isomorphism for any
+$U$ which is a finite union of sufficiently small open sets. Let
+$\mathfrak U$ be the collection of these sets. Since any compact subset
+of $B$ lies in some element of $\mathfrak U$,
+$H_*(B;R)\approx\lim_\to\{H_*(U;R)\}_{U\in\mathfrak U}$. Also, any compact
+subset of $E$ lies in $E_U$ for some $U\in\mathfrak U$, so
+$H_*(E,\dot E;R)\approx\lim_\to\{H_*(E_U,\dot E_U;R)\}$. Because the tensor
+product commutes with direct limits and $\Phi$ corresponds to
+$\lim_\to\{\Phi_U\}_{U\in\mathfrak U}$ under these isomorphisms,
+$\Phi$ is also an isomorphism.\nobreak\quad $\blacksquare$
+
+The above argument proves directly that $\Phi$ is an isomorphism for
+any coefficient module $G$. A similar argument does not appear possible
+for $\Phi^*$, because it is not true that $H^*(B;R)$ is isomorphic to the
+inverse limit $\lim_\leftarrow\{H^*(U;R)\}_{U\in\mathfrak U}$. It should
+be noted that in \SpanPendingLink{item:5.7.9}{theorem 9} we have said
+nothing about commutativity of $\Phi^*$ with cup products, because it
+is not true, in general, that $\Phi^*$ preserves cup products.
+
+We now specialize to the case of sphere bundles. Because
+\[
+  H^r(E^{q+1},S^q;R)\approx
+  \begin{cases}
+    0&r\ne q+1\\
+    R&r=q+1
+  \end{cases}
+\]
+if $\xi$ is a $q$-sphere bundle, a cohomology extension of the fiber
+in $\xi$ is an element $U\in H^{q+1}(E_\xi,\dot E_\xi;R)$ such that for
+any $b\in B$, the restriction of $U$ to $(p^{-1}(b),p^{-1}(b)\cap\dot E)$
+is a generator of $H^{q+1}(p^{-1}(b),p^{-1}(b)\cap\dot E;R)$. Such a
+cohomology class is called an \SpanAnchor{idx:orientation-class}%
+\emph{orientation class (over $R$)} of the bundle. If orientations of
+the bundle exist, the bundle is called
+\SpanAnchor{idx:orientable-sphere-bundle}\emph{orientable}. An
+\SpanAnchor{idx:oriented-sphere-bundle}\emph{oriented sphere bundle} is a
+pair $(\xi,U_\xi)$ consisting of a sphere bundle $\xi$ and an orientation
+class of $U_\xi$ of $\xi$.
+
+If $U$ is an orientation class of $\xi$ over $\mathbf Z$ and if $1$
+is the unit element of $R$, then $\mu(U\otimes1)$ is an orientation
+class of $\xi$ over $R$. Therefore a sphere bundle orientable over
+$\mathbf Z$ is orientable over any $R$.
+
+If $(\xi,U_\xi)$ is an oriented sphere bundle over $B$ and
+$f\colon B'\to B$, then $(f^*\xi,\bar f^*U_\xi)$ is an oriented sphere
+bundle over $B'$ [where
+$\bar f\colon(E_{f^*\xi},\dot E_{f^*\xi})\to(E_\xi,\dot E_\xi)$ is
+associated to $f$].
+
+From \SpanPendingLink{item:5.7.9}{theorem 9} we get the following
+\SpanAnchor{idx:thom-isomorphism-theorem}\emph{Thom isomorphism theorem}.
+
+\SpanItem{10}{item:5.7.10}{Theorem}
+{\itshape Let $(\xi,U_\xi)$ be an oriented $q$-sphere bundle over $B$.
+There are natural isomorphisms for any $R$ module $G$
+\[
+\begin{alignedat}{2}
+  \Phi_\xi&\colon H_n(E_\xi,\dot E_\xi;G)\underset{\approx}{\longrightarrow}
+    H_{n-q-1}(B;G)\qquad &\Phi_\xi(z)&=p_*(U_\xi\mathbin{\frown} z)\\
+  \Phi_\xi^*&\colon H^r(B;G)\underset{\approx}{\longrightarrow}
+    H^{r+q+1}(E_\xi,\dot E_\xi;G)\qquad &\Phi_\xi^*(v)&=p^*v\mathbin{\smile} U_\xi
+\end{alignedat}
+\]}
+
+\noindent\textbf{\textsc{Proof}}\quad
+Let $m$ and $m^*$ be dual generators of $H_{q+1}(E^{q+1},\allowbreak S^q;R)$
+and $H^{q+1}(E^{q+1},\allowbreak S^q;R)$, respectively, and define a cohomology
+extension $\theta$ by $\theta(m^*)=U_\xi$. Then $\Phi_\xi$ is the
+composite
+\[
+  H_n(E_\xi,\dot E_\xi;G)\xrightarrow{\Phi}
+    H_{n-q-1}(B;G)\otimes H_{q+1}(E^{q+1},S^q;R)
+    \approx H_{n-q-1}(B;G)
+\]
+where the second map sends $z\otimes m$ to $z$. By
+\SpanPendingLink{item:5.7.9}{theorem 9}, $\Phi$ is an isomorphism,
+\SpanSource{276}and so $\Phi_\xi$ is an isomorphism. A similar argument
+shows that $\Phi_\xi^*$ is an isomorphism. These isomorphisms are
+natural for induced bundles because of naturality properties of
+the cup and cap products.\nobreak\quad $\blacksquare$
+
+
+This result implies the exactness of the following
+\SpanAnchor{idx:thom-gysin-sequence}\emph{Thom-Gysin sequences} of a
+sphere bundle.
+
+\SpanItem{11}{item:5.7.11}{Theorem}
+{\itshape Let $(\xi,U_\xi)$ be an oriented $q$-sphere bundle with base $B$
+and projection $\dot p=p\mid\dot E\colon\dot E\to B$. For any $R$ module
+$G$ there are natural exact sequences
+\[
+\begin{gathered}
+  \cdots\to H_n(\dot E_\xi;G)\xrightarrow{\dot p_*}H_n(B;G)
+    \xrightarrow{\Psi_\xi}H_{n-q-1}(B;G)
+    \xrightarrow{\rho}H_{n-1}(\dot E_\xi;G)\to\cdots\\
+  \cdots\to H^r(B;G)\xrightarrow{\dot p^*}H^r(\dot E_\xi;G)
+    \xrightarrow{\rho^*}H^{r-q}(B;G)
+    \xrightarrow{\Psi_\xi^*}H^{r+1}(B;G)\to\cdots
+\end{gathered}
+\]
+in which $\Psi_\xi$ and $\Psi_\xi^*$ have properties
+\[
+\begin{aligned}
+  \Psi_\xi(v\mathbin{\frown} z)&=(-1)^{(q+1)\deg v}\Psi_\xi^*(v)\mathbin{\frown} z\\
+  \Psi_\xi^*(v_1\mathbin{\smile} v_2)&=v_1\mathbin{\smile}\Psi_\xi^*(v_2)
+\end{aligned}
+\]}
+
+\noindent\textbf{\textsc{Proof}}\quad
+There is a commutative diagram (with any coefficient module)
+\[
+\begin{tikzcd}[cramped,row sep=1.9em,column sep=1.45em]
+  \SpanAnchor{fig:5.7.11}\cdots\arrow[r] &
+  H_n(\dot E)\arrow[r,"i_*"]\arrow[dr,swap,"\dot p_*"] &
+  H_n(E)\arrow[r,"j_*"]\arrow[d,"\approx" swap,"p_*"] &
+  H_n(E,\dot E)\arrow[r,"\partial"]\arrow[d,"\approx" swap,"\Phi_\xi"] &
+  H_{n-1}(\dot E)\arrow[r] & \cdots\\
+  & & H_n(B) & H_{n-q-1}(B) & &
+\end{tikzcd}
+\]
+the top row of which is exact. Since $p$ is a deformation retraction
+of $E$ onto $B$, $p_*$ is an isomorphism. By
+\SpanPendingLink{item:5.7.10}{theorem 10}, $\Phi_\xi$ is an isomorphism.
+The desired \SpanAnchor{idx:gysin-homology-sequence}sequence is obtained
+by defining $\Psi_\xi=\Phi_\xi j_*p_*^{-1}$ and
+$\rho=\partial\Phi_\xi^{-1}$. Similarly, the
+\SpanAnchor{idx:gysin-cohomology-sequence}cohomology sequence is defined
+by $\Psi_\xi^*=p^{*-1}j^*\Phi_\xi^*$ and $\rho^*=\Phi_\xi^{*-1}\delta$.
+We verify the formula for $\Psi_\xi$.
+\[
+\begin{aligned}
+  \Psi_\xi(v\mathbin{\frown} z)
+    &=\Phi_\xi j_*p_*^{-1}(v\mathbin{\frown} z)
+      =\Phi_\xi j_*(p^*(v)\mathbin{\frown} p_*^{-1}(z))\\
+    &=\Phi_\xi(p^*(v)\mathbin{\frown} j_*p_*^{-1}(z))
+      =p_*(U\mathbin{\frown}[p^*(v)\mathbin{\frown} j_*p_*^{-1}(z)])\\
+    &=p_*(j^*[U\mathbin{\smile} p^*(v)]\mathbin{\frown} p_*^{-1}(z))\\
+    &=(-1)^{(q+1)\deg v}p_*[j^*\Phi_\xi^*(v)\mathbin{\frown} p_*^{-1}(z)]\\
+    &=(-1)^{(q+1)\deg v}\Psi_\xi^*(v)\mathbin{\frown} z\quad\blacksquare
+\end{aligned}
+\]
+
+Note that the isomorphisms $\Phi$ and $\Phi^*$ of the
+\SpanPendingLink{item:5.7.10}{Thom isomorphism theorem} depend on
+the choice of the orientation class $U$ of the bundle. Therefore the
+homomorphisms $\rho$ and $\Psi$ and $\rho^*$ and $\Psi^*$ of the
+\SpanPendingLink{item:5.7.11}{Thom-Gysin sequences} also depend on the
+orientation class. In case $B$ is path connected and $U$ and $U'$ are
+orientation classes of a sphere bundle over $B$, it follows from
+\SpanPendingLink{item:5.7.10}{theorem 10} that there is an element
+$r\in R$ such that
+\[
+  U'=p^*(r\times1)\mathbin{\smile} U=r[p^*(1)\mathbin{\smile} U]
+\]
+If $b_0\in B$, then
+\[
+  U'\mid(p^{-1}(b_0),p^{-1}(b_0)\cap\dot E)
+    =r[U\mid(p^{-1}(b_0),p^{-1}(b_0)\cap\dot E)]
+\]
+Therefore we have the next result.
+
+\SpanItem{12}{item:5.7.12}{Lemma}
+\SpanSource{277}{\itshape Two orientation classes $U$ and $U'$ of a sphere bundle over a
+path-connected base space $B$ are equal if and only if for some
+$b_0\in B$
+\[
+  U\mid(p^{-1}(b_0),p^{-1}(b_0)\cap\dot E)
+    =U'\mid(p^{-1}(b_0),p^{-1}(b_0)\cap\dot E)\quad\blacksquare
+\]}
+
+If $B$ is not path connected, let $\{B_j\}$ be the set of path components
+of $B$ and let $(E_j,\dot E_j)$ be the part of $(E,\dot E)$ over $B_j$. Then
+\[
+  H^*(E,\dot E;R)\approx\times_j H^*(E_j,\dot E_j;R)
+\]
+and we also obtain the following result.
+
+\SpanItem{13}{item:5.7.13}{Lemma}
+{\itshape Two orientation classes $U$ and $U'$ of a sphere bundle with
+base space $B$ are equal if and only if for all $b\in B$
+\[
+  U\mid(p^{-1}(b),p^{-1}(b)\cap\dot E)
+    =U'\mid(p^{-1}(b),p^{-1}(b)\cap\dot E)\quad\blacksquare
+\]}
+
+In case $R=\mathbf Z_2$, then
+$H^{q+1}(p^{-1}(b),p^{-1}(b)\cap\dot E;\mathbf Z_2)\approx\mathbf Z_2$
+for all $b\in B$. Therefore this module has a unique nonzero element,
+and we obtain the following consequence of
+\SpanPendingLink{item:5.7.13}{lemma 13}.
+
+\SpanItem{14}{item:5.7.14}{Corollary}
+\textit{Any two orientation classes over $\mathbf Z_2$ of a sphere
+bundle are equal.}\nobreak\quad $\blacksquare$
+
+Thus, for $R=\mathbf Z_2$ the homomorphisms $\Phi$, $\rho$, and $\Psi$
+and $\Phi^*$, $\rho^*$, and $\Psi^*$ are all unique.
+
+The \SpanAnchor{idx:characteristic-class-261}\emph{characteristic class}
+$\Omega_\xi$ of an oriented $q$-sphere bundle $(\xi,U_\xi)$ is defined
+to be the element
+\[
+  \Omega_\xi=\Psi_\xi^*(1)\in H^{q+1}(B;R)
+\]
+This is functorial (that is, $\Omega_{f^*\xi}=f^*\Omega_\xi$).
+From the multiplicative properties of $\Psi_\xi$ and $\Psi_\xi^*$
+in \SpanPendingLink{item:5.7.11}{theorem 11} we obtain the following
+equations.
+
+\SpanItem{15}{item:5.7.15}{}
+{\itshape For $z\in H_n(B;G)$
+\[
+  \Psi_\xi(z)=\Omega_\xi\mathbin{\frown} z
+\]
+and for $v\in H^r(B;G)$
+\[
+  \Psi_\xi^*(v)=v\mathbin{\smile}\Omega_\xi\quad\blacksquare
+\]}
+
+We now investigate the existence of orientation classes for a sphere
+bundle. Let $(X,X')$ be a pair and let $\{A_j\}_{j\in J}$ be an indexed
+collection of subsets $A_j\subset X$. An indexed collection
+\[
+  \{u_j\in H^n(A_j,A_j\cap X';G)\}_{j\in J}
+\]
+is said to be \SpanAnchor{idx:compatible-family-of-cohomology-classes}%
+\emph{compatible} if for all $j,j'\in J$
+\[
+  u_j\mid(A_j\cap A_{j'},A_j\cap A_{j'}\cap X')
+   =u_{j'}\mid(A_j\cap A_{j'},A_j\cap A_{j'}\cap X')
+\]
+The compatible collections $\{u_j\}$ constitute an $R$ module
+$H^n(\{A_j\},X';G)$. Clearly, the restriction maps
+\[
+  H^n(X,X';G)\to H^n(A_j,A_j\cap X';G)
+\]
+\SpanSource{278}define a natural homomorphism
+$H^n(X,X';G)\to H^n(\{A_j\},X';G)$.
+
+\SpanItem{16}{item:5.7.16}{Lemma}
+{\itshape Let $(E,\dot E)$ be a fiber-bundle pair with base $B$,
+projection $p\colon E\to B$, and fiber pair $(F,\dot F)$.
+Assume that for some $n>0$, $H_i(F,\dot F;R)=0$ for $i<n$. Then
+\begin{SpanLetterList}
+\item For all $A\subset B$ and all $R$ modules $G$
+\[
+  H_i(p^{-1}(A),p^{-1}(A)\cap\dot E;G)
+   =0=H^i(p^{-1}(A),p^{-1}(A)\cap\dot E;G)\qquad i<n
+\]
+\item If $\{V\}$ is any open covering of $B$, then in degree $n$
+the natural homomorphism is an isomorphism
+\[
+  H^n(E,\dot E;G)\approx H^n(\{p^{-1}V\},\dot E;G)
+\]
+\end{SpanLetterList}}
+
+\noindent\textbf{\textsc{Proof}}\quad
+By the universal-coefficient formula, it suffices to prove $(a)$ for
+$G=R$. If $A\subset B$ is such that $(p^{-1}(A),p^{-1}(A)\cap\dot E)$
+is homeomorphic to $A\times(F,\dot F)$, then by the Künneth formula,
+\[
+  H_i(p^{-1}(A),p^{-1}(A)\cap\dot E;R)
+   \approx H_i(A\times(F,\dot F);R)=0\qquad i<n
+\]
+From this it follows (as in the proof of
+\SpanPendingLink{item:5.7.9}{theorem 9}) by induction on the number
+of coordinate neighborhoods of the bundle needed to cover $A$ (using
+the Mayer-Vietoris sequence and the five lemma) that $(a)$ holds for
+all compact $A\subset B$. By taking direct limits, $(a)$ holds for any $A$.
+
+For $(b)$, let $\{W\}$ be the collection of finite unions of elements
+of $\{V\}$. By $(a)$ and the universal-coefficient formula for
+cohomology, there is a commutative diagram
+\begingroup\footnotesize
+\[
+\begin{tikzcd}[cramped,row sep=1.7em,column sep=.8em]
+  \SpanAnchor{fig:5.7.16}H^n(E,\dot E;G)\arrow[d]\arrow[r,phantom,"\approx" description] &
+  \operatorname{Hom}(H_n(E,\dot E;R),G)\arrow[d,"\approx"]\\
+  \lim_\leftarrow\{H^n(p^{-1}(W),p^{-1}(W)\cap\dot E;G)\}
+    \arrow[r,phantom,"\approx" description] &
+  \lim_\leftarrow\{\operatorname{Hom}(H_n(p^{-1}(W),
+     p^{-1}(W)\cap\dot E;R),G)\}
+\end{tikzcd}
+\]
+\endgroup
+Hence we need only prove that a compatible collection
+$\{u_V\}_{V\in\{V\}}$ extends to a unique compatible collection
+$\{u_W\}_{W\in\{W\}}$. This follows by using Mayer-Vietoris sequences
+again and from the fact that $H^i(p^{-1}(W),p^{-1}(W)\cap\dot E;G)=0$
+for $i<n$.\nobreak\quad $\blacksquare$
+
+For sphere bundles we have the following immediate consequence.
+
+\SpanItem{17}{item:5.7.17}{Corollary}
+\textit{A sphere bundle $\xi$ with base $B$ is orientable if and only if
+there is a covering $\{V\}$ of $B$ and a compatible family $\{u_V\}$,
+where $u_V$ is an orientation class of $\xi\mid V$ for each
+$V\in\{V\}$.}\nobreak\quad $\blacksquare$
+
+Since a trivial sphere bundle is orientable, corollaries
+\SpanPendingLink{item:5.7.17}{17} and \SpanPendingLink{item:5.7.14}{14}
+imply the following result.
+
+\SpanItem{18}{item:5.7.18}{Corollary}
+\textit{Any sphere bundle has a unique orientation class over
+$\mathbf Z_2$.}\nobreak\quad $\blacksquare$
+
+By \SpanPendingLink{item:2.8.12}{theorem 2.8.12}, there is a contravariant
+functor from the fundamental groupoid of the base space $B$ of a sphere
+bundle $\xi$ to the homotopy category which assigns to $b\in B$ the fiber
+pair $(E_b,\dot E_b)$ over $b$ and to a path class $[\omega]$ in $B$ a
+homotopy class $h[\omega]\in[E_{\omega(0)},\allowbreak\dot E_{\omega(0)};\allowbreak
+E_{\omega(1)},\dot E_{\omega(1)}]$. For fixed $R$ there is then a
+\SpanSource{279}covariant functor from the fundamental groupoid of $B$
+to the category of $R$ modules which assigns to $b\in B$ the module
+$H^{q+1}(E_b,\dot E_b;R)$ and to a path class $[\omega]$ the homomorphism
+\[
+  h[\omega]^*\colon H^{q+1}(E_{\omega(1)},\dot E_{\omega(1)};R)
+    \to H^{q+1}(E_{\omega(0)},\dot E_{\omega(0)};R)
+\]
+
+\SpanItem{19}{item:5.7.19}{Theorem}
+\textit{A sphere bundle $\xi$ is orientable over $R$ if and only if for
+every closed path $\omega$ in $B$, $h[\omega]^*=1$.}
+
+\noindent\textbf{\textsc{Proof}}\quad
+If $\xi$ is orientable with orientation class $U\in H^{q+1}(E,\dot E;R)$,
+for any small path $\omega$ in $B$ (and hence for any path)
+\[
+  h[\omega]^*(U\mid(E_{\omega(1)},\dot E_{\omega(1)}))
+     =U\mid(E_{\omega(0)},\dot E_{\omega(0)})
+\]
+Since $U\mid(E_b,\dot E_b)$ is a generator of $H^{q+1}(E_b,\dot E_b;R)$,
+this implies that $h[\omega]^*=1$ for any closed path $\omega$.
+
+Conversely, if $h[\omega]^*=1$ for every closed path $\omega$ in $B$,
+there exist generators $U_b\in H^{q+1}(E_b,\dot E_b;R)$ such that for
+any path class $[\omega]$ in $B$,
+$h[\omega]^*(U_{\omega(1)})=U_{\omega(0)}$. If $V$ is any subset of $B$
+such that $\xi\mid V$ is trivial, it is easy to see that there is
+an orientation class $U_V$ of $\xi\mid V$ such that
+$U_V\mid(E_b,\dot E_b)=U_b$ for all $b\in V$. If $\{V\}$ is an open
+covering of $B$ by sets such that $\xi\mid V$ is trivial for all $V$,
+then $\{U_V\}$ is a compatible family of orientations, and by
+\SpanPendingLink{item:5.7.17}{corollary 17}, $\xi$ is orientable.
+\nobreak\quad $\blacksquare$
+
+\SpanItem{20}{item:5.7.20}{Corollary}
+\textit{A sphere bundle with a simply connected base is orientable over
+any $R$.}\nobreak\quad $\blacksquare$

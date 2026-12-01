@@ -4,11 +4,17 @@
 
 This repository collects high-fidelity LaTeX retypesettings of mathematics textbooks: faithful to the originals, with content unaltered and untranslated.
 
+中文译本请见姊妹仓库 [`latex-mathtranslation-Chinese`](https://github.com/VesperaZephyr/latex-mathtranslation-Chinese)。
+Chinese translations are maintained in the companion repository [`latex-mathtranslation-Chinese`](https://github.com/VesperaZephyr/latex-mathtranslation-Chinese).
+
 ## 收录书籍 / Books
 
 | 目录 / Directory | 书名 / Title | 原作者 / Authors |
 |---|---|---|
 | [`helem-banach-algebra-homology/`](helem-banach-algebra-homology/README.md) | The Homology of Banach and Topological Algebras | A. Ya. Helemskii |
+| [`deligne-hodge-cycles-motives-shimura/`](deligne-hodge-cycles-motives-shimura/README.md) | Hodge Cycles, Motives, and Shimura Varieties | P. Deligne, J. S. Milne, A. Ogus & K.-y. Shih |
+| [`topics-transcendental-algebraic-geometry/`](topics-transcendental-algebraic-geometry/README.md) | Topics in Transcendental Algebraic Geometry | Phillip Griffiths (ed.) |
+| [`spanier-algebraic-topology/`](spanier-algebraic-topology/README.md) | Algebraic Topology | Edwin H. Spanier |
 | `atiyah-macdonald/` | Introduction to Commutative Algebra（交换代数导引） | Atiyah & Macdonald |
 | `yosida-functional-analysis/` | Functional Analysis（泛函分析） | Kōsaku Yosida |
 | `conway-gtm96/` | A Course in Functional Analysis（泛函分析教程，GTM 96） | John B. Conway |
@@ -31,17 +37,6 @@ This repository collects high-fidelity LaTeX retypesettings of mathematics textb
 | `deng-concise-mathanalysis-v2/` | 数学分析简明教程（下册） | 邓东皋 & 尹小玲 |
 | `iversen-cohomology-of-sheaves/` | Cohomology of Sheaves（层上同调，Universitext） | Birger Iversen |
 | `mathanalysis-exam-collection/` | 数学分析试题汇总 | — |
-
-## 中文译本 / Chinese Translations
-
-以下两本为**中文译本**，与上面的英文重排项目性质不同：
-
-| 目录 / Directory | 书名 / Title | 译者 / Translators |
-|---|---|---|
-| [`milne-class-field-theory/`](milne-class-field-theory/README.md) | Class Field Theory（类域论，中文译本） | Fingolfin（模型 GLM 5.3-flash） |
-| [`sga1/`](sga1/README.md) | Schémas en groupes I（SGA1，中文译本） | Fingolfin & Codex |
-
-> 更多书籍将逐步加入。/ More books will be added over time.
 
 ## 目录结构 / Structure
 

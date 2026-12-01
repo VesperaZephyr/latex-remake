@@ -1,0 +1,497 @@
+\SpanSection{1}{sec:3.1}{Simplicial complexes}
+
+This section contains definitions of the category of simplicial complexes
+and of covariant functors from this category to the category of
+topological spaces.
+
+A \SpanAnchor{idx:simplicial-complex}\emph{simplicial complex} $K$ consists
+of a set $\{v\}$ of \emph{vertices} and a set $\{s\}$ of finite nonempty
+subsets of $\{v\}$ called \emph{simplexes} such that
+\begin{SpanLetterList}
+\item \SpanAnchor{part:3.1.definition.a}Any set consisting of exactly one
+  vertex is a simplex.
+\item \SpanAnchor{part:3.1.definition.b}Any nonempty subset of a simplex is a
+  simplex.
+\end{SpanLetterList}
+
+A \SpanAnchor{idx:simplex}\emph{simplex} $s$ containing exactly $q+1$
+vertices is called a \emph{$q$-simplex}. We also say that the
+\SpanAnchor{idx:dimension-simplex}\emph{dimension} of $s$ is $q$ and write
+$\dim s=q$. If $s'\subset s$, then $s'$ is called a
+\SpanAnchor{idx:face-simplex}\emph{face} of $s$ (a
+\SpanAnchor{idx:proper-face}\emph{proper face} if $s'\ne s$), and if $s'$
+is a $p$-simplex, it is called a \emph{$p$-face} of $s$. If $s$ is a
+$q$-simplex, then $s$ is the only $q$-face of $s$, and a face $s'$ of $s$
+is a proper face if and only if $\dim s'<q$. It is clear that any simplex
+has only a finite number of faces. Because any face of a face of $s$ is
+itself a face of $s$, the simplexes of $K$ are partially ordered by the
+face relation (written $s'\leq s$ if $s'$ is a face of $s$).
+
+It follows from condition \SpanPendingLink{part:3.1.definition.a}{(\textit{a})}
+that the $0$-simplexes of $K$ correspond bijectively to the vertices of
+$K$. It follows from condition \SpanPendingLink{part:3.1.definition.b}{(\textit{b})}
+that any simplex is determined by its $0$-faces. Therefore $K$ can be
+regarded as equal to the set of its simplexes, and we shall identify a
+vertex of $K$ with the $0$-simplex corresponding to it.
+
+\SpanSource{125}
+We list some examples.
+
+\SpanItem{1}{item:3.1.1}{}
+The empty set of simplexes is a simplicial complex denoted by $\varnothing$.
+
+\SpanItem{2}{item:3.1.2}{}
+For any set $A$ the set of all finite nonempty subsets of $A$ is a
+simplicial complex.
+
+\SpanItem{3}{item:3.1.3}{}
+If $s$ is a simplex of a simplicial complex $K$, the set of all faces of
+$s$ is a simplicial complex denoted by \SpanAnchor{sym:simplex-closure}$\bar s$.
+
+\SpanItem{4}{item:3.1.4}{}
+If $s$ is a simplex of a simplicial complex $K$, the set of all proper
+faces of $s$ is a simplicial complex denoted by
+\SpanAnchor{sym:simplex-boundary}$\dot s$.
+
+\SpanItem{5}{item:3.1.5}{}
+If $K$ is a simplicial complex, its
+\SpanAnchor{idx:skeleton}\emph{$q$-dimensional skeleton} $K^q$ is defined
+to be the simplicial complex consisting of all $p$-simplexes of $K$ for
+$p\leq q$.
+
+\SpanItem{6}{item:3.1.6}{}
+Given a set $X$ and a collection $\mathfrak W=\{W\}$ of subsets of $X$,
+the \SpanAnchor{idx:nerve}\emph{nerve} of $\mathfrak W$, denoted by
+$K(\mathfrak W)$, is the simplicial complex whose simplexes are finite
+nonempty subsets of $\mathfrak W$ with nonempty intersection. Thus the
+vertices of $K(\mathfrak W)$ are the nonempty elements of $\mathfrak W$.
+
+\SpanItem{7}{item:3.1.7}{}
+If $K_1$ and $K_2$ are simplicial complexes, their
+\SpanAnchor{idx:simplicial-join}\emph{join} $K_1*K_2$ is the simplicial
+complex defined by
+\[
+  K_1*K_2=K_1\vee K_2\cup\{s_1\vee s_2\mid s_1\in K_1,\ s_2\in K_2\}
+\]
+Thus the set of vertices of $K_1*K_2$ is the set sum of the set of
+vertices of $K_1$ and the set of vertices of $K_2$.
+
+\SpanItem{8}{item:3.1.8}{}
+There is a simplicial complex whose set of vertices is $\mathbf Z$ and
+whose set of simplexes is
+\[
+  \{\{n\}\mid n\in\mathbf Z\}\cup\{\{n,n+1\}\mid n\in\mathbf Z\}
+\]
+
+\SpanItem{9}{item:3.1.9}{}
+For $n\geq1$ regard $\mathbf Z^n$ as partially ordered by the ordering of
+its coordinates (that is, given $x,x'\in\mathbf Z^n$, then $x\leq x'$ if
+for the $i$th coordinates $x_i\leq x_i$ in $\mathbf Z$). There is a
+simplicial complex whose set of vertices is $\mathbf Z^n$ and whose
+simplexes are finite nonempty totally ordered subsets
+$\{x^0,\ldots,x^q\}$ of $\mathbf Z^n$ (that is,
+$x^0\leq x^1\leq\cdots\leq x^q$) such that for all $1\leq i\leq n$,
+$x_i^q-x_i^0=0$ or $1$.
+
+If $K$ is a simplicial complex, its
+\SpanAnchor{idx:dimension-simplicial-complex}\emph{dimension}, denoted
+by $\dim K$, is defined to equal $-1$ if $K$ is empty, to equal $n$ if
+$K$ contains an $n$-simplex but no $(n+1)$-simplex, and to equal $\infty$
+if $K$ contains $n$-simplexes for all $n\geq0$. Thus
+$\dim K=\sup\{\dim s\mid s\in K\}$. $K$ is said to be
+\SpanAnchor{idx:finite-simplicial-complex}\emph{finite} if it contains
+only a finite number of simplexes. If $K$ is finite, then $\dim K<\infty$;
+however, if $\dim K<\infty$, $K$ need not be finite
+(\SpanPendingLink{item:3.1.8}{example 8} is an infinite simplicial complex
+whose dimension is $1$).
+
+A \SpanAnchor{idx:simplicial-map}\emph{simplicial map}
+$\varphi\colon K_1\to K_2$ is a function $\varphi$ from the vertices of
+$K_1$ to the vertices of $K_2$ such that for any simplex $s\in K_1$ its
+image $\varphi(s)$ is a simplex of $K_2$. For any $K$ there is an identity
+simplicial map $1_K\colon K\to K$ corresponding \SpanSource{126}to the
+identity vertex map. Given simplicial maps
+$K_1\xrightarrow{\varphi}K_2\xrightarrow{\psi}K_3$, the composite
+simplicial map $\psi\circ\varphi\colon K_1\to K_3$ corresponds to the
+composite vertex map. Therefore there is a category of simplicial
+complexes and simplicial maps.
+
+A \SpanAnchor{idx:subcomplex}\emph{subcomplex} $L$ of a simplicial complex
+$K$, denoted by $L\subset K$, is a subset of $K$ (that is,
+$s\in L\Rightarrow s\in K$) that is a simplicial complex. It is clear
+that a subset $L$ of $K$ is a subcomplex if and only if any simplex in
+$K$ that is a face of a simplex of $L$ is a simplex of $L$. If
+$L\subset K$, there is a simplicial inclusion map $i\colon L\subset K$.
+
+A subcomplex $L\subset K$ is said to be \SpanAnchor{idx:full-subcomplex}%
+\emph{full} if each simplex of $K$ having all its vertices in $L$ itself
+belongs to $L$. There is a subcomplex $N$ of $K$ consisting of all
+simplexes of $K$ with no vertex in $L$. Clearly, $N$ is the largest
+subcomplex of $K$ disjoint from $L$. If $s=\{v_0,v_1,\ldots,v_q\}$ is
+any simplex of $K$, then either no vertex of $s$ is in $L$ (in which case
+$s\in N$), or every vertex belongs to $L$ (in which case, if $L$ is full,
+$s\in L$), or the vertices can be enumerated so that $v_i\in L$ if
+$i\leq p$ and $v_i\notin L$ if $i>p$, where $0\leq p<q$. In the latter
+case, $s=s'\cup s''$, where $s'=\{v_0,\ldots,v_p\}$ is in $L$, if $L$
+is full, and $s''=\{v_{p+1},\ldots,v_q\}$ is in $N$. Therefore we have
+the \SpanPendingLink{item:3.1.10}{following result}.
+
+\SpanItem{10}{item:3.1.10}{Lemma}
+\textit{If $L$ is a full subcomplex of $K$ and $N$ is the largest
+subcomplex of $K$ disjoint from $L$, any simplex of $K$ is either in $N$,
+or in $L$, or of the form $s'\cup s''$ for some $s'\in L$ and $s''\in N$.}
+\quad $\blacksquare$
+
+There is a \SpanAnchor{idx:category-simplicial-pair}category of
+\SpanAnchor{idx:simplicial-pair}\emph{simplicial pairs} $(K,L)$ (that is,
+$K$ is a simplicial complex and $L$ is a subcomplex, possibly empty)
+and simplicial maps $\varphi\colon(K_1,L_1)\to(K_2,L_2)$ (that is,
+$\varphi$ is a simplicial map $K_1\to K_2$ such that
+$\varphi(L_1)\subset L_2$). The category of simplicial complexes is a
+full subcategory of the category of simplicial pairs. There is also a
+category of \SpanAnchor{idx:pointed-simplicial-complex}%
+\emph{pointed simplicial complexes} $K$ (that is, $K$ is a simplicial
+complex together with a distinguished \SpanAnchor{idx:base-vertex}%
+\emph{base vertex}) and simplicial maps preserving base vertices which
+is a full subcategory of the category of simplicial pairs. Following
+are some examples.
+
+\SpanItem{11}{item:3.1.11}{}
+For any $q$ the $q$-dimensional skeleton $K^q$ is a subcomplex of $K$, and
+if $p\leq q$, $K^p$ is a subcomplex of $K^q$.
+
+\SpanItem{12}{item:3.1.12}{}
+For any $s\in K$ there are subcomplexes $\dot s\subset\bar s\subset K$.
+
+\SpanItem{13}{item:3.1.13}{}
+If $\{L_j\}_{j\in J}$ is a family of subcomplexes of $K$, then
+$\bigcap L_j$ and $\bigcup L_j$ are also subcomplexes of $K$.
+
+\SpanItem{14}{item:3.1.14}{}
+Given that $A\subset X$, $\mathfrak W=\{W\}$ is a collection of subsets
+of $X$, and $K_A(\mathfrak W)$ is the collection of finite nonempty
+subsets of $\mathfrak W$ whose intersection meets $A$ in a nonempty
+subset, then $K_A(\mathfrak W)$ is a subcomplex of the nerve
+$K(\mathfrak W)$.
+
+We now define a covariant functor from the category of simplicial
+complexes and simplicial maps to the category of topological spaces
+and continuous maps. Given a nonempty simplicial complex $K$, let
+$\lvert K\rvert$ be the set of all functions $\alpha$ from the set of
+vertices of $K$ to $I$ such that
+\begin{SpanLetterList}
+\item For any $\alpha$, $\{v\in K\mid\alpha(v)\ne0\}$ is a simplex of
+  $K$ (in particular, $\alpha(v)\ne0$ \SpanSource{127}for only a finite
+  set of vertices).
+\item For any $\alpha$, $\sum_{v\in K}\alpha(v)=1$.
+\end{SpanLetterList}
+If $K=\varnothing$, we define $\lvert K\rvert=\varnothing$.
+
+The real number $\alpha(v)$ is called the $v$th
+\SpanAnchor{idx:barycentric-coordinate}\emph{barycentric coordinate} of
+$\alpha$. There is a metric $d$ on $\lvert K\rvert$ defined by
+\[
+  d(\alpha,\beta)=\sqrt{\textstyle\sum_{v\in K}
+    [\alpha(v)-\beta(v)]^2}
+\]
+and the topology on $\lvert K\rvert$ defined by this metric is called the
+\SpanAnchor{idx:metric-topology-simplicial}\emph{metric topology}. The set
+$\lvert K\rvert$ with the metric topology is denoted by
+\SpanAnchor{sym:simplicial-metric-space}$\lvert K\rvert_d$.
+
+We shall define another topology on $\lvert K\rvert$. For $s\in K$ the
+\SpanAnchor{idx:closed-simplex}\emph{closed simplex} $\lvert s\rvert$ is
+defined by
+\[
+  \lvert s\rvert=\{\alpha\in\lvert K\rvert\mid\alpha(v)\ne0\Rightarrow
+  v\in s\}
+\]
+
+If $s$ is a $q$-simplex, $\lvert s\rvert$ is in one-to-one
+correspondence with the set
+$\{x\in\mathbf R^{q+1}\mid0\leq x_i\leq1,\ \sum x_i=1\}$.
+Furthermore, the metric topology on $\lvert K\rvert_d$ induces on
+$\lvert s\rvert$ a topology that makes it a topological space
+$\lvert s\rvert_d$ homeomorphic to the above compact convex subset of
+$\mathbf R^{q+1}$. If $s_1,s_2\in K$, then clearly $s_1\cap s_2$ is
+either empty (in which case $\lvert s_1\rvert\cap\lvert s_2\rvert
+=\varnothing$) or a face of $s_1$ and of $s_2$ (in which case
+$\lvert s_1\cap s_2\rvert=\lvert s_1\rvert\cap\lvert s_2\rvert$).
+Therefore, in either case $\lvert s_1\rvert_d\cap\lvert s_2\rvert_d$
+is a closed set in $\lvert s_1\rvert_d$ and in $\lvert s_2\rvert_d$, and
+the topology induced on this intersection from $\lvert s_1\rvert_d$
+equals the topology induced on it from $\lvert s_2\rvert_d$. It follows
+from \SpanPendingLink{item:0.2.5}{theorem 2.5} in the Introduction that
+there is a topology on $\lvert K\rvert$ coherent with
+$\{\lvert s\rvert_d\mid s\in K\}$. This topology will be called the
+\SpanAnchor{idx:coherent-topology-simplicial}\emph{coherent topology}.
+The \SpanAnchor{sym:simplicial-space}\emph{space} of $K$, also denoted
+by $\lvert K\rvert$, is the set $\lvert K\rvert$ with the coherent
+topology. (What we call here the coherent topology is known in the
+literature as the weak topology.) Note that
+$\lvert\bar s\rvert=\lvert s\rvert_d$; we shall also use $\lvert s\rvert$
+to denote the space $\lvert\bar s\rvert$.
+
+Because a subset $A\subset\lvert K\rvert$ is closed (or open) in the
+coherent topology if and only if $A\cap\lvert s\rvert$ is closed (or
+open) in $\lvert s\rvert$ for every $s\in K$, we have the
+\SpanPendingLink{item:3.1.15}{following theorem} and its
+\SpanPendingLink{item:3.1.16}{corollary}.
+
+\SpanItem{15}{item:3.1.15}{Theorem}
+\textit{A function $f\colon\lvert K\rvert\to X$, where $X$ is a
+topological space, is continuous in the coherent topology if and only
+if $f\mid\lvert s\rvert\colon\lvert s\rvert\to X$ is continuous for
+every $s\in K$.}\quad $\blacksquare$
+
+\SpanItem{16}{item:3.1.16}{Corollary}
+\textit{A function $f\colon\lvert K\rvert\to X$ is continuous in the
+coherent topology if and only if
+$f\mid\lvert K^q\rvert\colon\lvert K^q\rvert\to X$ is continuous for
+every $q\geq0$.}\quad $\blacksquare$
+
+It follows from \SpanPendingLink{item:3.1.15}{theorem 15} that the
+identity map of the set $\lvert K\rvert$ is a continuous map
+$\lvert K\rvert\to\lvert K\rvert_d$. Note that
+$L\subset K\Rightarrow\lvert L\rvert\subset\lvert K\rvert$ and
+$\lvert L\rvert_d$ is a closed subset of $\lvert K\rvert_d$ (which
+implies that $\lvert L\rvert$ is a closed subset of $\lvert K\rvert$).
+Furthermore, if $\{L_j\}_{j\in J}$ is a collection of subcomplexes
+of $K$, then $\bigcup\lvert L_j\rvert=\lvert\bigcup L_j\rvert$ and
+$\bigcap\lvert L_j\rvert=\lvert\bigcap L_j\rvert$.
+
+The coherent topology has the following property.
+
+\SpanItem{17}{item:3.1.17}{Theorem}
+\textit{For any simplicial complex $K$, its space $\lvert K\rvert$ is a
+normal Hausdorff space.}
+
+\noindent\SpanSource{128}\textbf{\textsc{Proof}}\quad
+Because $\lvert K\rvert_d$ is a Hausdorff space and
+$i\colon\lvert K\rvert\to\lvert K\rvert_d$ is continuous,
+$\lvert K\rvert$ is a Hausdorff space. To prove that $\lvert K\rvert$
+is normal it suffices to show that if $A$ is a closed subset of
+$\lvert K\rvert$, any continuous map $f\colon A\to I$ can be
+continuously extended over $\lvert K\rvert$. By
+\SpanPendingLink{item:3.1.15}{theorem 15}, the existence of such an
+extension of $f$ is equivalent to the existence of an indexed family
+of continuous maps $\{f_s\colon\lvert s\rvert\to I\mid s\in K\}$ such that
+\begin{SpanLetterList}
+\item \SpanAnchor{part:3.1.17.a}If $s'$ is a face of $s$, then
+  $f_s\mid\lvert s'\rvert=f_{s'}$
+\item \SpanAnchor{part:3.1.17.b}$f_s\mid(A\cap\lvert s\rvert)
+  =f\mid(A\cap\lvert s\rvert)$
+\end{SpanLetterList}
+
+The existence of the family $\{f_s\}$ is proved by induction on
+$\dim s$. If $s$ is a $0$-simplex, $\lvert s\rvert$ is a single point,
+and either $\lvert s\rvert\in A$, in which case we define
+$f_s=f\mid\lvert s\rvert$, or $\lvert s\rvert\notin A$, in which case
+we define $f_s$ arbitrarily.
+
+Let $q>0$ and assume $f_s$ defined for all simplexes $s$ with $\dim s<q$
+to satisfy conditions \SpanPendingLink{part:3.1.17.a}{(\textit{a})} and
+\SpanPendingLink{part:3.1.17.b}{(\textit{b})}. Given a $q$-simplex $s$,
+define $f'_s\colon\lvert\dot s\rvert\cup(A\cap\lvert s\rvert)\to I$
+by the conditions
+\begin{align*}
+  f_s\mid\lvert s'\rvert &=f_{s'} & &s'\text{ a face of }s \\
+  f'_s\mid(A\cap\lvert s\rvert) &=f\mid(A\cap\lvert s\rvert)
+\end{align*}
+Because $\{f_{s'}\}_{\dim s'\leq q}$ satisfies conditions
+\SpanPendingLink{part:3.1.17.a}{(\textit{a})} and
+\SpanPendingLink{part:3.1.17.b}{(\textit{b})}, $f'_s$ is a continuous map
+of the closed subset $\lvert\dot s\rvert\cup(A\cap\lvert s\rvert)$ of
+$\lvert s\rvert$ to $I$. By the Tietze extension theorem, there exists
+a continuous extension $f_s\colon\lvert s\rvert\to I$ of $f'_s$.
+\quad $\blacksquare$
+
+The same technique can be used to prove that $\lvert K\rvert$ is
+perfectly normal (that is, every closed subset of $\lvert K\rvert$
+is the set of zeros of some continuous real-valued function on
+$\lvert K\rvert$) and paracompact.
+
+For $s\in K$ the \SpanAnchor{idx:open-simplex}\emph{open simplex}
+$\langle s\rangle\subset\lvert K\rvert$ is defined by
+\[
+  \langle s\rangle=\{\alpha\in\lvert K\rvert\mid\alpha(v)\ne0
+  \Leftrightarrow v\in s\}
+\]
+Although a closed simplex is a closed set in $\lvert K\rvert$, an open
+simplex need not be open in $\lvert K\rvert$. However, the open simplex
+$\langle s\rangle$ is an open subset of $\lvert s\rvert$ because
+$\langle s\rangle=\lvert s\rvert-\lvert\dot s\rvert$. Every point
+$\alpha\in\lvert K\rvert$ belongs to a unique open simplex (namely,
+the open simplex $\langle s\rangle$, where
+$s=\{v\in K\mid\alpha(v)\ne0\}$). Therefore the open simplexes
+constitute a partition of $\lvert K\rvert$.
+
+If $A$ is a nonempty subset of $\lvert K\rvert$ that is contained in
+some closed simplex $\lvert s\rvert$, there is a unique smallest
+simplex $s\in K$ such that $A\subset\lvert s\rvert$. This smallest
+simplex is called the \SpanAnchor{idx:carrier}\emph{carrier} of $A$ in
+$K$. If $A\subset\langle s\rangle$, then the carrier of $A$ is
+necessarily $s$. In particular any point $\alpha$ of $\lvert K\rvert$
+has as carrier the simplex $s$ such that $\alpha\in\langle s\rangle$.
+
+\SpanItem{18}{item:3.1.18}{Lemma}
+\textit{Let $A\subset\lvert K\rvert$; then $A$ contains a discrete
+subset (in the coherent topology) that consists of exactly one point
+from each open simplex meeting $A$.}
+
+\noindent\textbf{\textsc{Proof}}\quad
+For each $s\in K$ such that $A\cap\langle s\rangle\ne\varnothing$ let
+$\alpha_s\in A\cap\langle s\rangle$ and let $A'=\{\alpha_s\}$.
+Because any closed simplex can contain at most a finite subset of
+$A'$, it follows that every subset of $A'$ is closed in the coherent
+topology and $A'$ is discrete.\quad $\blacksquare$
+
+\SpanSource{129}
+Because a compact subset of any topological space can contain no
+infinite discrete set, we have the \SpanPendingLink{item:3.1.19}{following result}.
+
+\SpanItem{19}{item:3.1.19}{Corollary}
+\textit{Every compact subset of $\lvert K\rvert$ is contained in the
+union of a finite number of open simplexes.}\quad $\blacksquare$
+
+A finite simplicial complex has a compact space. The converse
+follows from \SpanPendingLink{item:3.1.19}{corollary 19}.
+
+\SpanItem{20}{item:3.1.20}{Corollary}
+\textit{A simplicial complex $K$ is finite if and only if
+$\lvert K\rvert$ is compact.}\nobreak\quad $\blacksquare$
+
+We establish the \SpanPendingLink{item:3.1.21}{following analogue} of
+\SpanPendingLink{item:3.1.15}{theorem 15} for homotopies.
+
+\SpanItem{21}{item:3.1.21}{Theorem}
+\textit{A function $F\colon\lvert K\rvert\times I\to X$ is continuous
+if and only if $F\mid(\lvert s\rvert\times I)\colon\lvert s\rvert\times
+I\to X$ is continuous for every $s\in K$.}
+
+\noindent\textbf{\textsc{Proof}}\quad
+Because $\lvert K\rvert$ has the topology coherent with the collection
+of its closed simplexes, and each closed simplex is a closed compact
+subset of $\lvert K\rvert$, it follows that $\lvert K\rvert$ is compactly
+generated. By \SpanPendingLink{item:0.2.7}{theorem 2.7} in the
+Introduction, $\lvert K\rvert\times I$ is also compactly generated.
+It follows from \SpanPendingLink{item:3.1.19}{corollary 19} that every
+compact subset of $\lvert K\rvert\times I$ is contained in
+$\lvert L\rvert\times I$ for some finite subcomplex $L\subset K$.
+Therefore $\lvert K\rvert\times I$ has the topology coherent with
+the collection $\{\lvert L\rvert\times I\mid L\subset K,\ L\text{ finite}\}$.
+It is clear that this topology is identical with the topology
+coherent with $\{\lvert s\rvert\times I\mid s\in K\}$ (because if
+$L$ is finite, $\lvert L\rvert\times I$ has the topology coherent
+with $\{\lvert s\rvert\times I\mid s\in L\}$).\quad $\blacksquare$
+
+If $\varphi\colon K_1\to K_2$ is a simplicial map, then there is a
+continuous map\hfill\break
+$\lvert\varphi\rvert_d\colon\lvert K_1\rvert_d\to
+\lvert K_2\rvert_d$ defined by
+\[
+  \lvert\varphi\rvert_d(\alpha)(v')
+    =\textstyle\sum_{\varphi(v)=v'}\alpha(v)
+  \qquad v'\in K_2
+\]
+The same formula defines a continuous map
+$\lvert\varphi\rvert\colon\lvert K_1\rvert\to\lvert K_2\rvert$, and
+there is a commutative square\SpanAnchor{diag:3.1.1}
+\[
+  \begin{tikzcd}[cramped,column sep=small,row sep=normal]
+    \lvert K_1\rvert\arrow[r]\arrow[d,"{\lvert\varphi\rvert}"']
+      & \lvert K_1\rvert_d\arrow[d,"{\lvert\varphi\rvert_d}"] \\
+    \lvert K_2\rvert\arrow[r] & \lvert K_2\rvert_d
+  \end{tikzcd}
+\]
+An easy verification shows that $\lvert\,\rvert$ and
+$\lvert\,\rvert_d$ are covariant functors from the category of
+simplicial complexes to the category of topological spaces, and
+$\lvert K\rvert\to\lvert K\rvert_d$ is a natural transformation
+between them. These functors can also be regarded as defined on
+the category of simplicial pairs to the category of pairs of
+topological spaces.
+
+A \SpanAnchor{idx:triangulation}\emph{triangulation} $(K,f)$ of a
+topological space $X$ consists of a simplicial complex $K$ and a
+homeomorphism $f\colon\lvert K\rvert\to X$. If $X$ has a triangulation,
+$X$ is called a \SpanAnchor{idx:polyhedron}\emph{polyhedron}. Similarly
+a \emph{triangulation} $((K,L),f)$ \emph{of a pair} $(X,A)$ consists of
+a simplicial pair $(K,L)$ and a homeomorphism
+$f\colon(\lvert K\rvert,\lvert L\rvert)\to(X,A)$. If
+\SpanSource{130}$(X,A)$ has a triangulation, $(X,A)$ is called a
+\SpanAnchor{idx:polyhedral-pair}\emph{polyhedral pair}. In general,
+a given polyhedron will have triangulations $(K_1,f_1)$ and $(K_2,f_2)$,
+for which $K_1$ and $K_2$ are not isomorphic simplicial complexes.
+
+Following are some examples.
+
+\SpanItem{22}{item:3.1.22}{}
+For any $n\geq1$, $(E^{n+1},S^n)$ is homeomorphic to
+$(\lvert\bar s\rvert,\lvert\dot s\rvert)$, where $s$ is an
+$(n+1)$-simplex. Therefore $(E^{n+1},S^n)$ is a polyhedral pair.
+
+\SpanItem{23}{item:3.1.23}{}
+Given that $K$ is the simplicial complex of
+\SpanPendingLink{item:3.1.8}{example 8} and
+$f\colon\lvert K\rvert\to\mathbf R$ is defined so that
+$f(\lvert\{n\}\rvert)=n$ and $f\mid\lvert\{n,n+1\}\rvert$ is a
+homeomorphism of $\lvert\{n,n+1\}\rvert$ onto the closed interval
+$[n,n+1]$, then $(K,f)$ is a triangulation of $\mathbf R$, and
+$\mathbf R$ is a polyhedron.
+
+\SpanItem{24}{item:3.1.24}{}
+For $n\geq1$, given that $K$ is the simplicial complex of
+\SpanPendingLink{item:3.1.9}{example 9} and
+$f\colon\lvert K\rvert\to\mathbf R^n$ is defined by the equation
+$(f(\alpha))_i=\sum_{x\in\mathbf Z^n}\alpha(x)(x)_i$, then $(K,f)$
+is a triangulation of $\mathbf R^n$, and $\mathbf R^n$ is a polyhedron.
+
+Given a vertex $v\in K$, its \SpanAnchor{idx:star}\emph{star} is defined by
+\[
+  \operatorname{st}v=\{\alpha\in\lvert K\rvert\mid\alpha(v)\ne0\}
+\]
+Because $\alpha\to\alpha(v)$ is a continuous map from $\lvert K\rvert_d$
+to $I$, $\operatorname{st}v$ is open in $\lvert K\rvert_d$, and hence
+also in $\lvert K\rvert$. It is immediate from the definition that
+\begin{align*}
+  \alpha\in\operatorname{st}v
+    &\Leftrightarrow \operatorname{carrier}\alpha\text{ has }v\text{ as vertex} \\
+    &\Leftrightarrow \alpha\in\langle s\rangle
+      \qquad\text{where }s\text{ has }v\text{ as vertex}
+\end{align*}
+Therefore $\operatorname{st}v=\bigcup\{\langle s\rangle\mid
+v\text{ is vertex of }s\}$.
+
+\SpanItem{25}{item:3.1.25}{Lemma}
+{\itshape Let $L\subset K$ and let $v_0,v_1,\ldots,v_q$ be vertices
+of $K$. Then $v_0,v_1,\ldots,v_q$ are vertices of a simplex of $L$
+if and only if
+\[
+  \textstyle\bigcap_{0\leq i\leq q}\operatorname{st}v_i\cap
+  \lvert L\rvert\ne\varnothing
+\]
+\par}
+\noindent\textbf{\textsc{Proof}}\quad
+If there is a simplex $s\in L$ with vertices $v_0,\ldots,v_q$, then
+$\langle s\rangle\subset\operatorname{st}v_i$ for every $i$, and
+$\langle s\rangle\subset\lvert L\rvert$. Therefore
+$\bigcap\operatorname{st}v_i\cap\lvert L\rvert\ne\varnothing$.
+Conversely, if
+$\bigcap\operatorname{st}v_i\cap\lvert L\rvert\ne\varnothing$, let
+$\alpha\in\bigcap\operatorname{st}v_i\cap\lvert L\rvert$. Then
+$\alpha(v_i)\ne0$ for $0\leq i\leq q$, and carrier $\alpha$ is a
+simplex $s$ of $L$ whose vertices include $v_0,\ldots,v_q$.
+Then the set $\{v_0,\ldots,v_q\}$ is a face of $s$ and must belong to
+$L$, because $L$ is a complex.\quad $\blacksquare$
+
+This yields the following relation between $K$ and the open covering
+of $\lvert K\rvert$ of vertex stars.
+
+\SpanItem{26}{item:3.1.26}{Theorem}
+\textit{Let $\mathfrak U=\{\operatorname{st}v\mid v\in K\}$.
+The vertex map $\varphi$ from $K$ to $K(\mathfrak U)$ defined by
+$\varphi(v)=\operatorname{st}v$ is a simplicial isomorphism
+$\varphi\colon K\approx K(\mathfrak U)$, and for any $L\subset K$,
+$\varphi\mid L\colon L\approx K_{\lvert L\rvert}(\mathfrak U)$.}
+\quad $\blacksquare$

@@ -1,0 +1,899 @@
+% Chapter II -- Curvature Properties of the Hodge Bundles (Phillip Griffiths, Written by Loring Tu)
+% Original book pages 29-49 (phys 38-58; printed 50 = blank verso, Chapter III opens at phys 60).
+% Transcription status: complete (pp.29-49).
+% Chapter conventions (verified against originals):
+%  - ONE chapter-wide counter shared by numbered statements and numbered equations,
+%    same system as Chapter I: equations (1),(2) on p.31 -> PROPOSITION 3 -> ... ->
+%    APPLICATION 9 -> THEOREM 9.1 (printed "9.1", consumes one silent number) ->
+%    FACT 10 -> ... -> PROPOSITION 25. Statements: \begin{stmt}{HEAD}{key}{display}\stmtconsume.
+%    Numbered equations: \begin{equation}\label{eq:II.n}. Unnumbered displays: bare \[ ... \].
+%  - Two starred displays printed "(*)" (p.35, p.38): equation* + \tag{$*$}, anchor via
+%    \anchoredlabel gives the two stars separate PDF destinations.
+%  - Mathematical variables follow the class math italic. Use \in for membership.
+%  - Script letters: \mathcal{H} (cohomology/Hodge bundles), \mathcal{F}^p (Hodge filtration
+%    bundles), \mathcal{A}^0/\mathcal{A}^1 (smooth-section sheaves), \mathcal{X} (total family),
+%    \mathcal{R}^p_{\pi_*} (direct image), \mathcal{V} (a variation of Hodge structure).
+%    Plain H, F in "{H_Z, H^{p,q}, Q}" (p.43) and italic-context H^Gamma etc. stay bare.
+%  - Roman-body statements (APPLICATION 9, EXAMPLE 11, REMARK 12/14/18/19/21, DEFINITION
+%    22/23, BASIC COMPUTATION 13) open with \rt; italic-body statements need nothing.
+%    stmtstar THE AHLFORS LEMMA. body is italic in the book -> \itshape inside; REMARK
+%    ADDED IN PROOF: body is roman.
+%  - The book itself writes ^t\bar{\Psi}_{p+1} (capital, barred) on pp.33-36 but
+%    ^t\psi_{p+1} (lowercase, unbarred) on pp.46-47; transcribed as printed.
+\chaphead{II}{CURVATURE PROPERTIES OF THE HODGE BUNDLES}{Phillip Griffiths}{Written by Loring Tu}{Curvature Properties of the Hodge Bundles}{Phillip Griffiths}{29}
+
+We consider a polarized variation of Hodge structure $\phi:S\to\Gamma\backslash D$,
+which we think of locally as a variable polarized Hodge decomposition on
+a fixed vector space:
+\[
+\left\{
+\begin{aligned}
+H &= \bigoplus_{p+q=n} H_s^{p,q}\\
+F_s^p &= H_s^{n,0}\oplus\cdots\oplus H_s^{p,n-p}\;,
+\end{aligned}
+\right.
+\]
+where $s$ varies over the variety $S$. (To be strictly correct, $s$ should be
+in the universal covering $\tilde{S}$, for otherwise it may not be possible to have
+the fixed vector space $H$. Locally the description just given is fine.) We
+have
+\[
+\frac{\partial H_s^{p,q}}{\partial\bar{s}} \subseteq H_s^{p+1,q-1}\oplus H_s^{p,q}
+\]
+and by conjugation,
+\[
+\frac{\partial H_s^{p,q}}{\partial s} \subseteq H_s^{p,q}\oplus H_s^{p-1,q+1}\;;
+\]
+or in terms of filtrations,
+\[
+\frac{\partial F_s^p}{\partial\bar{s}} \subseteq F_s^p
+\]
+and
+\[
+\frac{\partial F_s^p}{\partial s} \subseteq F_s^{p-1}\;.
+\]
+The differential $\phi_*$ of the period map assumes values in the horizontal
+subspace
+\[
+\phi_*: T_s(S)\;\to\;\bigoplus_p\operatorname{Hom}(H_s^{p,q},H_s^{p-1;q+1})\;.
+\]
+If $v\in T_s(S)$ is a tangent vector, we write
+\[
+\phi_*(v) = \bigoplus_p v_p\;,
+\]
+where
+\[
+v_p\in\operatorname{Hom}(H_s^{p,q},H_s^{p-1,q+1})\;,
+\]
+and we write
+\[
+v_p^*\in\operatorname{Hom}(H_s^{p-1,q+1},H_s^{p,q})
+\]
+for the adjoint of $v_p$.
+
+Since the variation of Hodge structure is polarized by the second bi%
+linear relation, on the Hodge bundle $\mathcal{H}^{p,q}$ there is a Hermitian metric
+given by
+\[
+\langle\psi,\eta\rangle = (\sqrt{-1})^{p-q}Q(\psi,\bar{\eta})\;,
+\]
+making the Hodge bundle $\mathcal{H}^{p,q}$ into a Hermitian vector bundle.
+
+\secp{1}{Connections and curvature}{II.1}
+
+We recall here the curvature formulas for subbundles and quotient
+bundles of a Hermitian vector bundle. These are worked out in Griffiths
+and Harris \hyperref[bib:II.6]{[6, pp.~71-79]}; however, because we use a different subscript
+convention, we will sketch the computations below.
+
+If $E$ is a Hermitian vector bundle with connection $D:\mathcal{A}^0(E)\to\mathcal{A}^1(E)$
+and $e_1,\cdots,e_n$ is a unitary frame for $E$, then the connection matrix $\theta$
+relative to this frame is the matrix of 1-forms given by
+\[
+De_j = \smallsum\theta_{ij}e_i\;.
+\]
+The curvature matrix $\Theta$ is the matrix of (1,1)-forms given by
+\[
+D^2e_j = \smallsum\Theta_{ij}e_i\;.
+\]
+Since
+\[
+\begin{aligned}
+D^2e_j &= \smallsum d\theta_{ij}e_i - \smallsum\theta_{ij}\wedge\theta_{\ell i}e_\ell\\
+&= \smallsum d\theta_{ij}e_i + \smallsum\theta_{\ell i}\wedge\theta_{ij}e_\ell\\
+&= \smallsum(d\theta_{ij}+\theta_{ik}\wedge\theta_{kj})e_i \;\;
+\begin{aligned}[t]
+&\text{[replacing $\ell$ by i}\\
+&\text{\qquad and i by k]},
+\end{aligned}
+\end{aligned}
+\]
+we have
+\[
+\Theta = d\theta + \theta\wedge\theta\;.
+\]
+
+Given an exact sequence
+\[
+0\to S\to E\to Q\to 0\;,
+\]
+the \textit{second fundamental form}
+\[
+\sigma:\mathcal{A}^0(S)\to\mathcal{A}^1(Q)
+\]
+is the composition of $D|_S$ followed by the projection to the quotient
+bundle $Q$. Using the Hermitian metric we may identify the quotient
+bundle $Q$ with $(S)^\perp$ and write $E=S\oplus Q$. Let $e_1,\cdots,e_r$ be a unitary
+frame for $S$ and $e_{r+1},\cdots,e_n$ a unitary frame for $Q$. Then the connection
+matrix for $E$ is
+\[
+\theta =
+\begin{bmatrix}
+\theta_S & -{}^t\bar{\sigma}\\
+\sigma & \theta_Q
+\end{bmatrix}
+\]
+and the curvature matrix is
+\[
+\Theta = d\theta+\theta\wedge\theta =
+\begin{bmatrix}
+d\theta_S+\theta_S\wedge\theta_S-{}^t\bar{\sigma}\wedge\sigma & *\\
+* & d\theta_Q+\theta_Q\wedge\theta_Q-\sigma\wedge{}^t\bar{\sigma}
+\end{bmatrix}\;.
+\]
+Therefore, if $\Theta_S$ and $\Theta_Q$ are the curvature matrices of $S$ and $Q$
+respectively, then
+\begin{equation}\label{eq:II.1}
+\Theta_S = \Theta|_S + {}^t\bar{\sigma}\wedge\sigma
+\end{equation}
+and
+\begin{equation}\label{eq:II.2}
+\Theta_Q = \Theta|_Q + \sigma\wedge{}^t\bar{\sigma}\;.
+\end{equation}
+
+Denote the metric on $E$ by $\langle\ ,\ \rangle$. A connection $D$ on $E$ is the
+\textit{metric connection} if
+\par\hspace*{1em}\anchoredlabel{item:II.metric.a}{a}(a)\quad $d\langle v,w\rangle = \langle Dv,w\rangle+\langle v,Dw\rangle$, and
+\par\hspace*{1em}(b)\quad the (0,1)-part of $D$ is $\bar{\partial}$.
+
+If $D=D'+D''$ is the decomposition of $D$ into its (1,0)-part and
+(0,1)-part, then the metric connections on the subbundle $S$ and the
+quotient bundle $Q$ are
+\[
+D_S = (D'|_S-\sigma)+\bar{\partial}
+\]
+and
+\[
+D_Q = D'|_Q+(\bar{\partial}+{}^t\bar{\sigma})\;.
+\]
+
+\begin{stmt}{PROPOSITION 3.}{II.3}{3}\stmtconsume
+Let $D=D'+D''$ be the metric connection on a
+Hermitian vector bundle $E$. If $e$ is a holomorphic section of $E$, then
+\[
+\partial\bar{\partial}\langle e,e\rangle = \langle D'e,D'e\rangle - \langle\Theta e,e\rangle\;.
+\]
+\end{stmt}
+
+\begin{proofx}
+By comparing the types in Condition \hyperref[item:II.metric.a]{(a)} of a metric connection, we
+have
+\[
+\partial\langle v,w\rangle = \langle D'v,w\rangle + \langle v,D''w\rangle\;,
+\]
+\[
+\bar{\partial}\langle v,w\rangle = \langle D''v,w\rangle + \langle v,D'w\rangle\;.
+\]
+Therefore,
+\postdisplaypenalty=10000\relax
+\[
+\begin{aligned}
+\partial\bar{\partial}\langle e,e\rangle &= \partial\langle e,D'e\rangle\\
+&= \langle D'e,D'e\rangle + \langle e,D''D'e\rangle\\
+&= \langle D'e,D'e\rangle + \langle e,\Theta e\rangle
+   &&\begin{aligned}[t]
+      &\text{because $\Theta = D''D'$ for holomorphic}\\
+      &\text{sections}
+      \end{aligned}\\
+&= \langle D'e,D'e\rangle - \langle\Theta e,e\rangle
+   &&\text{because ${}^t\overline{\Theta} = -\Theta$\;.}
+\end{aligned}
+\]
+\hfill q.e.d.
+\end{proofx}
+
+\secp{2}{The curvature of Hodge bundles}{II.2}
+
+There are two metrics on the cohomology bundle $\mathcal{H}$: the Hodge metric
+$\langle\ ,\ \rangle$ and the nondegenerate indefinite Hermitian form $(-\sqrt{-1})^n Q(\ ,\ \bar{\ }\,)$,
+which we will call the \textit{indefinite metric} and denote by $(\ ,\ )_i$. On the
+Hodge bundle $\mathcal{H}^{p,q}$ these two metrics differ by a sign
+\[
+\langle\ ,\ \rangle = (-1)^p(\ ,\ )_i\;.
+\]
+So the curvature of $\mathcal{H}^{p,q}$ is the same relative to either metric.
+
+Let $\psi_p:\mathcal{F}^p\to\mathcal{H}/\mathcal{F}^p$ be the second fundamental form of $\mathcal{F}^p$ in $\mathcal{H}$
+relative to the indefinite metric. By the horizontality of the Gauss-Manin
+connection, $\psi_p$ induces a map: $\mathcal{F}^p/\mathcal{F}^{p+1}\to\mathcal{F}^{p-1}/\mathcal{F}^p$, which we also
+denote by $\psi_p$. Thus the second fundamental form may be viewed as a
+map of Hodge bundles
+\[
+\psi_p:\mathcal{H}^{p,q}\to\mathcal{H}^{p-1,q+1}\;.
+\]
+A section $e$ of the Hodge bundle $\mathcal{H}^{p,q}$ is said to be \textit{quasi-horizontal} if
+$\psi_pe=0$.
+
+\begin{stmt}{PROPOSITION 4.}{II.4}{4}\stmtconsume
+Let $\langle\ ,\ \rangle$ be the Hodge metric and $e$ and $e'$ two
+$C^\infty$ sections of the Hodge bundle $\mathcal{H}^{p,q}$. The curvature form $\Theta$ of $\mathcal{H}^{p,q}$
+is given by
+\[
+\langle\Theta e,e'\rangle = \langle\psi_pe,\psi_pe'\rangle + \langle{}^t\overline{\Psi}_{p+1}e,{}^t\overline{\Psi}_{p+1}e'\rangle\;.
+\]
+\end{stmt}
+
+\begin{proofx}
+Since $\psi_p$ is defined relative to the indefinite metric, we will
+compute $\Theta_{\mathcal{H}^{p,q}}$ relative to the indefinite metric. Consider the defining
+exact sequences for the Hodge bundles:
+\[
+0\to\mathcal{F}^p\to\mathcal{H}\to\mathcal{H}/\mathcal{F}^p\to 0
+\]
+\[
+0\to\mathcal{F}^{p+1}\to\mathcal{F}^p\to\mathcal{H}^{p,q}\to 0\;.
+\]
+By the curvature formulas for subbundles and quotient bundles ((\hyperref[eq:II.1]{1}) and (\hyperref[eq:II.2]{2})),
+\[
+\begin{aligned}
+\Theta_{\mathcal{F}^p} &= {}^t\overline{\Psi}_p\wedge\psi_p \quad&&\text{[because $\mathcal{H}$ is flat]}\\
+\Theta_{\mathcal{H}^{p,q}} &= {}^t\overline{\Psi}_p\wedge\psi_p + \psi_{p+1}\wedge{}^t\overline{\Psi}_{p+1}\;.
+\end{aligned}
+\]
+Therefore,
+\[
+(\Theta_{\mathcal{H}^{p,q}}e,e)_i = -(\psi_pe,\psi_pe)_i - ({}^t\overline{\Psi}_{p+1}e,{}^t\overline{\Psi}_{p+1}e)_i\;.
+\]
+In terms of the Hodge metric this formula is
+\[
+(-1)^p\langle\Theta e,e\rangle = -(-1)^{p-1}\langle\psi_pe,\psi_pe\rangle - (-1)^{p+1}\langle{}^t\overline{\Psi}_{p+1}e,{}^t\overline{\Psi}_{p+1}e\rangle\;.
+\]
+\hfill q.e.d.
+\end{proofx}
+
+A (1,1)-form
+\[
+\omega = \frac{\sqrt{-1}}{2}\;\smallsum h_{ij}(z)\,dz_i\wedge d\bar{z}_j
+\]
+is \textit{positive} if $(h_{ij})$ is a positive definite Hermitian matrix. A matrix $A$
+of (1,1)-forms is \textit{positive} if $\langle Ae,e\rangle$ is a positive (1,1)-form for every
+vector $e$. The matrix $A$ is \textit{negative} if $-A$ is positive. The notion of
+positive or negative semidefiniteness is defined analogously. A Hermitian
+vector bundle $E$ is positive or negative according as $i\Theta_E$ is positive or
+negative.
+
+\begin{stmt}{COROLLARY 5.}{II.5}{5}\stmtconsume
+The Hodge bundles $\mathcal{H}^{0,n}$ are negative semidefinite.
+\end{stmt}
+
+\begin{proofx}
+By the \hyperref[stmt:II.4]{proposition}
+\[
+i\langle\Theta_{\mathcal{H}^{0,n}}e,e\rangle = i\langle{}^t\overline{\Psi}_1e,{}^t\overline{\Psi}_1e\rangle\;,
+\]
+which is a negative semidefinite (1,1)-form.\hfill q.e.d.
+\end{proofx}
+
+For the proof of the next proposition recall that a real-valued function
+$f$ is \textit{plurisubharmonic} if its \textit{Levi form} $i\partial\bar{\partial}f$ is positive semidefinite. By
+the maximum principle the only plurisubharmonic functions on a compact
+manifold are the constants.
+
+\begin{stmt}{PROPOSITION 6.}{II.6}{6}\stmtconsume
+Over a compact base a holomorphic quasihorizontal
+section of $\mathcal{H}^{p,q}$ is holomorphic and flat as a section of $\mathcal{H}$.
+\end{stmt}
+
+\begin{proofx}
+Combining the Levi form formula (Proposition~\hyperref[stmt:II.3]{3}) with the curvature
+formula (Proposition~\hyperref[stmt:II.4]{4}), we get
+\[
+\partial\bar{\partial}\langle e,e\rangle = \langle D'_pe,D'_pe\rangle - \langle\psi_pe,\psi_pe\rangle - \langle{}^t\overline{\Psi}_{p+1}e,{}^t\overline{\Psi}_{p+1}e\rangle\;.
+\]
+Because $e$ is quasihorizontal,
+\begingroup
+\renewcommand{\theHequation}{\arabic{chapabs}.starA}%
+\anchoredlabel{eq:II.star}{*}%
+\begin{equation*}
+\tag{$*$}
+i\partial\bar{\partial}\langle e,e\rangle = i\langle D'_pe,D'_pe\rangle - i\langle{}^t\overline{\Psi}_{p+1}e,{}^t\overline{\Psi}_{p+1}e\rangle\;.
+\end{equation*}
+\endgroup
+This is positive semidefinite, since $D'_p$ has type (1,0) and ${}^t\overline{\Psi}_{p+1}$ has
+type (0,1). So $\langle e,e\rangle$ is plurisubharmonic and hence constant. It then
+follows from (\hyperref[eq:II.star]{*}) that $D'_pe=0$ and ${}^t\overline{\Psi}_{p+1}e=0$. Since
+\[
+\nabla e = D'_pe + \psi_pe = 0
+\]
+and
+\[
+\bar{\partial}e = D''_pe \pm {}^t\overline{\Psi}_{p+1}e = 0\;,
+\]
+$e$ is flat and holomorphic as a section of $\mathcal{H}$.\hfill q.e.d.
+\end{proofx}
+
+\begin{stmt}{APPLICATION 7 (Theorem of the Fixed Part).}{II.7}{7}\stmtconsume
+Let $\{\mathcal{H}_Z,\mathcal{H}^{p,q},\nabla,Q,S\}$ be
+a polarized variation of Hodge structure over a compact base. If $e$ is a
+global holomorphic flat section of $\mathcal{H}$, then the (p,q)-components of $e$
+are also holomorphic and flat as sections of $\mathcal{H}$.
+\end{stmt}
+
+\begin{proofx}
+Let $e=e_r+e_{r+1}+\cdots+e_n$ be the decomposition of $e$ with
+$e_p\in\mathcal{H}^{p,q}$. Since $e$ is flat,
+\[
+0 = \nabla e = (D'_r+\psi_r)e_r + (D'_{r+1}+\psi_{r+1})e_{r+1} + \cdots\;.
+\]
+By comparing types
+\[
+\psi_re_r = 0\;.
+\]
+Similarly, since $e$ is holomorphic,
+\[
+0 = D''e = (D''_r \pm {}^t\overline{\Psi}_{r+1})e_r + \cdots
+\]
+so that
+\[
+D''_re_r = 0\;.
+\]
+Therefore, $e_r$ is a holomorphic flat section of $\mathcal{H}^{r,n-r}$. By Proposition~\hyperref[stmt:II.6]{6}
+it is holomorphic and flat as a section of $\mathcal{H}$. Next apply this argument to
+$e-e_r$, which we now know to be a global holomorphic flat section of $\mathcal{H}$.
+By induction all the (p,q)-components of $e$ are holomorphic and flat as
+sections of $\mathcal{H}$.\hfill q.e.d.
+\end{proofx}
+
+For the next application, we note that if $\mathcal{V}$ and $\mathcal{V}'$ are two variations
+of Hodge structures over the same base $S$, then $\pi_1(S)$ acts on
+$\operatorname{Hom}(H_C,H'_C)$ by
+\[
+(g,\sigma)\;\mapsto\;g^{-1}\sigma g
+\]
+for $g\in\pi_1(S)$ and $\sigma\in\operatorname{Hom}(H_C,H'_C)$.
+
+\begin{stmt}{APPLICATION 8 (Rigidity Theorem).}{II.8}{8}\stmtconsume
+Let $\mathcal{V}$ and $\mathcal{V}'$ be two variations
+of Hodge structures over a compact base space $S$. Suppose $\mathcal{V}$ and $\mathcal{V}'$
+agree at one point $s_0$ via an isomorphism $\mu_0:H_C\to H'_C$ and suppose the
+monodromy action is equivariant:
+\[
+\mu_0(ge) = g\mu_0(e)\;.
+\]
+Then $\mathcal{V}$ and $\mathcal{V}'$ are isomorphic everywhere.
+\end{stmt}
+
+\begin{proofx}
+By parallel translation $\mu_0$ extends to a flat, possibly multivalued
+section $\mu$ of $\operatorname{Hom}(\mathcal{V},\mathcal{V}')$, which is an isomorphism of vector spaces
+everywhere. The equivariance of the monodromy says precisely that this
+section $\mu$ is single-valued. By the \hyperref[stmt:II.7]{theorem of the fixed part} $\mu$ has type
+(0,0) everywhere, so it preserves the Hodge filtrations everywhere.\hfill q.e.d.
+\end{proofx}
+
+\begin{stmt}{APPLICATION 9 (Semi-simplicity).}{II.9}{9}\stmtconsume\rt
+Deligne has proved that the monodromy
+representation of a variation of Hodge structure over a quasiprojective base
+is completely reducible over $Q$ (Deligne \hyperref[bib:II.4]{[4, 4.2.6)]}). To keep the presenta%
+tion simple we will content ourselves with the following weaker statement.
+\end{stmt}
+
+\begin{stmt}{THEOREM 9.1.}{II.9.1}{9.1}\stmtconsume
+Let $\mathcal{V}=\{\mathcal{H}_Z,\mathcal{H}^{p,q},\nabla,Q,S\}$ be a variation of Hodge struc%
+ture over a compact base, $\Gamma$ the monodromy group, and $H^\Gamma$ the space of
+invariant cohomology classes. Then the restriction of the bilinear form $Q$
+to $H^\Gamma$ is nondegenerate. It follows that if $(H^\Gamma)^\perp$ is the orthogonal com%
+plement of $H^\Gamma$ with respect to $Q$, then
+\[
+H = H^\Gamma\oplus(H^\Gamma)^\perp
+\]
+as $\Gamma$-modules.
+\end{stmt}
+
+\begin{proofx}
+Let $C:H\to H$ be the Weil operator. We claim that if $e=\smallsum e_p$ is
+an invariant cohomology class, then so are each Hodge component $e_p$ and
+$Ce$. Let $e(s)$ be the flat global section of the cohomology bundle $\mathcal{H}$
+obtained by parallel translating $e$ and let $e(s)=\smallsum e_p(s)$ be its Hodge
+decomposition. By the \hyperref[stmt:II.7]{theorem of the fixed part}, each $e_p(s)$ is also flat.
+Therefore, $e_p(s)$ can be obtained from $e_p$ by parallel translation. Since
+$e_p(s)$ is a single-valued flat section, $e_p$ is an invariant cohomology class.
+If $\gamma\in\Gamma$, then
+\[
+\begin{aligned}
+\gamma Ce &= \gamma\smallsum(\sqrt{-1})^{p-q}e_p\\
+&= \smallsum(\sqrt{-1})^{p-q}e_p\\
+&= Ce\;.
+\end{aligned}
+\]
+This proves the claim. Since $Q(C\bar{e},e)>0$ for $e\neq 0$, the bilinear form $Q$
+is nondegenerate on $H^\Gamma$.
+
+Because $\Gamma$ preserves $Q$, the orthogonal complement $(H^\Gamma)^\perp$ is also
+invariant under $\Gamma$. Let $e\in H^\Gamma\cap(H^\Gamma)^\perp$. Then $Q(C\bar{e},e)=0$. So $e=0$
+and $H^\Gamma\cap(H^\Gamma)^\perp=\{0\}$. Since $H^\Gamma$ and $(H^\Gamma)^\perp$ have complementary
+dimensions in $H$, we get the direct sum decomposition
+\[
+H = H^\Gamma\oplus(H^\Gamma)^\perp\;.
+\]
+\hfill q.e.d.
+\end{proofx}
+
+\secp{3}{Curvature of the Classifying Space}{II.3}
+
+Let $X$ be a Hermitian manifold. Denote by $T_x(X)$ the (1,0)-tangent
+space at $x$ in $X$. For a holomorphic tangent vector $\xi$ in $T_x(X)$ we
+define the \textit{holomorphic sectional curvature} $K(\xi)$ as follows.
+
+For the metric $ds^2 = h(z)\,dz\,d\bar{z}$ on the unit disk $\Delta$, the Gaussian
+curvature is defined to be
+\[
+K = -\frac{1}{\pi}\;\frac{1}{h}\;\frac{\partial^2\log h}{\partial z\,\partial\bar{z}}\;.
+\]
+In general, if $X$ is a Hermitian manifold with metric $ds_X^2$ and $f:\Delta\to X$
+is a holomorphic map such that
+\begingroup
+\renewcommand{\theHequation}{\arabic{chapabs}.starB}%
+\anchoredlabel{eq:II.star2}{*}%
+\begin{equation*}
+\tag{$*$}
+f(0) = x \quad\text{and}\quad f_*(\partial/\partial z)_0 = \xi\;,
+\end{equation*}
+\endgroup
+then we set
+\[
+K_f = \text{Gaussian curvature of } \; f^*ds_X^2 \;\text{ at the origin in } \;\Delta\;.
+\]
+The \textit{holomorphic sectional curvature} $K(\xi)$ is defined to be
+\[
+K(\xi) = \sup_f K_f\;,
+\]
+where $f$ ranges over all holomorphic maps $f:\Delta\to X$ satisfying the
+initial conditions (\hyperref[eq:II.star2]{*}).
+
+\begin{stmt}{FACT 10 (Wu \hyperref[bib:II.12]{[12]}).}{II.10}{10}\stmtconsume
+If $(R_{i\bar{j}k\bar{\ell}})$ is the curvature tensor relative to an
+orthonormal frame near $x$ and $\xi=(\xi^j)$ is a unit vector relative to the
+same frame, then
+\[
+K(\xi) = \smallsum R_{i\bar{j}k\bar{\ell}}\,\xi^i\bar{\xi}^j\xi^k\bar{\xi}^\ell\;.
+\]
+\end{stmt}
+
+\begin{stmt}{EXAMPLE 11.}{II.11}{11}\stmtconsume\rt
+On the unit disk $\Delta$ the Poincar\'e metric
+\[
+ds_\Delta^2 = \frac{2}{\pi}\;\frac{dz\,d\bar{z}}{(1-|z|^2)^2}
+\]
+has curvature $K\equiv -1$. On the upper half-plane $\mathfrak{h}=\{w=u+iv\,|\,v>0\}$,
+which is conformally equivalent to $\Delta$, the Poincar\'e metric is given by
+\[
+ds_\mathfrak{h}^2 = \frac{1}{2\pi}\;\frac{dw\,d\bar{w}}{v^2}\;.
+\]
+\end{stmt}
+
+\anchoredlabel{stmt:II.ahlfors}{Ahlfors lemma}%
+\begin{stmtstar}{THE AHLFORS LEMMA.}\itshape
+Let $X$ be a Hermitian manifold and $T_h\subset T(X)$
+a holomorphic subbundle of the tangent bundle such that the holomorphic
+sectional curvature $K(\xi)\le -1$ for all nonzero vectors $\xi$ in $T_h$. Then
+for any holomorphic map $f:\Delta\to X$ such that $f_*(\partial/\partial z)\in(T_h)_{f(z)}$, we have
+\[
+f^*(ds_X^2) \le ds_\Delta^2\;.
+\]
+\end{stmtstar}
+
+\begin{stmt}{REMARK 12.}{II.12}{12}\stmtconsume\rt
+The map $f$ in the \hyperref[stmt:II.ahlfors]{Ahlfors Lemma} is an integral manifold
+of $T_h$. The assertion is that such a map is \textit{distance-decreasing}.
+\end{stmt}
+
+Recall that for the classifying space $D$, we have
+\[
+\begin{aligned}
+&\quad T(D)\ \subset\ \bigoplus_{p}\ \bigoplus_{r\ge 0}\ \operatorname{Hom}(\mathcal{H}^{p,q},\mathcal{H}^{p-r,q+r})\\
+&\quad\ \bigcup\\
+& T_h(D)\ \subset\ \bigoplus_{p}\ \operatorname{Hom}(\mathcal{H}^{p,q},\mathcal{H}^{p-1,q+1})\;.
+\end{aligned}
+\]
+Since each Hodge bundle $\mathcal{H}^{p,q}$ has a Hermitian metric, the tangent bundle
+$T(D)$ inherits a Hermitian metric by functoriality.
+
+\begin{stmt}{BASIC COMPUTATION 13 (\hyperref[bib:II.3]{[3]} and \hyperref[bib:II.7]{[7]}).}{II.13}{13}\stmtconsume\rt
+The holomorphic sectional curva%
+ture of the horizontal subbundle $T_h(D)$ is bounded above by a negative
+constant:
+\[
+K(\xi)\le -A<0 \quad\text{for all}\quad \xi\in T_h(D)\;.
+\]
+\end{stmt}
+
+\begin{stmt}{REMARK 14.}{II.14}{14}\stmtconsume\rt
+This follows (nontrivially) from the curvature formula for
+the Hodge bundles (Proposition~\hyperref[stmt:II.4]{4}). It is convenient to normalize so that
+$A=1$.
+\end{stmt}
+
+As a consequence of this computation and the \hyperref[stmt:II.ahlfors]{Ahlfors Lemma}, the
+classifying space $D$ has all the function-theoretic properties of a bounded
+domain \textit{relative to horizontal maps}.
+
+A special case of the distance-decreasing property of the period map
+is the following.
+
+\begin{stmt}{PROPOSITION 15.}{II.15}{15}\stmtconsume
+Let $\phi:\Delta^*\to\Gamma\backslash D$ be a period map and $\phi_*:T\Delta^*\to TD =
+\oplus\operatorname{Hom}(\mathcal{F}^p,\mathcal{H}/\mathcal{F}^p)$ its differential. Write $\phi_* = \oplus(\phi_*)_p$. If $e$ is a section
+of $\mathcal{F}^p$, then
+\[
+\Bigl\|(\phi_*)_p\Bigl(\frac{\partial}{\partial z}\Bigr)e\Bigr\| \le \frac{C\|e\|}{r\log\frac{1}{r}}
+\]
+for some constant $C$.
+\end{stmt}
+
+\begin{proofx}
+Recall that the Poincar\'e metric on $\Delta^*$ is
+\[
+\frac{2}{\pi}\;\frac{dr\otimes dr + r^2d\theta\otimes d\theta}{\Bigl(r\log\frac{1}{r}\Bigr)^2}\;.
+\]
+Hence,
+\[
+\Bigl\|\frac{\partial}{\partial r}\Bigr\|_{\Delta^*} = \sqrt{\frac{2}{\pi}}\;\frac{1}{r\log\frac{1}{r}}\;.
+\]
+By the distance-decreasing property of the period map,
+\[
+\Bigl\|\phi_*\,\frac{\partial}{\partial r}\Bigr\| \le \sqrt{\frac{2}{\pi}}\;\frac{1}{r\log(1/r)}\;.
+\]
+Therefore,
+\[
+\begin{aligned}
+\|(\phi_*)_p(\partial/\partial r)e\| &\le \|(\phi_*)_p(\partial/\partial r)\|\;\|e\| \le \|\phi_*\,\partial/\partial r\|\;\|e\|\\
+&\le \sqrt{\frac{2}{\pi}}\;\frac{\|e\|}{r\log(1/r)}\;.
+\end{aligned}
+\]
+\hfill q.e.d.
+\end{proofx}
+
+\begin{stmt}{APPLICATION 16 (Removable Singularity Theorem).}{II.16}{16}\stmtconsume
+Let $Z$ be a sub%
+variety of the algebraic variety $S$ and $\phi:S-Z\to\Gamma\backslash D$ a variation of
+Hodge structure such that the monodromy is locally finite around $Z$. Then
+$\phi$ extends to give an extended variation of Hodge structure $\phi:S\to\Gamma\backslash D$.
+\end{stmt}
+
+For a proof see Griffiths \hyperref[bib:II.5]{[5, p.~156]}.
+
+\begin{stmt}{APPLICATION 17 (Monodromy Theorem).}{II.17}{17}\stmtconsume
+Let $\phi:\Delta^*\to\{T^n\}\backslash D$ be a
+variation of Hodge structure over the punctured disk with
+\[
+\phi_*(\text{\textit{generator of}}\ \ \pi_1(\Delta^*)) = T\;.
+\]
+Then all the eigenvalues of $T$ are roots of unity.
+\end{stmt}
+
+The proof that follows is due to Borel. We will need to quote the
+theorem of Kronecker that an algebraic integer all of whose conjugates
+have absolute value 1 is a root of unity.
+
+\begin{proofx}
+Since $T$ can be represented as an integer matrix, the eigenvalues
+of $T$ are algebraic integers. By Kronecker's theorem, it suffices to show
+that their conjugates are all of absolute value 1.
+
+Because the upper half-plane $\mathfrak{h}$ is simply connected, the map $\phi$ can
+be lifted as in the following commutative diagram
+\[
+\begin{tikzcd}
+\mathfrak{h} \ar[r, dashed, "\tilde{\phi}"] \ar[d, swap, "e^{2\pi iz}"] & D \ar[d]\\
+\Delta^* \ar[r, "\phi"] & \{T^n\}\backslash D\;.
+\end{tikzcd}
+\]
+Note that $\tilde{\phi}(z+1)=T\tilde{\phi}(z)$. Let $\{z_n\}$ be a sequence of points
+in $\mathfrak{h}$ and $p_0$ the base point in $D$. Denote by $\rho_X(x,y)$ the distance
+between the points $x$ and $y$ on a Hermitian manifold $X$. Then
+\[
+\begin{aligned}
+&\rho_D\bigl(\tilde{\phi}(z_n+1),\tilde{\phi}(z_n)\bigr)\\
+&\quad = \rho_D\bigl(T\tilde{\phi}(z_n),\tilde{\phi}(z_n)\bigr)\\
+&\quad = \rho_D(Tg_np_0,g_np_0) &&\text{for some }g_n\in G_{R},\ \text{because }G_{R}\text{ acts}\\
+& &&\text{transitively on }D\\
+&\quad = \rho_D(g_n^{-1}Tg_np_0,p_0) &&\text{by the }G_{R}\text{-invariance of the metric on }D\;.
+\end{aligned}
+\]
+On the other hand, by the distance-decreasing property of horizontal maps,
+\[
+\rho_D\bigl(\tilde{\phi}(z_n+1),\tilde{\phi}(z_n)\bigr)
+\le \rho_{\mathfrak{h}}(z_n,z_n+1) = \frac{1}{\operatorname{Im}z_n}\;.
+\]
+% Printed p.42 has Im z_n -> 0, even though the preceding bound is reciprocal.
+So if $\{z_n\}$ is chosen so that $\operatorname{Im}z_n\to 0$, then
+\[
+\rho_D\bigl((g_n^{-1}Tg_n)p_0,p_0\bigr)\to 0\quad\text{as}\quad n\to\infty\;.
+\]
+Because $D$ is a metric space,
+\[
+\lim_{n\to\infty}(g_n^{-1}Tg_n)p_0 = p_0\;.
+\]
+It follows that $g=\lim\limits_{n\to\infty}g_n^{-1}Tg_n$ is in the stabilizer $H$ of $p_0$. Because
+$H$ is compact, the eigenvalues of $g$ and hence of $T$ all have absolute value $1$.
+\hfill q.e.d.
+\end{proofx}
+
+\begin{stmt}{REMARK 18.}{II.18}{18}\stmtconsume\rt
+A matrix $T$ satisfying
+\[
+(T^N-I)^{k+1} = 0
+\]
+for some integers $N$ and $k$ is said to be \textit{quasi-unipotent}. The least
+such $k$ is called the \textit{index} of quasi-unipotency. An equivalent formula%
+tion of the \hyperref[stmt:II.17]{monodromy theorem} is that $T$ is quasi-unipotent. Schmid has
+shown that for a variation of Hodge structure of weight $n$ over the punc%
+tured disk $\Delta^*$, the index of quasi-unipotency is at most $n$. See Schmid
+\hyperref[bib:II.11]{[11]}.
+\end{stmt}
+
+\begin{stmt}{REMARK 19.}{II.19}{19}\stmtconsume\rt
+In the geometric case, the \hyperref[stmt:II.17]{monodromy theorem} is due to
+Landman \hyperref[bib:II.10]{[10]} and Katz \hyperref[bib:II.9]{[9]}.
+\end{stmt}
+
+\secp{4}{Algebraization and regular singular points}{II.4}
+
+Let $\mathcal{V}=\{\mathcal{H}_Z,\mathcal{H}^{p,q},\nabla,Q,S\}$ be a variation of Hodge structure over an
+algebraic base $S$. A priori the Hodge bundles are only holomorphic
+bundles. Of course, if the base is a smooth compact algebraic variety,
+then by Serre's GAGA principle, the Hodge bundles are also algebraic
+bundles. It turns out that even when the base is noncompact, the Hodge
+bundles can be given an algebraic structure which is uniquely character%
+ized by a growth condition on its sections. The proof of this algebraiza%
+tion theorem is based on a curvature computation which we will briefly
+explain.
+
+First, some notations and terminologies. Let $S$ be an algebraic
+variety, not necessarily compact. A \textit{smooth compactification} of $S$ is a
+smooth compact variety $\overline{S}$ such that $D=\overline{S}-S$ is a divisor with normal
+crossings. Thus the neighborhoods at infinity are punctured polycylinders
+$P^*=(\Delta^*)^k\times\Delta^{n-k}$. Such a smooth compactification exists by Hironaka. We
+let $\eta_{P^*}$ be the Poincar\'e metric on $P^*$. Recall that for a polarized Hodge
+structure $\{H_Z,H^{p,q},Q\}$ a positive definite metric can be defined on $H^{p,q}$
+by setting
+\[
+\langle\psi,\eta\rangle_p = (\sqrt{-1})^{p-q}Q(\psi,\bar{\eta})\;.
+\]
+The \textit{Hodge length} of $v$ in $H$, $v=\sum\limits_{p=1}^{n}v^{p,q}$, is then
+\[
+\|v\| = \Bigl(\sum_{p=1}^{n}\langle v^{p,q},v^{p,q}\rangle_p\Bigr)^{1/2}\;.
+\]
+The algebraicity of the Hodge bundles is a consequence of the follow%
+ing general theorem.
+
+\begin{stmt}{THEOREM 20.}{II.20}{20}\stmtconsume
+With the notations above, let $E\to S$ be a Hermitian vector
+bundle whose curvature satisfies
+\[
+-C\eta_{P^*} \le \frac{\langle\theta e,e\rangle}{\langle e,e\rangle} \le C\eta_{P^*}
+\]
+locally at infinity. Then there exists a unique algebraic structure on $E$
+whose algebraic sections $e(s)$ are characterized by moderate growth,
+that is,
+\[
+\|e(s)\| = O(|s|^{-a})
+\]
+for a local parameter $s$ on $S$ and for some positive integer $a$.
+\end{stmt}
+
+The point is that by the \hyperref[stmt:II.ahlfors]{Ahlfors Lemma} the curvatures of the Hodge
+bundles satisfy the inequality of the \hyperref[stmt:II.20]{theorem} and so over an algebraic
+base, $\mathcal{H}^{p,q}$ has the prescribed algebraic structure. To get an algebraic
+structure with moderate growth on $\mathcal{F}^p$ one first shows that the extension
+class of
+\[
+0\to\mathcal{F}^{p+1}\to\mathcal{F}^p\to\mathcal{H}^{p,q}\to 0
+\]
+is algebraic. By induction we may assume $\mathcal{F}^{p+1}$ algebraic. The alge%
+braicity of $\mathcal{F}^p$ then follows from that of $\mathcal{H}^{p,q}$, $\mathcal{F}^{p+1}$, and the extension
+class.
+
+\begin{stmt}{REMARK 21.}{II.21}{21}\stmtconsume\rt
+When the variation of Hodge structure comes from geometry,
+there is an a priori algebraic structure on the Hodge bundles $\mathcal{H}^{p,q}$. For
+if $\pi:\mathcal{X}\to S$ is a family of polarized algebraic varieties, then $\mathcal{H}^{p,q}$ can
+be identified with the direct image sheaf
+\[
+\mathcal{H}^{p,q} \simeq \mathcal{R}^p_{\pi_*}\Omega^p_{\mathcal{X}/S}\;,
+\]
+where $\Omega^p_{\mathcal{X}/S} = \Lambda^p\Omega^1_{\mathcal{X}/S}$ is the sheaf of algebraic p-forms along the fiber.
+However, it can be shown that this a priori algebraic structure agrees with
+the algebraic structure with moderate growth given by the \hyperref[stmt:II.20]{theorem} (see
+Cornalba and Griffiths \hyperref[bib:II.2]{[2]}).
+\end{stmt}
+
+\subhead{Regular singular points}{sec:II.regularsingular}
+
+To explain intuitively the \hyperref[stmt:II.24]{theorem on regular singular points}, we con%
+sider a family of smooth projective varieties $f:\mathcal{X}\to\Delta^*$. Let $\omega(s)\in H^k(X_s)$
+be a smoothly varying collection of $C^\infty$ k-forms on the fibers of the
+family and $c(s_0)$ a k-cycle in $X_{s_0}$. Horizontally displace $c(s_0)$ to
+obtain k-cycles $c(s)\in H_k(X_s,Z)$. Although $c(s)$ is in general a multi%
+valued section of $\bigcup\limits_{s} H_k(X_s,Z)$, over an angular sector $\Delta^*$ it has single%
+valued branches. The assertion of the \hyperref[stmt:II.24]{theorem} is that \textit{if the Hodge length}
+\textit{of $\omega(s)$ has moderate growth, i.e.,}
+\[
+\|\omega(s)\| = O(|s|^{-a}) \quad\text{\textit{for some positive integer}}\ a\;,
+\]
+\textit{then over any angular sector the period of $\omega(s)$ relative to a single-valued}
+\textit{branch of $c(s)$ also has moderate growth:}
+\[
+\Bigl|\int_{c(s)}\omega(s)\Bigr| = O(|s|^{-a})\;.
+\]
+To formalize this, we first make a few definitions.
+
+\begin{stmt}{DEFINITION 22.}{II.22}{22}\stmtconsume\rt
+Let $\pi:E\to\Delta^*$ be a Hermitian vector bundle. A holo%
+morphic section $e$ of $E$ is said to be \textit{meromorphic at the origin} if
+\[
+\|e(s)\| = O(|s|^{-a}) \quad\text{for some positive integer}\ a\;.
+\]
+Such a section is also called a \textit{meromorphic section} of $E$.
+\end{stmt}
+
+\begin{stmt}{DEFINITION 23.}{II.23}{23}\stmtconsume\rt
+Let $\pi:E\to\Delta^*$ be a holomorphic vector bundle with a
+connection $\nabla$, and let $\{v_1,\cdots,v_n\}$ be a (possibly multivalued) flat frame
+for $E$. The connection is said to have \textit{regular singular point} at the origin
+(relative to the flat frame $\{v_1,\cdots,v_n\}$) if on any angular sector the coeffi%
+cients of any meromorphic section $e$ relative to the flat frame $\{v_1,\cdots,v_n\}$
+have at most poles at the origin; in other words, if $e(s)=\smallsum b_i(s)v_i$, then
+the $b_i(s)$ are multi-valued meromorphic functions at the origin.
+\end{stmt}
+
+\begin{stmt}{THEOREM 24.}{II.24}{24}\stmtconsume
+The Gauss-Manin connection of the cohomology bundle
+$\pi:\mathcal{H}\to\Delta^*$ of a polarized variation of Hodge structure $\mathcal{V}=\{\mathcal{H}_Z,\mathcal{H}^{p,q},\nabla,Q,\Delta^*\}$
+has a regular singular point at the origin.
+\end{stmt}
+
+The proof of this theorem depends on an estimate for the length of a
+holomorphic flat section of $\pi:\mathcal{H}\to\Delta^*$. Here by a flat section we mean a
+flat section with respect to the Gauss-Manin connection $\nabla$. If $D$ is the
+metric connection on $\mathcal{H}$ relative to the indefinite metric $(-\sqrt{-1})^n Q(\ ,\ \bar{\ }\,)$.
+Then the Gauss-Manin connection is the (1,0)-part $D'$ of $D$. Thus a
+holomorphic flat section is also flat with respect to $D$ (but not with
+respect to the metric connection of the Hodge metric on $\mathcal{H}$).
+
+Recall that the metric connection $D_p = D'_p + D''_p$ on the Hodge bundle
+$\mathcal{H}^{p,q}$ is related to the metric connection $D = D' + D''$ on $\mathcal{H}$ by
+\[
+D'_p + \psi_p = D'|_{\mathcal{H}^{p,q}}
+\]
+\[
+D''_p \pm {}^t\psi_{p+1} = D''|_{\mathcal{H}^{p,q}}\;.
+\]
+
+\begin{stmt}{PROPOSITION 25.}{II.25}{25}\stmtconsume
+On any angular sector of $\Delta^*$ the Hodge length of a
+holomorphic flat section $e$ of $\mathcal{H}\to\Delta^*$ satisfies
+\[
+C_1\Bigl(\log\frac{1}{|s|}\Bigr)^{-k} \le \|e(s)\|^2 \le C_2\Bigl(\log\frac{1}{|s|}\Bigr)^k
+\]
+where $C_1$, $C_2$, $k$ are positive constants.
+\end{stmt}
+
+\begin{proofx}
+Let $e=\smallsum e_p$ be the Hodge decomposition of $e$, where $e_p$ is the
+(p,n$-$p)-component. Because $e$ is flat,
+\[
+D'_pe_p = -\psi_{p+1}e_{p+1}\;.
+\]
+Because $e$ is holomorphic,
+\[
+D''_pe_p = \pm {}^t\psi_{p-1}e_{p-1}\;.
+\]
+Thus the radial derivative of the Hodge length is
+\[
+\begin{aligned}
+\frac{\partial}{\partial r}\,\langle e,e\rangle &= \smallsum\;\frac{\partial}{\partial r}\,\langle e_p,e_p\rangle\\
+&= 2\,\operatorname{Re}\;\smallsum\Bigl\langle D\Bigl(\frac{\partial}{\partial r}\Bigr)e_p,e_p\Bigr\rangle\\
+&= -2\,\operatorname{Re}\;\smallsum\bigl\langle\psi_{p+1}\Bigl(\frac{\partial}{\partial r}\Bigr)e_{p+1},e_p\bigr\rangle
+   \pm \bigl\langle{}^t\psi_{p-1}\Bigl(\frac{\partial}{\partial r}\Bigr)e_{p-1},e_p\bigr\rangle\;.
+\end{aligned}
+\]
+By the Schwarz inequality,
+\[
+\Bigl|\bigl\langle\psi_{p+1}\Bigl(\frac{\partial}{\partial r}\Bigr)e_{p+1},e_p\bigr\rangle\Bigr| \le
+\Bigl\|\psi_{p+1}\Bigl(\frac{\partial}{\partial r}\Bigr)e_{p+1}\Bigr\|\;\|e_p\|\;.
+\]
+By the distance-decreasing property of the period map,
+\[
+\Bigl\|\psi_{p+1}\Bigl(\frac{\partial}{\partial r}\Bigr)e_{p+1}\Bigr\| \le \frac{C\|e_{p+1}\|}{r\log\frac{1}{r}}\;.
+\]
+Therefore,
+\[
+\Bigl|\bigl\langle\psi_{p+1}\Bigl(\frac{\partial}{\partial r}\Bigr)e_{p+1},e_p\bigr\rangle\Bigr| \le
+\frac{C\|e_{p+1}\|\;\|e_p\|}{r\log\frac{1}{r}} \le \frac{C\|e\|^2}{r\log\frac{1}{r}}
+\]
+So the radial derivative satisfies
+\[
+\frac{\Bigl|\frac{\partial}{\partial r}\langle e,e\rangle\Bigr|}{\langle e,e\rangle} \le \frac{k}{r\log\frac{1}{r}}
+\]
+for some constant $k$. Integrating this inequality with respect to $r$ yields
+the desired estimate.\hfill q.e.d.
+\end{proofx}
+
+\begingroup\sloppy
+\referenceshead
+\bibentry{II.1}{1}M. Cornalba and P. Griffiths, ``Analytic cycles and vector bundles on
+noncompact algebraic varieties,'' Inv. math. 28(1975), pp. 1-106.
+\bibentry{II.2}{2}M. Cornalba and P. Griffiths, ``Some transcendental aspects of
+algebraic geometry,'' in Proceedings of Symposia in Pure Mathematics,
+Vol. 29(1975), A.M.S., pp. 3-10.
+\bibentry{II.3}{3}P. Deligne, ``Le travaux de Griffiths,'' S\'eminaire Bourbaki Exp.
+376(1970), Lecture Notes in Math. 180(1971), pp. 213-237.
+\bibentry{II.4}{4}\rule{1.2em}{0.4pt}, ``Th\'eorie de Hodge II,'' Publ. Math. I.H.E.S. 40(1972),
+pp. 5-57.
+\bibentry{II.5}{5}P. Griffiths, ``Periods of integrals on algebraic manifolds III,'' Publ.
+Math. I.H.E.S. 38(1970), pp. 125-180.
+\bibentry{II.6}{6}P. Griffiths and J. Harris, ``\textit{Principles of Algebraic Geometry},'' John
+Wiley and Sons, New York, 1978.
+\bibentry{II.7}{7}P. Griffiths and W. Schmid, ``Locally homogeneous complex mani%
+folds,'' Acta Math. 123(1969), pp. 253-302.
+\bibentry{II.8}{8}\rule{1.2em}{0.4pt}, ``Recent developments in Hodge theory: a discussion of
+techniques and results,'' in Discrete Subgroups of Lie Groups and
+Applications to Moduli, Oxford University Press, 1973, pp. 31-127.
+\bibentry{II.9}{9}N. Katz, ``Nilpotent connections and the monodromy theorem: appli%
+cations of a result of Turritin,'' Publ. Math. I.H.E.S. 39(1971),
+pp. 175-232.
+\bibentry{II.10}{10}A. Landman, ``On the Picard-Lefschetz transformation for algebraic
+manifolds acquiring general singularities,'' Transaction of the A.M.S.
+181(1973), pp. 89-126.
+\bibentry{II.11}{11}W. Schmid, ``Variation of Hodge structure: the singularities of the
+period mapping,'' Inv. math. 22(1973), pp. 211-319.
+\bibentry{II.12}{12}H. Wu, ``A remark on holomorphic sectional curvature,'' Ind. Math.
+Jour., vol. 22(1973), pp. 1103-1108.
+\bibentry{II.13}{13}A Remark on Holomorphic Sectional Curvature, Ind. Math. Jour.,
+vol 22(1973), pp. 1103-1108.
+
+\begin{stmtstar}{REMARK ADDED IN PROOF:}
+There is increasing evidence that the
+curvature properties of the Hodge bundles play an essential role in the
+classification theory of algebraic varieties. We give here a short bibli%
+ography to this interesting development:
+\par\addvspace{3pt}\noindent\hangindent=2em\hangafter=1\makebox[2em][l]{[1]}T. Fujita, On K\"ahler fibre spaces over curves, J. Math. Soc. Japan
+30(1978), pp. 779-794.
+\par\addvspace{3pt}\noindent\hangindent=2em\hangafter=1\makebox[2em][l]{[2]}Y. Kawamata, Characterization of abelian varieties, Comp. Math.
+43(1981), pp. 253-276.
+\par\addvspace{3pt}\noindent\hangindent=2em\hangafter=1\makebox[2em][l]{[3]}\rule{1.2em}{0.4pt}, Kodaira dimension of algebraic fibre spaces over curves,
+Inv. Math. (1982).
+\par\addvspace{3pt}\noindent\hangindent=2em\hangafter=1\makebox[2em][l]{[4]}E. Viehweg, Die additivit\"at der Kodaira dimension f\"ur projektive
+Faserr\"aume \"uber Variet\"aten des allgemeinen Typs, Jour. reine \&
+angew. Math. 330(1982), pp. 132-142.
+\par\addvspace{3pt}\noindent\hangindent=2em\hangafter=1\makebox[2em][l]{[5]}\rule{1.2em}{0.4pt}, Weak positivity and the additivity of the Kodaira dimen%
+sion, II: the local Torelli map, manuscript.
+\end{stmtstar}
+
+\par\addvspace{\baselineskip}
+\noindent
+\begin{minipage}[t]{0.48\textwidth}\footnotesize
+PHILLIP GRIFFITHS\\
+MATHEMATICS DEPARTMENT\\
+HARVARD UNIVERSITY\\
+CAMBRIDGE, MA 02138
+\end{minipage}%
+\begin{minipage}[t]{0.48\textwidth}\footnotesize
+LORING TU\\
+MATHEMATICS DEPARTMENT\\
+JOHNS HOPKINS UNIVERSITY\\
+BALTIMORE, MD 21218
+\end{minipage}
+\endgroup

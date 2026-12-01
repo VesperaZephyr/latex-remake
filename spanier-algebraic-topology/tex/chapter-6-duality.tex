@@ -1,0 +1,584 @@
+\SpanSection{2}{sec:6.2}{Duality in topological manifolds}
+
+This section is devoted to a study of homology properties of topological
+manifolds. Over a connected manifold as base space there is a
+fiber-bundle pair called the homology tangent bundle. An orientation
+class of this bundle gives rise to a duality in the manifold asserting
+that the cohomology of a compact pair in the manifold is isomorphic to
+the homology of its complement. This duality theorem is proved by using
+the orientation class and the slant product to define a natural
+homomorphism from homology to cohomology. The resulting homomorphism
+is shown to be an isomorphism by proving it first in euclidean space
+and then in an arbitrary manifold using the piecing-together technique
+based on Mayer-Vietoris sequences.
+
+A topological \SpanAnchor{idx:topological-n-manifold}%
+\emph{$n$-manifold (without boundary)} is a paracompact Hausdorff
+space in which each point has an open neighborhood homeomorphic
+to $\mathbf R^n$ (called a
+\SpanAnchor{idx:coordinate-neighborhood}\emph{coordinate neighborhood}
+in the manifold). Following are some examples of $n$-manifolds.
+
+\SpanItem{1}{item:6.2.1}{}
+$\mathbf R^n$ and $S^n$ are $n$-manifolds.
+
+\SpanItem{2}{item:6.2.2}{}
+An open subset of an $n$-manifold is an $n$-manifold.
+
+\SpanItem{3}{item:6.2.3}{}
+The product of an $n$-manifold and an $m$-manifold is an $(n+m)$-manifold.
+
+\SpanItem{4}{item:6.2.4}{}
+\SpanSource{309}$P^n$ is an $n$-manifold, $P_n(\mathbf C)$ a
+$2n$-manifold, and $P_n(\mathbf Q)$ a $4n$-manifold for all $n$.
+In fact, if $X$ denotes one of these spaces and is coordinatized by
+homogeneous coordinates $[t_0,t_1,\ldots,t_n]$, then for each
+$0\le i\le n$ the subset $A_i\subset X$ of points having $i$th
+coordinate $0$ is a projective space of dimension $n-1$ and
+$X-A_i$ is homeomorphic to $\mathbf R$, $\mathbf R^2$, or $\mathbf R^4$,
+respectively. Hence, $X-A_i$ is a coordinate neighborhood of $X$, and
+$X$ is covered by these $n+1$ coordinate neighborhoods.
+
+\SpanItem{5}{item:6.2.5}{Lemma}
+\textit{In an $n$-manifold $X$ each point $x$ has an open neighborhood
+$V$ such that $(V\times X,V\times X-\delta(V))$ is homeomorphic to
+$V\times(X,X-x)$ by a homeomorphism preserving first coordinates.}
+
+\noindent\textbf{\textsc{Proof}}\quad
+Let $U$ be a coordinate neighborhood containing $x$. Without loss
+of generality, we can suppose that there is a homeomorphism
+$\varphi\colon U\approx\mathbf R^n$ such that $\varphi(x)=0$.
+Let $D'=\{z\in\mathbf R^n\mid\lVert z\rVert\le2\}$ and
+$V'=\{z\in\mathbf R^n\mid\lVert z\rVert<1\}$ and define
+$D=\varphi^{-1}(D')$ and $V=\varphi^{-1}(V')$.
+Then $V$ is an open neighborhood of $x$ contained in the compact set
+$D$. If $(x',x'')\in V\times D-\delta(V)$, there is a unique point
+$z'''\in\mathbf R^n$ such that $\lVert z'''\rVert=2$ and $\varphi(x'')$
+belongs to the closed segment from $\varphi(x')$ to $z'''$.
+If $\varphi(x'')=t\varphi(x')+(1-t)z'''$, with $t\in I$, let
+$h(x',x'')\in D-x$ be the point such that
+$\varphi h(x',x'')=(1-t)z'''$, as illustrated
+\[
+\begin{tikzpicture}[x=9mm,y=9mm,font=\small]
+  \node[inner sep=0pt,anchor=north west] at (0.05,2.87)
+    {\SpanAnchor{fig:6.2.5}};
+  \draw
+    (0.19,0.60) .. controls (-0.10,1.14) and (0.30,1.61) .. (0.73,1.86)
+    .. controls (0.86,1.94) and (0.65,2.27) .. (0.94,2.57)
+    .. controls (1.15,2.83) and (1.49,2.77) .. (1.67,2.80)
+    .. controls (2.05,2.90) and (1.94,2.39) .. (2.15,2.14)
+    .. controls (2.29,1.92) and (2.63,1.98) .. (2.78,1.66)
+    .. controls (2.96,1.32) and (2.89,0.99) .. (2.65,0.88)
+    .. controls (2.37,0.74) and (1.86,0.88) .. (1.50,0.96)
+    .. controls (1.12,1.05) and (0.97,0.79) .. (0.61,0.66)
+    .. controls (0.43,0.57) and (0.29,0.47) .. cycle;
+  \node at (1.46,-0.36) {$D$};
+  \fill (1.39,1.63) circle[radius=.65pt] node[left,inner sep=2pt] {$x$};
+  \fill (1.72,1.91) circle[radius=.65pt] node[left,inner sep=2pt] {$x'$};
+  \fill (2.16,1.43) circle[radius=.65pt] node[right,inner sep=2pt] {$x''$};
+  \fill (1.35,1.10) circle[radius=.65pt] node[right,inner sep=2pt] {$h(x',x'')$};
+  \draw[->] (2.55,2.13) -- node[above] {$\varphi$} (3.16,2.13);
+
+  \coordinate (origin) at (4.80,1.52);
+  \coordinate (xprime) at (5.15,2.21);
+  \coordinate (xdoubleprime) at (5.53,1.83);
+  \coordinate (endpoint) at (6.20,1.23);
+  \coordinate (himage) at (5.31,1.41);
+  \draw (origin) circle[radius=1.43];
+  \draw (origin)--(endpoint)--(xprime);
+  \draw[dashed] (xprime)--(origin) (xdoubleprime)--(himage);
+  \fill (origin) circle[radius=.65pt] node[left,inner sep=2pt] {$0$};
+  \fill (xprime) circle[radius=.65pt] node[above,inner sep=2pt] {$\varphi(x')$};
+  \fill (xdoubleprime) circle[radius=.65pt]
+    node[above right,fill=white,inner sep=.75pt] {$\varphi(x'')$};
+  \fill (endpoint) circle[radius=.65pt] node[right,inner sep=2pt] {$z'''$};
+  \fill (himage) circle[radius=.65pt]
+    node[below,inner sep=2pt] {$\varphi h(x',x'')$};
+  \node at (4.80,-0.36) {$D'$};
+\end{tikzpicture}
+\]
+and define $h(x',x')=x$. A homeomorphism
+\[
+  \psi\colon(V\times X,V\times X-\delta(X))\approx V\times(X,X-x)
+\]
+having the desired properties is defined by
+\[
+  \psi(x',x'')=
+  \begin{cases}
+    (x',x'') & x''\notin D\\
+    (x',h(x',x'')) & x''\in D
+  \end{cases}
+  \quad\blacksquare
+\]
+
+It follows from \SpanPendingLink{item:6.2.5}{lemma 5} that if
+$x'\in V$ then $(X,X-x')$ is homeomorphic to $(X,X-x)$.
+Hence we obtain the following result.
+
+\SpanItem{6}{item:6.2.6}{Corollary}
+\textit{In a connected $n$-manifold $X$ the group of homeomorphisms
+acts transitively; in particular, the topological type of $(X,X-x)$
+is independent of $x$. Furthermore, projection to the first factor
+$p\colon X\times X\to X$ is the projection of a fiber-bundle pair
+$(X\times X,X\times X-\delta(X))$ with fiber pair $(X,X-x)$.}
+\nobreak\quad$\blacksquare$
+
+If $V$ is a coordinate neighborhood of $x$ in an $n$-manifold $X$,
+the couple $\{V,X-x\}$ is excisive, and so there is an excision
+isomorphism
+\[
+  \SpanSource{310}H_*(V,V-x;G)\approx H_*(X,X-x;G)
+\]
+Since $H_*(V,V-x;G)\approx H_*(\mathbf R^n,\mathbf R^n-0;G)$, it
+follows that
+\[
+  H_q(X,X-x;G)\approx
+  \begin{cases}
+    0 &q\ne n\\
+    G &q=n
+  \end{cases}
+\]
+and so the fiber pair $(X,X-x)$ of the fiber-bundle pair of
+\SpanPendingLink{item:6.2.6}{corollary 6} has the same homology as
+$(\mathbf R^n,\mathbf R^n-0)$. For this reason the fiber-bundle pair of
+\SpanPendingLink{item:6.2.6}{corollary 6} will be called the
+\SpanAnchor{idx:homology-tangent-bundle}\emph{homology tangent bundle}
+of $X$ (the tangent bundle itself is an $n$-plane bundle defined if
+$X$ is a differentiable manifold and having homology properties
+isomorphic to those of the homology tangent bundle).
+
+A connected $n$-manifold $X$ is said to be
+\SpanAnchor{idx:orientable-manifold}\emph{orientable} (over $R$) if
+its homology tangent bundle is orientable [that is, if there exists
+an element $U\in H^n(X\times X,X\times X-\delta(X);R)$ such that for
+all $x\in X$, $U\mid x\times(X,X-x)$ is a generator of
+$H^n(x\times(X,X-x);R)$]. Such a cohomology class $U$ is called an
+\SpanAnchor{idx:orientation-of-manifold}\emph{orientation} of $X$.
+An $n$-manifold $X$ (which is not assumed to be connected) is said
+to be \emph{orientable} if each component is orientable, and an
+\emph{orientation of $X$} is defined to be a cohomology class
+$U\in H^n(X\times X,X\times X-\delta(X);R)$ whose restriction
+to each component is an orientation of that component.
+
+\SpanItem{7}{item:6.2.7}{Example}
+For $\mathbf R^n$ the fiber-bundle pair
+$(\mathbf R^n\times\mathbf R^n,\mathbf R^n\times\mathbf R^n-\delta(\mathbf R^n))$
+is trivial, because the map
+\[
+  f(z,z')=(z,z'-z)
+\]
+is a homeomorphism $f\colon(\mathbf R^n\times\mathbf R^n,\mathbf R^n
+\times\mathbf R^n-\delta(\mathbf R^n))\approx
+\mathbf R^n\times(\mathbf R^n,\mathbf R^n-0)$ preserving first
+coordinates. Therefore $\mathbf R^n$ is an orientable $n$-manifold.
+
+The results of \SpanPendingLink{sec:5.7}{Sec. 5.7} dealing with the
+homology properties of sphere bundles carry over to the homology
+tangent bundle. We list some of these explicitly.
+
+\SpanItem{8}{item:6.2.8}{}
+{\itshape Two orientations $U$ and $U'$ of a connected manifold $X$
+are equal if and only if for some $x_0\in X$
+\[
+  U\mid x_0\times(X,X-x_0)=U'\mid x_0\times(X,X-x_0)\quad\blacksquare
+\]}
+
+\SpanItem{9}{item:6.2.9}{}
+\textit{Any manifold has a unique orientation over $\mathbf Z_2$.}
+\nobreak\quad$\blacksquare$
+
+\SpanItem{10}{item:6.2.10}{}
+\textit{A simply connected manifold is orientable over any $R$.}
+\nobreak\quad$\blacksquare$
+
+\SpanItem{11}{item:6.2.11}{}
+{\itshape An $n$-manifold $X$ is orientable if and only if there is
+an open covering $\{V\}$ of $X$ and a compatible family
+$\{U_V\in H^n(V\times X,V\times X-\delta(V);R)\}$, where
+$U_V$ corresponds to an orientation of $V$ under the excision
+isomorphism
+\[
+  H^n(V\times X,V\times X-\delta(V);R)
+    \approx H^n(V\times V,V\times V-\delta(V);R)\quad\blacksquare
+\]}
+
+The duality theorem asserts that if
+$U\in H^n(X\times X,X\times X-\delta(X);R)$ is an orientation of $X$,
+then for any compact pair $(A,B)$ in $X$, $\bar\gamma_U$ is an
+isomorphism of $H_q(X-B,X-A;G)$ onto $\bar H^{n-q}(A,B;G)$.
+We prove this first for $\mathbf R^n$ by a sequence of lemmas.
+
+\SpanItem{12}{item:6.2.12}{Lemma}
+\SpanSource{311}\textit{Let $A\subset\mathbf R^n$ be homeomorphic to
+a simplex and let $a_0\in A$. Then
+$H_q(\mathbf R^n-a_0,\mathbf R^n-A;G)=0$ for all $q$ and $G$.}
+
+\noindent\textbf{\textsc{Proof}}\quad
+Regarding $\mathbf R^n$ as an open subset of $S^n$, there is an
+excision isomorphism
+$H_q(\mathbf R^n-a_0,\mathbf R^n-A;G)\approx H_q(S^n-a_0,S^n-A;G)$.
+Because $S^n-a_0$ is homeomorphic to $\mathbf R^n$,
+$\widetilde H_q(S^n-a_0;G)=0$. From
+\SpanPendingLink{item:4.7.13}{lemma 4.7.13} and the universal-coefficient
+formula, $\widetilde H_q(S^n-A;G)=0$. The lemma now follows from
+exactness of the reduced homology sequence of the pair
+$(S^n-a_0,S^n-A)$.\nobreak\quad$\blacksquare$
+
+\SpanItem{13}{item:6.2.13}{Corollary}
+{\itshape If $A\subset\mathbf R^n$ is homeomorphic to a simplex and
+$U$ is an orientation of $\mathbf R^n$ over $R$, then for all $q$
+and $R$ modules $G$
+\[
+  \gamma_U\colon H_q(\mathbf R^n,\mathbf R^n-A;G)
+    \approx H^{n-q}(A;G)
+\]}
+
+\noindent\textbf{\textsc{Proof}}\quad
+Let $a_0\in A$ and consider the diagram (all coefficients $G$)
+\begingroup\scriptsize
+\[
+\begin{tikzcd}[cramped,row sep=1.7em,column sep=.55em]
+  \SpanAnchor{fig:6.2.13}\cdots\arrow[r] &
+  H_q(\mathbf R^n-a_0,\mathbf R^n-A)\arrow[r]\arrow[d,"\gamma_U" swap] &
+  H_q(\mathbf R^n,\mathbf R^n-A)\arrow[r]\arrow[d,"\gamma_U" swap] &
+  H_q(\mathbf R^n,\mathbf R^n-a_0)\arrow[r]\arrow[d,"\gamma_U" swap] &
+  H_{q-1}(\mathbf R^n-a_0,\mathbf R^n-A)\arrow[r]\arrow[d,"\gamma_U" swap] &
+  \cdots\\
+  \cdots\arrow[r,shorten <=4pt,shorten >=4pt] &
+  H^{n-q}(A,a_0)\arrow[r,shorten <=4pt,shorten >=5pt] &
+  H^{n-q}(A)\arrow[r,shorten <=7pt,shorten >=7pt] &
+  H^{n-q}(a_0)\arrow[r,shorten <=8pt,shorten >=8pt] &
+  H^{n-q+1}(A,a_0)\arrow[r,shorten <=4pt,shorten >=4pt] & \cdots
+\end{tikzcd}
+\]
+\endgroup
+The rows are exact, and each square either commutes or anticommutes.
+Since $A$ is contractible, $H^*(A,a_0)=0$. Using
+\SpanPendingLink{item:6.2.12}{lemma 12}, we see that trivially
+$\gamma_U\colon H_q(\mathbf R^n-a_0,\mathbf R^n-A)\approx H^{n-q}(A,a_0)$.
+By the five lemma, to complete the proof we need only verify that
+$\gamma_U\colon H_q(\mathbf R^n,\mathbf R^n-a_0)\approx H^{n-q}(a_0)$.
+Because $U$ is an orientation,
+$U\mid[a_0\times(\mathbf R^n,\mathbf R^n-a_0)]=1\times u$,
+where $u\in H^n(\mathbf R^n,\mathbf R^n-a_0;R)$ is a generator. By
+\SpanPendingLink{item:6.1.2}{property 6.1.2},
+\[
+  \gamma_U(z)=\langle u,z\rangle 1
+\]
+Since $u$ is a generator of
+$H^n(\mathbf R^n,\mathbf R^n-a_0;R)\approx
+\operatorname{Hom}(H_n(\mathbf R^n,\mathbf R^n-a_0;R),R)$,
+it follows that the map $z\to\langle u,z\rangle$ of
+$H_n(\mathbf R^n,\mathbf R^n-a_0;R)$ to $R$ is an isomorphism; and hence
+so is $\gamma_U\colon H_n(\mathbf R^n,\mathbf R^n-a_0;R)\approx
+H^0(a_0;R)$. If $q\ne n$, it is trivially true that
+$\gamma_U\colon H_q(\mathbf R^n,\mathbf R^n-a_0;R)\approx H^{n-q}(a_0;R)$,
+since both modules are trivial.\nobreak\quad$\blacksquare$
+
+\SpanItem{14}{item:6.2.14}{Theorem}
+{\itshape If $U$ is an orientation of $\mathbf R^n$ over $R$ and
+$(A,B)$ is a compact polyhedral pair in $\mathbf R^n$, then for all
+$q$ and all $R$ modules $G$ there is an isomorphism
+\[
+  \gamma_U\colon H_q(\mathbf R^n-B,\mathbf R^n-A;G)
+    \approx H^{n-q}(A,B;G)
+\]}
+
+\noindent\textbf{\textsc{Proof}}\quad
+Because of the naturality properties of $\gamma_U$, it suffices
+to prove this for the case where $B$ is empty. The theorem follows
+for $A$ from \SpanPendingLink{item:6.2.13}{corollary 13} by induction
+on the number of simplexes in a triangulation of $A$, using
+Mayer-Vietoris sequences and the five lemma.\nobreak\quad$\blacksquare$
+
+\SpanItem{15}{item:6.2.15}{Corollary}
+{\itshape If $U$ is an orientation of $\mathbf R^n$ over $R$ and
+$(A,B)$ is a compact pair in $\mathbf R^n$, then for all $q$ and
+$R$ modules $G$ there is an isomorphism
+\[
+  \bar\gamma_U\colon H_q(\mathbf R^n-B,\mathbf R^n-A;G)
+    \approx \bar H^{n-q}(A,B;G)
+\]}
+
+
+\noindent\textbf{\textsc{Proof}}\quad
+Since the family of compact polyhedral pairs is cofinal in the family
+\SpanSource{312}of all neighborhoods of a compact pair $(A,B)$ in
+$\mathbf R^n$, the corollary follows from
+\SpanPendingLink{item:6.2.14}{theorem 14} by taking direct limits.
+\nobreak\quad$\blacksquare$
+
+Because of the commutativity of the triangle
+\[
+\begin{tikzpicture}[>=stealth]
+  \node (top) at (0,0)
+    {\SpanAnchor{fig:6.2.15}$H_q(\mathbf R^n-B,\mathbf R^n-A;G)$};
+  \node (left) at (-43pt,-34pt) {$\bar H^{n-q}(A,B;G)$};
+  \node (right) at (43pt,-34pt) {$H^{n-q}(A,B;G)$};
+  \draw[->] (-23pt,-9pt) -- node[above left] {$\scriptstyle\bar\gamma_U$}
+    (-38pt,-25pt);
+  \draw[->] (23pt,-9pt) -- node[above right] {$\scriptstyle\gamma_U$}
+    (38pt,-25pt);
+  \draw[->] (left) -- node[above] {$\scriptstyle i$} (right);
+\end{tikzpicture}
+\]
+it follows from \SpanPendingLink{item:6.2.14}{theorem 14} and
+\SpanPendingLink{item:6.2.15}{corollary 15} that any imbedding of a compact
+polyhedral pair in $\mathbf R^n$ is taut (which is also a consequence
+of \SpanPendingLink{item:6.1.11}{corollary 6.1.11}).
+
+As an immediate result of \SpanPendingLink{item:6.2.15}{corollary 15},
+we obtain the following
+\SpanAnchor{idx:alexander-duality-theorem}\emph{Alexander duality theorem}.
+
+\SpanItem{16}{item:6.2.16}{Theorem}
+{\itshape If $A$ is a compact subset of $\mathbf R^n$, then for all $q$
+and $R$ modules $G$
+\[
+  \widetilde H_q(\mathbf R^n-A;G)\approx \bar H^{n-q-1}(A;G)
+\]}
+
+\noindent\textbf{\textsc{Proof}}\quad
+Because $\widetilde H_*(\mathbf R^n;G)=0$, there is an isomorphism
+\[
+  \partial_*\colon H_{q+1}(\mathbf R^n,\mathbf R^n-A;G)
+    \approx\widetilde H_q(\mathbf R^n-A;G)
+\]
+The result is obtained by composing the inverse of this isomorphism
+with the isomorphism of \SpanPendingLink{item:6.2.15}{corollary 15}.
+\nobreak\quad$\blacksquare$
+
+For general orientable manifolds there is the following
+\SpanAnchor{idx:duality-theorem}\emph{duality theorem}.
+
+\SpanItem{17}{item:6.2.17}{Theorem}
+{\itshape Let $U$ be an orientation over $R$ of an $n$-manifold $X$
+and let $(A,B)$ be a compact pair in $X$. Then for all $q$ and
+$R$ modules $G$ there is an isomorphism
+\[
+  \bar\gamma_U\colon H_q(X-B,X-A;G)\approx\bar H^{n-q}(A,B;G)
+\]}
+
+\noindent\textbf{\textsc{Proof}}\quad
+Because of the naturality properties of $\bar\gamma_U$, it suffices to
+prove the theorem for the case where $B$ is empty. If $A$ is contained
+in some coordinate neighborhood $V$ of $X$ and
+$U'=U\mid(V\times V,V\times V-\delta(V))$ is the induced orientation of
+$V$, there is a commutative triangle (all coefficients $G$)
+\[
+\begin{tikzpicture}[>=stealth]
+  \node (left) at (-45pt,0)
+    {\SpanAnchor{fig:6.2.17}$H_q(V,V-A)$};
+  \node (right) at (45pt,0) {$H_q(X,X-A)$};
+  \node (bottom) at (0,-36pt) {$\bar H^{n-q}(A)$};
+  \draw[->] (left) -- node[below] {$\scriptstyle\approx$} (right);
+  \draw[->] (left.south) -- node[below left] {$\scriptstyle\bar\gamma_{U'}$}
+    (bottom.north west);
+  \draw[->] (right.south) -- node[below right] {$\scriptstyle\bar\gamma_U$}
+    (bottom.north east);
+\end{tikzpicture}
+\]
+By \SpanPendingLink{item:6.2.15}{corollary 15}, $\bar\gamma_{U'}$ is an
+isomorphism, hence $\bar\gamma_U$ is also an isomorphism. The result for
+arbitrary compact $A$ follows by induction on the finite number of
+coordinate neighborhoods needed to cover $A$, using naturality of
+$\bar\gamma_U$, the usual Mayer-Vietoris technique, and the five lemma.
+\nobreak\quad$\blacksquare$
+
+In case $X$ is compact, by applying
+\SpanPendingLink{item:6.2.17}{theorem 17} to the pair $(X,\varnothing)$
+and observing that $i\colon\bar H^q(X;G)\approx H^q(X;G)$, we obtain
+the following \SpanAnchor{idx:poincare-duality-theorem}%
+\emph{Poincaré duality theorem}.
+
+\SpanItem{18}{item:6.2.18}{Theorem}
+\SpanSource{313}{\itshape If $U$ is an orientation over $R$ of a
+compact $n$-manifold $X$, then for all $q$ and $R$ modules $G$ there
+is an isomorphism
+\[
+  \gamma_U\colon H_q(X;G)\approx H^{n-q}(X;G)\quad\blacksquare
+\]}
+
+A pair $(X,A)$ is called a
+\SpanAnchor{idx:relative-n-manifold}\emph{relative $n$-manifold}
+if $X$ is a Hausdorff space, $A$ is closed in $X$ ($A$ may be empty),
+and $X-A$ is an $n$-manifold. For relative manifolds there is the
+following \SpanAnchor{idx:lefschetz-duality-theorem}%
+\emph{Lefschetz duality theorem}.
+
+\SpanItem{19}{item:6.2.19}{Theorem}
+{\itshape Let $(X,A)$ be a compact relative $n$-manifold such that
+$X-A$ is orientable over $R$. For all $q$ and $R$ modules $G$ there
+is an isomorphism
+\[
+  H_q(X-A;G)\approx\bar H^{n-q}(X,A;G)
+\]}
+
+\noindent\textbf{\textsc{Proof}}\quad
+Let $\{N\}$ be the family of closed neighborhoods of $A$ directed
+downward by inclusion. There are isomorphisms
+\[
+\begin{aligned}
+  \lim\nolimits_\to\{H_q(X-N;G)\}&\approx H_q(X-A;G)\\
+  \lim\nolimits_\to\{\bar H^{n-q}(X,N;G)\}&\approx \bar H^{n-q}(X,A;G)
+\end{aligned}
+\]
+the first because singular homology has compact supports and the second
+as a consequence of \SpanPendingLink{item:6.1.12}{theorem 6.1.12}.
+Let $V$ be an open neighborhood of $A$ with $\bar V$ contained in the
+interior of $N$ and let $U$ be an orientation of $X-A$ over $R$.
+By \SpanPendingLink{item:6.2.17}{theorem 17} and standard excision
+properties, there are isomorphisms (all coefficients $G$)
+\[
+\begin{tikzpicture}[>=stealth,every node/.style={inner sep=2pt}]
+  \node[anchor=west] at (0,0) {\SpanAnchor{fig:6.2.19}$H_q(X-N)$};
+  \node[anchor=west] at (73pt,0)
+    {$H_q((X-A)-(N-V),(X-A)-(X-V))$};
+  \node[anchor=west] at (0,-30pt) {$\bar H^{n-q}(X,N)$};
+  \node[anchor=west] at (73pt,-30pt) {$\bar H^{n-q}(X-V,N-V)$};
+  \draw[->] (58pt,0) -- node[below] {$\scriptstyle\approx$} (70pt,0);
+  \draw[->] (58pt,-30pt) -- node[below] {$\scriptstyle\approx$} (70pt,-30pt);
+  \draw[->] (148pt,-9pt) -- node[left] {$\scriptstyle\approx$}
+    node[right] {$\scriptstyle\bar\gamma_U$} (148pt,-22pt);
+\end{tikzpicture}
+\]
+which yield the result on passing to the limit.\nobreak\quad$\blacksquare$
+
+An \SpanAnchor{idx:n-manifold-with-boundary}%
+\emph{$n$-manifold $X$ with boundary $\dot X$} is a paracompact Hausdorff
+space such that $(X,\dot X)$ is a relative $n$-manifold and every point
+$x\in\dot X$ has a neighborhood $V$ such that $(V,V\cap\dot X)$ is
+homeomorphic to $\mathbf R^{n-1}\times(I,0)$. Since $\dot X$ may be
+empty, the concept of manifold with boundary encompasses that of
+manifold without boundary.
+
+If $X$ is an $n$-manifold with boundary $\dot X$, then $\dot X$ has
+neighborhoods $N$ such that $(N,\dot X)$ is homeomorphic to
+$\dot X\times(I,0)$.\footnote[1]{See M. Brown, Locally flat imbeddings
+of topological manifolds, \emph{Annals of Mathematics}, vol. 75,
+pp. 331--341, 1962.} Such a neighborhood $N$ is called a
+\SpanAnchor{idx:collaring}\emph{collaring} of $\dot X$, and its interior
+is called an \SpanAnchor{idx:open-collaring}\emph{open collaring} of
+$\dot X$. (In case $\dot X$ is compact, any neighborhood of $\dot X$
+contains a collaring of $\dot X$.) Because of the existence of such
+collarings, $X-\dot X$ is a weak deformation retract of $X$, and the
+pair $((X-\dot X)\times(X-\dot X), (X-\dot X)\times(X-\dot X)
+-\delta(X-\dot X))$ is a weak deformation retract of
+$(X\times X,X\times X-\delta(X))$.
+
+An $n$-manifold $X$ with boundary $\dot X$ is said to be
+\emph{orientable} over $R$ if $X-\dot X$ is orientable over $R$.
+An \emph{orientation} over $R$ of $X$ is a class
+\SpanSource{314}$U\in H^n(X\times X,X\times X-\delta(X);R)$ whose
+restriction to $((X-\dot X)\times(X-\dot X), (X-\dot X)\times(X-\dot X)
+-\delta(X-\dot X))$ is an orientation of $X-\dot X$ over $R$. For
+manifolds with boundary the \emph{Lefschetz duality theorem} takes
+the following form.
+
+\SpanItem{20}{item:6.2.20}{Theorem}
+{\itshape Let $X$ be a compact $n$-manifold with boundary $\dot X$ and
+orientation $U$ over $R$. For all $q$ and $R$ modules $G$ there are
+isomorphisms (where $j\colon X-\dot X\subset X$)
+\[
+\begin{gathered}
+  H_q(X;G)\overset{j_*}{\underset{\approx}{\longleftarrow}}
+    H_q(X-\dot X;G)\overset{\gamma_U}{\underset{\approx}{\longrightarrow}}
+    H^{n-q}(X,\dot X;G)\\
+  H_q(X,\dot X;G)\overset{\gamma_U}{\underset{\approx}{\longrightarrow}}
+    H^{n-q}(X-\dot X;G)\overset{j^*}{\underset{\approx}{\longleftarrow}}
+    H^{n-q}(X;G)
+\end{gathered}
+\]}
+
+\noindent\textbf{\textsc{Proof}}\quad
+Because $j$ is a homotopy equivalence, $j_*$ and $j^*$ are
+isomorphisms. Let $N$ be a collaring of $\dot X$ with interior
+$\mathring N$. Let $U'$ be the orientation of $X-\dot X$ obtained
+by restricting $U$. In the following commutative diagram each
+horizontal map is induced by inclusion and is an isomorphism
+because it is an excision (labelled $e$) or a homotopy equivalence
+(labelled $h$) (all coefficients $G$):
+\begingroup\footnotesize
+\[
+\begin{tikzpicture}[>=stealth,every node/.style={inner sep=1.5pt}]
+  \node[anchor=west] at (0,0) {\SpanAnchor{fig:6.2.20a}$H_q(X-\dot X)$};
+  \node[anchor=west] at (70pt,0) {$H_q(X-N)$};
+  \node[anchor=west] at (137pt,0)
+    {$H_q((X-\dot X)-(N-\mathring N),(X-\dot X)-(X-\mathring N))$};
+  \node[anchor=west] at (0,-32pt) {$H^{n-q}(X,\dot X)$};
+  \node[anchor=west] at (70pt,-32pt) {$H^{n-q}(X,N)$};
+  \node[anchor=west] at (137pt,-32pt)
+    {$H^{n-q}(X-\mathring N,N-\mathring N))$};
+  \draw[<-] (51pt,0) -- node[above] {$\scriptstyle h$}
+    node[below] {$\scriptstyle\approx$} (64pt,0);
+  \draw[->] (120pt,0) -- node[above] {$\scriptstyle e$}
+    node[below] {$\scriptstyle\approx$} (133pt,0);
+  \draw[<-] (51pt,-32pt) -- node[above] {$\scriptstyle h$}
+    node[below] {$\scriptstyle\approx$} (64pt,-32pt);
+  \draw[->] (120pt,-32pt) -- node[above] {$\scriptstyle e$}
+    node[below] {$\scriptstyle\approx$} (133pt,-32pt);
+  \draw[->] (23pt,-9pt) -- node[left] {$\scriptstyle\gamma_U$} (23pt,-22pt);
+  \draw[->] (94pt,-9pt) -- node[left] {$\scriptstyle\gamma_U$} (94pt,-22pt);
+  \draw[->] (174pt,-9pt) -- node[right] {$\scriptstyle\gamma_{U'}$} (174pt,-22pt);
+\end{tikzpicture}
+\]
+\endgroup
+Because $(X-\mathring N,N-\mathring N)$ has arbitrarily small
+neighborhoods of which it is a deformation retract
+$i\colon\bar H^{n-q}(X-\mathring N,N-\mathring N)\approx
+H^{n-q}(X-\mathring N,N-\mathring N)$, and it follows from
+\SpanPendingLink{item:6.2.17}{theorem 17} that the right-hand vertical
+map is an isomorphism (because it corresponds to the isomorphism
+$\bar\gamma_{U'}$). Therefore the left-hand vertical map is also an
+isomorphism proving the first part of the theorem.
+
+Similarly, there is a commutative diagram
+\[
+\begin{tikzpicture}[>=stealth,every node/.style={inner sep=1.5pt}]
+  \node[anchor=west] at (0,0) {\SpanAnchor{fig:6.2.20b}$H_q(X,\dot X)$};
+  \node[anchor=west] at (86pt,0) {$H_q(X,\mathring N)$};
+  \node[anchor=west] at (172pt,0)
+    {$H_q(X-\dot X,(X-\dot X)-(X-\mathring N))$};
+  \node[anchor=west] at (0,-32pt) {$H^{n-q}(X-\dot X)$};
+  \node[anchor=west] at (86pt,-32pt) {$H^{n-q}(X-\mathring N)$};
+  \node[anchor=west] at (172pt,-32pt) {$H^{n-q}(X-\mathring N)$};
+  \draw[->] (69pt,0) -- node[above] {$\scriptstyle h$}
+    node[below] {$\scriptstyle\approx$} (80pt,0);
+  \draw[<-] (151pt,0) -- node[above] {$\scriptstyle e$}
+    node[below] {$\scriptstyle\approx$} (166pt,0);
+  \draw[->] (69pt,-32pt) -- node[above] {$\scriptstyle h$}
+    node[below] {$\scriptstyle\approx$} (80pt,-32pt);
+  \draw[<-] (151pt,-32pt) -- node[above] {$\scriptstyle e$}
+    node[below] {$\scriptstyle\approx$} (166pt,-32pt);
+  \draw[->] (29pt,-9pt) -- node[left] {$\scriptstyle\gamma_U$} (29pt,-22pt);
+  \draw[->] (113pt,-9pt) -- node[left] {$\scriptstyle\gamma_U$} (113pt,-22pt);
+  \draw[->] (201pt,-9pt) -- node[right] {$\scriptstyle\gamma_{U'}$} (201pt,-22pt);
+\end{tikzpicture}
+\]
+Because $X-\mathring N$ has arbitrarily small neighborhoods of which
+it is a deformation retract, it follows from
+\SpanPendingLink{item:6.2.17}{theorem 17} that the right-hand vertical
+map is an isomorphism. Therefore the left-hand vertical map is also
+an isomorphism, proving the second part of the theorem.
+\nobreak\quad$\blacksquare$
+
+From the isomorphisms of \SpanPendingLink{item:6.2.20}{theorem 20}
+and the universal-coefficient theorem for homology, we obtain a
+short exact sequence
+\[
+  0\to H^q(X;R)\otimes G\xrightarrow{\mu}H^q(X;G)
+    \to H^{q+1}(X;R)*G\to0
+\]
+and a similar short exact sequence for $H^q(X,\dot X;G)$. Since this
+is so for every $R$ module $G$, from
+\SpanPendingLink{item:5.5.13}{theorem 5.5.13} we have the following result.
+
+\SpanItem{21}{item:6.2.21}{Corollary}
+\textit{If $X$ is a compact $n$-manifold with boundary $\dot X$
+orientable over $R$, then $H_*(X;R)$ and $H_*(X,\dot X;R)$ are finitely
+generated.}\nobreak\quad$\blacksquare$
+
+\SpanSource{315}Later in the chapter (see
+\SpanPendingLink{item:6.9.11}{theorem 6.9.11}) we shall prove that
+\SpanPendingLink{item:6.2.21}{corollary 21} is also valid for
+nonorientable manifolds.

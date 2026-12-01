@@ -1,0 +1,412 @@
+% Chapter Four, section 1. Source physical 172 (second part) through 178 (first part).
+\makeatletter
+\newenvironment{SpanLeftTaggedDisplay}{%
+  \tagsleft@true\let\veqno\@@leqno\begin{equation*}%
+}{\end{equation*}}
+\makeatother
+\SpanSection{1}{sec:4.1}{Chain complexes}
+
+This section introduces the category of chain complexes and chain maps and the
+homology functor on this category. We also define covariant functors from the
+category of simplicial complexes and from the category of topological spaces to the
+category of chain complexes. The composites of these and the homology functor
+define homology functors on the category of simplicial complexes and on the
+category of topological spaces.
+
+A \emph{differential group} $C$ consists of an abelian group $C$ and an
+endomorphism $\partial \colon C \to C$ such that $\partial \partial = 0$. The
+endomorphism $\partial$ is called the \emph{differential}, or \emph{boundary
+operator} of $C$. There is a category whose objects are differential groups and
+whose morphisms are homomorphisms commuting with the differentials.
+
+\leavevmode\SpanSource{173}%
+For a differential group $C$ there is a subgroup of \emph{cycles}
+\SpanAnchor{sym:cycles}$Z(C) = \ker \partial$ and a subgroup of \emph{boundaries}
+\SpanAnchor{sym:boundaries}$B(C) = \operatorname{im} \partial$ . Because
+$\partial\partial = 0$ , $B(C) \subset Z(C)$ . The \emph{homology group}
+\SpanAnchor{sym:homology-group}$H(C)$ is defined to be the quotient group
+\[
+  H(C)=Z(C)/B(C)
+\]
+The elements of $H(C)$ are called \emph{homology classes}. If $z$ is a cycle, its
+homology class in $H(C)$ is denoted by $\{z\}$. Two cycles $z_{1}$ and $z_{2}$ are
+\emph{homologous}, denoted by $z_{1} \sim z_{2}$, if their difference is a
+boundary, that is, if $\{z_{1}\} = \{z_{2}\}$.
+
+If $\tau\colon C\to C'$ is a homomorphism of differential groups commuting with the
+differentials, then $\tau$ maps cycles of $C$ to cycles of $C'$ and boundaries of
+$C$ to boundaries of $C'$. Therefore $\tau$ induces a
+homomorphism\SpanAnchor{sym:induced-homology}
+\[
+  \tau_*\colon H(C)\to H(C')
+\]
+such that $\tau_{*}\{z\} = \{\tau (z)\}$ for $z\in Z(C)$. Because $(\tau_1\tau_2)_*
+= \tau_{1*}\tau_{2*}$, there is a covariant functor from the category of
+differential groups to the category of groups which assigns to a differential group
+$C$ its homology group $H(C)$ and to a homomorphism $\tau$ its \emph{induced
+homomorphism} $\tau_{*}$.
+
+A \emph{graded group} $C = \{C_q\}$ consists of a collection of abelian groups
+$C_q$ indexed by the integers. Elements of $C_q$ are said to have \emph{degree
+$q$}. A homomorphism $\tau \colon C \to C'$ of degree $d$ from one graded group to
+another consists of a collection $\tau = \{\tau_q \colon C_q \to C_{q+d}'\}$ of
+homomorphisms indexed by the integers. We shall omit the subscript in $\tau_q$
+where there is no likelihood of confusion. It is obvious that the composite of
+homomorphisms of degrees $d$ and $d'$ is a homomorphism of degree $d + d'$, and
+that there thus is a category of graded groups and homomorphisms (with each
+homomorphism having some degree). It has a subcategory of graded groups and
+homomorphisms of fixed degree 0. Because the sum of two homomorphisms from $C$ to
+$C'$ of degree 0 is again a homomorphism from $C$ to $C'$ of degree 0, hom $(C,C')$
+is an abelian group [hom $(C,C')$ being the set of morphisms in the category whose
+morphisms are homomorphisms of degree 0].
+
+A \emph{differential graded group} (sometimes abbreviated to DG group) is a graded
+group that has a differential compatible with the graded structure (that is, the
+differential is of degree $r$ for some $r$). A \emph{chain complex} is a
+differential graded group in which the differential is of degree $-1$. Thus a chain
+complex $C$ consists of a sequence of abelian groups $C_q$ and homomorphisms
+\[
+  \partial_q\colon C_q\to C_{q-1}
+\]
+indexed by the integers such that the composite
+\[
+  C_{q+1}\xrightarrow{\partial_{q+1}}C_q\xrightarrow{\partial_q}C_{q-1}
+\]
+is the trivial homomorphism. The elements of $C_q$ are called \emph{$q$-chains} of
+the complex. Most of the chain complexes we consider will have the additional
+property that $C_q = 0$ for $q < 0$. Such a complex is said to be
+\emph{nonnegative}. A \emph{free chain complex} is a chain complex in which $C_q$
+is a free abelian group for every $q$.
+
+\leavevmode\SpanSource{174}%
+For a chain complex the group of cycles $Z(C)$ is a graded group consisting of the
+collection $\{Z_q(C) = \ker \partial_q\}$, and the group of boundaries $B(C)$ is a
+graded group consisting of $\{B_q(C) = \operatorname{im} \partial_{q+1}\}$. The
+homology group $H(C)$ is a graded group consisting of $\{H_q(C) = Z_q(C) /
+B_q(C)\}$.
+
+A \emph{chain map} $\tau\colon C\to C'$ (also called a \emph{chain transformation})
+between chain complexes is a homomorphism of degree 0 commuting with the
+differentials. Thus $\tau$ is a collection $\{\tau_q\colon C_q\to C_q'\}$ such that
+commutativity holds in each square
+\[
+  \begin{tikzcd}[row sep=1.65em,column sep=2.5em]
+    C_q\arrow[r,"\partial_q"]\arrow[d,"\tau_q"'] & C_{q-1}\arrow[d,"\tau_{q-1}"] \\
+    C'_q\arrow[r,"\partial'_q"] & C'_{q-1}
+  \end{tikzcd}
+\]
+It is clear that there is a \emph{category of chain complexes} whose objects are
+chain complexes and whose morphisms are chain maps. It is also clear that if $C$
+and $C'$ are two objects in this category, hom $(C, C')$ is an abelian group.
+
+If $\tau \colon C\to C^{\prime}$ is a chain map, its \emph{induced homomorphism}
+\[
+  \tau_*\colon H(C)\to H(C')
+\]
+is the homomorphism of degree 0 such that $(\tau_{*})_{q}\{z\} = \{\tau_{q}(z)\}$
+for $z\in Z_q(C)$. The following theorem is easily verified.
+
+\SpanItem{1}{item:4.1.1}{Theorem}
+\emph{There is a covariant functor from the category of chain complexes to the
+category of graded groups and homomorphisms of degree 0 which assigns to a chain
+complex $C$ its homology group $H(C)$ and to a chain map $\tau$ its induced
+homomorphism $\tau_*$. For any two chain complexes the map $\tau \to \tau_*$ is a
+homomorphism from $\hom(C,C')$ to $\hom(H(C),H(C'))$.}\quad
+$\blacksquare$
+
+A \SpanAnchor{idx:chain-subcomplex}\emph{subcomplex} $C'$ of a chain complex $C$, denoted by $C' \subset C$, is a
+chain complex such that $C_q' \subset C_q$ and $\partial_q' = \partial_q \mid C_q'$
+for all $q$. There is then an inclusion map $i$: $C' \subset C$ consisting of the
+collection of inclusion maps $\{C_q' \subset C_q\}$. There is also a \SpanAnchor{idx:quotient-chain-complex}\emph{quotient
+chain complex} $C / C' = \{C_q / C_q'\}$ with boundary operator induced from that
+of $C$ by passing to the quotient. The collection of projections $\{C_q \to C_q /
+C_q'\}$ is the \emph{projection chain map} $C \to C / C'$.
+
+To describe a covariant functor from the category of simplicial complexes to the
+category of free chain complexes, let $K$ be a simplicial complex. An oriented
+q-simplex of $K$ is a $q$-simplex $s \in K$ together with an equivalence class of
+total orderings of the vertices of $s$, two orderings being equivalent if they
+differ by an even permutation of the vertices. If $v_{0}, v_{1}, \ldots, v_{q}$ are
+the vertices of $s$, then $[v_{0}, v_{1}, \ldots, v_{q}]$ denotes the oriented
+q-simplex of $K$ consisting of the simplex $s$ together with the equivalence class
+of the ordering $v_{0} < v_{1} < \cdots < v_{q}$ of its vertices.
+
+For $q<0$ there are no oriented $q$-simplexes. For every vertex $v$ of $K$ there is
+a unique oriented 0-simplex $[v]$, and to every $q$-simplex, with $q \geq 1$ ,
+there correspond exactly two oriented $q$-simplexes. Let $C_{q}(K)$ be the abelian
+group generated by the oriented $q$-simplexes $\sigma^{q}$ with the relations
+$\sigma_{1}^{q} + \sigma_{2}^{q} = 0$
+\SpanSource{175}%
+if $\sigma_1^q$ and $\sigma_2^q$ are different oriented $q$-simplexes corresponding
+to the same $q$-simplex of $K$. Then $C_q(K) = 0$ for $q < 0$, and for $q \geq 0$
+$C_q(K)$ is a free abelian group with rank equal to the number of $q$-simplexes of
+$K$. If $K$ is empty, $C_q(K) = 0$ for all $q$.
+
+We define homomorphisms $\partial_q\colon C_q(K)\to C_{q - 1}(K)$ for $q\geq 1$ by
+defining them on the generators by
+\begin{SpanLeftTaggedDisplay}
+  \partial_q[v_0,v_1,\ldots,v_q]
+    =\sum_{0\le i\le q}(-1)^i[v_0,v_1,\ldots,\hat v_i,\ldots,v_q]
+  \tag{a}\label{eq:4.1.a}
+\end{SpanLeftTaggedDisplay}
+where $[v_0, v_1, \ldots, \hat{v}_i, \ldots, v_q]$ denotes the oriented $(q -
+1)$-simplex obtained by omitting $v_i$. If $\sigma_1^q + \sigma_2^q = 0$ in
+$C_q(K)$, then it is easily verified that $\partial_q(\sigma_1^q) +
+\partial_q(\sigma_2^q) = 0$ in $C_{q-1}(K)$. Therefore $\partial_q$ extends to a
+homomorphism from $C_q(K)$ to $C_{q-1}(K)$. For $q \leq 0$ we define $\partial_q$
+to be the trivial homomorphism from $C_q(K)$ to $C_{q-1}(K)$. It is not difficult
+to show that $\partial_q \partial_{q+1} = 0$ for all $q$. Therefore there is a free
+nonnegative chain complex $C(K) = \{C_q(K), \partial_q\}$, which is called the
+\emph{oriented chain complex} of $K$. Its homology group, denoted by $H(K)$, is a
+graded group $\{H_q(K) = H_q(C(K))\}$, called the \emph{oriented homology group of
+$K$}. $H_q(K)$ is called the \emph{$q$th oriented homology group of $K$}.
+
+If $K$ is realized in some euclidean space, the oriented $q$-simplexes of $K$ are
+$q$-simplexes of $K$ together with orientations, in the sense of linear algebra, of
+the affine varieties spanned by them. The boundary of an oriented $q$-simplex is
+the sum of its oriented $(q - 1)$-faces, with each face oriented by the orientation
+compatible with that of the $q$-simplex, as shown in the diagrams.
+% Physical page 175, oriented triangle and tetrahedron boundaries.
+\begin{center}
+\begin{tikzpicture}[x=1pt,y=1pt,>=to,line width=.56pt]
+  \draw (0,0)--(92,0)--(46,40)--cycle;
+  \draw[->] (30,0)--(48,0);
+  \draw[->] (75,14.7826)--(69,20);
+  \draw[->] (28,24.3478)--(22,19.1304);
+  \draw[->] (49,23.1962) arc[start angle=60,end angle=369,radius=6pt];
+  \node[left] at (0,0) {$v_0$};
+  \node[right] at (92,0) {$v_1$};
+  \node[above] at (46,40) {$v_2$};
+  \node[below=3pt] at (46,0) {$\partial[v_0,v_1,v_2]$};
+\end{tikzpicture}
+\hspace{2.8em}
+\begin{tikzpicture}[x=1pt,y=1pt,>=to,line width=.56pt]
+  \coordinate (v0) at (0,0);
+  \coordinate (v1) at (121,0);
+  \coordinate (v2) at (127,36);
+  \coordinate (v3) at (103,64);
+  \draw (v0)--(v1)--(v2)--(v3)--cycle (v1)--(v3);
+  \draw[dashed] (v0)--(v2);
+  \draw[->] (68,34.1962) arc[start angle=60,end angle=369,radius=6pt];
+  \begin{scope}[shift={(81,40)},rotate=25]
+    \draw[dashed,->] (-3.5355,-2.1213)
+      arc[start angle=225,end angle=-136,x radius=5pt,y radius=3pt];
+  \end{scope}
+  \begin{scope}[shift={(87,10)}]
+    \draw[dashed,->] (-4.2426,-2.1213)
+      arc[start angle=225,end angle=-136,x radius=6pt,y radius=3pt];
+  \end{scope}
+  \begin{scope}[shift={(122,33)},rotate=18]
+    \draw[->] (1.5,4.3301)
+      arc[start angle=60,end angle=367,x radius=3pt,y radius=5pt];
+  \end{scope}
+  \node[left] at (v0) {$v_0$};
+  \node[right] at (v1) {$v_1$};
+  \node[right] at (v2) {$v_2$};
+  \node[above] at (v3) {$v_3$};
+  \node[below=3pt] at (68,0) {$\partial[v_0,v_1,v_2,v_3]$};
+\end{tikzpicture}
+\end{center}
+
+An oriented $q$-cycle $z$ of $K$ is a ``closed'' collection of oriented
+$q$-simplexes, with each $(q - 1)$-simplex lying in the boundary of $z$ the same
+number of times with each orientation. $H_q(K)$ is the group of equivalence classes
+of these $q$-cycles, two cycles being equivalent if their difference is a boundary.
+Thus $H_q(K)$ corresponds intuitively to the group generated by the $q$-dimensional
+``holes'' in $|K|$.
+
+It is convenient to add more generators and more relations to the chain groups
+$C_q(K)$. If $v_0, v_1, \ldots, v_q$ are vertices (not necessarily distinct) of
+some simplex of $K$, we define $[v_0, v_1, \ldots, v_q] \in C_q(K)$ to be 0 if the
+vertices are not distinct and to be the oriented $q$-simplex as defined above if
+they are distinct. Then equation \SpanPendingLink{eq:4.1.a}{(a)} remains correct
+for these added generators (that is, if the vertices $v_0, v_1, \ldots, v_q$ are
+not all distinct, the left-hand side of equation \SpanPendingLink{eq:4.1.a}{(a)} is
+0 and the right-hand side can also be verified to be 0).
+
+\leavevmode\SpanSource{176}%
+If $\varphi \colon K_1\to K_2$ is a simplicial map, there is an associated chain
+map $C(\varphi)\colon C(K_{1})\to C(K_{2})$ defined by
+\begin{SpanLeftTaggedDisplay}
+  C(\varphi)([v_0,v_1,\ldots,v_q])=[\varphi(v_0),\varphi(v_1),\ldots,\varphi(v_q)]
+  \tag{b}\label{eq:4.1.b}
+\end{SpanLeftTaggedDisplay}
+Note that if $v_0, v_1, \ldots, v_q$ are distinct vertices of some simplex of
+$K_1$, then $\varphi(v_0), \varphi(v_1), \ldots, \varphi(v_q)$ are vertices of some
+simplex of $K_2$ but are not necessarily distinct. Therefore the right-hand side of
+equation \SpanPendingLink{eq:4.1.b}{(b)} above would not be defined unless we had
+defined $[v_0, v_1, \ldots, v_q]$ as an element of $C_q$, whether or not the terms
+$v_i$ are distinct. It is easy to verify that $C(\varphi)$ is a chain map.
+
+\SpanItem{2}{item:4.1.2}{Theorem}
+\SpanAnchor{sym:oriented-complex}
+\emph{There is a covariant functor $C$ from the category of simplicial complexes to
+the category of chain complexes which assigns to $K$ its oriented chain complex
+$C(K)$.}\quad $\blacksquare$
+
+The composite of the functor $C$ and the homology functor is a covariant functor,
+called the \emph{oriented homology functor}, from the category of simplicial
+complexes to the category of graded groups. To a simplicial complex $K$ it assigns
+the graded group $H(K) = \{H_q(K) = H_q(C(K))\}$, and to a simplicial map $\varphi:
+K_1 \to K_2$ it assigns the homomorphism $\varphi_*: H(K_1) \to H(K_2)$ of degree 0
+induced by $C(\varphi): C(K_1) \to C(K_2)$. If $L$ is a subcomplex of $K$, and $i:
+L \subset K$, then $C(i): C(L) \to C(K)$ is a monomorphism by means of which we
+identify $C(L)$ with a subcomplex of $C(K)$.
+
+We next describe the singular chain functor from the category of topological spaces
+to the category of chain complexes. Let $p_0, p_1, p_2, \ldots$ be an infinite
+sequence of different elements fixed once and for all. For $q \geq 0$ let
+\SpanAnchor{sym:standard-simplex}$\Delta^q$ be the space of the simplicial complex
+consisting of all nonempty subsets of $\{p_0, p_1, \ldots, p_q\}$ (therefore
+$\Delta^q$ is the closed simplex $|p_0, p_1, \ldots, p_q|$). For $q \geq 0$ and $0
+\leq i \leq q + 1$ let
+\[
+  e_{q+1}^i\colon\Delta^q\longrightarrow\Delta^{q+1}
+\]
+be the linear map defined by the vertex map
+\[
+  e_{q+1}^i(p_j)=\begin{cases}
+    p_j & j<i\\
+    p_{j+1} & j\ge i
+  \end{cases}
+\]
+Then $e_{q+1}^{i}(\Delta^{q})$ is the closed simplex $|p_0, p_1, \ldots, \hat{p}_i,
+\ldots, p_{q+1}|$ in $\Delta^{q+1}$ opposite the vertex $p_i$, and direct
+computation shows that
+
+\SpanItem{3}{item:4.1.3}{}
+\emph{If $0\le j<i\le q+1$, then $e_{q+2}^i e_{q+1}^j=e_{q+2}^j
+e_{q+1}^{i-1}$.}\quad $\blacksquare$
+
+Let $X$ be a topological space. For $q \geq 0$ a \emph{singular $q$-simplex}
+$\sigma$ of $X$ is defined to be a continuous map
+\[
+  \sigma\colon \Delta^q\to X
+\]
+For $q > 0$ and $0 \leq i \leq q$ the \emph{$i$th face} of $\sigma$, denoted by
+$\sigma^{(i)}$, is defined to be the singular $(q - 1)$-simplex of $X$ which is the
+composite
+\[
+  \sigma^{(i)}=\sigma\circ e_q^i\colon\Delta^{q-1}\to\Delta^q\to X
+\]
+\leavevmode\SpanSource{177}%
+It follows from \SpanPendingLink{item:4.1.3}{statement 3} that
+
+\SpanItem{4}{item:4.1.4}{}
+\emph{If $q > 1$ and $0 \leq j < i \leq q$, then $(\sigma^{(i)})^{(j)} =
+(\sigma^{(j)})^{(i-1)}$.}\quad $\blacksquare$
+
+The \emph{singular chain complex} of $X$, denoted by
+\SpanAnchor{sym:singular-chain-complex}$\Delta(X)$, is defined to be the free
+nonnegative chain complex $\Delta(X) = \{\Delta_q(X), \partial_q\}$, where
+$\Delta_q(X)$ is the free abelian group generated by the singular $q$-simplexes of
+$X$ for $q \geq 0$ [and $\Delta_q(X) = 0$ for $q < 0$], and for $q \geq 1$,
+$\partial_q$ is defined by the equation
+\[
+  \partial_q(\sigma)=\sum_{0\le i\le q}(-1)^i\sigma^{(i)}
+\]
+This is a chain complex because $\partial_q\partial_{q + 1} = 0$ is an immediate
+consequence of \SpanPendingLink{item:4.1.4}{statement 4}. If $X$ is empty,
+$\Delta_q(X) = 0$ for all $q$.
+
+If $f \colon X \to Y$ is continuous, there is a chain map
+\[
+  \Delta(f)\colon\Delta(X)\to\Delta(Y)
+\]
+defined by $\Delta(f)(\sigma) = f\circ\sigma$ for a singular $q$-simplex
+$\sigma\colon \Delta^{q} \to X$. Then $\Delta(f)$ is a chain map, and we have the
+following result.
+
+\SpanItem{5}{item:4.1.5}{Theorem}
+\emph{There is a covariant functor $\Delta$ from the category of topological spaces
+to the category of chain complexes which assigns to $X$ its singular chain complex
+$\Delta(X)$.}\quad $\blacksquare$
+
+The composite of the functor $\Delta$ and the homology functor is a covariant
+functor, called the \emph{singular homology functor}, from the category of
+topological spaces to the category of graded groups. To a space $X$ it assigns the
+graded group $H(X) = \{H_q(X) = H_q(\Delta(X))\}$ and to a map $f\colon X\to Y$ it
+assigns the homomorphism
+\[
+  f_*\colon H(X)\to H(Y)
+\]
+of degree 0 induced by $\Delta(f)\colon\Delta(X)\to\Delta(Y)$. $H_{q}(X)$ is called
+the \emph{$q$th singular homology group of $X$}. If $A$ is a subspace of $X$ and
+$i\colon A\subset X$, then the map $\Delta(i)\colon\Delta(A)\to\Delta(X)$ is a
+monomorphism by means of which we identify $\Delta(A)$ with a subcomplex of
+$\Delta(X)$.
+
+The category of chain complexes has arbitrary sums and products of indexed
+collections. That is, if $\{C^j\}_{j \in J}$ is an indexed collection of chain
+complexes, there is a \emph{sum chain complex} $\bigoplus C^j$ and a \emph{product
+chain complex} $\SpanProduct C^j$ in which $(\bigoplus C^j)_q = \bigoplus C^j_q$
+and $(\SpanProduct C^j)_q = \SpanProduct C^j_q$ for every $q$. It follows that
+$Z_q(\bigoplus C^j) = \bigoplus Z_q(C^j)$ and $B_q(\bigoplus C^j) = \bigoplus
+B_q(C^j)$ and $Z_q(\SpanProduct C^j) = \SpanProduct Z_q(C^j)$ and $B_q(\SpanProduct
+C^j) = \SpanProduct B_q(C^j)$ for all $q$. Therefore $H(\bigoplus C^j) = \bigoplus
+H(C^j)$ and $H(\SpanProduct C^j) = \SpanProduct H(C^j)$.
+
+\SpanItem{6}{item:4.1.6}{Theorem}
+\emph{On the category of chain complexes the homology functor commutes with sums
+and with products.}\quad $\blacksquare$
+
+The category of chain complexes also has direct and inverse limits (whose  $q$th
+chain groups are appropriate limits of the  $q$th chain groups of the factors).
+
+\SpanSource{178}%
+\SpanItem{7}{item:4.1.7}{Theorem}
+\emph{The homology functor commutes with direct limits.}
+
+\noindent\textbf{\textsc{Proof}}\quad
+Let $\{C^{\alpha},\tau_{\alpha}^{\beta}\}$ be a direct system of chain complexes
+and let $\{C,i_{\alpha}\}$ be the direct limit of this system (that is,
+$i_{\alpha}: C^{\alpha} \to C$, and if $\alpha \leq \beta$, then $i_{\alpha} =
+i_{\beta} \circ \tau_{\alpha}^{\beta}: C^{\alpha} \to C^{\beta} \to C$). Then
+$\{H(C^{\alpha}),\tau_{\alpha*}^{\beta}\}$ is a direct system of graded groups, and
+we show that $\{H(C),i_{\alpha*}\}$ is the direct limit of this system.
+
+We show that \SpanPendingLink{item:0.1.3}{1.3\textit{a}} of the Introduction is
+satisfied. Let $\{z\} \in H_q(C)$. Then $z = i_{\alpha}c^{\alpha}$ for some
+$c^\alpha \in (C^\alpha)_q$. Since
+\[
+  0=\partial_qz=\partial_qi_\alpha c^\alpha=i_\alpha\partial_q^\alpha c^\alpha
+\]
+there is $\beta$ with $\alpha \leq \beta$ such that
+$\tau_{\alpha}^{\beta}\partial_q^\alpha c^{\alpha} = 0$. Then
+$\tau_{\alpha}^{\beta}c^{\alpha}$ is a cycle of $(C^{\beta})_q$ and
+$i_{\beta}\tau_{\alpha}^{\beta}c^{\alpha} = i_{\alpha}c^{\alpha} = z$. Therefore
+$i_{\beta*}\{\tau_{\alpha}^{\beta}c^{\alpha}\} = \{z\}$.
+
+We show that \SpanPendingLink{item:0.1.3}{1.3\textit{b}} of the Introduction is
+also satisfied. Because we are dealing with the direct limit of groups, it suffices
+to show that if $\{z^{\alpha}\} \in H_{q}(C^{\alpha})$ is in the kernel of
+$i_{\alpha*}$, then there is $\gamma$ with $\alpha \leq \gamma$ such that
+$\{z^{\alpha}\}$ is in the kernel of $\tau_{\alpha*}^{\gamma}$. If
+$i_{\alpha*}\{z^{\alpha}\} = 0$, then $i_{\alpha}z^{\alpha} = \partial_{q+1}c$ for
+some $c \in C_{q+1}$. Because $c = i_{\beta}c^{\beta}$ for some $\beta$, we have
+$i_{\alpha}z^{\alpha} = i_{\beta}\partial_{q+1}^{\beta}c^{\beta}$. Choose $\gamma'$
+so that $\alpha, \beta \leq \gamma'$. Then
+$i_{\gamma'}(\tau_{\alpha}^{\gamma'}z^{\alpha} -
+\tau_{\beta}^{\gamma'}\partial_{q+1}^{\beta}c^{\beta}) = 0$. Therefore there is
+$\gamma$ with $\gamma' \leq \gamma$ such that
+$\tau_{\gamma'}^\gamma(\tau_{\alpha}^{\gamma'}z^{\alpha} -
+\tau_{\beta}^{\gamma'}\partial_{q+1}^{\beta}c^{\beta}) = 0$. Then
+$\tau_{\alpha}^{\gamma}z^{\alpha} =
+\partial_{q+1}^{\gamma}(\tau_{\beta}^{\gamma}c^{\beta})$, so
+$\tau_{\alpha*}^{\gamma}\{z^{\alpha}\} = 0$.\quad $\blacksquare$
+
+It is false that the homology functor commutes with inverse limits. We present an
+example to show this.
+
+\SpanItem{8}{item:4.1.8}{Example}
+For any integer $n \geq 1$ let $C_n$ be the chain complex with $(C_n)_q = 0$ if $q
+\neq 0$ or 1 and $(C_n)_1 \xrightarrow{(\partial_n)_1} (C_n)_0$ equal to
+$\mathbf{Z} \to \mathbf{Z}$, where the homomorphism is multiplication by 2. For
+each $n$ let $\tau^n\colon C_{n+1} \to C_n$ be the chain map which is
+multiplication by 3 on each chain group, and for $n \leq m$ define $\tau_n^m\colon
+C_m \to C_n$ to be the composite $\tau_n^m = \tau^n\tau^{n+1} \cdots \tau^{m-1}$.
+Then $\{C_n, \tau_n^m\}$ is an inverse system whose inverse limit is the trivial
+chain complex. Therefore $H_q(\lim_{\leftarrow}\{C_n, \tau_n^m\}) = 0$ for all $q$.
+However, $H_0(C_n) = \mathbf{Z}_2$ for all $n$ and $\tau_{n*}^m\colon H_0(C_m)
+\approx H_0(C_n)$ for all $n \leq m$. Therefore $\lim_{\leftarrow}\{H_0(C_n),
+\tau_{n*}^m\} \approx \mathbf{Z}_2$.

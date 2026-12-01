@@ -1,0 +1,465 @@
+% Source physical 209 at §7 through 215 above §8.
+\SpanSection{7}{sec:4.7}{Some applications of homology}
+
+In this section we use homology for some of the applications mentioned
+earlier. We shall show that euclidean spaces of different dimensions
+are not homeomorphic, and also that $S^n$ is not a retract of $E^{n+1}$
+(which is easily seen to be equivalent to the Brouwer fixed-point
+theorem). This leads to the general consideration of fixed points of
+maps, and we prove the Lefschetz fixed-point theorem. Finally, we
+shall consider separation properties of the sphere. Proofs are given
+of Brouwer's generalization of the Jordan curve theorem and of the
+invariance of domain.
+
+\SpanItem{1}{item:4.7.1}{Theorem}
+\emph{If $n\ne m$, $S^n$ and $S^m$ are not of the same homotopy type.}
+
+\noindent\textbf{\scshape Proof}\quad
+By \SpanPendingLink{item:4.6.6}{theorem 4.6.6}, $\tilde H_n(S^n)\ne0$
+and $\tilde H_n(S^m)=0$.\nobreak\quad$\blacksquare$
+
+\SpanItem{2}{item:4.7.2}{Corollary}
+\emph{If $n\ne m$, $\mathbf R^n$ and $\mathbf R^m$ are not homeomorphic.}
+
+\noindent\textbf{\scshape Proof}\quad
+If $\mathbf R^n$ and $\mathbf R^m$ were homeomorphic, their one-point
+compactifications $S^n$ and $S^m$ would also be homeomorphic, in
+contradiction to \SpanPendingLink{item:4.7.1}{theorem 1}.
+\nobreak\quad$\blacksquare$
+
+In \SpanPendingLink{item:4.7.2}{corollary 2} both $\mathbf R^n$ and
+$\mathbf R^m$ are contractible. Therefore they have the same homotopy
+type and cannot be distinguished by their homology groups. To
+distinguish them it was necessary to consider associated spaces
+having nonisomorphic homology. We chose to consider their one-point
+compactifications, but another proof could have been based on the
+fact that $\mathbf R^n$ minus a point has the same homotopy type
+as $S^{n-1}$.
+
+These two results are applications of homology to the problem of
+classifying spaces up to topological equivalence. Our next
+application is to an extension problem.
+
+\SpanItem{3}{item:4.7.3}{Lemma}
+\emph{Let $(X,A)$ be a pair such that $A$ is a retract of $X$. Then}
+\[
+ H(X)\approx H(A)\oplus H(X,A)
+\]
+
+\noindent\textbf{\scshape Proof}\quad
+Given $i\colon A\subset X$ and $j\colon(X,\varnothing)\subset(X,A)$
+and a retraction $r\colon X\to A$, then $ri=1_A$. Therefore
+$r_*i_*=1_{H(A)}$ and $i_*$ is a monomorphism of $H(A)$ onto a
+direct summand of $H(X)$. The other summand is the kernel of $r_*$.
+From the exactness of the homology sequence of $(X,A)$
+\[
+ \cdots\to H_q(X,A)\xrightarrow{\partial_*}H_{q-1}(A)
+ \xrightarrow{i_*}H_{q-1}(X)\xrightarrow{j_*}H_{q-1}(X,A)
+ \xrightarrow{\partial_*}\cdots
+\]
+\SpanSource{210}because $\ker i_*=0$, $\partial_*$ is the trivial map.
+Therefore $j_*$ is an epimorphism. Since $\ker j_*=\operatorname{im}i_*$,
+$j_*$ induces an isomorphism of $\ker r_*$ onto $H(X,A)$.
+\nobreak\quad$\blacksquare$
+
+Note that \SpanPendingLink{item:4.7.3}{lemma 3} is still valid if $A$
+is a weak retract of $X$.
+
+\SpanItem{4}{item:4.7.4}{Corollary}
+\emph{For $n\geq0$, $S^n$ is not a retract of $E^{n+1}$.}
+
+\noindent\textbf{\scshape Proof}\quad
+By \SpanPendingLink{item:4.6.6}{theorem 4.6.6}, $\tilde H_n(S^n)\ne0$,
+but because $E^{n+1}$ is contractible, $\tilde H_n(E^{n+1})=0$.
+Therefore $H(S^n)$ is not isomorphic to a direct summand of
+$H(E^{n+1})$.\nobreak\quad$\blacksquare$
+
+This implies the following \emph{Brouwer fixed-point theorem}.
+
+\SpanItem{5}{item:4.7.5}{Theorem}
+\emph{For $n\geq0$ every continuous map from $E^n$ to itself has
+a fixed point.}
+
+\noindent\textbf{\scshape Proof}\quad
+For $n=0$ there is nothing to prove. For $n>0$ let
+$f\colon E^n\to E^n$ be continuous. If $f$ has no fixed point,
+define a map $g\colon E^n\to S^{n-1}$ by $g(x)$ equal to the unique
+point of $S^{n-1}$ on the ray from $f(x)$ to $x$, as shown in the
+figure.\SpanAnchor{fig:4.7.brouwer-rays}
+\begin{center}
+\begin{tikzpicture}
+ \draw (0,0) circle[radius=1.64cm];
+ \coordinate (f1) at (-.01,.97);
+ \coordinate (g1) at (192:1.64);
+ \path (f1)--coordinate[pos=.48] (x1)(g1);
+ \coordinate (f2) at (.54,.01);
+ \coordinate (g2) at (285:1.64);
+ \path (f2)--coordinate[pos=.55] (x2)(g2);
+ \draw[dashed,->] (f1)--(g1);
+ \draw[dashed,->] (f2)--(g2);
+ \fill (f1) circle[radius=1.15pt] node[right] {$f(x)$};
+ \fill (x1) circle[radius=1.15pt] node[below right,inner sep=1.1pt] {$x$};
+ \fill (f2) circle[radius=1.15pt] node[right] {$f(x)$};
+ \fill (x2) circle[radius=1.15pt] node[right] {$x$};
+ \node[below left,inner sep=1.4pt] at (g1) {$g(x)$};
+ \node[below] at (g2) {$g(x)$};
+\end{tikzpicture}
+\end{center}
+\noindent Then $g$ is a retraction from $E^n$ to $S^{n-1}$, in
+contradiction to \SpanPendingLink{item:4.7.4}{corollary 4}.
+\nobreak\quad$\blacksquare$
+
+We have, in fact, proved that \SpanPendingLink{item:4.7.4}{corollary 4}
+implies \SpanPendingLink{item:4.7.5}{theorem 5}. The converse is also
+true, for if $r\colon E^{n+1}\to S^n$ were a retraction, the map
+$f\colon E^{n+1}\to E^{n+1}$ defined by $f(x)=-r(x)$ would have no
+fixed points.
+
+There is an interesting generalization of
+\SpanPendingLink{item:4.7.5}{theorem 5} which contains a criterion for
+showing that a certain map from $X$ to itself has a fixed point even
+if not every map of $X$ to itself has fixed points. This
+generalization also illustrates another type of application of
+homology in that it is based on an algebraic count of the number
+of fixed points, the algebraic count being formulated in homological
+terms. This type of application of homology occurs frequently.
+Generally it involves a set of singularities of $X$ of a certain type
+(for example, the set of fixed points of a map $X\to X$, the set of
+discontinuities of a function $X\to Y$, the set of self-intersections
+of a local homeomorphism $X\to\mathbf R^n$, etc.) and measures the
+singular set by means of a homology class associated to it.
+
+Let $C$ be a finitely generated graded group and let $h\colon C\to C$
+be an endomorphism of $C$ of degree $0$. The \emph{Lefschetz number}
+$\lambda(h)$ is defined by the formula
+\[
+ \lambda(h)=\textstyle\sum(-1)^q\operatorname{Tr}(h_q)
+\]
+\SpanSource{211}where $h_q\colon C_q\to C_q$ is the endomorphism defined by
+$h$ in degree $q$. The following \emph{Hopf trace formula} equates the
+Lefschetz numbers of a chain map and its induced homology homomorphism.
+
+\SpanItem{6}{item:4.7.6}{Theorem}
+\emph{Let $C$ be a finitely generated chain complex and let
+$\tau\colon C\to C$ be a chain map. Then}
+\[
+ \lambda(\tau)=\lambda(\tau_*)
+\]
+
+\noindent\textbf{\scshape Proof}\quad
+The proof is similar to the proof of the corresponding statement
+about the Euler characteristic
+(\SpanPendingLink{item:4.3.14}{theorem 4.3.14}), the Euler characteristic
+being the Lefschetz number of the identity map, with
+\SpanPendingLink{item:0.4.13}{theorem 4.13} of the Introduction used
+in place of \SpanPendingLink{item:0.4.12}{theorem 4.12}. Details are
+left to the reader.\nobreak\quad$\blacksquare$
+
+Let $f\colon X\to X$ be a map, where $X$ has finitely generated
+homology. The \emph{Lefschetz number of $f$}, denoted by $\lambda(f)$,
+is defined to be the Lefschetz number of the homomorphism
+$f_*\colon H(X)\to H(X)$ induced by $f$. It counts the algebraic
+number of fixed homology classes of $f_*$. The following
+\emph{Lefschetz fixed-point theorem} shows that $\lambda(f)\ne0$
+is a sufficient condition for $f$ to have a fixed point.
+
+\SpanItem{7}{item:4.7.7}{Theorem}
+\emph{Let $X$ be a compact polyhedron and let $f\colon X\to X$ be a
+map. If $\lambda(f)\ne0$, then $f$ has a fixed point.}
+
+\noindent\textbf{\scshape Proof}\quad
+We assume that $f$ has no fixed point and prove $\lambda(f)=0$.
+Without loss of generality, we may assume $X=|L|$ for some finite
+simplicial complex $L$. Because $|L|$ is a compact metric space,
+if $f$ has no fixed point, there is $a>0$ such that
+$d(\alpha,f(\alpha))\geq a$ for all $\alpha\in|L|$. Let $K$ be a
+subdivision of $L$ with mesh $K<a/3$ and let $K'$ be a subdivision
+of $K$ for which there exists a simplicial map $\varphi\colon K'\to K$
+which is a simplicial approximation to $f\colon|K|\to|K|$.
+Since $|\varphi|(\alpha)$ and $f(\alpha)$ belong to some simplex of
+$K$, $d(|\varphi|(\alpha),f(\alpha))<a/3$ for $\alpha\in|K|$.
+If $s$ is any simplex of $K$, $|s|$ is disjoint from
+$|\varphi|(|s|)$, for if $\alpha\in|s|$ is equal to
+$|\varphi|(\beta)$ for $\beta\in|s|$, then
+\[
+ d(\beta,f(\beta))\leq d(\beta,\alpha)+d(|\varphi|(\beta),f(\beta))<2a/3
+\]
+in contradiction to the choice of $a$.
+
+Let $\tau\colon C(K)\to C(K')$ be a subdivision chain map (which exists,
+by \SpanPendingLink{item:4.6.13}{theorem 4.6.13}). Then
+$C(\varphi)\tau\colon C(K)\to C(K)$ is a chain map. If $\sigma$ is
+an oriented $q$-simplex on a $q$-simplex $s$ of $K$, then
+$C(\varphi)\tau(\sigma)$ is a $q$-chain on the largest subcomplex of
+$K$ disjoint from $s$. Therefore $C(\varphi)\tau(\sigma)$ is a
+$q$-chain having coefficient $0$ on $\sigma$. Since this is so for
+every $\sigma$, all the coefficients summed in forming
+$\operatorname{Tr}(C(\varphi)\tau)_q$ are zero and
+$\operatorname{Tr}((C(\varphi)\tau)_q)=0$ for all $q$, which implies
+$\lambda(C(\varphi)\tau)=0$. By \SpanPendingLink{item:4.7.6}{theorem 6},
+$\lambda((C(\varphi)\tau)_*)=0$. Let $\varphi'\colon K'\to K$ be a
+simplicial approximation to the identity map $|K'|\subset|K|$.
+There is a commutative diagram\SpanAnchor{diag:4.7.lefschetz}
+\[
+\begin{tikzcd}[column sep=large,row sep=1.5em]
+ H(K) & H(K')\arrow[l,"\varphi'_*"']\arrow[r,"\varphi_*"] & H(K)\\
+ H(\Delta(K))\arrow[u,"\approx"']\arrow[d,"\approx"]
+  & H(\Delta(K'))\arrow[l,"\Delta(\varphi')_*"']
+     \arrow[r,"\Delta(\varphi)_*"]\arrow[u,"\approx"']\arrow[d,"\approx"]
+  & H(\Delta(K))\arrow[u,"\approx"']\arrow[d,"\approx"]\\
+ H(\lvert K\rvert)& H(\lvert K\rvert)
+ \arrow[l,"\lvert\varphi'\rvert_*=1"']
+ \arrow[r,"\lvert\varphi\rvert_*=f_*"] &H(\lvert K\rvert)
+\end{tikzcd}
+\]
+\SpanSource{212}from which it follows that
+\[
+ \lambda(f_*)=\lambda(|\varphi|_*(|\varphi'|_*)^{-1})
+   =\lambda(\varphi_*(\varphi'_*)^{-1})
+\]
+By \SpanPendingLink{item:4.6.13}{theorem 4.6.13},
+$(\varphi'_*)^{-1}=\tau_*$ and
+$\lambda(\varphi_*(\varphi'_*)^{-1})=\lambda(\varphi_*\tau_*)
+=\lambda([C(\varphi)\tau]_*)$. Therefore $\lambda(f)=0$.
+\nobreak\quad$\blacksquare$
+
+This yields the following generalization of the Brouwer fixed-point
+theorem.
+
+\SpanItem{8}{item:4.7.8}{Corollary}
+\emph{Every continuous map from a compact contractible polyhedron
+to itself has a fixed point.}
+
+\noindent\textbf{\scshape Proof}\quad
+If $X$ is contractible, $\tilde H(X)=0$, and for any $f\colon X\to X$,
+$\lambda(f)=1$ [because $f_*$ is the identity map on
+$H_0(X)\approx\mathbf Z$].\nobreak\quad$\blacksquare$
+
+\noindent This result is false for noncompact polyhedra. In fact,
+$\mathbf R$ is a contractible polyhedron and any translation
+different from $1_{\mathbf R}$ fails to have a fixed point.
+
+Given a continuous map $f\colon S^n\to S^n$, the \emph{degree of $f$}
+is the unique integer $\deg f$ such that
+\[
+ f_*(z)=(\deg f)z\qquad z\in\tilde H_n(S^n)
+\]
+The following fact is obvious.
+
+\SpanItem{9}{item:4.7.9}{}
+\emph{For any map $f\colon S^n\to S^n$,
+$\lambda(f)=1+(-1)^n\deg f$.}\nobreak\quad$\blacksquare$
+
+Since the antipodal map $S^n\to S^n$ has no fixed points, the next
+result follows from \SpanPendingLink{item:4.7.7}{theorem 7} and
+\SpanPendingLink{item:4.7.9}{statement 9}.
+
+\SpanItem{10}{item:4.7.10}{Corollary}
+\emph{The antipodal map of $S^n$ has degree $(-1)^{n+1}$.}
+\nobreak\quad$\blacksquare$
+
+\SpanItem{11}{item:4.7.11}{Corollary}
+\emph{If $n$ is even, there is no continuous map $f\colon S^n\to S^n$
+such that $x$ and $f(x)$ are orthogonal for all $x\in S^n$.}
+
+\noindent\textbf{\scshape Proof}\quad
+Assume that such a map exists. Then a homotopy $F\colon f\simeq1_{S^n}$
+is defined by
+\[
+ F(x,t)=\frac{(1-t)f(x)+tx}{\lVert(1-t)f(x)+tx\rVert}
+\]
+This is well-defined, because the condition that $x$ and $f(x)$ be
+orthogonal implies $\lVert(1-t)f(x)+tx\rVert^2=(1-t)^2+t^2\ne0$ for
+$0\le t\le1$. Since $f\simeq1_{S^n}$, $\lambda(f)=\lambda(1_{S^n})
+=1+(-1)^n\ne0$. Hence, by \SpanPendingLink{item:4.7.7}{theorem 7},
+$f$ must have a fixed point, in contradiction to the orthogonality
+of $x$ and $f(x)$ for all $x$.\nobreak\quad$\blacksquare$
+
+This last result is equivalent to the statement that an
+even-dimensional sphere $S^n$ has no continuous tangent vector field
+which is nonzero everywhere on $S^n$. For odd $n$ such vector fields
+do exist because the map $f\colon S^{2m-1}\to S^{2m-1}$ defined by
+\[
+ f(x_1,\ldots,x_{2m})=(-x_2,x_1,\ldots,-x_{2m},x_{2m-1})
+\]
+is continuous and has the property that $x$ and $f(x)$ are
+orthogonal for all $x$.
+
+\SpanSource{213}
+Instead of considering vector fields, we consider one-parameter
+groups of homeomorphisms. A \emph{flow} on $X$ is a continuous map
+\[
+ \psi\colon\mathbf R\times X\to X
+\]
+such that
+\begin{SpanLetterList}
+\item $\psi(t_1+t_2,x)=\psi(t_1,\psi(t_2,x))$\qquad
+ $t_1,t_2\in\mathbf R$; $x\in X$
+\item $\psi(0,x)=x$\qquad $x\in X$
+\end{SpanLetterList}
+For $t\in\mathbf R$ let $\psi_t\colon X\to X$ be defined by
+$\psi_t(x)=\psi(t,x)$. Then (a) and (b) imply $\psi_{-t}=(\psi_t)^{-1}$,
+and so $\psi_t$ is a homeomorphism of $X$ for all $t\in\mathbf R$.
+A \emph{fixed point of the flow} is a point $x_0\in X$ such that
+$\psi(t,x_0)=x_0$ for all $t\in\mathbf R$.
+
+\SpanItem{12}{item:4.7.12}{Theorem}
+\emph{If $X$ is a compact polyhedron with $\chi(X)\ne0$, then any
+flow on $X$ has a fixed point.}
+
+\noindent\textbf{\scshape Proof}\quad
+Each $\psi_t$ is homotopic to $1_X$ [by the homotopy
+$F\colon X\times I\to X$ defined by $F(x,t')=\psi((1-t')t,x)$].
+Therefore
+\[
+ \lambda(\psi_t)=\lambda(1_X)=\chi(X)\ne0
+\]
+Hence, by \SpanPendingLink{item:4.7.7}{theorem 7}, each $\psi_t$ has
+fixed points. For $n\geq1$ let $A_n$ be the closed subset of $X$
+consisting of the fixed points of $\psi_{1/2^n}$. Then
+$A_{n+1}\subset A_n$, and $\{A_n\}$ is a decreasing sequence of
+nonempty closed subsets of the compact space $X$. Let
+$F=\bigcap A_n$. Then $F$ is nonempty, and any point of $F$ is
+fixed under $\psi_t$ for all $t$ of the form $1/2^n$ for $n\geq1$.
+This implies that each point of $F$ is fixed under $\psi_t$ for all
+dyadic rationals $t=m/2^n$. Since the dyadic rationals are dense in
+$\mathbf R$, each point of $F$ is fixed under $\psi_t$ for all $t$.
+\nobreak\quad$\blacksquare$
+
+We now turn our attention to separation properties of the sphere.
+
+\SpanItem{13}{item:4.7.13}{Lemma}
+\emph{If $A\subset S^n$ is homeomorphic to $I^k$ for $0\le k\le n$,
+then $\tilde H(S^n-A)=0$.}
+
+\noindent\textbf{\scshape Proof}\quad
+We prove this by induction on $k$. If $k=0$, then $A$ is a point
+and $S^n-A$ is homeomorphic to $\mathbf R^n$. Therefore
+$\tilde H(S^n-A)=0$.
+
+Assume the result for $k<m$, where $m\geq1$, and let $A$ be
+homeomorphic to $I^m$. Regard $A$ as being homeomorphic to $B\times I$,
+where $B$ is homeomorphic to $I^{m-1}$, by a homeomorphism
+$h\colon B\times I\to A$. Let $A'=h(B\times[0,\tfrac12])$ and
+$A''=h(B\times[\tfrac12,1])$. Then $A=A'\cup A''$ and $A'\cap A''$
+is homeomorphic to $B\times\tfrac12$. By the inductive assumption,
+$\tilde H(S^n-(A'\cap A''))=0$. Because $S^n-A'$ and $S^n-A''$ are
+open sets, they are excisive and from the exactness of the
+corresponding reduced Mayer-Vietoris sequence
+\[
+ i_*\colon\tilde H_q(S^n-A)\approx
+ \tilde H_q(S^n-A')\oplus\tilde H_q(S^n-A'')
+\]
+If $z\in\tilde H_q(S^n-A)$ is nonzero, then either
+$i'_*z\ne0$ in $\tilde H_q(S^n-A')$ or $i''_*z\ne0$ in
+$\tilde H_q(S^n-A'')$, where $i'\colon S^n-A\subset S^n-A'$ and
+$i''\colon S^n-A\subset S^n-A''$. Assume $i'_*z\ne0$. We repeat
+the argument for $A'$ and thus obtain a sequence of sets
+\SpanSource{214}
+\[
+ A\supset A_1\supset A_2\supset\cdots
+\]
+such that
+\begin{SpanLetterList}
+\item The inclusion $S^n-A\subset S^n-A_j$ maps $z$ into a nonzero
+ element of $\tilde H_q(S^n-A_j)$.
+\item $\bigcap A_i$ is homeomorphic to $I^{m-1}$.
+\end{SpanLetterList}
+
+Because every compact subset of $S^n-\bigcap A_i$ is contained
+in $S^n-A_j$ for some $j$, it follows from
+\SpanPendingLink{item:4.4.6}{theorem 4.4.6} that
+$\tilde H_q(S^n-\bigcap A_i)\approx
+\varinjlim\{\tilde H_q(S^n-A_j)\}$. This is a contradiction because,
+by condition (a), the element $z$ determines a nonzero element of
+$\varinjlim\{\tilde H_q(S^n-A_j)\}$, but by condition (b) and the
+inductive assumption, $\tilde H_q(S^n-\bigcap A_i)=0$.
+\nobreak\quad$\blacksquare$
+
+\SpanItem{14}{item:4.7.14}{Corollary}
+\emph{Let $B$ be a subset of $S^n$ which is homeomorphic to $S^k$
+for $0\le k\le n-1$. Then}
+\[
+ \tilde H_q(S^n-B)\approx
+ \begin{cases}
+ 0 & q\ne n-k-1\\
+ \mathbf Z & q=n-k-1
+ \end{cases}
+\]
+
+\noindent\textbf{\scshape Proof}\quad
+We use induction on $k$. If $k=0$, then $B$ consists of two points
+and $S^n-B$ has the same homotopy type as $S^{n-1}$. Therefore
+\[
+ \tilde H_q(S^n-B)\approx
+ \begin{cases}
+ 0 & q\ne n-1\\
+ \mathbf Z & q=n-1
+ \end{cases}
+\]
+If $k\geq1$, set $B=A_1\cup A_2$, where $A_1$ and $A_2$ are closed
+hemispheres of $S^k$ and assume the result valid for $k-1$.
+Then $A_1$ and $A_2$ are homeomorphic to $I^k$ and $A_1\cap A_2$
+is homeomorphic to $S^{k-1}$. Because $S^n-A_1$ and $S^n-A_2$
+are open, $\{S^n-A_1,S^n-A_2\}$ is an excisive couple, and there
+is an exact reduced Mayer-Vietoris sequence
+\[
+ \begin{split}
+ &{}\to \tilde H_{q+1}(S^n-A_1)\oplus\tilde H_{q+1}(S^n-A_2)
+       \to\tilde H_{q+1}(S^n-(A_1\cap A_2))\to\\
+ &\qquad\tilde H_q(S^n-B)\to
+       \tilde H_q(S^n-A_1)\oplus\tilde H_q(S^n-A_2)\to
+ \end{split}
+\]
+By \SpanPendingLink{item:4.7.13}{lemma 13}, the groups at the ends
+vanish. The result then follows from the inductive assumption.
+\nobreak\quad$\blacksquare$
+
+For the special case of an $(n-1)$-sphere imbedded in $S^n$, we
+obtain the following \emph{Jordan-Brouwer separation theorem}.
+
+\SpanItem{15}{item:4.7.15}{Theorem}
+\emph{An $(n-1)$-sphere imbedded in $S^n$ separates $S^n$ into two
+components of which it is their common boundary.}
+
+\noindent\textbf{\scshape Proof}\quad
+If $B\subset S^n$ is homeomorphic to $S^{n-1}$, then
+$\tilde H_0(S^n-B)\approx\mathbf Z$, by
+\SpanPendingLink{item:4.7.14}{corollary 14}. Therefore $S^n-B$
+consists of two path components. Since $S^n-B$ is an open subset
+of $S^n$, it is locally path connected and its path components
+$U$ and $V$, say, are its components.
+
+Clearly, $B$ contains the boundary of $U$ and of $V$. To prove
+$B\subset\bar U\cap\bar V$, let $x\in B$ and let $N$ be a
+neighborhood of $x$ in $S^n$. Let $A\subset B\cap N$ be a subset
+such that $B-A$, is homeomorphic to $I^{n-1}$. Then
+$\tilde H(S^n-(B-A))=0$, by \SpanPendingLink{item:4.7.13}{lemma 13},
+so $S^n-(B-A)$ is path connected. If $p\in U$ and $q\in V$, there
+is a \SpanSource{215}path $\omega$ in $S^n-(B-A)$ from $p$ to $q$.
+Because $p$ and $q$ are in different path components of $S^n-B$,
+$\omega$ meets $A$. Therefore $A$ contains a point of $\bar U$ and
+a point of $\bar V$. Hence $N$ meets $\bar U$ and $\bar V$, and
+$x\in\bar U\cap\bar V$.\nobreak\quad$\blacksquare$
+
+A related result is the following
+\emph{Brouwer theorem on the invariance of domain}.
+
+\SpanItem{16}{item:4.7.16}{Theorem}
+\emph{If $U$ and $V$ are homeomorphic subsets of $S^n$ and $U$ is
+open in $S^n$, then $V$ is open in $S^n$.}
+
+\noindent\textbf{\scshape Proof}\quad
+Let $h\colon U\to V$ be a homeomorphism and let $h(x)=y$. Let $A$
+be a neighborhood of $x$ in $U$ that is homeomorphic to $I^n$ and
+with boundary $B$ homeomorphic to $S^{n-1}$. Let $A'=h(A)\subset V$
+and let $B'=h(B)$. By \SpanPendingLink{item:4.7.13}{lemma 13},
+$S^n-A'$ is connected, and by \SpanPendingLink{item:4.7.15}{theorem 15},
+$S^n-B'$ has two components. Because
+\[
+ S^n-B'=(S^n-A')\cup(A'-B')
+\]
+and $S^n-A'$ and $A'-B'$ are connected, they are the components of
+$S^n-B'$. Therefore $A'-B'$ is an open subset of $S^n$. Since
+$y\in A'-B'\subset V$ and $y$ was arbitrary, $V$ is open in $S^n$.
+\nobreak\quad$\blacksquare$

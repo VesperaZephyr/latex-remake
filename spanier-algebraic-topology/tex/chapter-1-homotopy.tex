@@ -1,0 +1,357 @@
+\SpanSection{3}{sec:1.3}{Homotopy}
+
+The problem of classifying topological spaces and continuous maps up to
+topological equivalence does not seem to be amenable to attack directly by
+computable algebraic functors, as described in \SpanPendingLink{sec:1.2}{Sec. 1.2}.
+Many of the computable functors, because they are computable, are invariant
+under continuous deformation. Therefore they cannot distinguish between
+spaces (or maps) that can be continuously deformed from one to the other; the
+most that can be hoped for from such functors is that they characterize the
+space (or map) up to continuous deformation.
+
+The intuitive concept of a continuous deformation will be made precise in
+this section in the concept of homotopy. This leads to the homotopy category
+which is fundamental for algebraic topology. Its objects are topological
+spaces and its morphisms are equivalence classes of continuous maps (two
+maps being equivalent if one can be continuously deformed into the other).
+For technical reasons we consider not just the homotopy category of
+topological spaces, but rather the larger homotopy category of pairs.
+
+A \emph{topological pair} $(X,A)$ consists of a topological space $X$ and a
+subspace $A\subset X$. If $A$ is empty, denoted by $\varnothing$, we shall not
+distinguish between the pair $(X,\varnothing)$ and the space $X$. A
+\emph{subpair} $(X',A')\subset(X,A)$ consists of a pair with $X'\subset X$ and
+$A'\subset A$. A \emph{map} $f\colon(X,A)\to(Y,B)$ between pairs is a continuous
+function $f$ from $X$ to $Y$ such that $f(A)\subset B$, and as in
+\hyperref[sec:1.1]{Sec. 1.1}, there is \SpanSource{39}a category of topological
+pairs and maps between them which contains as full subcategories the
+category of topological spaces and continuous maps, as well as the category
+of pointed topological spaces and continuous maps.
+
+Given a pair $(X,A)$, we let $(X,A)\times I$ denote the pair $(X\times I,A\times I)$.
+Let $X'\subset X$ and suppose that $f_0,f_1\colon(X,A)\to(Y,B)$ agree on $X'$
+(that is, $f_0\mid X'=f_1\mid X'$). Then $f_0$ is
+\emph{homotopic to $f_1$ relative to $X'$}, denoted by $f_0\simeq f_1\;\mathrm{rel}\;X'$,
+if there exists a map
+\[
+  F\colon(X,A)\times I\to(Y,B)
+\]
+such that $F(x,0)=f_0(x)$ and $F(x,1)=f_1(x)$ for $x\in X$ and
+$F(x,t)=f_0(x)$ for $x\in X'$ and $t\in I$. Such a map $F$ is called a
+\SpanAnchor{idx:homotopy}\emph{homotopy relative to $X'$} from $f_0$ to $f_1$ and is denoted by
+$F\colon f_0\simeq f_1\;\mathrm{rel}\;X'$. If $X'=\varnothing$, we omit the
+phrase ``relative to $\varnothing$.'' Clearly, $f_0\simeq f_1\;\mathrm{rel}\;X'$
+implies $f_0\simeq f_1\;\mathrm{rel}\;X''$ for any $X''\subset X'$. A map
+from $X$ to $Y$ is said to be \emph{null homotopic}, or \emph{inessential},
+if it is homotopic to some constant map.
+
+\begin{samepage}
+For $t\in I$ define $h_t\colon(X,A)\to(X,A)\times I$ by $h_t(x)=(x,t)$.
+If $F\colon f_0\simeq f_1\;\mathrm{rel}\;X'$, then $Fh_0=f_0$, $Fh_1=f_1$,
+and $Fh_t\mid X'=f_0\mid X'$ for all $t\in I$. Therefore the collection
+$\{Fh_t\}_{t\in I}$ is a continuous one-parameter family of maps from $(X,A)$
+to $(Y,B)$, agreeing on $X'$, which connects $f_0=Fh_0$ to $f_1=Fh_1$%
+\begingroup\interfootnotelinepenalty=10000
+\setcounter{footnote}{0}\footnote{A one-parameter family
+  $f_t\colon(X,A)\to(Y,B)$ for $t\in I$ is \emph{continuous} if $f_t(x)$ is
+  jointly continuous in $t$ and $x$, in which case the function
+  $(x,t)\to f_t(x)$ is a homotopy from $f_0$ to $f_1$. The corresponding
+  function $t\to f_t$ from $I$ to $(Y,B)^{(X,A)}$ is always continuous
+  [where $(Y,B)^{(X,A)}=\{g\colon(X,A)\to(Y,B)\}$ topologized by the compact-open
+  topology]. Conversely, in case $X$ is a locally compact Hausdorff space,
+  it follows from \hyperref[item:0.2.8]{theorem 2.8} in the Introduction that
+  for any continuous map $\varphi\colon I\to(Y,B)^{(X,A)}$ the one-parameter
+  family $\varphi(t)$ is continuous and defines a homotopy from $\varphi(0)$
+  to $\varphi(1)$.}\endgroup.
+Hence $f_0\simeq f_1\;\mathrm{rel}\;X'$ corresponds to the intuitive idea of
+continuously deforming $f_0$ into $f_1$ by maps all of which agree on $X'$.
+Note that if $f_0\simeq f_1\;\mathrm{rel}\;X'$ there will usually be many
+maps $F$ which are homotopies relative to $X'$ from $f_0$ to $f_1$ (see
+\hyperref[item:1.3.3]{example 3} below).\par
+\end{samepage}
+
+\SpanItem{1}{item:1.3.1}{Example}
+Let $X=Y=\mathbf{R}^n$ and define $f_0(x)=x$ and $f_1(x)=0$ for
+$x\in\mathbf{R}^n$ (that is, $f_0=1_{\mathbf{R}^n}$ and $f_1$ is the
+constant map of $\mathbf{R}^n$ to its origin). If
+$F\colon\mathbf{R}^n\times I\to\mathbf{R}^n$ is defined by
+\[
+  F(x,t)=(1-t)x
+\]
+then $F\colon f_0\simeq f_1\;\mathrm{rel}\;0$.
+
+\SpanItem{2}{item:1.3.2}{Example}
+Let $X=Y=I$ and define $f_0(t)=t$ and $f_1(t)=0$ for $t\in I$. If
+$F\colon I\times I\to I$ is defined by
+\[
+  F(t,t')=(1-t')t
+\]
+then $F\colon f_0\simeq f_1\;\mathrm{rel}\;0$.
+
+\SpanItem{3}{item:1.3.3}{Example}
+Let $X=Y=E^2=\{z\in\mathbf{C}\mid z=re^{i\theta},\ 0\leq r\leq 1\}$ and let
+$A=B=S^1=\{z\in\mathbf{C}\mid z=e^{i\theta}\}$. Define
+$f_0\colon(E^2,S^1)\to(E^2,S^1)$ to be the identity map and
+$f_1\colon(E^2,S^1)\to(E^2,S^1)$ to be the reflection in the origin [that is,
+$f_1(re^{i\theta})=re^{i(\theta+\pi)}$]. Define a homotopy
+$F\colon f_0\simeq f_1\;\mathrm{rel}\;0$ by
+$F(re^{i\theta},t)=re^{i(\theta+t\pi)}$. Another homotopy
+$F'\colon f_0\simeq f_1\;\mathrm{rel}\;0$ is defined by
+$F'(re^{i\theta},t)=re^{i(\theta-t\pi)}$.
+
+\SpanItem{4}{item:1.3.4}{Example}\SpanSource{40}
+Let $X$ be an arbitrary space and let $Y$ be a convex subset of $\mathbf{R}^n$.
+Let $f_0,f_1\colon X\to Y$ be maps which agree on some subspace $X'\subset X$.
+Then $f_0\simeq f_1\;\mathrm{rel}\;X'$, because the map $F\colon X\times I\to Y$
+defined by
+\[
+  F(x,t)=tf_1(x)+(1-t)f_0(x)
+\]
+is a homotopy relative to $X'$ from $f_0$ to $f_1$.
+
+\hyperref[item:1.3.4]{Example 4} is a generalization of
+\hyperref[item:1.3.1]{examples 1} and \hyperref[item:1.3.2]{2}. In
+\hyperref[item:1.3.3]{example 3} the space $E^2$ is convex, but the homotopy
+between $f_0$ and $f_1$ cannot be taken to be a particular case of the
+homotopy in \hyperref[item:1.3.4]{example 4}, because it must keep $S^1$
+mapped into itself at all stages, and $S^1$ is not convex.
+
+To define the homotopy category we need the following easy results.
+
+\SpanItem{5}{item:1.3.5}{Theorem}
+\textit{Homotopy relative to $X'$ is an equivalence relation in the set of
+maps from $(X,A)$ to $(Y,B)$.}
+
+\noindent\textsc{\textbf{Proof}}\quad
+\emph{Reflexivity.} For $f\colon(X,A)\to(Y,B)$ define
+$F\colon f\simeq f\;\mathrm{rel}\;X$ by $F(x,t)=f(x)$.
+
+\emph{Symmetry.} Given $F\colon f_0\simeq f_1\;\mathrm{rel}\;X'$, define
+$F'\colon f_1\simeq f_0\;\mathrm{rel}\;X'$ by $F'(x,t)=F(x,1-t)$.
+
+\emph{Transitivity.} Given $F\colon f_0\simeq f_1\;\mathrm{rel}\;X'$ and
+$G\colon f_1\simeq f_2\;\mathrm{rel}\;X'$, define
+$H\colon f_0\simeq f_2\;\mathrm{rel}\;X'$ by
+\[
+  H(x,t)=\begin{cases}
+    F(x,2t)&0\leq t\leq\tfrac12\\
+    G(x,2t-1)&\tfrac12\leq t\leq 1
+  \end{cases}
+\]
+Note that $H$ is continuous because its restriction to each of the closed
+sets $X\times[0,\tfrac12]$ and $X\times[\tfrac12,1]$ is continuous.\nobreak\quad $\blacksquare$
+
+It follows that the set of maps from $(X,A)$ to $(Y,B)$ is partitioned into
+disjoint equivalence classes by the relation of homotopy relative to $X'$.
+These equivalence classes are called \emph{homotopy classes relative to $X'$}.
+We use \SpanAnchor{sym:relative-homotopy}$[X,A;\,Y,B]_{X'}$ to denote this set of homotopy classes. Given
+$f\colon(X,A)\to(Y,B)$, we use $[f]_{X'}$ to denote the element of
+$[X,A;\,Y,B]_{X'}$ determined by $f$. Homotopy classes relative to the
+empty set will be denoted by omitting the subscript $X'$.
+
+\SpanItem{6}{item:1.3.6}{Theorem}
+\textit{Composites of homotopic maps are homotopic.}
+
+\noindent\textsc{\textbf{Proof}}\quad
+Let $f_0,f_1\colon(X,A)\to(Y,B)$ be homotopic relative to $X'$ and let
+$g_0,g_1\colon(Y,B)\to(Z,C)$ be homotopic relative to $Y'$, where
+$f_1(X')\subset Y'$. To show that $g_0f_0,g_1f_1\colon(X,A)\to(Z,C)$
+are homotopic relative to $X'$, let $F\colon f_0\simeq f_1\;\mathrm{rel}\;X'$
+and $G\colon g_0\simeq g_1\;\mathrm{rel}\;Y'$. Then the composite
+\[
+  (X,A)\times I\xrightarrow{F}(Y,B)\xrightarrow{g_0}(Z,C)
+\]
+is a homotopy relative to $X'$ from $g_0f_0$ to $g_0f_1$, and the composite
+\[
+  (X,A)\times I\xrightarrow{f_1\times 1}(Y,B)\times I\xrightarrow{G}(Z,C)
+\]
+is a homotopy relative to $f_1^{-1}(Y')$ from $g_0f_1$ to $g_1f_1$. Since
+$X'\subset f_1^{-1}(Y')$, we have shown that $g_0f_0\simeq g_0f_1\;\mathrm{rel}\;X'$
+and $g_0f_1\simeq g_1f_1\;\mathrm{rel}\;X'$. The result now follows from
+\hyperref[item:1.3.5]{theorem 5}.\nobreak\quad $\blacksquare$
+
+\SpanSource{41}The last result shows that there is a
+\emph{homotopy category of pairs} whose objects are topological pairs and
+whose morphisms are homotopy classes (relative to $\varnothing$). This
+category contains as full subcategories the
+\emph{homotopy category of topological spaces} (also shortened to
+\emph{homotopy category}) and the
+\emph{homotopy category of pointed topological spaces}. There is a covariant
+functor from the category of pairs and maps to the homotopy category of pairs
+whose object function is the identity map and whose mapping function sends
+a map $f$ to its homotopy class $[f]$. As pointed out at the beginning of the
+section, most of the algebraic functors we consider will be defined from the
+appropriate homotopy category. A diagram of topological pairs and maps is
+said to be \SpanAnchor{idx:homotopy-commutative-diagram}\emph{homotopy commutative} if it can be made a commutative
+diagram in the homotopy category (that is, when each map is replaced by
+its homotopy class).
+
+As in \SpanPendingLink{item:1.2.4}{example 1.2.4}, for any pair $(P,Q)$ there
+is a covariant functor $\pi_{(P,Q)}$ (or a contravariant functor
+$\pi^{(P,Q)}$) from the homotopy category of pairs to the category of sets
+and functions defined by $\pi_{(P,Q)}(X,A)=[P,Q;\,X,A]$ (or
+$\pi^{(P,Q)}(X,A)=[X,A;\,P,Q]$), and if $f\colon(X,A)\to(Y,B)$, then
+$\pi_{(P,Q)}([f])=f_{\#}$ (or $\pi^{(P,Q)}([f])=f^{\#}$), where
+$f_{\#}[g]=[fg]$ for $g\colon(P,Q)\to(X,A)$ (or $f^{\#}[h]=[hf]$ for
+$h\colon(Y,B)\to(P,Q)$). If $\alpha\colon(P,Q)\to(P',Q')$, there is a natural
+transformation $\alpha^{\#}$ from $\pi_{(P',Q')}$ to $\pi_{(P,Q)}$ and a
+natural transformation $\alpha_{\#}$ from $\pi^{(P,Q)}$ to $\pi^{(P',Q')}$.
+
+A map $f\colon(X,A)\to(Y,B)$ is called a \SpanAnchor{idx:homotopy-equivalence}\emph{homotopy equivalence} if
+$[f]$ is an equivalence in the homotopy category of pairs. A map
+$g\colon(Y,B)\to(X,A)$ is called a \emph{homotopy inverse} of $f$ if
+$[g]=[f]^{-1}$ in the homotopy category. Pairs $(X,A)$ and $(Y,B)$ are said
+to have the \emph{same homotopy type} if they are equivalent in the homotopy
+category.
+
+The simplest nonempty space is a one-point space. We characterize the
+homotopy type of such a space as follows. A topological space $X$ is said to
+be \SpanAnchor{idx:contractible-space}\emph{contractible} if the identity map of $X$ is homotopic to some
+constant map of $X$ to itself. A homotopy from $1_X$ to the constant map of
+$X$ to $x_0\in X$ is called a \SpanAnchor{idx:contraction}\emph{contraction} of $X$ to $x_0$.
+\hyperref[item:1.3.1]{Examples 1} and \hyperref[item:1.3.2]{2} show that
+$\mathbf{R}^n$ and $I$ are contractible, and \hyperref[item:1.3.4]{example 4}
+shows that any convex subset of $\mathbf{R}^n$ is contractible. The following
+lemma may be regarded as a generalization of the result of
+\hyperref[item:1.3.4]{example 4}.
+
+\SpanItem{7}{item:1.3.7}{Lemma}
+\textit{Any two maps of an arbitrary space to a contractible space are
+homotopic.}
+
+\noindent\textsc{\textbf{Proof}}\quad
+Let $Y$ be a contractible space and suppose $1_Y\simeq c$, where $c$ is a
+constant map of $Y$ to itself. Let $f_0,f_1\colon X\to Y$ be arbitrary. By
+\hyperref[item:1.3.6]{theorem 6}, $f_0=1_Yf_0\simeq cf_0$, and similarly,
+$f_1\simeq cf_1$. Since $cf_0=cf_1$, it follows from
+\hyperref[item:1.3.5]{theorem 5} that $f_0\simeq f_1$.\nobreak\quad $\blacksquare$
+
+\SpanItem{8}{item:1.3.8}{Corollary}
+\textit{If $Y$ is contractible, any two constant maps of $Y$ to itself are
+homotopic, and the identity map is homotopic to any constant map of $Y$
+to itself.}\nobreak\quad $\blacksquare$
+
+It is interesting to observe that \hyperref[item:1.3.7]{lemma 7} cannot be
+strengthened to the case of relative homotopy. That is, if $f_0$ and $f_1$
+are maps of $X$ into a \SpanSource{42}contractible space $Y$ which agree on
+$X'\subset X$, it need not be true that $f_0\simeq f_1\;\mathrm{rel}\;X'$
+(although \hyperref[item:1.3.4]{example 4} shows this to be true for convex
+subsets of $\mathbf{R}^n$). The following example illustrates this and will
+be referred to again later.
+
+\begin{samepage}
+\SpanItem{9}{item:1.3.9}{Example}
+The \emph{comb space} $Y$ illustrated in the diagram
+\par\nobreak\smallskip\noindent
+\begin{minipage}{\linewidth}
+  \centering
+  \SpanAnchor{fig:1.3.comb-space}%
+  \begin{tikzpicture}[x=4.8cm,y=4.8cm]
+    \draw (0,0)--(1,0);
+    \foreach \position in {0,.0625,.125,.25,.5,1} {
+      \draw (\position,0)--(\position,1);
+    }
+    \foreach \position in {.03125,.078125,.109375,.15625,.1875,.21875,.34375,.375,.40625} {
+      \fill (\position,.27) circle[radius=.34pt];
+    }
+    \node[above] at (0,1) {$(0,1)$};
+    \node[above] at (.25,1) {$(1/n,1)$};
+    \node[above] at (.5,1) {$(\tfrac12,1)$};
+    \node[above] at (1,1) {$(1,1)$};
+    \node[below] at (0,0) {$(0,0)$};
+    \node[below] at (.25,0) {$(1/n,0)$};
+    \node[below] at (.5,0) {$(\tfrac12,0)$};
+    \node[below] at (1,0) {$(1,0)$};
+  \end{tikzpicture}\par\smallskip
+  \emph{Comb space}
+\end{minipage}
+\par\smallskip\noindent is defined by
+\[
+  Y=\{(x,y)\in\mathbf{R}^2\mid 0\leq y\leq 1,\ x=0,\ 1/n
+    \quad\text{or}\quad y=0,\ 0\leq x\leq 1\}
+\]
+\par
+\end{samepage}
+\noindent
+Let $F\colon Y\times I\to Y$ be defined by $F((x,y),t)=(x,(1-t)y)$. Then $F$
+is a homotopy from $1_Y$ to the projection of $Y$ to the $x$ axis. Since
+the latter map is homotopic to a constant map, $Y$ is contractible. Let
+$c\colon Y\to Y$ be the constant map of $Y$ to the point $(0,1)$. By
+\hyperref[item:1.3.8]{corollary 8}, $1_Y\simeq c$, but even though these two
+maps agree on $(0,1)$, there is no homotopy relative to $(0,1)$ between them.
+
+The following theorem shows that contractible spaces are homotopically as
+simple as possible.
+
+\SpanItem{10}{item:1.3.10}{Theorem}
+\textit{A space is contractible if and only if it has the same homotopy type
+as a one-point space.}
+
+\noindent\textsc{\textbf{Proof}}\quad
+Assume that $X$ is contractible and let $F\colon X\times I\to X$ be a
+contraction of $X$ to a point $x_0\in X$. Let $P$ be the one-point space
+consisting of $x_0$ and let $f\colon X\to P$ and $j\colon P\subset X$.
+Then $fj=1_P$ and $F\colon 1_X\simeq jf$. Therefore $[j]=[f]^{-1}$, and $f$
+is a homotopy equivalence from $X$ to $P$.
+
+Conversely, if $X$ has the same homotopy type as a one-point space $P$, let
+$f\colon X\to P$ be a homotopy equivalence with homotopy inverse
+$g\colon P\to X$. Then $1_X\simeq gf$. Because $gf$ is a constant map, $X$ is
+contractible.\nobreak\quad $\blacksquare$
+
+\SpanItem{11}{item:1.3.11}{Corollary}\SpanSource{43}
+\textit{Two contractible spaces have the same homotopy type, and any
+continuous map between contractible spaces is a homotopy equivalence.}
+
+\noindent\textsc{\textbf{Proof}}\quad
+The first part follows from \hyperref[item:1.3.10]{theorem 10} and the
+transitivity of the relation of having the same homotopy type. The second
+part follows from the first part and \hyperref[item:1.3.7]{lemma 7} (and
+from the obvious fact that any map homotopic to a homotopy equivalence is
+itself a homotopy equivalence).\nobreak\quad $\blacksquare$
+
+The next result establishes an important relation between homotopy and the
+extendability of maps.
+
+\SpanItem{12}{item:1.3.12}{Theorem}
+\textit{Let $p_0$ be any point of $S^n$ and let $f\colon S^n\to Y$. The
+following are equivalent:}
+\begin{SpanLetterList}
+  \item \textit{$f$ is null homotopic}
+  \item \textit{$f$ can be continuously extended over $E^{n+1}$}
+  \item \textit{$f$ is null homotopic relative to $p_0$}
+\end{SpanLetterList}
+
+\noindent\textsc{\textbf{Proof}}\quad
+$(a)\Longrightarrow(b)$. Let $F\colon f\simeq c$, where $c$ is the constant
+map of $S^n$ to $y_0\in Y$. Define an extension $f'$ of $f$ over $E^{n+1}$ by
+\[
+  f'(x)=\begin{cases}
+    y_0&0\leq \lVert x\rVert\leq\tfrac12\\
+    F(x/\lVert x\rVert,2-2\lVert x\rVert)&\tfrac12\leq\lVert x\rVert\leq 1
+  \end{cases}
+\]
+Since $F(x,1)=y_0$ for all $x\in S^n$, the map $f'$ is well-defined. $f'$
+is continuous because its restriction to each of the closed sets
+$\{x\in E^{n+1}\mid 0\leq\lVert x\rVert\leq\tfrac12\}$ and
+$\{x\in E^{n+1}\mid\tfrac12\leq\lVert x\rVert\leq 1\}$ is continuous. Since
+$F(x,0)=f(x)$ for $x\in S^n$, $f'\mid S^n=f$ and $f'$ is a continuous
+extension of $f$ to $E^{n+1}$.
+
+$(b)\Longrightarrow(c)$. If $f$ has the continuous extension
+$f'\colon E^{n+1}\to Y$, define $F\colon S^n\times I\to Y$ by
+\[
+  F(x,t)=f'((1-t)x+tp_0)
+\]
+Then $F(x,0)=f'(x)=f(x)$ and $F(x,1)=f'(p_0)$ for $x\in S^n$. Since
+$F(p_0,t)=f'(p_0)$ for $t\in I$, $F$ is a homotopy relative to $p_0$ from
+$f$ to the constant map to $f'(p_0)$.
+
+$(c)\Longrightarrow(a)$. This is obvious.\nobreak\quad $\blacksquare$
+
+Combining \hyperref[item:1.3.12]{theorem 12} with
+\hyperref[item:1.3.7]{lemma 7}, we obtain the following result.
+
+\SpanItem{13}{item:1.3.13}{Corollary}
+\textit{Any continuous map from $S^n$ to a contractible space has a
+continuous extension over $E^{n+1}$.}\nobreak\quad $\blacksquare$

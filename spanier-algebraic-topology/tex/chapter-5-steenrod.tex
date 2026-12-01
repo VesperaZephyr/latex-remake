@@ -1,0 +1,564 @@
+\SpanSection{9}{sec:5.9}{The Steenrod squaring operations}
+\begingroup
+\newcommand{\SpanSq}{\mathit{Sq}}
+
+In the \SpanPendingLink{sec:5.8}{last section} the cup product in
+cohomology was used to prove the
+\SpanPendingLink{item:5.8.9}{Borsuk-Ulam theorem}, a geometric result.
+Any other algebraic structure which can be introduced into cohomology
+(or homology) and which is functorial can be similarly applied. A
+particular example of such an additional algebraic structure is a
+natural transformation from one cohomology functor to another. These
+natural transformations are called cohomology operations. In this
+section we introduce the concept of cohomology operation and define
+the particular set of cohomology operations called the Steenrod squares.
+
+Let $p$ and $q$ be fixed integers and $G$ and $G'$ fixed $R$ modules.
+A \SpanAnchor{idx:cohomology-operation}%
+\emph{cohomology operation $\theta$ of type $(p,q;G,G')$} is a natural
+transformation from the functor $H^p(\phantom{X};G)$ to the functor
+$H^q(\phantom{X};G')$ (both functors being contravariant singular
+cohomology functors defined on the category of topological pairs).
+Thus $\theta$ assigns to a pair $(X,A)$ a function (which is not
+assumed to be a homomorphism)
+\[
+  \theta_{(X,A)}\colon H^p(X,A;G)\to H^q(X,A;G')
+\]
+such that if $f\colon(X,A)\to(Y,B)$ is a map, there is a commutative
+square
+\[
+\begin{tikzcd}[cramped,row sep=1.8em,column sep=2.3em]
+  \SpanAnchor{fig:5.9.cohomology-operation}
+  H^p(Y,B;G)\arrow[r,"\theta_{(Y,B)}"]\arrow[d,"f^*" swap] &
+  H^q(Y,B;G')\arrow[d,"f^*"]\\
+  H^p(X,A;G)\arrow[r,"\theta_{(X,A)}"] & H^q(X,A;G')
+\end{tikzcd}
+\]
+A \SpanAnchor{idx:homology-operation}\emph{homology operation} is
+defined similarly, but we shall not discuss homology operations.
+
+Following are some examples.
+
+\SpanItem{1}{item:5.9.1}{}
+If $\varphi\colon G\to G'$ is a homomorphism, $\varphi_*$ is a
+cohomology operation of type $(q,q;G,G')$ for every $q$, where
+\[
+  \varphi_*\colon H^q(X,A;G)\to H^q(X,A;G')
+\]
+\SpanSource{286}is defined as in \SpanPendingLink{sec:5.4}{Sec. 5.4}.
+$\varphi_*$ is called the
+\SpanAnchor{idx:cohomology-operation-induced-by-coefficient-homomorphism}%
+\emph{operation induced by the coefficient homomorphism $\varphi$}.
+
+\SpanItem{2}{item:5.9.2}{}
+Given a short exact sequence of $R$ modules
+$0\to G'\to G\to G''\to 0$, the
+\SpanAnchor{idx:bockstein-cohomology-operation}%
+\emph{Bockstein cohomology operation} $\beta^*$ of type $(q,q+1;G'',G')$
+for every $q$ is defined to equal the Bockstein homomorphism
+\[
+  \beta^*\colon H^q(X,A;G'')\to H^{q+1}(X,A;G')
+\]
+corresponding to the coefficient sequence $0\to G'\to G\to G''\to 0$
+as defined in \SpanPendingLink{item:5.4.11}{theorem 5.4.11}.
+
+\SpanItem{3}{item:5.9.3}{}
+For any $p$ and $q$ there is an operation $\theta_p$ of type
+$(q,pq;R,R)$, called the
+\SpanAnchor{idx:pth-power-cohomology-operation}%
+\emph{$p$th-power operation}, defined by
+\[
+  \theta_p(u)=u^p\qquad u\in H^q(X,A;R)
+\]
+
+An operation $\theta$ is said to be
+\SpanAnchor{idx:additive-cohomology-operation}\emph{additive} if
+$\theta_{(X,A)}$ is a homomorphism for every $(X,A)$. The operations
+in examples \SpanPendingLink{item:5.9.1}{1} and
+\SpanPendingLink{item:5.9.2}{2} are additive; however, the operation
+$\theta_p$ of \SpanPendingLink{item:5.9.3}{example 3} is not additive,
+in general.
+
+Any cohomology operation provides a necessary condition for a
+homomorphism between the cohomology modules of two pairs to be the
+induced homomorphism of some continuous map between the pairs. For
+example, if $\theta$ is of type $(p,q;G,G)$, a necessary condition
+that a homomorphism
+\[
+  \psi\colon H^*(Y,B;G)\to H^*(X,A;G)
+\]
+be induced by some map $f\colon(X,A)\to(Y,B)$ is that
+\[
+  \psi\theta_{(Y,B)}=\theta_{(X,A)}\psi\colon H^p(Y,B;G)\to H^q(X,A;G)
+\]
+In these terms the algebraic idea underlying corollaries
+\SpanPendingLink{item:5.8.7}{5.8.7} and
+\SpanPendingLink{item:5.8.8}{5.8.8} is that for $n>m\ge1$ there is
+no homomorphism
+\[
+  \psi\colon H^*(P^m;\mathbf Z_2)\to H^*(P^n;\mathbf Z_2)
+\]
+such that $\psi$ sends the nonzero element of $H^1(P^m;\mathbf Z_2)$
+to the nonzero element of $H^1(P^n;\mathbf Z_2)$ and commutes with the
+$(m+1)$st-power operation $\theta_{m+1}$ of type
+$(1,m+1;\mathbf Z_2,\mathbf Z_2)$.
+
+We shall now define a sequence of operations $\SpanSq^i$ called the
+Steenrod squares, each $\SpanSq^i$ being a cohomology operation of
+type $(q,q+i;\mathbf Z_2,\mathbf Z_2)$ for every $q$. These operations
+include the squaring operation $\theta_2$ and are related to it
+by “reducing” the value of $\theta_2(u)$ in a certain way. For this
+reason, the operations $\SpanSq^i$ are also called the reduced squares.
+
+For the remainder of this section we make the assumption that all
+modules are over $\mathbf Z_2$ and all homology and cohomology modules
+have coefficients $\mathbf Z_2$. The
+\SpanAnchor{idx:steenrod-squares}\emph{Steenrod squares}, or
+\SpanAnchor{idx:reduced-squares}\emph{reduced squares},
+$\{\SpanSq^i\}_{i\ge0}$ are additive cohomology operations
+\[
+  \SpanSq^i\colon H^q(X,A)\to H^{q+i}(X,A)
+\]
+\SpanSource{287}defined for all $q$ such that
+\begin{SpanLetterList}
+\item\SpanAnchor{prop:5.9.Sq.a} $\SpanSq^0=1$.
+\item\SpanAnchor{prop:5.9.Sq.b} If $\deg u=q$, then
+$\SpanSq^qu=u\mathbin{\smile}u$.
+\item\SpanAnchor{prop:5.9.Sq.c} If $q>\deg u$, then $\SpanSq^qu=0$.
+\item\SpanAnchor{prop:5.9.Sq.d} If $u\in H^*(X,A)$ and $v\in H^*(Y,B)$
+and $\{X\times B,A\times Y\}$ is an excisive couple in $X\times Y$,
+the following \SpanAnchor{idx:cartan-formula}\emph{Cartan formula} is
+valid:
+\[
+  \SpanSq^k(u\times v)=\sum_{i+j=k}\SpanSq^iu\times\SpanSq^jv
+\]
+\end{SpanLetterList}
+
+The above properties characterize the cohomology operations $\SpanSq^i$.
+We shall not prove the uniqueness\footnote[1]{For a proof see N. Steenrod
+and D. Epstein, Cohomology operations, \emph{Annals of Mathematics Studies}
+ \emph{No.} 50, Princeton University Press, Princeton, N.J., 1962.}, but
+shall content ourselves with their construction. First we establish
+a formula equivalent to the
+\SpanPendingLink{prop:5.9.Sq.d}{Cartan formula}.
+
+\SpanItem{4}{item:5.9.4}{Lemma}
+{\itshape If $u,v\in H^*(X,A)$, then
+\[
+  \SpanSq^k(u\mathbin{\smile}v)
+    =\sum_{i+j=k}\SpanSq^iu\mathbin{\smile}\SpanSq^jv
+\]}
+
+\noindent\textbf{\textsc{Proof}}\quad
+Since $u\mathbin{\smile}v=d^*(u\times v)$, where
+$d\colon(X,A)\to(X,A)\times(X,A)$ is the diagonal map, this follows
+from the \SpanPendingLink{prop:5.9.Sq.d}{Cartan formula} and functorial
+properties of $\SpanSq^i$.\nobreak\quad $\blacksquare$
+
+For any chain complex $C$ let $T\colon C\otimes C\to C\otimes C$ be the
+chain map interchanging the factors [$T(c_1\otimes c_2)=c_2\otimes c_1$
+is a chain map over $\mathbf Z_2$].
+
+\SpanItem{5}{item:5.9.5}{Lemma}
+{\itshape There exists a sequence $\{D_j\}_{j\ge0}$ of functorial
+homomorphisms $D_j\colon\Delta(X)\to\Delta(X)\otimes\Delta(X)$ of
+degree $j$ such that
+\begin{SpanLetterList}
+\item\SpanAnchor{prop:5.9.5.a} $D_0$ is a chain map commuting with augmentation.
+\item\SpanAnchor{prop:5.9.5.b} For $j>0$,
+$\partial D_j+D_j\partial+D_{j-1}+TD_{j-1}=0$.
+\end{SpanLetterList}
+\noindent If $\{D_j\}$ and $\{D'_j\}$ are two such sequences, there
+exists a sequence $\{E_j\}_{j\ge0}$ of functorial homomorphisms
+$E_j\colon\Delta(X)\to\Delta(X)\otimes\Delta(X)$ of degree $j$ such that
+\begin{SpanLetterList}
+\setcounter{enumi}{2}
+\item\SpanAnchor{prop:5.9.5.c} $E_0=0$.
+\item\SpanAnchor{prop:5.9.5.d} For $j\ge0$,
+$\partial E_{j+1}+E_{j+1}\partial+E_j+TE_j+D_j+D'_j=0$.
+\end{SpanLetterList}}
+
+\noindent\textbf{\textsc{Proof}}\quad
+We use the method of acyclic models. Let $R$ be the group ring of
+$\mathbf Z_2$ over the field $\mathbf Z_2$. We regard $R$ as the
+quotient ring of the polynomial ring $\mathbf Z_2(t)$ modulo the
+ideal generated by the polynomial $t^2+1=0$. Thus the elements of
+$R$ have the form $a+bt$, where $a$ and $b\in\mathbf Z_2$.
+
+Let $\mathbf Z_2$ be regarded as a trivial $R$ module (that is, the
+element $t$ of $R$ induces the identity map of $\mathbf Z_2$) and let
+$C$ be the free resolution of $\mathbf Z_2$ over $R$ in which $C_q$ is
+free with one generator $d_q$ for all $q\ge0$ and which has boundary
+operator $\partial(d_q)=(1+t)d_{q-1}$ for $q\ge1$ and augmentation
+$\varepsilon(d_0)=1$. The functor which assigns to a space $X$ the
+chain complex $\Delta(X)\mathbin{\underset{\mathbf Z_2}{\otimes}} C$ is augmented and free
+over $R$ with models $\{\Delta_q\}_{q\ge0}$ and basis
+$\{\xi_q\otimes d_j\}$. We regard
+\SpanSource{288}$\Delta(X)\mathbin{\underset{\mathbf Z_2}{\otimes}}\Delta(X)$ as a chain
+complex over $R$, with $t$ acting on $\Delta(X)\otimes\Delta(X)$ in the
+same way $T$ does. Then $\Delta(X)\otimes\Delta(X)$ is augmented and
+acyclic, with models $\{\Delta_q\}_{q\ge0}$. It follows from
+\SpanPendingLink{item:4.3.3}{theorem 4.3.3} (which is valid for chain
+complexes over $R$) that there exist natural chain maps
+$\tau\colon\Delta(X)\otimes C\to\Delta(X)\otimes\Delta(X)$ preserving
+augmentation, and any two are naturally chain homotopic.
+
+A map $\tau\colon\Delta(X)\otimes C\to\Delta(X)\otimes\Delta(X)$ of
+degree $0$ corresponds bijectively to a sequence of maps
+\[
+  D_j\colon\Delta(X)\to\Delta(X)\otimes\Delta(X)\qquad j\ge0
+\]
+of degree $j$ such that $D_j(c)=\tau(c\otimes d_j)$. Then
+$\tau$ is a chain map preserving augmentation if and only if
+$\{D_j\}$ satisfies $(a)$ and $(b)$. Thus there exist families
+$\{D_j\}$ satisfying $(a)$ and $(b)$, and any such family corresponds
+to some $\tau$.
+
+Similarly, a map $H\colon\Delta(X)\otimes C\to\Delta(X)\otimes\Delta(X)$
+of degree $1$ corresponds bijectively to a sequence of maps
+\[
+  E_j\colon\Delta(X)\to\Delta(X)\otimes\Delta(X)\qquad j\ge0
+\]
+of degree $j$ such that $E_0=0$ and $E_j(c)=H(c\otimes d_{j-1})$ for
+$j\ge1$. Then $H$ is a chain homotopy from $\tau$ to $\tau'$ if and
+only if $\{E_j\}$ satisfies $(c)$ and $(d)$ for the sequences
+$\{D_j\}$ and $\{D'_j\}$ corresponding to $\tau$ and $\tau'$,
+respectively. Thus, if $\{D_j\}$ and $\{D'_j\}$ are two sequences
+satisfying $(a)$ and $(b)$, there is a sequence $\{E_j\}$ satisfying
+$(c)$ and $(d)$.\nobreak\quad $\blacksquare$
+
+Given a sequence $\{D_j\}_{j\ge0}$ as in
+\SpanPendingLink{item:5.9.5}{lemma 5}, we define homomorphisms
+\[
+  D_j^*\colon\operatorname{Hom}(\Delta(X)\otimes\Delta(X),\mathbf Z_2)
+    \to\operatorname{Hom}(\Delta(X),\mathbf Z_2)
+\]
+of degree $-j$ by $(D_j^*f)(\sigma)=f(D_j\sigma)$ for
+$\sigma\in\Delta_q(X)$ and
+$f\in\operatorname{Hom}(\Delta(X)\otimes\Delta(X),\mathbf Z_2)$.
+If $c^*\in\operatorname{Hom}(\Delta_q(X),\mathbf Z_2)$ is a $q$-cochain
+of $\Delta(X)$, then
+\[
+  c^*\otimes c^*\in\operatorname{Hom}(\Delta(X)\otimes\Delta(X),\mathbf Z_2),
+\]
+and we define a $(q+i)$-cochain
+$\SpanSq^ic^*\in\operatorname{Hom}(\Delta(X),\mathbf Z_2)$ by
+\[
+  \SpanSq^ic^*=
+  \begin{cases}
+    0&i>q\\
+    D_{q-i}^*(c^*\otimes c^*)&i\le q
+  \end{cases}
+\]
+Let us now establish some properties of these cochain maps. It will
+be convenient to understand $D_j=0$ for $j<0$. Then
+\SpanPendingLink{prop:5.9.5.b}{lemma 5$b$} holds for all $j$.
+
+\SpanItem{6}{item:5.9.6}{}
+\textit{If $c^*$ is zero on $\Delta(A)$ for some $A\subset X$, then
+$\SpanSq^ic^*$ is zero on $\Delta(A)$.}
+
+\noindent\textbf{\textsc{Proof}}\quad
+This follows from the naturality of $\{D_j\}$, and hence of
+$\{\SpanSq^i\}$.\nobreak\quad $\blacksquare$
+
+\SpanItem{7}{item:5.9.7}{}
+\textit{If $\delta c^*=0$, then $\delta(\SpanSq^ic^*)=0$.}
+
+\noindent\textbf{\textsc{Proof}}\quad
+This is trivial if $i>q$. If $i\le q$, we have
+\[
+\begin{aligned}
+  \delta(\SpanSq^ic^*)(\sigma)
+    &=D_{q-i}^*(c^*\otimes c^*)(\partial\sigma)
+      =(c^*\otimes c^*)(D_{q-i}\partial\sigma)\\
+    &=(c^*\otimes c^*)(\partial D_{q-i}\sigma)
+      +(c^*\otimes c^*)(D_{q-i-1}\sigma+TD_{q-i-1}\sigma)\\
+    &=(c^*\otimes c^*)(\partial D_{q-i}\sigma)
+\end{aligned}
+\]
+\SpanSource{289}the last equality because $(c^*\otimes c^*)(Tc)
+=(c^*\otimes c^*)c$ for any $c\in\Delta(X)\otimes\Delta(X)$.
+Then we have
+\[
+  (c^*\otimes c^*)(\partial D_{q-i}\sigma)
+    =\delta(c^*\otimes c^*)(D_{q-i}\sigma)=0
+\]
+because $\delta c^*=0$.\nobreak\quad $\blacksquare$
+
+\SpanItem{8}{item:5.9.8}{}
+\textit{If $c^*=\delta\bar c^*$, then
+$\SpanSq^ic^*=\delta[D_{q-i}^*(\bar c^*\otimes c^*)
++D_{q-i-1}^*(\bar c^*\otimes\bar c^*)]$.}
+
+\noindent\textbf{\textsc{Proof}}\quad
+If $i>q$, both sides are zero. If $i\le q$, we have
+\[
+\begin{aligned}
+  (\SpanSq^ic^*)(\sigma)
+    &=D_{q-i}^*(\delta\bar c^*\otimes\delta\bar c^*)(\sigma)
+      =\delta(\bar c^*\otimes\delta\bar c^*)(D_{q-i}(\sigma))\\
+    &=(\bar c^*\otimes\delta\bar c^*)
+      (D_{q-i}\partial\sigma+D_{q-i-1}\sigma+TD_{q-i-1}\sigma)\\
+    &=D_{q-i}^*(\bar c^*\otimes c^*)(\partial\sigma)
+      +\delta(\bar c^*\otimes\bar c^*)(D_{q-i-1}\sigma)
+\end{aligned}
+\]
+the last equality because
+\[
+  (\bar c^*\otimes\delta\bar c^*)(D_{q-i-1}\sigma+TD_{q-i-1}\sigma)
+   =(\bar c^*\otimes\delta\bar c^*+\delta\bar c^*\otimes\bar c^*)
+        (D_{q-i-1}\sigma)
+\]
+We also have
+\[
+\begin{aligned}
+  \delta(\bar c^*\otimes\bar c^*)(D_{q-i-1}\sigma)
+    &=(\bar c^*\otimes\bar c^*)
+      (D_{q-i-1}\partial\sigma+D_{q-i-2}\sigma+TD_{q-i-2}\sigma)\\
+    &=D_{q-i-1}^*(\bar c^*\otimes\bar c^*)(\partial\sigma)
+\end{aligned}
+\]
+The result follows by substituting this into the right-hand side of
+the other equation.\nobreak\quad $\blacksquare$
+
+\SpanItem{9}{item:5.9.9}{}
+{\itshape If $c_1^*$ and $c_2^*$ are cocycles, then
+\[
+  \SpanSq^i(c_1^*+c_2^*)
+    =\SpanSq^ic_1^*+\SpanSq^ic_2^*+\delta D_{q-i+1}^*(c_1^*\otimes c_2^*)
+\]}
+
+\noindent\textbf{\textsc{Proof}}\quad
+If $i>q$, both sides are zero. If $i\le q$, we have
+\[
+\begin{aligned}
+  \SpanSq^i(c_1^*+c_2^*)(\sigma)
+    &=[(c_1^*+c_2^*)\otimes(c_1^*+c_2^*)](D_{q-i}\sigma)\\
+    &=(c_1^*\otimes c_1^*+c_2^*\otimes c_2^*)(D_{q-i}\sigma)\\
+    &\quad+(c_1^*\otimes c_2^*)(D_{q-i}\sigma+TD_{q-i}\sigma)\\
+    &=(\SpanSq^ic_1^*+\SpanSq^ic_2^*)(\sigma)\\
+    &\quad+(c_1^*\otimes c_2^*)(D_{q-i+1}\partial\sigma+\partial D_{q-i+1}\sigma)\\
+    &=[\SpanSq^ic_1^*+\SpanSq^ic_2^*+\delta D_{q-i+1}^*(c_1^*\otimes c_2^*)]
+        (\sigma)
+\end{aligned}
+\]
+the last equality because $\delta(c_1^*\otimes c_2^*)=0$.
+\nobreak\quad $\blacksquare$
+
+It follows that there is a well-defined functorial homomorphism
+\[
+  \SpanSq^i\colon H^q(X,A)\to H^{q+i}(X,A)
+\]
+defined by $\SpanSq^i\{c^*\}=\{\SpanSq^ic^*\}$. If $\{D'_j\}$ is
+another system satisfying \SpanPendingLink{prop:5.9.5.a}{lemma 5$a$}
+and \SpanPendingLink{prop:5.9.5.b}{5$b$}, and $\SpanSq'^{i}$ is
+defined using this system, let $\{E_j\}$ satisfy
+\SpanPendingLink{prop:5.9.5.c}{5$c$} and
+\SpanPendingLink{prop:5.9.5.d}{5$d$}. If $c^*$ is a $q$-cocycle of
+$\Delta(X)/\Delta(A)$, then
+\[
+  (c^*\otimes c^*)(D_{q-i}\sigma+D'_{q-i}\sigma+E_{q+1-i}\partial\sigma)=0
+\]
+Therefore
+\[
+  \SpanSq^ic^*+\SpanSq'^{i}c^*+\delta E_{q+1-i}^*(c^*\otimes c^*)=0
+\]
+showing that $\SpanSq^i\{c^*\}=\SpanSq'^{i}\{c^*\}$. Hence $\SpanSq^i$
+is uniquely defined independent \SpanSource{290}of the particular
+choice of $\{D_j\}$. We shall now verify that these cohomology
+operations $\{\SpanSq^i\}$ satisfy the axioms characterizing the
+Steenrod squares.
+
+\SpanItem{10}{item:5.9.10}{Theorem}
+\textit{The additive cohomology operations $\{\SpanSq^i\}$ defined
+above satisfy conditions \SpanPendingLink{prop:5.9.Sq.a}{(a)} to
+\SpanPendingLink{prop:5.9.Sq.d}{(d)}, inclusive, on
+\SpanPendingLink{source:287}{page 271}.}
+
+\noindent\textbf{\textsc{Proof}}\quad
+Let $C(\Delta^q)$ denote the oriented chain complex of the simplex.
+Over $\mathbf Z_2$ there is a unique orientation for each simplex,
+and $C(\Delta^q)$ is isomorphic to the subcomplex of $\Delta(\Delta^q)$
+generated by the singular simplexes which are the faces of $\Delta^q$.
+We regard $C(\Delta^q)$ as imbedded in $\Delta(\Delta^q)$ in this way.
+$\bar C(\Delta^q)$ is acyclic, and if $\lambda\colon\Delta^p\to\Delta^q$
+is a $p$-face of $\Delta^q$, then
+$\Delta(\lambda)(C(\Delta^p))\subset C(\Delta^q)$. It follows that a
+sequence $\{D_j\}$ can be found satisfying
+\SpanPendingLink{prop:5.9.5.a}{lemma 5$a$} and
+\SpanPendingLink{prop:5.9.5.b}{5$b$} such that
+$D_j(\xi_q)\in C(\Delta^q)\otimes C(\Delta^q)$ for all $q$ and $j$.
+For such a sequence, $D_j(\xi_q)=0$ if $j>q$ (because
+$[C(\Delta^q)\otimes C(\Delta^q)]_s=0$ if $s>2q$), whence $D_j(\sigma)=0$
+for any $\sigma\in\Delta_q(X)$ with $q<j$.
+
+We now shall prove $D_q(\xi_q)=\xi_q\otimes\xi_q$ for all $q$ by
+induction on $q$. If $q=0$, then $D_0(\xi_0)$ must have nonzero
+augmentation, by \SpanPendingLink{prop:5.9.5.a}{lemma 5$a$}.
+The only element of $C(\Delta^0)\otimes C(\Delta^0)$ with nonzero
+augmentation is $\xi_0\otimes\xi_0$. Therefore $D_0(\xi_0)
+=\xi_0\otimes\xi_0$. Assume that $q>0$ and
+$D_{q-1}(\xi_{q-1})=\xi_{q-1}\otimes\xi_{q-1}$. Either
+$D_q(\xi_q)=\xi_q\otimes\xi_q$ or $D_q(\xi_q)=0$. In the latter case,
+by \SpanPendingLink{prop:5.9.5.b}{lemma 5$b$}, we have [because
+$D_q(\partial\xi_q)=0$]
+\[
+  D_{q-1}(\xi_q)+TD_{q-1}(\xi_q)=0
+\]
+From this it follows that
+$D_{q-1}(\xi_q)=\sum a_i(\xi_q\otimes\xi_q^{(i)}+\xi_q^{(i)}\otimes\xi_q)$,
+where $a_i=0$ or $a_i=1$. This is a contradiction, because
+\[
+  D_{q-2}(\xi_q)+TD_{q-2}(\xi_q)
+   =\partial D_{q-1}(\xi_q)+D_{q-1}(\partial\xi_q)
+\]
+and $\xi_q^{(i)}\otimes\xi_q^{(i)}$ has a coefficient of $2a_i+1=1$
+on the right and a coefficient of $0$ on the left.
+
+Therefore, with this choice of $\{D_j\}$ we have
+$D_q(\sigma)=\sigma\otimes\sigma$ if $\sigma$ has degree $q$. Then
+\[
+  (\SpanSq^0c^*)(\sigma)=(c^*\otimes c^*)(D_q(\sigma))=[c^*(\sigma)]^2
+\]
+Because $a^2=a$ for $a\in\mathbf Z_2$, we see that $\SpanSq^0c^*=c^*$,
+and so $\SpanSq^0=1$, showing that
+\SpanPendingLink{prop:5.9.Sq.a}{condition (a)} is satisfied.
+
+By definition, $D_0$ is a chain approximation to the diagonal. Therefore
+$\{D_0^*(c^*\otimes c^*)\}=\{c^*\}\mathbin{\smile}\{c^*\}$ for any
+cocycle $c^*$, and so $\SpanSq^qu=u\mathbin{\smile}u$ if $\deg u=q$.
+Hence \SpanPendingLink{prop:5.9.Sq.b}{condition (b)} is satisfied.
+From the definition of $\SpanSq^i$
+\SpanPendingLink{prop:5.9.Sq.c}{condition (c)} is trivially satisfied.
+
+It merely remains to verify the
+\SpanPendingLink{prop:5.9.Sq.d}{Cartan formula}. Let $\{D_j\}$ be a
+system satisfying \SpanPendingLink{prop:5.9.5.a}{lemma 5$a$} and
+\SpanPendingLink{prop:5.9.5.b}{5$b$} and let $\{D_j^X\}$ be the
+collection of homomorphisms for $\Delta(X)$. On the category of
+pairs of topological spaces $X$ and $Y$ the system $\{D_k^{X\times Y}\}$
+and the system $\{\bar T\sum_{i+j=k}T^k D_i^X\otimes D_j^Y\}$, where
+\[
+  \bar T\colon[\Delta(X)\otimes\Delta(X)]\otimes[\Delta(Y)\otimes\Delta(Y)]
+   \to[\Delta(X)\otimes\Delta(Y)]\otimes[\Delta(X)\otimes\Delta(Y)]
+\]
+interchanges the second and third factors, both satisfy
+\SpanPendingLink{prop:5.9.5.a}{lemma 5$a$} and
+\SpanPendingLink{prop:5.9.5.b}{5$b$}.
+\SpanSource{291}Then a system $\{E_k^{X\times Y}\}$ satisfying
+\SpanPendingLink{prop:5.9.5.c}{5$c$} and \SpanPendingLink{prop:5.9.5.d}{5$d$}
+with respect to them can be defined by the method of acyclic models.
+Therefore the system
+\[
+  \Bigl\{\bar T\sum_{i+j=k}T^k D_i^X\otimes D_j^Y\Bigr\}
+\]
+can be used to define $\SpanSq^k(u\times v)$ for $u\in H^*(X,A)$ and
+$v\in H^*(Y,B)$. Let $c_1^*$ be a $p$-cochain of $X$, $c_2^*$ a
+$q$-cochain of $Y$, $\sigma_1$ a singular $p'$-simplex of $X$ with
+$p\le p'\le2p$, and $\sigma_2$ a singular $q'$-simplex of $Y$ with
+$q\le q'\le2q$, where $p'+q'=p+q+k$. Then
+\[
+\begin{aligned}
+  &\SpanSq^k(c_1^*\otimes c_2^*)(\sigma_1\otimes\sigma_2)\\
+  &\quad=[(c_1^*\otimes c_2^*)\otimes(c_1^*\otimes c_2^*)]
+       (D_{p+q-k}^{X\times Y}(\sigma_1\otimes\sigma_2))\\
+  &\quad=[(c_1^*\otimes c_1^*)\otimes(c_2^*\otimes c_2^*)]
+       \Bigl(\sum_{i+j=p+q-k} T^{p+q-k}D_i^X\sigma_1\otimes D_j^Y\sigma_2\Bigr)\\
+  &\quad=[(c_1^*\otimes c_1^*)(D_{2p-p'}^X\sigma_1)]
+       [(c_2^*\otimes c_2^*)(D_{2q-q'}^Y\sigma_2)]\\
+  &\quad=(\SpanSq^{p'-p}c_1^*\otimes\SpanSq^{q'-q}c_2^*)(\sigma_1\otimes\sigma_2)
+\end{aligned}
+\]
+Letting $\sigma_1$ and $\sigma_2$ vary, we see that
+$\SpanSq^k(c_1^*\otimes c_2^*)=\sum_{i+j=k}\SpanSq^ic_1^*\otimes\SpanSq^jc_2^*$.
+Passing to cohomology and using the natural homomorphism
+\begingroup\small
+\[
+  H^*(X,A)\otimes H^*(Y,B)\to
+    H^*([\Delta(X)/\Delta(A)]\otimes[\Delta(Y)/\Delta(B)])
+    \approx H^*((X,A)\times(Y,B))
+\]
+\endgroup
+sending the tensor product to the cross product, we obtain
+\[
+  \SpanSq^k(u\times v)=\sum_{i+j=k}\SpanSq^iu\times\SpanSq^jv
+\]
+showing that \SpanPendingLink{prop:5.9.Sq.d}{condition (d)} is
+satisfied.\nobreak\quad $\blacksquare$
+
+\SpanItem{11}{item:5.9.11}{Example}
+Observe that, by \SpanPendingLink{prop:5.9.Sq.b}{condition (b)} on
+\SpanPendingLink{source:287}{page 271} and
+\SpanPendingLink{item:5.8.5}{theorem 5.8.5},
+\[
+  \SpanSq^2\colon H^2(P_2(\mathbf C))\to H^4(P_2(\mathbf C))
+\]
+is nontrivial. If $u\in H^2(P_2(\mathbf C))$ is such that $\SpanSq^2u\ne0$
+and $v\in H^1(I,\dot I)$ is the nontrivial element, it follows from
+\SpanPendingLink{prop:5.9.Sq.d}{condition (d)} that
+\[
+  \SpanSq^2(u\times v)=\SpanSq^2u\times v
+\]
+and $\SpanSq^2\colon H^3(P_2(\mathbf C)\times(I,\dot I))\to
+H^5(P_2(\mathbf C)\times(I,\dot I))$ is nontrivial. Let $X$ be the
+unreduced suspension of $P_2(\mathbf C)$ obtained from
+$P_2(\mathbf C)\times I$ by identifying $P_2(\mathbf C)\times0$ to one
+point $x_0$ and $P_2(\mathbf C)\times1$ to another point $x_1$.
+There is then a continuous map
+\[
+  f\colon P_2(\mathbf C)\times(I,\dot I)\to(X,x_0\cup x_1)
+\]
+inducing an isomorphism
+\[
+  f^*\colon H^q(X,x_0\cup x_1)\approx H^q(P_2(\mathbf C)\times(I,\dot I))
+\]
+for all $q$. Therefore $\SpanSq^2\colon H^3(X)\to H^5(X)$ is nontrivial.
+Let $Y$ be the one-point union of $S^3$ and $S^5$. An easy computation
+shows that $X$ and $Y$ have isomorphic homology and cohomology for any
+coefficient group, and even isomorphic cup and cap products. However,
+because $\SpanSq^2\colon H^3(X)\to H^5(X)$ is nontrivial
+\SpanSource{292}and $\SpanSq^2\colon H^3(Y)\to H^5(Y)$ is trivial,
+$X$ and $Y$ are not of the same homotopy type.
+
+Further applications of the Steenrod squares will be given in the
+\SpanPendingLink{ch:6}{next chapter} and in
+\SpanPendingLink{ch:8}{Chap. 8}.
+
+It is obvious that cohomology operations of the same type can be
+added and that the sum is again a cohomology operation of the same
+type. Given cohomology operations $\theta$ of type $(p,q;G,G')$ and
+$\theta'$ of type $(q,r;G',G'')$, their composite $\theta'\theta$
+(of natural transformations) is a cohomology operation of type
+$(p,r;G,G'')$. In this way the Steenrod squares can be added and
+multiplied, and they generate an algebra of cohomology operations
+called the \SpanAnchor{idx:steenrod-algebra-modulo-2}%
+\emph{modulo 2 Steenrod algebra}.
+
+In this algebra the following
+\SpanAnchor{idx:adem-relations}\emph{Adem relations}\footnote[1]{See J. Adem,
+The iteration of the Steenrod squares in algebraic topology,
+\emph{Proceedings of the National Academy of Sciences, USA}, vol. 38,
+pp. 720--726, 1952, or H. Cartan, Sur l’iteration des operations de
+Steenrod, \emph{Commentarii Mathematici Helvetici}, vol. 29,
+pp. 40--58, 1955.} hold:
+\[
+  \SpanSq^i\SpanSq^j
+   =\sum_{0\le k\le[i/2]}\tbinom{j-k-1}{i-2k}
+       \SpanSq^{i+j-k}\SpanSq^k\qquad 0<i<2j
+\]
+where $[i/2]$ denotes as usual the largest integer $\le i/2$ and the
+binomial coefficient $\binom{j-k-1}{i-2k}$ is reduced modulo 2. Using
+these relations, it is easily shown that the algebra of cohomology
+operations generated by $\SpanSq^i$, where $i$ is a power of 2,
+contains all the Steenrod squares. This implies that the only spheres
+that can be $H$ spaces have dimension $2^n-1$ for some $n$. By using
+deeper properties of the algebra of cohomology operations
+Adams\footnote[2]{See J. F. Adams, On the non-existence of elements
+of Hopf invariant one, \emph{Annals of Mathematics}, vol. 72,
+pp. 20--104, 1960.} has shown that the only spheres that can be $H$
+spaces are the spheres $S^0$, $S^1$, $S^3$, and $S^7$. Each of these
+is, in fact, an $H$ space, with multiplication defined to be the
+multiplication of the reals, complex numbers, quaternions, or Cayley
+numbers, respectively, of norm 1.
+\endgroup

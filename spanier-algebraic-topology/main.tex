@@ -1,0 +1,231 @@
+\documentclass[10pt,twoside,openany]{book}
+\usepackage[paperwidth=439.4bp,paperheight=666.1bp,inner=52bp,outer=52bp,
+  top=60bp,bottom=56bp,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,graphicx,xcolor,tikz-cd,xparse}
+\usepackage{multicol,refcount}
+\usetikzlibrary{arrows.meta,decorations.markings}
+\setmainfont{TeX Gyre Termes}
+\usepackage{fancyhdr}
+\usepackage[unicode,raiselinks,bookmarksopen]{hyperref}
+\definecolor{SpanLinkBlue}{rgb}{0,0,.699}
+\hypersetup{colorlinks,linkcolor=SpanLinkBlue,urlcolor=SpanLinkBlue,
+  pdftitle={Algebraic Topology},pdfauthor={Edwin H. Spanier}}
+
+% Select math-italic Greek variables after the font packages initialize math.
+\AddToHook{begindocument/end}{%
+  \let\Gamma\varGamma
+  \let\Theta\varTheta
+  \let\Lambda\varLambda
+  \let\Xi\varXi
+  \let\Pi\varPi
+  \let\Sigma\varSigma
+  \let\Upsilon\varUpsilon
+  \let\Phi\varPhi
+  \let\Psi\varPsi
+}
+
+\fancypagestyle{spanbody}{%
+  \fancyhf{}\renewcommand{\headrulewidth}{0pt}%
+  \fancyhead[LE,RO]{\itshape\thepage}%
+  \fancyhead[RE]{\footnotesize\scshape\leftmark}%
+  \fancyhead[LO]{\footnotesize\scshape\rightmark}%
+}
+\fancypagestyle{spanopener}{%
+  \fancyhf{}\renewcommand{\headrulewidth}{0pt}%
+  \fancyfoot[LE,RO]{\itshape\thepage}%
+}
+
+\makeatletter
+\newcounter{spananchor}
+\newcommand{\SpanAnchor}[1]{%
+  \phantomsection\begingroup\def\@currentlabel{}\label{#1}\endgroup
+}
+\newcommand{\SpanSource}[1]{\SpanAnchor{source:#1}}
+\newcommand{\SpanNumberedAnchor}[2]{%
+  \refstepcounter{spananchor}%
+  \def\@currentlabel{#1}\label{#2}%
+}
+\newcommand{\SpanPendingLink}[2]{%
+  \@ifundefined{r@#1}{#2}{\hyperref[#1]{#2}}%
+}
+\makeatother
+\newcommand{\SpanProduct}{\mathop{\vcenter{\hbox{\scalebox{1.4}{$\times$}}}}\displaylimits}
+
+\newcommand{\SpanChapter}[5]{%
+  \clearpage\thispagestyle{empty}%
+  \vspace*{0.45\textheight}%
+  \begin{flushright}
+    \SpanSource{#2}\SpanAnchor{ch:#1}%
+    \pdfbookmark[1]{#1 #3}{outline:ch:#1}%
+    \bfseries\LARGE #4%
+  \end{flushright}%
+  \clearpage\thispagestyle{spanopener}%
+  \markboth{#3\quad Chap. #1}{#3}%
+  \vspace*{\fill}\par
+  \SpanSource{#5}%
+}
+
+\NewDocumentCommand{\SpanSection}{m m m o}{%
+  \par\addvspace{2.2\baselineskip}%
+  \noindent\SpanNumberedAnchor{#1}{#2}%
+  \pdfbookmark[2]{#1 #3}{outline:#2}%
+  \markright{Sec. #1\enspace #3}%
+  {\Large\bfseries #1}\hspace{1.8em}{\large\bfseries\scshape #3}%
+  \IfValueT{#4}{\setcounter{footnote}{0}\footnotemark}\par\nobreak\vskip 1.2\baselineskip
+  \IfValueT{#4}{\footnotetext{#4}}\csname @afterheading\endcsname
+}
+
+\NewDocumentCommand{\SpanItem}{m m m}{%
+  \par\addvspace{0.5\baselineskip}\noindent
+  \SpanNumberedAnchor{#1}{#2}\makebox[2em][l]{\bfseries #1}%
+  \if\relax\detokenize{#3}\relax\else{\bfseries\scshape #3}\quad\fi
+  \ignorespaces
+}
+
+\NewDocumentCommand{\SpanExercises}{m o}{%
+  \par\addvspace{2.2\baselineskip}%
+  \def\SpanExerciseChapter{#1}%
+  \noindent\IfValueT{#2}{\SpanSource{#2}}\SpanAnchor{ex:#1}%
+  \pdfbookmark[2]{Exercises}{outline:ex:#1}%
+  \markright{Exercises}%
+  {\large\bfseries\scshape Exercises}\par\nobreak\vskip 1.2\baselineskip
+}
+\newcommand{\SpanExerciseGroup}[2]{%
+  \par\addvspace{1.1\baselineskip}%
+  \noindent\SpanAnchor{exercise-group:\SpanExerciseChapter.#1}%
+  \makebox[2em][l]{\bfseries #1}{\bfseries\scshape #2}\par\nobreak
+}
+
+\newcommand{\SpanIndexEntry}[2]{%
+  \par\begingroup
+  \leftskip=\dimexpr .95em*#1\relax
+  \interlinepenalty=10000
+  \hangindent=1em\hangafter=1\noindent#2\par
+  \endgroup
+}
+\newcommand{\SpanIndexPage}[1]{\hyperref[#1]{\pageref*{#1}}}
+\newcommand{\SpanIndexRange}[2]{%
+  \SpanIndexPage{#1}%
+  \ifnum\getpagerefnumber{#1}=\getpagerefnumber{#2}\relax
+  \else--\SpanIndexPage{#2}\fi
+}
+
+\newenvironment{SpanLetterList}{%
+  \begin{list}{\textit{(\alph{enumi})}}{%
+    \usecounter{enumi}\setlength{\leftmargin}{2em}%
+    \setlength{\itemindent}{\labelwidth}\addtolength{\itemindent}{\labelsep}%
+    \setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}%
+    \setlength{\topsep}{4pt}\setlength{\partopsep}{0pt}%
+  }%
+}{\end{list}}
+
+\setlength{\parindent}{1.6em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+
+\begin{document}
+\frontmatter
+\pagestyle{empty}
+\begingroup
+\input{tex/front.tex}
+\clearpage
+\endgroup
+
+\mainmatter
+\pagestyle{spanbody}
+\thispagestyle{spanopener}
+\markboth{Introduction}{Introduction}
+\SpanAnchor{ch:0.text}
+\input{tex/intro-a.tex}
+\input{tex/intro-b.tex}
+
+\input{tex/chapter-1-categories.tex}
+\input{tex/chapter-1-functors.tex}
+\input{tex/chapter-1-homotopy.tex}
+\input{tex/chapter-1-retraction.tex}
+\input{tex/chapter-1-hspaces.tex}
+\input{tex/chapter-1-suspension.tex}
+\input{tex/chapter-1-groupoid.tex}
+\input{tex/chapter-1-group.tex}
+\input{tex/chapter-1-exercises.tex}
+\input{tex/chapter-2-opening.tex}
+\input{tex/chapter-2-covering.tex}
+\input{tex/chapter-2-lifting.tex}
+\input{tex/chapter-2-relations.tex}
+\input{tex/chapter-2-lifting-problem.tex}
+\input{tex/chapter-2-classification.tex}
+\input{tex/chapter-2-transformations.tex}
+\input{tex/chapter-2-fiber-bundles.tex}
+\input{tex/chapter-2-fibrations.tex}
+\input{tex/chapter-2-exercises.tex}
+\input{tex/chapter-3-opening.tex}
+\input{tex/chapter-3-simplicial.tex}
+\input{tex/chapter-3-linearity.tex}
+\input{tex/chapter-3-subdivision.tex}
+\input{tex/chapter-3-approximation.tex}
+\input{tex/chapter-3-contiguity.tex}
+\input{tex/chapter-3-edge-path.tex}
+\input{tex/chapter-3-graphs.tex}
+\input{tex/chapter-3-applications.tex}
+\input{tex/chapter-3-exercises.tex}
+\input{tex/chapter-4-opening.tex}
+\input{tex/chapter-4-chain-complexes.tex}
+\input{tex/chapter-4-chain-homotopy.tex}
+\input{tex/chapter-4-simplicial.tex}
+\input{tex/chapter-4-singular.tex}
+\input{tex/chapter-4-exactness.tex}
+\input{tex/chapter-4-mayer-vietoris.tex}
+\input{tex/chapter-4-applications.tex}
+\input{tex/chapter-4-axioms.tex}
+\input{tex/chapter-4-exercises.tex}
+\input{tex/chapter-5-opening.tex}
+\input{tex/chapter-5-coefficients.tex}
+\input{tex/chapter-5-homology-uct.tex}
+\input{tex/chapter-5-kunneth.tex}
+\input{tex/chapter-5-cohomology.tex}
+\input{tex/chapter-5-cohomology-uct.tex}
+\input{tex/chapter-5-cup-cap.tex}
+\input{tex/chapter-5-fiber-bundles.tex}
+\input{tex/chapter-5-algebra.tex}
+\input{tex/chapter-5-steenrod.tex}
+\input{tex/chapter-5-exercises.tex}
+\input{tex/chapter-6-opening.tex}
+\input{tex/chapter-6-slant.tex}
+\input{tex/chapter-6-duality.tex}
+\input{tex/chapter-6-fundamental-class.tex}
+\input{tex/chapter-6-alexander.tex}
+\input{tex/chapter-6-homotopy-axiom.tex}
+\input{tex/chapter-6-tautness.tex}
+\input{tex/chapter-6-presheaves.tex}
+\input{tex/chapter-6-fine-presheaves.tex}
+\input{tex/chapter-6-presheaf-applications.tex}
+\input{tex/chapter-6-characteristic-classes.tex}
+\input{tex/chapter-6-exercises.tex}
+\input{tex/chapter-7-opening.tex}
+\input{tex/chapter-7-exact-sequences.tex}
+\input{tex/chapter-7-higher-homotopy.tex}
+\input{tex/chapter-7-change-of-base-points.tex}
+\input{tex/chapter-7-hurewicz-homomorphism.tex}
+\input{tex/chapter-7-hurewicz-isomorphism.tex}
+\input{tex/chapter-7-cw-complexes.tex}
+\input{tex/chapter-7-homotopy-functors.tex}
+\input{tex/chapter-7-homotopy-type.tex}
+\input{tex/chapter-7-exercises.tex}
+\input{tex/chapter-8-opening.tex}
+\input{tex/chapter-8-eilenberg-maclane.tex}
+\input{tex/chapter-8-principal-fibrations.tex}
+\input{tex/chapter-8-moore-postnikov.tex}
+\input{tex/chapter-8-obstruction-theory.tex}
+\input{tex/chapter-8-suspension.tex}
+\input{tex/chapter-8-exercises.tex}
+\input{tex/chapter-9-opening.tex}
+\input{tex/chapter-9-spectral-sequences.tex}
+\input{tex/chapter-9-fibration-spectral-sequence.tex}
+\input{tex/chapter-9-homology-applications.tex}
+\input{tex/chapter-9-multiplicative.tex}
+\input{tex/chapter-9-cohomology-applications.tex}
+\input{tex/chapter-9-serre-classes.tex}
+\input{tex/chapter-9-homotopy-groups-of-spheres.tex}
+\input{tex/chapter-9-exercises.tex}
+\input{tex/index.tex}
+\end{document}

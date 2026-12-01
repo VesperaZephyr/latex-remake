@@ -1,0 +1,345 @@
+\SpanChapter{1}{28}{Homotopy and the Fundamental Group}
+ {CHAPTER ONE\\[0.4\baselineskip]
+  HOMOTOPY AND THE\\[0.4\baselineskip]
+  FUNDAMENTAL GROUP}{29}
+\noindent\textsc{Topology is the study of topological spaces and continuous functions}
+between them. A standard problem is the classification of such spaces and
+functions up to homeomorphism. A weaker equivalence relation, based on continuous
+deformation, leads to another classification problem. This latter classification
+problem is of fundamental importance in algebraic topology, since it is the one
+where the tools available seem to be most successful.
+
+As a working definition for our purposes, algebraic topology may be regarded as
+the study of topological spaces and continuous functions by means of algebraic
+objects such as groups, rings, homomorphisms. The link from topology to algebra
+is by means of mappings, called functors. For this reason, Secs.\
+\SpanPendingLink{sec:1.1}{1.1} and \SpanPendingLink{sec:1.2}{1.2} are devoted
+to the basic concepts of category and functor.
+
+In Secs.\ \SpanPendingLink{sec:1.3}{1.3} and \SpanPendingLink{sec:1.4}{1.4}
+the concept of continuous deformation, known technically as homotopy, is
+introduced. We then define the homotopy category and certain functors on this
+category, all of which are important for the subject. Sections
+\SpanPendingLink{sec:1.5}{1.5} and \SpanPendingLink{sec:1.6}{1.6} are devoted
+to a study of conditions under which these functors on the homotopy category
+take values in the category of groups. As examples, the homotopy group functors
+are briefly mentioned.
+\clearpage
+
+\SpanSource{30}
+The first functor considered in detail is the fundamental group functor,
+introduced and discussed in Secs.\ \SpanPendingLink{sec:1.7}{1.7} and
+\SpanPendingLink{sec:1.8}{1.8}. This is an intuitively appealing example of the
+kind of functor considered in algebraic topology. Some applications of this
+functor are presented in the \SpanPendingLink{ex:1}{exercises} at the end of
+the chapter. In \SpanPendingLink{ch:2}{Chapter Two} this functor is used in a
+systematic study and classification of covering spaces.
+
+\SpanSection{1}{sec:1.1}{Categories}
+
+An algebraic representation of topology is a mapping from topology to algebra.
+Such a representation converts a topological problem into an algebraic one to
+the end that, with sufficiently many representations, the topological problem
+will be solvable if (and only if) all the corresponding algebraic problems are
+solvable.
+
+The definition of a representation, formally called a functor, is given in the
+\SpanPendingLink{sec:1.2}{next section}. This section is devoted to the concept
+of category, because functors are functions, with certain naturality properties,
+from one or several categories to another.
+
+A category may be thought of intuitively as consisting of sets, possibly with
+additional structure, and functions, possibly preserving additional structure.
+More precisely, a \SpanAnchor{idx:category}\emph{category} $\mathcal{C}$ consists of
+\begin{SpanLetterList}
+\item A class of \SpanAnchor{idx:category-object}\emph{objects}
+\item For every ordered pair of objects $X$ and $Y$, a set $\hom(X,Y)$ of
+  \SpanAnchor{idx:morphism}\emph{morphisms} with \emph{domain} $X$ and \emph{range} $Y$; if
+  $f\in\hom(X,Y)$, we write $f\colon X\to Y$ or $X\xrightarrow{f}Y$
+\item For every ordered triple of objects $X$, $Y$, and $Z$, a function
+  associating to a pair of morphisms $f\colon X\to Y$ and $g\colon Y\to Z$
+  their \SpanAnchor{idx:morphism-composite}\emph{composite}
+  \[
+    gf = g\circ f\colon X\to Z
+  \]
+\end{SpanLetterList}
+These satisfy the following two axioms:
+
+\emph{Associativity.} If $f\colon X\to Y$, $g\colon Y\to Z$, and $h\colon Z\to W$, then
+\[
+  h(gf) = (hg)f\colon X\to W
+\]
+\par
+\SpanAnchor{idx:identity-morphism}\emph{Identity.} For every object $Y$ there is a morphism $1_Y\colon Y\to Y$ such
+that if $f\colon X\to Y$, then $1_Yf=f$, and if $h\colon Y\to Z$, then $h1_Y=h$.
+
+If the class of objects is a set, the category is said to be
+\SpanAnchor{idx:small-category}\emph{small}. For
+most of our purposes we could restrict our attention to small categories, but it
+would be inconvenient to have to specify a set of objects before obtaining a
+category. For example, we should like to consider categories whose objects are
+sets or groups, and we prefer to consider the class of all sets or groups,
+rather than some suitable set of sets or groups in each instance.
+
+From the two axioms it follows that $1_Y$ is unique (see
+\SpanPendingLink{item:1.1.1}{lemma 1} below), \SpanSource{31}and it is called
+the \emph{identity morphism} of $Y$. Given morphisms $f\colon X\to Y$ and
+$g\colon Y\to X$ such that $gf=1_X$, $g$ is called a \emph{left inverse} of $f$
+and $f$ is called a \emph{right inverse} of $g$. A
+\SpanAnchor{idx:inverse-morphism}\emph{two-sided inverse}
+(or simply an \emph{inverse}) of $f$ is a morphism which is both a left inverse
+of $f$ and a right inverse of $f$. A morphism $f\colon X\to Y$ is called an
+\SpanAnchor{idx:equivalent-morphism}\emph{equivalence}, denoted by $f\colon X\approx Y$, if there is a morphism
+$g\colon Y\to X$ which is a two-sided inverse of $f$. If $g'\colon Y\to X$ is a
+left inverse of $f$ and $g''\colon Y\to X$ is a right inverse of $f$, then
+\[
+  g' = g'1_Y = g'(fg'') = (g'f)g'' = 1_Xg'' = g''
+\]
+showing that $g'=g''$. Therefore we have the following lemma.
+
+\SpanItem{1}{item:1.1.1}{Lemma}
+\emph{If $f\colon X\to Y$ has a left inverse and a right inverse, they are
+equal, and $f$ is an equivalence.}\nobreak\quad $\blacksquare$
+
+In particular, it follows that an equivalence $f\colon X\approx Y$ has a unique
+inverse, denoted by $f^{-1}\colon Y\to X$, and $f^{-1}$ is an equivalence. If
+there is an equivalence $f\colon X\approx Y$, $X$ and $Y$ are said to be
+\emph{equivalent}, denoted by $X\approx Y$. Because the composite of
+equivalences is easily seen to be an equivalence, the relation $X\approx Y$ is
+an equivalence relation in any set of objects of $\mathcal C$.
+
+We list some examples of categories.
+
+\SpanItem{2}{item:1.1.2}{}
+The category of sets and functions [that is, the class of objects is the class
+of all sets, and for sets $X$ and $Y$, $\hom(X,Y)$ equals the set of functions
+from $X$ to $Y$]
+
+\SpanItem{3}{item:1.1.3}{}
+The category of topological spaces and continuous maps
+
+\SpanItem{4}{item:1.1.4}{}
+The category of groups and homomorphisms
+
+\SpanItem{5}{item:1.1.5}{}
+The category of $R$ modules and homomorphisms
+
+\SpanItem{6}{item:1.1.6}{}
+The category of normed rings (over $\mathbf R$) and continuous homomorphisms
+
+\SpanItem{7}{item:1.1.7}{}
+The category of sets and injections (or surjections or bijections)
+
+\SpanItem{8}{item:1.1.8}{}
+The category of \emph{pointed sets} (a pointed set is a nonempty set with a
+distinguished element) and functions preserving distinguished elements
+
+\SpanItem{9}{item:1.1.9}{}
+The category of \emph{pointed topological spaces} (a pointed topological space
+is a nonempty topological space with a \SpanAnchor{idx:base-point}\emph{base point}) and continuous maps
+preserving base points
+
+\SpanItem{10}{item:1.1.10}{}
+The category of finite sets and functions
+
+\SpanItem{11}{item:1.1.11}{}
+Given a partial order $\leq$ in $X$, there is a category whose objects are the
+elements of $X$ and such that $\hom(x,x')$ is either the singleton consisting
+of the ordered pair $(x,x')$ or empty, according to whether $x\leq x'$ or
+$x\nleq x'$
+
+\SpanItem{12}{item:1.1.12}{}
+The category of groups and conjugacy classes of homomorphisms (that is, a
+morphism $G\to G'$ is an equivalence class of homomorphisms from $G$ to $G'$,
+two homomorphisms being equivalent if they differ by an inner automorphism of
+$G'$)
+
+\SpanSource{32}
+A \SpanAnchor{idx:subcategory}\emph{subcategory} $\mathcal C'\subset\mathcal C$ is a category such that
+\begin{SpanLetterList}
+\item The objects of $\mathcal C'$ are also objects of $\mathcal C$
+\item For objects $X'$ and $Y'$ of $\mathcal C'$,
+  $\hom_{\mathcal C'}(X',Y')\subset\hom_{\mathcal C}(X',Y')$
+\item If $f'\colon X'\to Y'$ and $g'\colon Y'\to Z'$ are morphisms of
+  $\mathcal C'$, their composite in $\mathcal C'$ equals their composite in
+  $\mathcal C$
+\end{SpanLetterList}
+
+$\mathcal C'$ is called a \SpanAnchor{idx:full-subcategory}\emph{full subcategory} of $\mathcal C$ if
+$\mathcal C'$ is a subcategory of $\mathcal C$ and for objects $X'$ and
+$Y'$ in $\mathcal C'$, $\hom_{\mathcal C'}(X',Y')=\hom_{\mathcal C}(X',Y')$.
+The category in \SpanPendingLink{item:1.1.7}{example 7} above is a subcategory
+of the one in \SpanPendingLink{item:1.1.2}{example 2}, and the category in
+\SpanPendingLink{item:1.1.10}{example 10} is a full subcategory of the one in
+\SpanPendingLink{item:1.1.2}{example 2}. The categories in examples
+\SpanPendingLink{item:1.1.3}{3}, \SpanPendingLink{item:1.1.4}{4},
+\SpanPendingLink{item:1.1.5}{5}, \SpanPendingLink{item:1.1.6}{6}, and
+\SpanPendingLink{item:1.1.8}{8} are not subcategories of the category of sets,
+because each object of one of these categories consists of a set, together
+with an additional structure on it (hence, different objects in these
+categories may have the same underlying sets). In examples
+\SpanPendingLink{item:1.1.11}{11} and \SpanPendingLink{item:1.1.12}{12}, the
+morphisms in the respective categories are not functions, and so neither of
+these categories is a subcategory of the category of sets.
+
+A diagram of morphisms such as the square\SpanAnchor{diag:1.1.1}
+\[
+  \begin{tikzcd}[cramped,column sep=small,row sep=small]
+    X \arrow[r,"f"] \arrow[d,"g"'] & Y \arrow[d,"h"]\\
+    X' \arrow[r,"f'"] & Y'
+  \end{tikzcd}
+\]
+is said to be \SpanAnchor{idx:commutative-diagram}\emph{commutative} if any two composites of morphisms in the
+diagram beginning at the same place and ending at the same place are equal.
+This square is commutative if and only if $hf=f'g$.
+
+Following are descriptions of some categories which are associated to a given
+category. Given a category $\mathcal C$, there is an associated category
+called the \SpanAnchor{idx:category-of-morphisms}\emph{category of morphisms of} $\mathcal C$. Its objects are
+morphisms $X\xrightarrow{f}Y$, and its morphisms with domain
+$X\xrightarrow{f}Y$ and range $X'\xrightarrow{f'}Y'$ are pairs of morphisms
+$g\colon X\to X'$ and $h\colon Y\to Y'$ such that the square\SpanAnchor{diag:1.1.2}
+\[
+  \begin{tikzcd}[cramped,column sep=small,row sep=small]
+    X \arrow[r,"f"] \arrow[d,"g"'] & Y \arrow[d,"h"]\\
+    X' \arrow[r,"f'"] & Y'
+  \end{tikzcd}
+\]
+is commutative. In a similar way, diagrams of morphisms in $\mathcal C$ more
+general than $X\xrightarrow{f}Y$ are the objects of a suitable category
+associated to $\mathcal C$.
+
+Let $\mathcal C$ be a category whose objects are sets with additional
+structures (such as distinguished elements or topologies) and whose morphisms
+are functions preserving the additional structures. For example, $\mathcal C$
+might be any of the categories in examples \SpanPendingLink{item:1.1.2}{2}
+through \SpanPendingLink{item:1.1.10}{10}. There is a category associated to
+$\mathcal C$, called the \SpanAnchor{idx:category-of-pairs}\emph{category of pairs of} $\mathcal C$, whose objects
+are injective morphisms $i\colon A\to X$ (because each morphism in such a
+category is a function, it is meaningful to consider those which are injective)
+and whose morphisms are commutative squares\SpanAnchor{diag:1.1.3}
+\[
+  \begin{tikzcd}[cramped,column sep=small,row sep=small]
+    A \arrow[r,"i"] \arrow[d,"g"'] & X \arrow[d,"h"]\\
+    B \arrow[r,"j"] & Y
+  \end{tikzcd}
+\]
+\SpanSource{33}
+Thus the category of pairs of $\mathcal C$ is a full subcategory of the category
+of morphisms of $\mathcal C$. The notation $(X,A)$ will denote the pair consisting
+of $X$ and $i\colon A\subset X$, and the notation $f\colon (X,A)\to(Y,B)$ will
+mean that $f\colon X\to Y$ is a morphism of $\mathcal C$ such that
+$f(i(A))\subset j(B)$. The category of pairs of $\mathcal C$, therefore, has as
+objects the pairs $(X,A)$ and has as morphisms the morphisms
+$f\colon (X,A)\to(Y,B)$.
+
+If $\mathcal C_1$ and $\mathcal C_2$ are categories, their \SpanAnchor{idx:product-of-categories}\emph{product}
+$\mathcal C_1\times\mathcal C_2$ is the category whose objects are ordered
+pairs $(Y_1,Y_2)$ of objects $Y_1$ in $\mathcal C_1$ and $Y_2$ in
+$\mathcal C_2$ and whose morphisms $(X_1,X_2)\to(Y_1,Y_2)$ are ordered pairs
+of morphisms $(f_1,f_2)$, where $f_1\colon X_1\to Y_1$ in $\mathcal C_1$ and
+$f_2\colon X_2\to Y_2$ in $\mathcal C_2$. Similarly, there is a product of an
+arbitrary indexed family of categories.
+
+Given a category $\mathcal C$, there is an \SpanAnchor{idx:opposite-category}\emph{opposite} category
+$\mathcal C^*$ whose objects $Y^*$ are in one-to-one correspondence with the
+objects $Y$ of $\mathcal C$ and whose morphisms $f^*\colon Y^*\to X^*$ are in
+one-to-one correspondence with the morphisms $f\colon X\to Y$ [with $f^*g^*$
+defined to equal $(gf)^*$ for $X\xrightarrow{f}Y\xrightarrow{g}Z$ in
+$\mathcal C$]. We identify $(\mathcal C^*)^*$ with $\mathcal C$, so that
+$(X^*)^*=X$ and $(f^*)^*=f$.
+
+We next show how to interpret sums and products, as well as direct and inverse
+limits in arbitrary categories. An object $X$ in a category $\mathcal C$ is
+said to be an \SpanAnchor{idx:initial-object}\emph{initial object} if for each object $Y$ in $\mathcal C$ the
+set $\hom(X,Y)$ contains exactly one element. Dually, an object $Z$ of
+$\mathcal C$ is said to be a \SpanAnchor{idx:terminal-object}\emph{terminal object} if for each $Y$ of
+$\mathcal C$ the set $\hom(Y,Z)$ contains exactly one element. Note that any two
+initial objects of $\mathcal C$ are equivalent and any two terminal objects
+of $\mathcal C$ are equivalent. In examples \SpanPendingLink{item:1.1.2}{2}
+and \SpanPendingLink{item:1.1.3}{3} the empty set is an initial object and any
+one-point set is a terminal object. In \SpanPendingLink{item:1.1.4}{example 4}
+the trivial group is both an initial and a terminal object. In
+\SpanPendingLink{item:1.1.7}{example 7} the category of sets and bijections
+has neither an initial object nor a terminal object.
+
+Let $\{Y_j\}_{j\in J}$ be an indexed collection of objects of a category
+$\mathcal C$. Let $\mathcal S\{Y_j\}$ be the category whose objects are indexed
+collections of morphisms $\{f_j\}_{j\in J}$ of $\mathcal C$ having the same
+range and whose morphisms with domain $\{f_j\colon Y_j\to Z\}$ and range
+$\{f_j'\colon Y_j\to Z'\}$ are morphisms $g\colon Z\to Z'$ of $\mathcal C$
+such that $gf_j=f_j'$ for every $j\in J$. An initial object of
+$\mathcal S\{Y_j\}$ is called a \SpanAnchor{idx:categorical-sum}\emph{sum} of the collection $\{Y_j\}$. A
+given collection may or may not have a sum in $\mathcal C$. The set sum is a
+sum in the category of sets, the topological sum is a sum in the category of
+topological spaces, the free product is a sum in the category of groups, and
+the direct sum is a sum in the category of $R$ modules. In the category of
+finite sets, in general only finite collections have a sum. Similarly, in the
+category of finitely generated $R$ modules, in general only finite collections
+have a sum.
+
+Dually, given an indexed collection of objects $\{Y_j\}_{j\in J}$ in
+$\mathcal C$, let $\mathcal P\{Y_j\}$ be the category whose objects are indexed
+collections of morphisms $\{g_j\}_{j\in J}$ of $\mathcal C$ having the same
+domain and whose morphisms with domain $\{g_j\colon X\to Y_j\}$ and range
+$\{g_j'\colon X'\to Y_j\}$ are morphisms $f\colon X\to X'$ of $\mathcal C$
+such that $g_j'f=g_j$ for every $j\in J$. A terminal object of
+$\mathcal P\{Y_j\}$ is called a \SpanAnchor{idx:categorical-product}\emph{product} of the collection $\{Y_j\}$.
+The cartesian product of sets is a product in the category of sets, the
+topological product is a product in the category of topological spaces, and
+the direct product is a product in the category of groups, or $R$ modules.
+In the category of finite sets (or finitely generated $R$ modules), in
+general only finite collections have a product.
+
+\SpanSource{34}
+A \SpanAnchor{idx:categorical-direct-system}\emph{direct system} $\{Y^\alpha,f_\alpha^\beta\}$ in a category
+$\mathcal C$ consists of a collection of objects $\{Y^\alpha\}$ indexed by a
+directed set $\Lambda=\{\alpha\}$ and a collection of morphisms
+$\{f_\alpha^\beta\colon Y^\alpha\to Y^\beta\}$ in $\mathcal C$ for
+$\alpha\leq\beta$ in $\Lambda$ such that
+\begin{SpanLetterList}
+\item $f_\alpha^\alpha=1_{Y^\alpha}$ for $\alpha\in\Lambda$
+\item $f_\alpha^\gamma=f_\beta^\gamma f_\alpha^\beta\colon Y^\alpha\to
+  Y^\gamma$ for $\alpha\leq\beta\leq\gamma$ in $\Lambda$
+\end{SpanLetterList}
+
+There is then a category $\operatorname{dir}\{Y^\alpha,f_\alpha^\beta\}$
+whose objects are indexed collections of morphisms
+$\{g_\alpha\colon Y^\alpha\to Z\}_{\alpha\in\Lambda}$ such that
+$g_\alpha=g_\beta f_\alpha^\beta$ if $\alpha\leq\beta$ in $\Lambda$ and whose
+morphisms with domain $\{g_\alpha\colon Y^\alpha\to Z\}$ and range
+$\{g_\alpha'\colon Y^\alpha\to Z'\}$ are morphisms $h\colon Z\to Z'$ such
+that $hg_\alpha=g_\alpha'$ for $\alpha\in\Lambda$. An initial object of
+$\operatorname{dir}\{Y^\alpha,f_\alpha^\beta\}$ is called a
+\SpanAnchor{idx:categorical-direct-limit}\emph{direct limit}
+of the direct system $\{Y^\alpha,f_\alpha^\beta\}$. The direct limits of sets,
+topological spaces, groups, and $R$ modules are examples of direct limits in
+their respective categories.
+
+Dually, an \SpanAnchor{idx:categorical-inverse-system}\emph{inverse system} $\{Y_\alpha,f_\alpha^\beta\}$ in
+$\mathcal C$ consists of a collection of objects $\{Y_\alpha\}$ indexed by a
+directed set $\Lambda=\{\alpha\}$ and a collection of morphisms
+$\{f_\alpha^\beta\colon Y_\beta\to Y_\alpha\}$ in $\mathcal C$ for
+$\alpha\leq\beta$ in $\Lambda$ such that
+\begin{SpanLetterList}
+\item $f_\alpha^\alpha=1_{Y_\alpha}$ for $\alpha\in\Lambda$
+\item $f_\alpha^\gamma=f_\alpha^\beta f_\beta^\gamma\colon Y_\gamma\to
+  Y_\alpha$ for $\alpha\leq\beta\leq\gamma$ in $\Lambda$
+\end{SpanLetterList}
+
+There is then a category $\operatorname{inv}\{Y_\alpha,f_\alpha^\beta\}$
+whose objects are indexed collections of morphisms
+$\{g_\alpha\colon X\to Y_\alpha\}_{\alpha\in\Lambda}$ such that
+$g_\alpha=f_\alpha^\beta g_\beta$ if $\alpha\leq\beta$ in $\Lambda$ and whose
+morphisms with domain $\{g_\alpha\colon X\to Y_\alpha\}$ and range
+$\{g_\alpha'\colon X'\to Y_\alpha\}$ are morphisms $h\colon X\to X'$ of
+$\mathcal C$ such that $g_\alpha'h=g_\alpha$ for $\alpha\in\Lambda$. A terminal
+object of $\operatorname{inv}\{Y_\alpha,f_\alpha^\beta\}$ is called an
+\SpanAnchor{idx:categorical-inverse-limit}\emph{inverse limit} of the inverse system $\{Y_\alpha,f_\alpha^\beta\}$.
+The inverse limits of sets, topological spaces, groups, and $R$ modules are
+examples of inverse limits in their respective categories.
+
+By similar considerations it is possible to define a direct or inverse limit
+for an arbitrary indexed collection of objects in a category $\mathcal C$ and
+an indexed collection of morphisms in $\mathcal C$ between these objects.
+We omit the details.

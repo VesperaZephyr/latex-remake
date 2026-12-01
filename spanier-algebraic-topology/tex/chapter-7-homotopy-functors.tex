@@ -1,0 +1,452 @@
+\SpanSection{7}{sec:7.7}{Homotopy functors}
+
+In this section we shall study a general class of functors on the
+homotopy category of path-connected pointed spaces. The main result
+characterizes, on the subcategory of $CW$ complexes, those functors
+of the form $\pi^Y$ for some $Y$ in terms of simple properties.
+In the next section we shall apply this result to prove the existence
+of approximations to any space by a $CW$ complex.\footnote[1]{The
+techniques of this section are based on E. Brown, Cohomology theories,
+\emph{Annals of Mathematics}, vol. 75, pp. 467--484, 1962.}
+
+In a category $\mathcal C$, given objects $A$ and $X$ and morphisms
+$f_0\colon A\to X$ and $f_1\colon A\to X$, an
+\SpanAnchor{idx:equalizer}\emph{equalizer} of $f_0$ and $f_1$ is a
+morphism $j\colon X\to Z$ such that
+\begin{SpanLetterList}
+  \item\SpanAnchor{prop:7.7.equalizer.a} $j\circ f_0=j\circ f_1$.
+  \item\SpanAnchor{prop:7.7.equalizer.b} If $j'\colon X\to Z'$ is a
+  morphism in $\mathcal C$ such that $j'\circ f_0=j'\circ f_1$,
+  there is a morphism $g\colon Z\to Z'$ such that $j'=g\circ j$.
+\end{SpanLetterList}
+Note that it is not asserted in \hyperref[prop:7.7.equalizer.b]{condition $(b)$}
+that $g$ is unique.
+
+We define $\mathcal C_0$ to be the homotopy category of path-connected
+pointed spaces having nondegenerate base points.
+
+\SpanItem{1}{item:7.7.1}{Lemma}
+\textit{The category $\mathcal C_0$ has equalizers.}
+
+\noindent\textsc{\textbf{Proof}}\quad
+Let $A$ and $X$ be arbitrary objects of $\mathcal C_0$ and let
+$f_0\colon A\to X$ and $f_1\colon A\to X$ be maps preserving base
+points. Let $Z$ be the space obtained from the topological sum
+$X\vee(A\times I)$ by identifying $(a,0)\in A\times I$ with
+$f_0(a)\in X$, $(a,1)\in A\times I$ with $f_1(a)\in X$ for all
+$a\in A$, and $(a_0,t)\in A\times I$ with $(a_0,0)$ ($a_0$ the base
+point of $A$) for all $t\in I$. Then $Z$ is an object of $\mathcal C_0$
+and the inclusion map $j\colon X\subset Z$ has the property that
+$j\circ f_0\simeq j\circ f_1$ [in fact, the composite
+$A\times I\subset X\vee(A\times I)\to Z$ is a homotopy from
+$j\circ f_0$ to $j\circ f_1$]. Furthermore, if $j'\colon X\to Z'$ is
+a map such that $j'\circ f_0\simeq j'\circ f_1$, there is a map
+$G\colon X\vee(A\times I)\to Z'$ such that $G\mid X=j'$ and
+$G\mid A\times I$ is a homotopy from $j'\circ f_0$ to $j'\circ f_1$.
+Then $G$ is compatible with the collapsing map
+$k\colon X\vee(A\times I)\to Z$, so there is a map $g\colon Z\to Z'$
+such that $G=g\circ k$. Then $j'=g\circ j$, and therefore
+$[j]\colon X\to Z$ is an equalizer of $[f_0]$ and $[f_1]$ in
+$\mathcal C_0$.\nobreak\quad $\blacksquare$
+
+\SpanItem{2}{item:7.7.2}{Lemma}
+\textit{Let $\{Y_n\}_{n\geq0}$ be objects of $\mathcal C_0$ that are
+subspaces of a space $Y$ in $\mathcal C_0$ such that $Y_n\subset Y_{n+1}$
+is a cofibration for all $n\geq0$, $Y=\bigcup_n Y_n$, and $Y$ has the
+topology coherent with $\{Y_n\}$. Let $i_n\colon Y_n\subset Y_{n+1}$,
+$1_n\colon Y_n\subset Y_n$, and $j_n\colon Y_n\subset Y$ be the
+inclusion maps. Then the homotopy class $[\{j_n\}]\colon\bigvee Y_n\to Y$
+is an equalizer in $\mathcal C_0$ of the homotopy classes}\SpanSource{423}
+\[
+  [\,\bigvee i_n]\colon\bigvee Y_n\to\bigvee Y_n
+  \qquad\text{\itshape and}\qquad
+  [\,\bigvee1_n]\colon\bigvee Y_n\to\bigvee Y_n
+\]
+
+\noindent\textsc{\textbf{Proof}}\quad
+Since $j_{n+1}\circ i_n=j_n\circ1_n$, it follows that
+$\{j_n\}\circ\bigvee i_n=\{j_n\}\circ\bigvee1_n$.
+Given a map $j'\colon\bigvee Y_n\to Z'$ such that
+$j'\circ\bigvee i_n\simeq j'\circ\bigvee1_n$, let $j'_n\colon Y_n\to Z'$
+be defined by $j'_n=j'\mid Y_n$. Then $j'_{n+1}\circ i_n\simeq j'_n$,
+and using the fact that $Y_n\subset Y_{n+1}$ is a cofibration and by
+induction on $n$, there is a sequence of maps $g_n\colon Y_n\to Z'$
+such that $g_n\simeq j'_n$ and $g_{n+1}\circ i_n=g_n$. Let
+$g\colon Y\to Z'$ be the map such that $g\mid Y_n=g_n$. If
+$j=\{j_n\}\colon\bigvee Y_n\to Y$, then $g\circ j\simeq j'$
+completing the proof.\nobreak\quad $\blacksquare$
+
+A \SpanAnchor{idx:homotopy-functor}\emph{homotopy functor} is a
+contravariant functor $H$ from $\mathcal C_0$ to the category of
+pointed sets such that both of the following hold:
+\begin{SpanLetterList}
+  \item\SpanAnchor{prop:7.7.homotopy-functor.a} If $[j]\colon X\to Z$
+  is an equalizer of $[f_0],[f_1]\colon A\to X$ and if $u\in H(X)$
+  is such that $H([f_0])u=H([f_1])u$, there is $v\in H(Z)$ such
+  that $H([j])v=u$.
+  \item\SpanAnchor{prop:7.7.homotopy-functor.b} If $\{X_\lambda\}_\lambda$
+  is an indexed family of objects in $\mathcal C_0$ and
+  $i_\lambda\colon X_\lambda\subset\bigvee X_\lambda$, there is
+  an equivalence
+  \[
+    \{H[i_\lambda]\}_\lambda\colon
+    H(\bigvee X_\lambda)\approx\SpanProduct H(X_\lambda)
+  \]
+\end{SpanLetterList}
+If $f\colon X\to Y$ is a base-point-preserving map and $H$ is a
+homotopy functor, we shall also use $H(f)$ for $H([f])$. If
+$X\subset X'$ and $u\in H(X')$, we use $u\mid X$ for $H(i)u$,
+where $i\colon X\subset X'$.
+
+If $X$ is a one-point space, and $X_1$ and $X_2$ are both equal to
+$X$, then $X_1\vee X_2$ is also equal to $X$, and the equivalence
+of \hyperref[prop:7.7.homotopy-functor.b]{condition $(b)$}
+\[
+  \{H(i_1),H(i_2)\}\colon H(X_1\vee X_2)\approx H(X_1)\times H(X_2)
+\]
+corresponds to the diagonal map of $H(X)$ to $H(X)\times H(X)$.
+Because this is a bijection, $H(X)$ consists of a single element.
+
+Following are some examples.
+
+\SpanItem{3}{item:7.7.3}{}
+Let $Y$ be a pointed space. Then the functor $\pi^Y$ on $\mathcal C_0$
+defined as in \hyperref[sec:1.3]{Sec.~1.3} (that is,
+$\pi^Y(X)=[X;Y]$ for an object $X$ in $\mathcal C_0$) is a homotopy
+functor.
+
+\SpanItem{4}{item:7.7.4}{}
+Fix an integer $n>0$ and an abelian group $G$. Then the functor
+$H(X)=H^n(X,x_0;\,G)$ (singular cohomology) on $\mathcal C_0$ is a
+homotopy functor called the \SpanAnchor{idx:nth-cohomology-functor}%
+\emph{$n$th cohomology functor with coefficients $G$}.
+
+\SpanItem{5}{item:7.7.5}{}
+Let $G$ be an arbitrary group (possibly nonabelian). There is a
+homotopy functor $H$ such that $H(X)$ is the set of all
+homomorphisms $\pi_1(X,x_0)\to G$ with the trivial homomorphism
+as base point.
+
+An important result of this section is that on the subcategory of
+pointed path-connected $CW$ complexes every homotopy functor is
+naturally equivalent to $\pi^Y$ for a suitable pointed space $Y$.
+
+\SpanItem{6}{item:7.7.6}{Lemma}
+\textit{Let $\nu\colon SX\to SX\vee SX$ be the comultiplication map.
+If $X$ is in $\mathcal C_0$ and $H$ is a homotopy functor, the
+composite}
+\[
+  H(SX)\times H(SX)\xrightarrow{\{H(i_1),H(i_2)\}^{-1}}H(SX\vee SX)
+  \xrightarrow{H(\nu)}H(SX)
+\]
+\textit{is a group multiplication on $H(SX)$, which is abelian if
+$X$ is a suspension. If $H$ \SpanSource{424}is a homotopy functor
+taking values in the category of groups, the two group structures
+on $H(SX)$ agree.}
+
+\noindent\textsc{\textbf{Proof}}\quad
+Each of the group properties for this multiplication follows from
+the corresponding $H$ cogroup property of $\nu$. The final
+statement of the lemma follows from
+\hyperref[item:1.6.8]{theorem 1.6.8}, because the two multiplications
+in $H(SX)$ are mutually distributive.\nobreak\quad $\blacksquare$
+
+In particular, for any homotopy functor $H$, $H(S^q)$ is a group
+for $q\geq1$ and abelian for $q\geq2$ and is called the
+\SpanAnchor{idx:homotopy-functor-coefficient-group}%
+\emph{$q$th coefficient group of $H$}. Thus the $q$th coefficient
+group of the functor $\pi^Y$ of \hyperref[item:7.7.3]{example 3}
+is $\pi_q(Y)$. The $q$th coefficient group of the $n$th cohomology
+functor with coefficients $G$ of \hyperref[item:7.7.4]{example 4}
+is $0$ if $q\ne n$ and isomorphic to $G$ if $q=n$. The $q$th
+coefficient group of the functor of \hyperref[item:7.7.5]{example 5}
+is $G$ if $q=1$ and $0$ if $q>1$.
+
+If $Y$ is an object of $\mathcal C_0$ and $H$ is a homotopy functor,
+any element $u\in H(Y)$ determines a natural transformation
+\SpanAnchor{sym:homotopy-functor-transform}
+\[
+  T_u\colon\pi^Y\to H
+\]
+defined by $T_u([f])=H([f])(u)$ for $[f]\in[X;Y]$. For a suspension
+$SX$, $T_u$ is a homomorphism from $\pi^Y(SX)=[SX;Y]$ to the group
+$H(SX)$, with the multiplication of \hyperref[item:7.7.6]{lemma 6}
+(because both group multiplications are induced by the
+comultiplication $\nu\colon SX\to SX\vee SX$). An element $u\in H(Y)$
+is said to be \SpanAnchor{idx:n-universal}\emph{$n$-universal for $H$},
+where $n\geq1$, if the homomorphism
+\[
+  T_u\colon\pi^Y(S^q)\to H(S^q)
+\]
+is an isomorphism for $1\leq q<n$ and an epimorphism for $q=n$.
+An element $u\in H(Y)$ is said to be
+\SpanAnchor{idx:universal-element}\emph{universal} for $H$ if it is
+$n$-universal for all $n\geq1$, in which case $Y$ is called a
+\SpanAnchor{idx:classifying-space}\emph{classifying space for $H$}.
+
+\SpanItem{7}{item:7.7.7}{Theorem}
+\textit{Assume that $H$ is a homotopy functor with universal
+elements $u\in H(Y)$ and $u'\in H(Y')$ and let $f\colon Y\to Y'$ be
+a map such that $H(f)u'=u$. Then $f$ is a weak homotopy
+equivalence.}
+
+\noindent\textsc{\textbf{Proof}}\quad
+Since $Y$ and $Y'$ are path connected, this is a consequence of the
+commutativity of the diagram (for $q\geq1$)
+\SpanAnchor{fig:7.7.universal-equivalence}
+\[
+  \begin{tikzcd}[column sep=small]
+    {[S^q;Y]}\arrow[rr,"f_\#"]\arrow[dr,"T_u"',"\approx"] &&
+    {[S^q;Y']}\arrow[dl,"\approx"',"T_{u'}"]\\
+    & H(S^q)\rlap{\qquad\qquad$\blacksquare$} &
+  \end{tikzcd}
+\]
+The same kind of argument establishes the next result.
+
+\SpanItem{8}{item:7.7.8}{Lemma}
+\textit{Let $Y$ be an object of $\mathcal C_0$ and let $Y'$ be an
+arbitrary path-connected space. A map $f\colon Y\to Y'$ is a weak
+homotopy equivalence if and only if $[f]\in[Y;Y']=\pi^{Y'}(Y)$ is
+universal for $\pi^{Y'}$.}\nobreak\quad $\blacksquare$
+
+We are heading toward a proof of the existence of universal
+elements for any homotopy functor. The following two lemmas will
+be used in this proof.
+
+\SpanSource{425}
+\SpanItem{9}{item:7.7.9}{Lemma}
+\textit{Let $H$ be a homotopy functor, $Y$ an object in $\mathcal C_0$,
+and $u\in H(Y)$. There exist an object $Y'$ in $\mathcal C_0$, obtained
+from $Y$ by attaching $1$-cells, and a $1$-universal element
+$u'\in H(Y')$ such that $u'\mid Y=u$.}
+
+\noindent\textsc{\textbf{Proof}}\quad
+For each $\lambda\in H(S^1)$ let $S_\lambda^1$ be a $1$-sphere and
+define $Y'=Y\vee\bigvee_\lambda S_\lambda^1$. Then $Y'$ is an
+object of $\mathcal C_0$ obtained from $Y$ by attaching $1$-cells.
+If $g_\lambda$ is the composite
+$S^1\xrightarrow[\approx]{}S_\lambda^1\subset Y'$, it follows from
+\hyperref[prop:7.7.homotopy-functor.b]{condition $(b)$ on page 407}
+that there is an element $u'\in H(Y')$ such that $u'\mid Y=u$ and
+$H(g_\lambda)u'=\lambda$ for $\lambda\in H(S^1)$. Since
+$T_{u'}([g_\lambda])=\lambda$, $T_{u'}([S^1;Y'])=H(S^1)$, and
+$u'$ is $1$-universal.\nobreak\quad $\blacksquare$
+
+\SpanItem{10}{item:7.7.10}{Lemma}
+\textit{Let $H$ be a homotopy functor and $u\in H(Y)$ an
+$n$-universal element for $H$, with $n\geq1$. There exist an
+object $Y'$ in $\mathcal C_0$, obtained from $Y$ by attaching
+$(n+1)$-cells, and an $(n+1)$-universal element $u'\in H(Y')$
+such that $u'\mid Y=u$.}
+
+\noindent\textsc{\textbf{Proof}}\quad
+For each $\lambda\in H(S^{n+1})$ let $S_\lambda^{n+1}$ be an
+$(n+1)$-sphere, and for each map $\alpha\colon S^n\to Y$ such
+that $H(\alpha)u=0$ attach an $(n+1)$-cell $e_\alpha^{n+1}$ to
+$Y$ by $\alpha$. Let $Y'$ be the space obtained from
+$Y\vee\bigvee_\lambda S_\lambda^{n+1}$ by attaching the
+$(n+1)$-cells $\{e_\alpha^{n+1}\}$. Then $Y'$ is an object of
+$\mathcal C_0$ obtained from $Y$ by attaching $(n+1)$-cells.
+If $g_\lambda\colon S^{n+1}\to Y\vee\bigvee_\lambda S_\lambda^{n+1}$
+is the composite
+$S^{n+1}\xrightarrow[\approx]{}S_\lambda^{n+1}\subset
+Y\vee\bigvee_\lambda S_\lambda^{n+1}$, it follows from
+\hyperref[prop:7.7.homotopy-functor.b]{condition $(b)$ on page 407}
+that there is an element $\bar u\in H(Y\vee\bigvee_\lambda S_\lambda^{n+1})$
+such that $\bar u\mid Y=u$ and $H(g_\lambda)\bar u=\lambda$ for
+$\lambda\in H(S^{n+1})$.
+
+For each map $\alpha\colon S^n\to Y$ such that $H(\alpha)u=0$ let
+$S_\alpha^n$ be an $n$-sphere and let
+$f_0\colon\bigvee_\alpha S_\alpha^n\to
+Y\vee\bigvee_\lambda S_\lambda^{n+1}$ be the constant map and let
+$f_1\colon\bigvee_\alpha S_\alpha^n\to
+Y\vee\bigvee_\lambda S_\lambda^{n+1}$ be the map such that $S_\alpha^n$
+is mapped by $\alpha$. Then
+\[
+  j\colon Y\vee\bigvee_\lambda S_\lambda^{n+1}\subset Y'
+\]
+is a map such that $[j]$ is an equalizer of $[f_0]$ and $[f_1]$.
+Since $H(f_0)\bar u=0=H(f_1)\bar u$, by
+\hyperref[prop:7.7.homotopy-functor.a]{condition $(a)$ on page 407}
+there is an element $u'\in H(Y')$ such that $H(j)u'=\bar u$.
+Then $u'\mid Y=u$ and to complete the proof we need only show
+that $u'$ is $(n+1)$-universal.
+
+There is a commutative diagram\SpanAnchor{fig:7.7.attaching-cells}
+\[
+  \begin{tikzcd}[column sep=small,row sep=large]
+    \pi_{q+1}(Y',Y)\arrow[r,"\partial"] &
+    \pi_q(Y)\arrow[rr,"i_\#"]\arrow[dr,"T_u"'] &&
+    \pi_q(Y')\arrow[r]\arrow[dl,"T_{u'}"] & \pi_q(Y',Y)\\
+    && H(S^q) &&
+  \end{tikzcd}
+\]
+with the top row exact. Since $Y'$ is obtained from $Y$ by attaching
+$(n+1)$-cells, it follows from \SpanPendingLink{item:7.6.15}{lemma 7.6.15}
+that $\pi_q(Y',Y)=0$ for $q\leq n$. Therefore $i_\#$ is an
+isomorphism for $q<n$ and an epimorphism for $q=n$. Since $u$ is
+$n$-universal, $T_u$ is an isomorphism for $q<n$ and an epimorphism
+for $q=n$. It follows that $T_{u'}$ is also an isomorphism for
+$q<n$ and an epimorphism for $q=n$. Furthermore, if $a\in[S^n;Y]$
+is in the kernel of $T_u$, then $a$ is represented by a map
+$\alpha\colon S^n\to Y$ and
+\[
+  a=[\alpha]\in\partial(\pi_{n+1}(e_\alpha^{n+1},\dot e_\alpha^{n+1}))
+  \subset\partial(\pi_{n+1}(Y',Y))=\ker i_\#
+\]
+\SpanSource{426}Therefore, for $q=n$, $\ker T_u=\ker i_\#$, and so
+$T_{u'}$ is an isomorphism from $\pi_n(Y')$ to $H(S^n)$. For any
+$\lambda\in H(S^{n+1})$ the map $j\circ g_\lambda\colon S^{n+1}\to Y'$
+has the property that
+\[
+  T_{u'}([j\circ g_\lambda])=H(g_\lambda)\bar u=\lambda
+\]
+showing that $T_{u'}$ is an epimorphism for $q=n+1$, and so $u'$ is
+$(n+1)$-universal.\nobreak\quad $\blacksquare$
+
+\SpanItem{11}{item:7.7.11}{Theorem}
+\textit{Let $H$ be a homotopy functor, let $Y$ be an object in
+$\mathcal C_0$, and let $u\in H(Y)$. Then there are a classifying
+space $Y'$ for $H$ containing $Y$ such that $(Y',Y)$ is a
+relative $CW$ complex and a universal element $u'\in H(Y')$
+such that $u'\mid Y=u$.}
+
+\noindent\textsc{\textbf{Proof}}\quad
+Using lemmas \hyperref[item:7.7.9]{9} and \hyperref[item:7.7.10]{10},
+we construct, by induction on $n$, a sequence of objects
+$\{Y_n\}_{n\geq0}$ in $\mathcal C_0$ and elements $u_n\in H(Y_n)$
+such that
+\begin{SpanLetterList}
+  \item $Y_0=Y$ and $u_0=u$.
+  \item\SpanAnchor{prop:7.7.classification.b} $Y_{n+1}$ is obtained
+  from $Y_n$ by attaching $(n+1)$-cells, where $n\geq0$.
+  \item\SpanAnchor{prop:7.7.classification.c} $u_{n+1}\mid Y_n=u_n$.
+  \item $u_n$ is $n$-universal for $n\geq1$.
+\end{SpanLetterList}
+It follows from \hyperref[prop:7.7.classification.b]{$(b)$} above
+that $Y'=\bigcup Y_n$ topologized with the topology coherent with
+$\{Y_n\}$ is a path-connected pointed space containing $Y$ such
+that $(Y',Y)$ is a relative $CW$ complex. By
+\hyperref[item:7.7.2]{lemma 2}, the homotopy class
+$[\{j_n\}]\colon\bigvee Y_n\to Y'$ is an equalizer of the homotopy
+classes $[\,\bigvee i_n]\colon\bigvee Y_n\to\bigvee Y_n$ and
+$[\,\bigvee1_n]\colon\bigvee Y_n\to\bigvee Y_n$. By
+\hyperref[prop:7.7.homotopy-functor.b]{condition $(b)$ on page 407}
+there is an element $\bar u\in H(\bigvee Y_n)$ such that
+$\bar u\mid Y_n=u_n$. It follows from
+\hyperref[prop:7.7.classification.c]{$(c)$} above that
+$H(\bigvee i_n)\bar u=H(\bigvee1_n)\bar u$, and by
+\hyperref[prop:7.7.homotopy-functor.a]{condition $(a)$ on page 407}
+there is an element $u'\in H(Y')$ such that $H(\{j_n\})u'=\bar u$
+(that is, $u'\mid Y_n=u_n$ for $n\geq0$). Then $u'\mid Y=u$, and
+it remains to show that $u'$ is universal.
+
+By the definition of $Y'$ and $u'$, there is a commutative
+diagram for $q\geq1$\SpanAnchor{fig:7.7.universal-limit}
+\[
+  \begin{tikzcd}[column sep=small]
+    \lim\nolimits_{\to}\{\pi_q(Y_n)\}\arrow[rr,"\approx"']
+      \arrow[dr,"\{T_{u_n}\}"'] && \pi_q(Y')\arrow[dl,"T_{u'}"]\\
+    & H(S^q) &
+  \end{tikzcd}
+\]
+Since $u_n$ is $n$-universal, $T_{u_n}$ is an isomorphism for
+$n>q$, and so the left-hand map is an isomorphism. Therefore
+$T_{u'}$ is also an isomorphism, and $u'$ is
+universal.\nobreak\quad $\blacksquare$
+
+\SpanItem{12}{item:7.7.12}{Corollary}
+\textit{For any homotopy functor there exist classifying spaces
+which are $CW$ complexes.}
+
+\noindent\textsc{\textbf{Proof}}\quad
+Apply \hyperref[item:7.7.11]{theorem 11} to a one-point space $Y$,
+with $u$ the unique element of $H(Y)$.\nobreak\quad $\blacksquare$
+
+\SpanItem{13}{item:7.7.13}{Corollary}
+\textit{Let $u\in H(Y)$ be a universal element for a homotopy
+functor $H$. Let $(X,A)$ be a relative $CW$ complex, where $A$ and
+$X$ are objects \SpanSource{427}in $\mathcal C_0$. Given a map
+$g\colon A\to Y$ and an element $v\in H(X)$ such that
+$v\mid A=H(g)u$, there exists a map $g'\colon X\to Y$ such that
+$g=g'\mid A$ and $v=H(g')u$.}
+
+\noindent\textsc{\textbf{Proof}}\quad
+Let $i\colon X\subset X\vee Y$ and $i'\colon Y\subset X\vee Y$
+and let $j\colon X\vee Y\to Z$ be a map such that $[j]$ is an
+equalizer of $[i\circ f]$ (where $f\colon A\subset X$) and
+$[i'\circ g]$. By
+\hyperref[prop:7.7.homotopy-functor.b]{condition $(b)$ on page 407},
+there is an element $\bar v\in H(X\vee Y)$ such that
+$\bar v\mid X=v$ and $\bar v\mid Y=u$. Since $H(f)v=H(g)u$, it
+follows that $H(i\circ f)\bar v=H(i'\circ g)\bar v$, and by
+\hyperref[prop:7.7.homotopy-functor.a]{condition $(a)$ on page 407},
+there is an element $\bar u\in H(Z)$ such that $H(j)\bar u=\bar v$.
+We now apply \hyperref[item:7.7.11]{theorem 11} to $\bar u$ to
+obtain a $Y'$ containing $Z$ and a universal element $u'\in H(Y')$
+such that $\bar u=u'\mid Z$. Let $j'\colon Y\to Y'$ be the
+composite
+\[
+  Y\overset{i'}{\subset}X\vee Y\xrightarrow{j}Z\overset{h}{\subset}Y'
+\]
+Then $H(j')u'=u$, and by \hyperref[item:7.7.7]{theorem 7}, $j'$ is
+a weak homotopy equivalence. Since the composite
+\[
+  A\overset f{\subset}X\overset i{\subset}X\vee Y\xrightarrow{j}Z
+  \overset h{\subset}Y'
+\]
+is homotopic to $j'\circ g$, it follows from the fact that $f$ is
+a cofibration that there is a map $\bar g\colon X\to Y'$ such
+that $\bar g\mid A=j'\circ g$ and $\bar g$ is homotopic to
+$h\circ j\circ i$. Since $j'$ is a weak homotopy equivalence, by
+\SpanPendingLink{item:7.6.22}{theorem 7.6.22}, there is a map
+$g'\colon X\to Y$ such that $g'\mid A=g$ and $j'\circ g'\simeq\bar g$.
+Then
+\[
+  H(g')u=H(g')H(j')u'=H(i)H(j)H(h)u'=\bar v\mid X=v
+\]
+showing that $g'$ has the requisite
+properties.\nobreak\quad $\blacksquare$
+
+\SpanItem{14}{item:7.7.14}{Theorem}
+\textit{If $Y$ is a classifying space and $u\in H(Y)$ is a
+universal element for a homotopy functor $H$, then for any $CW$
+complex $X$ in $\mathcal C_0$, $T_u$ is a natural equivalence of
+$\pi^Y(X)$ with $H(X)$.}
+
+\noindent\textsc{\textbf{Proof}}\quad
+Given $v\in H(X)$, apply \hyperref[item:7.7.13]{corollary 13},
+with $A=x_0$ and $g$ the constant map, to obtain a map
+$g'\colon X\to Y$ such that $H(g')u=v$. Then $T_u[g']=v$,
+proving that $T_u$ is surjective.
+
+If $g_0,g_1\colon X\to Y$ are maps such that $T_u[g_0]=T_u[g_1]$,
+let $X'$ be the $CW$ complex $X\times I/x_0\times I$, with
+$(X')^q=[(X^q\times\dot I)\cup(X^{q-1}\times I)]/(x_0\times I)$
+for $q\geq0$. Let $v\in H(X')$ be defined by $v=H(h)H(g_0)u$,
+where $h\colon X'\to X$ is the map $h([x,t])=x$. Let
+$A=X\times\dot I/x_0\times\dot I$ and let $g\colon A\to Y$ be
+the map such that $g([x,0])=g_0(x)$ and $g([x,1])=g_1(x)$.
+Then $H(g)u=v\mid A$, and by \hyperref[item:7.7.13]{corollary 13},
+there is a map $g'\colon X'\to Y$ such that $g'\mid A=g$. Then
+the composite
+\[
+  X\times I\to X\times I/x_0\times I\xrightarrow{g'}Y
+\]
+is a homotopy relative to $x_0$ from $g_0$ to $g_1$, showing
+that $T_u$ is injective.\nobreak\quad $\blacksquare$
+
+\SpanItem{15}{item:7.7.15}{Corollary}
+\textit{If $Y$ and $Y'$ are classifying spaces which are $CW$
+complexes and $u\in H(Y)$ and $u'\in H(Y')$ are universal elements
+for a homotopy functor $H$, there is a homotopy equivalence
+$h\colon Y\to Y'$, unique up to homotopy, such that $H(h)u'=u$.}
+
+\SpanSource{428}
+\noindent\textsc{\textbf{Proof}}\quad
+By \hyperref[item:7.7.14]{theorem 14}, there exists a unique
+homotopy class $[g]\colon Y\to Y'$ such that $H(g)u'=u$.
+By \hyperref[item:7.7.7]{theorem 7}, $g$ is a weak homotopy
+equivalence. By \SpanPendingLink{item:7.6.24}{corollary 7.6.24},
+$g$ is a homotopy equivalence.\nobreak\quad $\blacksquare$

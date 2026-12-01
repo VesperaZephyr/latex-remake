@@ -1,0 +1,644 @@
+\SpanSection{8}{sec:6.8}{Fine presheaves}
+
+In this section we shall introduce the concept of fine presheaf and show that
+the positive dimensional cohomology of a paracompact space with coefficients
+in a fine presheaf is zero. This leads to uniqueness theorems for cohomology
+of cochain complexes of fine presheaves on a paracompact space, which we
+apply to compare the Alexander and \v Cech cohomology. Further applications
+will be given in the next section.
+
+\SpanSource{346}
+A presheaf $\Gamma$ on $X$ is said to be \SpanAnchor{idx:fine-presheaf}\emph{fine} if, given any locally
+finite open covering $\mathfrak U$ of $X$, there exists an indexed family
+$\{e_U\}_{U\in\mathfrak U}$ of endomorphisms of $\Gamma$ such that (for every open set $V$ in $X$)
+\begin{SpanLetterList}
+\item For $\gamma\in\Gamma(V)$, $e_U(\gamma)\mid(V-\bar U)=0$.
+\item If $V$ meets only finitely many elements of $\{\bar U\}$, then for
+$\gamma\in\Gamma(V)$, $\gamma=\sum_{U\in\mathfrak U}e_U(\gamma)$.
+\end{SpanLetterList}
+Note that the sum in condition \emph{(b)} is finite because, by \emph{(a)},
+$e_U(\gamma)=0$ if $\bar U\cap V=\varnothing$.
+
+\SpanItem{1}{item:6.8.1}{Example}
+The relative Alexander presheaf of $(X,A)$ of degree $q$ with
+coefficients $G$ is fine. In fact, if $\mathfrak U$ is a locally finite
+open covering of $X$, for each $x\in X$ choose an element
+$U_x\in\mathfrak U$ containing $x$ and for $\varphi\in C^q(V,V\cap A;G)$
+define $e_U\varphi\in C^q(V,V\cap A;G)$ by
+\[
+ (e_U\varphi)(x_0,\ldots,x_q)=
+ \begin{cases}
+  \varphi(x_0,\ldots,x_q) & U=U_{x_0}\\
+  0 & U\ne U_{x_0}
+ \end{cases}
+\]
+If $V'\subset V$, there is a commutative square\SpanAnchor{diag:6.8.alexander-endomorphism}
+\[
+ \begin{tikzcd}[column sep=large]
+ C^q(V,V\cap A;G)\arrow[r,"e_U"]\arrow[d]&C^q(V,V\cap A;G)\arrow[d]\\
+ C^q(V',V'\cap A;G)\arrow[r,"e_U"]&C^q(V',V'\cap A;G)
+ \end{tikzcd}
+\]
+showing that $e_U$ is an endomorphism of $C^q$. If
+\[
+ (x_0,\ldots,x_q)\in(V^{q+1}-\bar U^{q+1})\subset(V^{q+1}-U^{q+1}),
+\]
+then $U_{x_0}\ne U$ and $(e_U\varphi)(x_0,\ldots,x_q)=0$.
+Hence $e_U\varphi\mid V-\bar U=0$, and condition \emph{(a)} is satisfied.
+To show that \emph{(b)} is also satisfied, observe that, given $x_0,\ldots,x_q$,
+there is a unique $U$, namely $U_{x_0}$, such that
+$(e_U\varphi)(x_0,\ldots,x_q)\ne0$. Then
+\[
+ \bigl(\textstyle\sum e_U\varphi\bigr)(x_0,\ldots,x_q)
+ =(e_{U_{x_0}}\varphi)(x_0,\ldots,x_q)=\varphi(x_0,\ldots,x_q)
+\]
+It should be noted that $e_U$ does not commute with the coboundary operator
+in $C^*(V,V\cap A;G)$. Therefore $e_U$ is not an endomorphism
+of the Alexander presheaf $C^*(\cdot,\cdot\cap A;G)$ of cochain complexes.
+
+\SpanItem{2}{item:6.8.2}{Example}
+The relative singular presheaf of $(X,A)$ of degree $q$ with
+coefficients $G$ is also fine. If $\mathfrak U$ is a locally finite open
+covering of $X$ and $U_x$ is chosen so that $x\in U_x\in\mathfrak U$, then
+\[
+ e_U\colon\operatorname{Hom}(\Delta_q(V)/\Delta_q(V\cap A),G)
+ \to\operatorname{Hom}(\Delta_q(V)/\Delta_q(V\cap A),G)
+\]
+is defined by
+\[
+ (e_Uc^*)(\sigma)=
+ \begin{cases}
+  c^*(\sigma) & U=U_{\sigma(p_0)}\\
+  0 & U\ne U_{\sigma(p_0)}
+ \end{cases}
+\]
+Then the family $\{e_U\}_{U\in\mathfrak U}$ satisfies conditions
+\emph{(a)} and \emph{(b)} of the definition of
+\SpanSource{347}fineness [but $e_U$ is not an endomorphism of
+$\Delta^*(\cdot,\cdot\cap A;G)$ so $\Delta^*(\cdot,\cdot\cap A;G)$
+has not been shown to be a fine presheaf of cochain complexes].
+
+Given a presheaf $\Gamma$ on $X$ and a continuous map $f\colon X\to Y$,
+there is a presheaf $f_*\Gamma$ on $Y$ defined by
+$(f_*\Gamma)(V)=\Gamma(f^{-1}V)$ for an open $V\subset Y$.
+Clearly, $f$ defines a covariant functor from the category of presheaves
+of any type on $X$ to the category of presheaves of the same type on $Y$.
+Some of the nice properties of fine presheaves are made explicit in the
+following result.
+
+\SpanItem{3}{item:6.8.3}{Theorem}
+\emph{Let $\Gamma$ be a fine presheaf of modules on $X$.}
+\begin{SpanLetterList}
+\item \emph{For any presheaf $\Gamma'$ of modules on $X$, $\Gamma\otimes\Gamma'$ is fine.}
+\item \emph{If $f\colon X\to Y$ is continuous, $f_*\Gamma$ is fine on $Y$.}
+\item \emph{$\hat\Gamma$ is a fine presheaf on $X$.}
+\end{SpanLetterList}
+\noindent\textbf{\scshape Proof}\quad
+For \emph{(a)}, observe that if $\mathfrak U$ is a locally finite open
+covering of $X$ and $\{e_U\}_{U\in\mathfrak U}$ are the corresponding
+endomorphisms of $\Gamma$, then $\{e_U\otimes1\}_{U\in\mathfrak U}$ is a
+family of endomorphisms of $\Gamma\otimes\Gamma'$, showing that
+$\Gamma\otimes\Gamma'$ is fine.
+
+For \emph{(b)}, observe that if $\mathfrak U$ is a locally finite open
+covering of $Y$, then $f^{-1}\mathfrak U=\{f^{-1}U\mid U\in\mathfrak U\}$
+is a locally finite open covering of $X$. If $\{e_U\}_{U\in\mathfrak U}$ is
+a family of endomorphisms of $\Gamma$ corresponding to the covering
+$f^{-1}\mathfrak U$, they induce endomorphisms of $f_*\Gamma$, showing that
+$f_*\Gamma$ is fine.
+
+\emph{(c)} follows easily on observing that any endomorphism of $\Gamma$
+induces an endomorphism of $\hat\Gamma$.\nobreak\quad$\blacksquare$
+
+Given an open covering $\mathfrak U$ of a space $X$, a
+\SpanAnchor{idx:shrinking}\emph{shrinking} of $\mathfrak U$ is an open covering $\mathfrak V$ of $X$ in
+one-to-one correspondence with $\mathfrak U$ such that if
+$U\in\mathfrak U$ corresponds to $V_U\in\mathfrak V$, then $\bar V_U\subset U$.
+Any locally finite open covering of a normal Hausdorff space has shrinkings.
+Any shrinking of a locally finite open covering is clearly locally finite.
+
+The following theorem is the main result on fine presheaves.
+
+\SpanItem{4}{item:6.8.4}{Theorem}
+\emph{If $\Gamma$ is a fine presheaf on a paracompact Hausdorff space $X$,
+then $\check H^q(X;\Gamma)=0$ for $q>0$.}
+
+\noindent\textbf{\scshape Proof}\quad
+Let $\mathfrak U=\{U\}$ be a locally finite open covering of $X$ and let
+$\mathfrak U'=\{U'\}$ be a shrinking of $\mathfrak U$. Let
+$\{e_U\}_{U\in\mathfrak U}$ be fineness endomorphisms of $\Gamma$
+corresponding to the covering $\mathfrak U'$ (but indexed by the covering
+$\mathfrak U$). Let $\mathfrak V=\{V\}$ be an open refinement of
+$\mathfrak U$ covering $X$ such that each $V\in\mathfrak V$ meets only a
+finite number of elements of $\mathfrak U$ and for any $U\in\mathfrak U$
+either $V\subset U$ or $V\subset X-\bar U'$. Let
+$\lambda\colon\mathfrak V\to\mathfrak U$ be a function such that
+$V\subset\lambda(V)$ for all $V\in\mathfrak V$.
+
+Since each $e_U$ is an endomorphism of $\Gamma$, $e_U$ induces a cochain
+map, denoted by $e_U\colon C^*(\mathfrak U;\Gamma)\to C^*(\mathfrak U;\Gamma)$,
+such that for $\psi\in C^q(\mathfrak U;\Gamma)$ and
+$U_0,\ldots,U_q\in\mathfrak U$
+\[
+ (e_U\psi)(U_0,\ldots,U_q)=e_U(\psi(U_0,\ldots,U_q))
+\]
+Then $e_U$ acts similarly as a cochain map on $C^*(\mathfrak V;\Gamma)$
+and commutes with the cochain map $\lambda^*\colon C^*(\mathfrak U;\Gamma)
+\to C^*(\mathfrak V;\Gamma)$.
+
+Let $q>0$ and $\psi\in C^q(\mathfrak U;\Gamma)$ be a cocycle.
+Define $\psi_U\in C^q(\mathfrak V;\Gamma)$ by
+\SpanSource{348}$\psi_U=e_U(\lambda^*\psi)$. Then $\psi_U$ is a cocycle
+for each $U\in\mathfrak U$, and if $V_0,\ldots,V_q\in\mathfrak V$,
+then $\psi_U(V_0,\ldots,V_q)=0$, except for a finite number of
+$U\in\mathfrak U$. Therefore $\sum\psi_U$ exists, and
+$\sum\psi_U=\lambda^*\psi$.
+
+Define $\psi'_U\in C^{q-1}(\mathfrak V;\Gamma)$ by
+\[
+ \begin{aligned}
+ &\psi'_U(V_0,\ldots,V_{q-1})\\
+ &\quad=\begin{cases}
+ \begin{aligned}[t]
+ &e_U(\psi(U,\lambda(V_0),\ldots,\lambda(V_{q-1})))\\
+ &\qquad{}\mid(V_0\cap\cdots\cap V_{q-1})
+ \end{aligned}
+  & V_0\cap\cdots\cap V_{q-1}\subset U\\
+ 0 & V_0\cap\cdots\cap V_{q-1}\subset X-\bar U'
+ \end{cases}
+ \end{aligned}
+\]
+Then $\delta\psi'_U=\psi_U$ for all $U$, and because $\sum\psi'_U$ can be
+formed [for given $V_0,\ldots,V_{q-1}$, $\psi'_U(V_0,\ldots,V_{q-1})=0$,
+except for a finite number of $U\in\mathfrak U$], we see that
+\[
+ \lambda^*\psi=\sum\psi_U=\delta(\textstyle\sum\psi'_U)
+\]
+Therefore $\lambda^*\psi$ is a coboundary, and
+$\check H^q(X;\Gamma)=0$.\nobreak\quad$\blacksquare$
+
+Our next results are technical lemmas about cochain complexes
+of presheaves. If $\Gamma^*$ is a cochain complex of presheaves of modules
+on $X$, we use $Z^q$ and $B^{q+1}$ to denote the kernel and image,
+respectively, of $\delta\colon\Gamma^q\to\Gamma^{q+1}$ and $H^q$
+to denote $Z^q/B^q$, all of these being presheaves of modules on $X$.
+(Note that a fine presheaf of cochain complexes is a cochain complex
+of fine presheaves, but the converse is not generally true.)
+
+\SpanItem{5}{item:6.8.5}{Lemma}
+\emph{Let $\Gamma^*$ be a cochain complex of presheaves of modules
+on $X$. For every $q$ there is an exact sequence, functorial in $\Gamma^*$,}
+\[
+ 0\to\ker(\check H^0(X;B^q)\to\check H^1(X;Z^{q-1}))
+ \to\check H^0(X;Z^q)\to H^q(\hat\Gamma^*(X))\to0
+\]
+
+\noindent\textbf{\scshape Proof}\quad
+By \SpanPendingLink{item:6.7.13}{example 6.7.13},
+$\hat\Gamma^q(X)=\check H^0(X;\Gamma^q)$. From the short exact sequence
+of presheaves
+\[
+ 0\to Z^q\to\Gamma^q\to B^{q+1}\to0
+\]
+there follows, by \SpanPendingLink{item:6.7.15}{theorem 6.7.15}, an exact sequence
+\[
+ 0\to\check H^0(X;Z^q)\to\check H^0(X;\Gamma^q)
+ \to\check H^0(X;B^{q+1})\to\check H^1(X;Z^q)
+\]
+Because $B^{q+1}\subset\Gamma^{q+1}$, it follows from a similar exactness
+property that
+\[
+ \check H^0(X;B^{q+1})\subset\check H^0(X;\Gamma^{q+1}).
+\]
+Combining these, we see that
+\[
+ \begin{aligned}
+ \check H^0(X;Z^q)&\approx\ker[\check H^0(X;\Gamma^q)\to\check H^0(X;B^{q+1})]\\
+ &\approx\ker[\check H^0(X;\Gamma^q)\to\check H^0(X;\Gamma^{q+1})]
+ \end{aligned}
+\]
+and also that
+\[
+ \operatorname{im}[\check H^0(X;\Gamma^q)\to\check H^0(X;\Gamma^{q+1})]
+ \approx\ker[\check H^0(X;B^{q+1})\to\check H^1(X;Z^q)]
+\]
+Since
+\[
+ H^q(\hat\Gamma^*(X))
+ =\frac{\ker[\check H^0(X;\Gamma^q)\to\check H^0(X;\Gamma^{q+1})]}
+ {\operatorname{im}[\check H^0(X;\Gamma^{q-1})\to\check H^0(X;\Gamma^q)]}
+\]
+the result follows.\nobreak\quad$\blacksquare$
+
+\SpanSource{349}
+\SpanItem{6}{item:6.8.6}{Corollary}
+\emph{Let $\Gamma^*$ be a cochain complex of presheaves of modules
+on a paracompact Hausdorff space $X$. For any $q$ there is a short exact
+sequence, functorial in $\Gamma^*$,}
+\[
+ \begin{aligned}
+ 0\to\operatorname{im}[\check H^0(X;B^q)\to\check H^1(X;Z^{q-1})]
+ &\to H^q(\hat\Gamma^*(X))\to\\
+ &\quad\ker[\check H^0(X;H^q)\to\check H^1(X;B^q)]\to0
+ \end{aligned}
+\]
+\emph{If $\Gamma^{q-1}$ is fine, this becomes}
+\[
+ 0\to\check H^1(X;Z^{q-1})\to H^q(\hat\Gamma^*(X))
+ \to\ker[\check H^0(X;H^q)\to\check H^1(X;B^q)]\to0
+\]
+
+\noindent\textbf{\scshape Proof}\quad
+From the short exact sequence of presheaves
+\[
+ 0\to B^q\to Z^q\to H^q\to0
+\]
+it follows, by \SpanPendingLink{item:6.7.15}{theorem 6.7.15}, that there is an isomorphism
+\[
+ \check H^0(X;Z^q)/\check H^0(X;B^q)
+ \approx\ker[\check H^0(X;H^q)\to\check H^1(X;B^q)]
+\]
+From \SpanPendingLink{item:6.8.5}{lemma 5}, there is an isomorphism
+\[
+ \check H^0(X;Z^q)/\ker[\check H^0(X;B^q)\to\check H^1(X;Z^{q-1})]
+ \approx H^q(\hat\Gamma^*(X))
+\]
+It follows that $H^q(\hat\Gamma^*(X))$ maps epimorphically to
+$\ker[\check H^0(X;H^q)\to\check H^1(X;B^q)]$ with kernel isomorphic to
+\[
+ \begin{aligned}
+ \check H^0(X;B^q)/\ker[\check H^0(X;B^q)\to\check H^1(X;Z^{q-1})]
+ {}&\approx{}\\[-0.25ex]
+ &\operatorname{im}[\check H^0(X;B^q)\to\check H^1(X;Z^{q-1})]
+ \end{aligned}
+\]
+This gives the first short exact sequence. For the second, there is a
+short exact sequence of presheaves
+\[
+ 0\to Z^{q-1}\to\Gamma^{q-1}\to B^q\to0
+\]
+and if $\Gamma^{q-1}$ is fine, it follows from
+theorems \SpanPendingLink{item:6.7.15}{6.7.15} and \SpanPendingLink{item:6.8.4}{4} that
+\[
+ \operatorname{im}[\check H^0(X;B^q)\to\check H^1(X;Z^{q-1})]
+ =\check H^1(X;Z^{q-1})\qquad\blacksquare
+\]
+
+\SpanItem{7}{item:6.8.7}{Theorem}
+\emph{Let $\Gamma^*$ be a nonnegative cochain complex of fine presheaves
+of modules on a paracompact Hausdorff space $X$. Assume that for some
+integers $0\le m<n$, $H^q(\Gamma^*)$ is locally zero for $q<m$ and $m<q<n$.
+Then there are functorial isomorphisms}
+\[
+ \check H^{q-m}(X;H^m(\Gamma^*))\approx H^q(\hat\Gamma^*(X))\qquad q<n
+\]
+\emph{and a functorial monomorphism}
+\[
+ \check H^{n-m}(X;H^m(\Gamma^*))\to H^n(\hat\Gamma^*(X))
+\]
+
+\noindent\textbf{\scshape Proof}\quad
+For each $q$ there is a short exact sequence of presheaves
+\[
+ 0\to Z^q\to\Gamma^q\to B^{q+1}\to0
+\]
+Because $\Gamma^q$ is fine, it follows from
+theorems \SpanPendingLink{item:6.7.15}{6.7.15} and \SpanPendingLink{item:6.8.4}{4} that
+\begin{SpanLeftTaggedDisplay}
+ \check H^p(X;B^{q+1})\approx\check H^{p+1}(X;Z^q)\qquad p\ge1
+ \tag{a}\label{eq:6.8.7.a}
+\end{SpanLeftTaggedDisplay}
+
+\SpanSource{350}
+For each $q$ there is also a short exact sequence of presheaves
+\[
+ 0\to B^q\to Z^q\to H^q\to0
+\]
+Because $H^q$ is locally zero for $q<m$ and $m<q<n$, it follows from
+theorems \SpanPendingLink{item:6.7.15}{6.7.15} and \SpanPendingLink{item:6.7.16}{6.7.16} that
+\begin{SpanLeftTaggedDisplay}
+ \check H^p(X;B^q)\approx\check H^p(X;Z^q)\qquad q<m\text{ or }m<q<n,\ \text{all }p
+ \tag{b}\label{eq:6.8.7.b}
+\end{SpanLeftTaggedDisplay}
+
+Since $B^0$ is the zero presheaf, it follows by induction on $q$ from
+equations \eqref{eq:6.8.7.b} and \eqref{eq:6.8.7.a} that for $q<m$
+\begin{SpanLeftTaggedDisplay}
+ \check H^p(X;Z^q)=0=\check H^p(X;B^{q+1})\qquad p\ge1
+ \tag{c}\label{eq:6.8.7.c}
+\end{SpanLeftTaggedDisplay}
+From this and \SpanPendingLink{item:6.8.6}{corollary 6}, it follows that
+$H^i(\hat\Gamma^*(X))=0$ for $i<m$. Hence the theorem holds for $q<m$
+(both modules being trivial). For $q=m$ we have [by
+\SpanPendingLink{item:6.8.6}{corollary 6} and equation \eqref{eq:6.8.7.c}]
+\[
+ H^m(\hat\Gamma^*(X))\approx\check H^0(X;H^m)
+\]
+and the theorem holds in this case too.
+
+To obtain the result for $m<q\le n$, note that, by equation \eqref{eq:6.8.7.c},
+$\check H^p(X;B^m)=0$, if $p\ge1$. From the short exact sequence of presheaves
+\[
+ 0\to B^m\to Z^m\to H^m\to0
+\]
+it follows that
+\[
+ \check H^p(X;Z^m)\approx\check H^p(X;H^m)\qquad p\ge1
+\]
+For $m<i<n$ it follows from \SpanPendingLink{item:6.8.6}{corollary 6} that
+\[
+ \check H^1(X;Z^{i-1})\approx H^i(\hat\Gamma^*(X))
+\]
+and for $i=n$ there is a monomorphism
+\[
+ \check H^1(X;Z^{n-1})\to H^n(\hat\Gamma^*(X))
+\]
+Using equations \eqref{eq:6.8.7.b} and \eqref{eq:6.8.7.a}, we see that for $m<i\le n$
+\[
+ \begin{aligned}
+ \check H^1(X;Z^{i-1})&\approx\check H^1(X;B^{i-1})
+ \approx\check H^2(X;Z^{i-2})\approx\cdots\\
+ &\approx\check H^{i-m}(X;Z^m)\approx\check H^{i-m}(X;H^m)
+ \end{aligned}
+\]
+and this gives the result for $m<q\le n$.\nobreak\quad$\blacksquare$
+
+This last result has as an immediate consequence the following
+isomorphism between the \v Cech and Alexander cohomologies with coefficients $G$.
+
+\SpanItem{8}{item:6.8.8}{Corollary}
+\emph{For any paracompact Hausdorff space and module $G$ there is a
+functorial isomorphism}
+\[
+ \check H^*(X;G)\approx\bar H^*(X;G)
+\]
+\emph{of the \v Cech and Alexander cohomology modules.}
+
+\noindent\textbf{\scshape Proof}\quad
+Let $C^*$ be the Alexander presheaf of $X$ with coefficients $G$.
+Since $C^q$ is fine for all $q$ (by \SpanPendingLink{item:6.8.1}{example 1}),
+this is a nonnegative cochain complex of fine sheaves. Furthermore,
+for any nonempty $U$, by \SpanPendingLink{item:6.4.1}{lemma 6.4.1},
+\SpanSource{351}
+\[
+ H^q(C^*(U;G))\approx
+ \begin{cases}
+ 0 & q\ne0\\
+ G & q=0
+ \end{cases}
+\]
+Therefore $H^q(C^*)$ is locally zero for $q>0$ and $H^0(C^*)$ is
+isomorphic to the constant presheaf $G$. The hypotheses of
+\SpanPendingLink{item:6.8.7}{theorem 7} are satisfied with $m=0$ and any $n$,
+and there is a functorial isomorphism
+\[
+ \check H^q(X;G)\approx H^q(\hat C^*)
+\]
+for all $q$. As pointed out in \SpanPendingLink{item:6.7.8}{example 6.7.8},
+there is a canonical isomorphism $\bar C^*\approx\hat C^*$, and so
+$\bar H^q(X;G)\approx H^q(\hat C^*)$. Combining these isomorphisms yields
+the result.\nobreak\quad$\blacksquare$
+
+The last result is also true without the assumption of paracompactness
+(see \SpanPendingLink{exercise:6.D.3}{exercise 6.D.3}). The next result is the main
+uniqueness theorem of the cohomology of presheaves.
+
+\SpanItem{9}{item:6.8.9}{Theorem}
+\emph{Let $X$ be a paracompact Hausdorff space and let
+$\tau\colon\Gamma^*\to\Gamma'^*$ be a cochain map between nonnegative cochain
+complexes of fine presheaves of modules on $X$. Assume that for some
+$n\ge0$, $\tau_*\colon H^q(\Gamma^*)\to H^q(\Gamma'^*)$ is a local
+isomorphism for $q<n$ and a local monomorphism for $q=n$. Then the induced map}
+\[
+ \hat\tau_*\colon H^q(\hat\Gamma^*(X))\to H^q(\hat\Gamma'^*(X))
+\]
+\emph{is an isomorphism for $q<n$ and a monomorphism for $q=n$.}
+
+\noindent\textbf{\scshape Proof}\quad
+Let $\Gamma_\tau^*$ be the mapping cone of $\tau$ (defined for cochain
+complexes analogous to the definition in \SpanPendingLink{sec:4.2}{Sec.\ 4.2}
+for chain complexes). Then $\Gamma_\tau^q=\Gamma^{q+1}\oplus\Gamma'^q$,
+and for $\gamma\in\Gamma^{q+1}(U)$ and $\gamma'\in\Gamma'^q(U)$,
+$\delta(\gamma,\gamma')=(-\delta(\gamma),\tau(\gamma)+\delta(\gamma'))$.
+$\Gamma_\tau^*$ is a nonnegative cochain complex of fine presheaves
+on $X$, and for any open $U\subset X$ there is an exact sequence
+\[
+ \begin{gathered}
+ \cdots\to H^q(\Gamma'^*(U))\to H^q(\Gamma_\tau^*(U))\to H^{q+1}(\Gamma^*(U))\\
+ \xrightarrow{\tau_*}H^{q+1}(\Gamma'^*(U))\to\cdots
+ \end{gathered}
+\]
+Taking the direct limit as $U$ varies over open neighborhoods of $x\in X$,
+we see that $\tau_*\colon H^q(\Gamma^*)\to H^q(\Gamma'^*)$ is a local
+isomorphism for $q<n$ and a local monomorphism for $q=n$ if and only if
+$H^q(\Gamma_\tau^*)$ is locally zero for $q<n$. By
+\SpanPendingLink{item:6.8.7}{theorem 7}, it follows that
+$H^q(\hat\Gamma_\tau^*(X))=0$ for $q<n$ (if $n=0$ this is trivially true,
+and if $n>0$ it follows from \SpanPendingLink{item:6.8.7}{theorem 7} with $m=0$).
+
+It is obvious that $\hat\Gamma_\tau^*$ is the mapping cone
+$\Gamma_{\hat\tau}^*$ of the induced map
+$\hat\tau\colon\hat\Gamma^*\to\hat\Gamma'^*$ between the completions.
+Therefore
+\[
+ \begin{gathered}
+ \cdots\to H^q(\hat\Gamma'^*(X))\to H^q(\hat\Gamma_\tau^*(X))
+ \to H^{q+1}(\hat\Gamma^*(X))\\
+ \xrightarrow{\hat\tau_*}H^{q+1}(\hat\Gamma'^*(X))\to\cdots
+ \end{gathered}
+\]
+Since $H^q(\hat\Gamma_\tau^*(X))$ was shown to be zero for $q<n$
+in the first paragraph above, the result follows from the exactness
+of this sequence.\nobreak\quad$\blacksquare$
+
+For compact spaces there is the following \emph{universal-coefficient
+formula for \v Cech cohomology}.
+
+\SpanItem{10}{item:6.8.10}{Theorem}
+\emph{Let $X$ be a compact Hausdorff space. On the product category
+\SpanSource{352}of presheaves $\Gamma$ on $X$ consisting of torsion free $R$ modules and
+the category of $R$ modules $G$ there is a functorial short exact sequence}
+\[
+ 0\to\check H^q(X;\Gamma)\otimes G\to\check H^q(X;\Gamma\otimes G)
+ \to\check H^{q+1}(X;\Gamma)*G\to0
+\]
+
+\noindent\textbf{\scshape Proof}\quad
+Let $\mathfrak U$ be a finite open covering of $X$. The cochain map
+\[
+ \tau\colon C^*(\mathfrak U;\Gamma)\otimes G\to C^*(\mathfrak U;\Gamma\otimes G)
+\]
+defined by $\tau(\psi\otimes g)(U_0,\ldots,U_q)=\psi(U_0,\ldots,U_q)\otimes g$
+is an isomorphism (this is a consequence of the finiteness of $\mathfrak U$
+analogous to \SpanPendingLink{item:5.5.6}{lemma 5.5.6}).
+From the universal-coefficient formula for cochain complexes
+(\SpanPendingLink{item:5.4.1}{theorem 5.4.1}), there is a functorial short exact sequence
+\[
+ 0\to H^q(\mathfrak U;\Gamma)\otimes G\to H^q(\mathfrak U;\Gamma\otimes G)
+ \to H^{q+1}(\mathfrak U;\Gamma)*G\to0
+\]
+The result follows by taking direct limits over the cofinal family of
+finite open coverings of $X$ (because the tensor product and the torsion
+product both commute with direct limits).\nobreak\quad$\blacksquare$
+
+From \SpanPendingLink{item:6.8.8}{corollary 8}, this gives a universal-coefficient
+formula for Alexander cohomology of compact spaces. The following theorem
+generalizes this result to compact pairs and includes the statement that
+the short exact sequence in question is split.
+
+\SpanItem{11}{item:6.8.11}{Theorem}
+\emph{On the product category of pairs $(X,A)$, where $A$ is a closed
+subset of a compact Hausdorff space $X$, and the category of $R$ modules
+$G$, there is a functorial short exact sequence}
+\[
+ 0\to\bar H^q(X,A;R)\otimes G\to\bar H^q(X,A;G)
+ \to\bar H^{q+1}(X,A;R)*G\to0
+\]
+\emph{and this sequence is split.}
+
+\noindent\textbf{\scshape Proof}\quad
+Let $\tau\colon C^*(\cdot,\cdot\cap A;R)\otimes G\to C^*(\cdot,\cdot\cap A;G)$
+be the homomorphism of presheaves defined as in
+\SpanPendingLink{item:6.7.5}{example 6.7.5} [that is,
+$\tau(\varphi\otimes g)(x_0,\ldots,x_q)=\varphi(x_0,\ldots,x_q)g$].
+Both $C^*(\cdot,\cdot\cap A;R)\otimes G$ and
+$C^*(\cdot,\cdot\cap A;G)$ are nonnegative cochain complexes of fine
+presheaves. First we prove that
+\[
+ \tau_*\colon H^*(C^*(\cdot,\cdot\cap A;R)\otimes G)
+ \to H^*(C^*(\cdot,\cdot\cap A;G))
+\]
+is a local isomorphism. If $U\subset X-A$,
+$C^*(U,U\cap A;R)=C^*(U;R)$, and $C^*(U,U\cap A;G)=C^*(U;G)$,
+it follows from \SpanPendingLink{item:6.4.1}{lemma 6.4.1} and
+\SpanPendingLink{item:5.4.1}{theorem 5.4.1} that
+\[
+ \tau_*\colon H^*(C^*(U,U\cap A;R)\otimes G)\approx H^*(C^*(U,U\cap A;G))
+\]
+Since $A$ is closed in $X$, for any $x\in X-A$, $\tau_*$ is an
+isomorphism of
+\[
+ \lim\nolimits_{\to}\{H^*(C^*(U,U\cap A;R)\otimes G)\}
+ \quad\text{onto}\quad\lim\nolimits_{\to}\{H^*(C^*(U,U\cap A;G))\},
+\]
+both limits as $U$ varies over open neighborhoods of $x$ in $X$.
+
+For any $U$ intersecting $A$ there is a commutative diagram with exact
+rows\SpanSource{353}\SpanAnchor{diag:6.8.relative-cochain}
+\begingroup\small
+\[
+ \begin{tikzcd}[column sep=small,row sep=large]
+ 0\arrow[r]&C^*(U,U\cap A;R)\otimes G\arrow[r]\arrow[d]&C^*(U;R)\otimes G\arrow[r]\arrow[d]
+ &\bar C^*(U\cap A;R)\otimes G\arrow[r]\arrow[d]&0\\
+ 0\arrow[r]&C^*(U,U\cap A;G)\arrow[r]&C^*(U;G)\arrow[r]
+ &\bar C^*(U\cap A;G)\arrow[r]&0
+ \end{tikzcd}
+\]
+\endgroup
+By \SpanPendingLink{item:6.4.1}{lemma 6.4.1}, the middle cochain complexes
+have trivial reduced modules. Therefore there is a commutative square\SpanAnchor{diag:6.8.reduced-square}
+\begingroup\small
+\[
+ \begin{tikzcd}[column sep=2.2em,row sep=large]
+ \widetilde H^q(\bar C^*(U\cap A;R)\otimes G)\arrow[r,"\approx"']\arrow[d]
+ &H^{q+1}(C^*(U,U\cap A;R)\otimes G)\arrow[d]\\
+ \widetilde H^q(\bar C^*(U\cap A;G))\arrow[r,"\approx"']
+ &H^{q+1}(C^*(U,U\cap A;G))
+ \end{tikzcd}
+\]
+\endgroup
+To complete the proof that $\tau_*$ is a local isomorphism, therefore,
+we need only prove that for $x\in A$
+\[
+ \lim\nolimits_{\to}\{\widetilde H^q(\bar C^*(U\cap A;R)\otimes G)\}
+ \approx\lim\nolimits_{\to}\{\widetilde H^q(\bar C^*(U\cap A;G))\}
+\]
+as $U$ varies over neighborhoods of $x$ in $X$. This is equivalent to
+the condition that
+\[
+ \widetilde H^q(\lim\nolimits_{\to}\{\bar C^*(U\cap A;R)\})\otimes G
+ \approx\widetilde H^q(\lim\nolimits_{\to}\{\bar C^*(U\cap A;G)\})
+\]
+where $U\cap A$ varies over neighborhoods of $x$ in $A$. This is
+trivially true because both sides are zero for all $q$ (this follows
+from the tautness property of $x$ in the paracompact space $A$ but can
+be proved without assuming the paracompactness of $A$, because any
+one-point subspace is taut in any space with respect to Alexander
+cohomology).
+
+We have verified that $\tau$ satisfies the hypotheses of
+\SpanPendingLink{item:6.8.9}{theorem 9} for all $n$. Therefore $\tau$
+induces an isomorphism
+\[
+ \hat\tau_*\colon H^*([\hat C^*(\cdot,\cdot\cap A;R)\otimes G](X))
+ \approx H^*(\hat C^*(\cdot,\cdot\cap A;G)(X))
+\]
+By \SpanPendingLink{item:6.7.8}{example 6.7.8}, the right-hand side is isomorphic
+to $H^*(\bar C^*(X,A;G))$. By \SpanPendingLink{item:6.7.13}{example 6.7.13},
+the left hand side is the $q$th cohomology module of
+$\check H^0(X;C^*(\cdot,\cdot\cap A;R)\otimes G)$.
+By \SpanPendingLink{item:6.8.10}{theorem 10} and the fineness of
+$C^*(\cdot,\cdot\cap A;R)\otimes G$, this is isomorphic to
+\[
+ \begin{aligned}
+ \check H^0(X;C^*(\cdot,\cdot\cap A;R))\otimes G
+ &\approx(\hat C^*(\cdot,\cdot\cap A;R)(X))\otimes G\\
+ &\approx\bar C^*(X,A;R)\otimes G
+ \end{aligned}
+\]
+It follows that the map
+\[
+ \bar\tau\colon\bar C^*(X,A;R)\otimes G\to\bar C^*(X,A;G)
+\]
+induced by $\tau$ induces an isomorphism of cohomology. The result now
+follows from the universal-coefficient formula for cochain complexes
+(\SpanPendingLink{item:5.4.1}{theorem 5.4.1}).\nobreak\quad$\blacksquare$
+
+This implies the following \emph{universal-coefficient formula for
+Alexander cohomology with compact supports}.
+
+\SpanSource{354}
+\SpanItem{12}{item:6.8.12}{Corollary}
+\emph{On the product category of pairs $(X,A)$, where $A$ is a closed
+subset of a locally compact Hausdorff space $X$, and the category of
+$R$ modules $G$, there is a functorial short exact sequence}
+\[
+ 0\to\bar H_c^q(X,A;R)\otimes G\to\bar H_c^q(X,A;G)
+ \to\bar H_c^{q+1}(X,A;R)*G\to0
+\]
+\emph{and this sequence is split.}
+
+\noindent\textbf{\scshape Proof}\quad
+Let $N$ be a closed cobounded neighborhood of $A$ in $X$. There is
+a commutative square of cochain maps\SpanAnchor{diag:6.8.cobounded-square}
+\begingroup\small
+\[
+ \begin{tikzcd}[column sep=small,row sep=large]
+ \bar C^*(X,N;R)\otimes G\arrow[r]\arrow[d]&\bar C^*(X,N;G)\arrow[d]\\
+ \bar C^*(\overline{X-N},\overline{X-N}\cap N;R)\otimes G\arrow[r]
+ &\bar C^*(\overline{X-N},\overline{X-N}\cap N;G)
+ \end{tikzcd}
+\]
+\endgroup
+in which, by \SpanPendingLink{item:6.6.5}{theorem 6.6.5}, each vertical map induces an
+isomorphism of cohomology. By \SpanPendingLink{item:6.8.11}{theorem 11},
+the bottom horizontal map induces an isomorphism of cohomology.
+Therefore the top horizontal map also induces an isomorphism of cohomology.
+
+There is also a commutative square (in which the limit is over closed
+cobounded neighborhoods $N$ of $A$ in $X$)\SpanAnchor{diag:6.8.cobounded-limit}
+\[
+ \begin{tikzcd}[column sep=normal,row sep=large]
+ \lim\nolimits_{\to}\{\bar C^*(X,N;R)\}\otimes G\arrow[r]\arrow[d]
+ &\lim\nolimits_{\to}\{\bar C^*(X,N;G)\}\arrow[d]\\
+ \bar C_c^*(X,A;R)\otimes G\arrow[r]&\bar C_c^*(X,A;G)
+ \end{tikzcd}
+\]
+It follows from the first paragraph above that the top horizontal map
+induces an isomorphism of cohomology. Since the closed cobounded
+neighborhoods of $A$ in $X$ are cofinal in the family of all cobounded
+neighborhoods of $A$ in $X$, it follows from
+\SpanPendingLink{item:6.6.15}{theorem 6.6.15} that each vertical map induces an
+isomorphism of cohomology. Therefore the bottom horizontal map induces an
+isomorphism in cohomology. The result follows from this and
+\SpanPendingLink{item:5.4.1}{theorem 5.4.1}.\nobreak\quad$\blacksquare$

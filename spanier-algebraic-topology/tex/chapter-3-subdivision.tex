@@ -1,0 +1,390 @@
+\SpanSection{3}{sec:3.3}{Subdivision}
+
+Our main interest in simplicial complexes is in the polyhedra they describe.
+To study a polyhedron it is important to consider its different triangulations
+and their interrelationships. This section is devoted to proving the existence
+of ``small'' triangulations of a polyhedron, which are used in the
+\SpanPendingLink{sec:3.4}{next section} in proving that arbitrary continuous
+maps between polyhedra can be approximated by simplicial maps.
+
+Let $K$ be a simplicial complex. A \emph{subdivision} of $K$ is a simplicial
+complex $K'$ such that
+\begin{SpanLetterList}
+  \item The vertices of $K'$ are points of $|K|$.
+  \item If $s'$ is a simplex of $K'$, there is some simplex $s$ of $K$ such
+    that $s'\subset |s|$ (that is, $s'$ is a finite nonempty subset of $|s|$).
+  \item The linear map $|K'|\to|K|$ mapping each vertex of $K'$ to the
+    corresponding point of $|K|$ is a homeomorphism.
+\end{SpanLetterList}
+
+Note that conditions (a) and (b) assert that every simplex $s'$ of $K'$
+has a carrier $s\in K$. If $K'$ is a subdivision of $K$, we identify $|K'|$
+and $|K|$ by the linear homeomorphism of condition (c). The following fact
+is immediate from the definition.
+
+\SpanItem{1}{item:3.3.1}{}
+\textit{Any subdivision of a subdivision of $K$ is itself a subdivision
+of $K$.}\nobreak\quad $\blacksquare$
+
+The next fact is also true (but somewhat more difficult to prove).
+
+\SpanItem{2}{item:3.3.2}{}
+\textit{If $K'$ and $K''$ are subdivisions of $K$, there is a subdivision
+$K'''$ of $K$ that is a subdivision of $K'$ and of $K''$.}\nobreak\quad $\blacksquare$
+
+Thus, \hyperref[item:3.3.1]{statements 1} and \hyperref[item:3.3.2]{2}
+assert that the subdivisions of $K$ form a directed set with respect to
+the partial ordering defined by the relation of subdivision.
+
+\SpanItem{3}{item:3.3.3}{Lemma}
+\textit{Let $K$ and $K'$ be simplicial complexes satisfying conditions
+(a) and (b). If $s\in K$ is the carrier of $s'\in K'$, then
+$\langle s'\rangle\subset\langle s\rangle$.}
+
+\noindent\textsc{\textbf{Proof}}\quad
+Let $v'_0,\ldots,v'_p$ be the vertices of $s'$ and let $v_0,\ldots,v_q$
+be the vertices of the carrier $s$ of $s'$. Because $s'\subset|s|$, for
+$0\leq i\leq p$, $v'_i=\sum\alpha_{ij}v_j$. Because $s$ is the smallest
+such simplex, for $0\leq j\leq q$ there exists $0\leq i\leq p$ such that
+$\alpha_{ij}\neq0$. Let $\beta\in\langle s'\rangle$. Then
+\[
+  \beta=\sum_i\beta_i v'_i=\sum_j\Bigl(\sum_i\beta_i\alpha_{ij}\Bigr)v_j
+\]
+and because $\beta_i>0$ for all $i$, $\sum_i\beta_i\alpha_{ij}>0$ for all
+$j$. Therefore $\beta\in\langle s\rangle$ and
+$\langle s'\rangle\subset\langle s\rangle$.\nobreak\quad $\blacksquare$
+
+\SpanItem{4}{item:3.3.4}{Theorem}\SpanSource{138}
+\textit{Let $K'$ and $K$ be simplicial complexes satisfying conditions (a)
+and (b). Then $K'$ is a subdivision of $K$ if and only if for $s\in K$ the
+set $\{\langle s'\rangle\mid s'\in K',\ \langle s'\rangle\subset\langle s\rangle\}$
+is a finite partition of $\langle s\rangle$.}
+
+\noindent\textsc{\textbf{Proof}}\quad
+Assume that $K'$ and $K$ satisfy conditions (a) and (b) and the condition
+that $\{\langle s'\rangle\mid s'\in K',\ \langle s'\rangle\subset\langle s\rangle\}$
+is a finite partition of $\langle s\rangle$ for $s\in K$. Because any simplex
+$s\in K$ has only a finite number of faces, it follows that
+\[
+  K'(s)=\{s'\in K'\mid\text{there exists a face $s_1$ of $s$ such that }
+    \langle s'\rangle\subset\langle s_1\rangle\}
+\]
+is a finite subcomplex of $K'$, and the linear map
+$h_s\colon|K'(s)|\to|s|$ that maps each vertex of $K'(s)$ to itself is a
+homeomorphism. Therefore there is a continuous map $g\colon|K|\to|K'|$
+such that $g\mid|s|=h_s^{-1}$ for $s\in K$, which is an inverse of the
+linear map $h\colon|K'|\to|K|$. Therefore $h$ is a homeomorphism, and $K'$
+and $K$ satisfy condition (c).
+
+Conversely, if $K'$ is a subdivision of $K$, then $\{s'\mid s'\in K'\}$ is
+a partition of $|K'|=|K|$. For $s\in K$, consider the sets
+$\langle s'\rangle\cap\langle s\rangle$ for $s'\in K'$. By
+\hyperref[item:3.3.3]{lemma 3}, either
+$\langle s'\rangle\cap\langle s\rangle=\varnothing$ or
+$\langle s'\rangle\subset\langle s\rangle$. Therefore
+$\{\langle s'\rangle\mid s'\in K',\ \langle s'\rangle\subset\langle s\rangle\}$
+is a partition of $\langle s\rangle$. Because $|s|$ is compact, it follows
+from \SpanPendingLink{item:3.1.19}{corollary 3.1.19} that this set is a finite
+partition of $\langle s\rangle$.\nobreak\quad $\blacksquare$
+
+We use this result to show that any subdivision of $K$ simultaneously
+subdivides every subcomplex of $K$.
+
+\SpanItem{5}{item:3.3.5}{Corollary}
+\textit{Let $K'$ be a subdivision of $K$ and let $L$ be a subcomplex of
+$K$. There is a unique subcomplex $L'$ of $K'$ which is a subdivision of
+$L$.}
+
+\noindent\textsc{\textbf{Proof}}\quad
+If $L'$ is a subcomplex of $K'$ that is a subdivision of $L$, then
+$L'=\{s'\in K'\mid\langle s'\rangle\subset|L|\}$, which proves the uniqueness
+of $L'$. To prove the existence of $L'$, we prove that
+$\{s'\in K'\mid\langle s'\rangle\subset|L|\}$ has the desired properties.
+It is clear that this set is a subcomplex $L'$ of $K'$ and that $L'$ and
+$L$ satisfy conditions (a) and (b) above. We use
+\hyperref[item:3.3.4]{theorem 4} to show that $L'$ is a subdivision of $L$.
+If $s\in L$, by \hyperref[item:3.3.4]{theorem 4} the set
+$\{\langle s'\rangle\mid s'\in K',\ \langle s'\rangle\subset\langle s\rangle\}$
+is a finite partition of $\langle s\rangle$. By definition of $L'$,
+\[
+  \{\langle s'\rangle\mid s'\in K',\ \langle s'\rangle\subset\langle s\rangle\}
+  =\{\langle s'\rangle\mid s'\in L',\ \langle s'\rangle\subset\langle s\rangle\}
+\]
+Therefore, by \hyperref[item:3.3.4]{theorem 4}, $L'$ is a subdivision of
+$L$.\nobreak\quad $\blacksquare$
+
+The subdivision $L'$ of $L$ in \hyperref[item:3.3.5]{corollary 5} is called
+the \emph{subdivision of $L$ induced by $K'$} and is denoted by $K'\mid L$.
+
+From the definition of subdivision two facts are immediate.
+
+\SpanItem{6}{item:3.3.6}{}
+\textit{If $f\colon|K|\to X$ is linear on $K$ and $K'$ is a subdivision of
+$K$, then $f$ is also linear on $K'$.}\nobreak\quad $\blacksquare$
+
+\SpanItem{7}{item:3.3.7}{}
+\textit{If $((K,L),f)$ is a triangulation of $(X,A)$ and $K'$ is a
+subdivision of $K$, then $((K',K'\mid L),f)$ is also a triangulation of
+$(X,A)$.}\nobreak\quad $\blacksquare$
+
+For any simplicial complex we construct a particular subdivision, called
+the barycentric subdivision. For this we need the following lemma, which
+shows how to extend a subdivision of $\dot s$ to a subdivision of $\bar s$
+for any simplex $s$.
+
+\SpanItem{8}{item:3.3.8}{Lemma}\SpanSource{139}
+\textit{Let $s$ be a simplex of some complex and let $K'$ be a subdivision
+of $\dot s$. For any $w_0\in\langle s\rangle$, $K'*w_0$ is a subdivision
+of $\bar s$.}
+
+\noindent\textsc{\textbf{Proof}}\quad
+In the statement of \hyperref[item:3.3.8]{lemma 8}, $w_0$ is regarded as a
+simplicial complex having a single vertex and $K'*w_0$ is the join defined
+in \SpanPendingLink{item:3.1.7}{example 3.1.7}. It is clear that $K'*w_0$
+satisfies requirements (a) and (b) for a subdivision of $\bar s$. It
+follows from \SpanPendingLink{item:3.2.2}{lemma 3.2.2} that any point of
+$|s|$ either equals $w_0$, belongs to $|\dot s|$, or belongs to a unique
+open simplex of the form $\langle s'\cup\{w_0\}\rangle$, where $s'\in K'$.
+Therefore the open simplexes of $|K'*w_0|$ constitute a finite partition
+of $|s|$, and by \hyperref[item:3.3.4]{theorem 4}, $K'*w_0$ is a subdivision
+of $\bar s$.\nobreak\quad $\blacksquare$
+
+The subdivision of $\bar s$ obtained by applying
+\hyperref[item:3.3.8]{lemma 8} is pictured below for a $2$-simplex $s$.
+\par\nobreak\smallskip
+\noindent\SpanAnchor{fig:3.3.simplex-subdivision}%
+\begin{minipage}[t]{.258\linewidth}
+  \centering
+  \begin{tikzpicture}[x=.98cm,y=.98cm]
+    \draw (-1,0)--(0,1.72)--(1,0)--cycle;
+    \foreach \x/\y in {-1/0,0/1.72,1/0} {\fill (\x,\y) circle[radius=1.1pt];}
+  \end{tikzpicture}\par\smallskip
+  \raggedright\emph{$s$ = triangle and its faces}
+\end{minipage}\hfill
+\begin{minipage}[t]{.368\linewidth}
+  \centering
+  \begin{tikzpicture}[x=.98cm,y=.98cm]
+    \draw (-1,0)--(0,1.72)--(1,0)--cycle;
+    \foreach \x/\y in {-1/0,-.5/0,0/0,1/0,0/1.72,-.3/1.204,.655/.5934} {
+      \fill (\x,\y) circle[radius=1.1pt];
+    }
+  \end{tikzpicture}\par\smallskip
+  \raggedright\emph{$K'$ = pictured subdivision of the boundary of the triangle}
+\end{minipage}\hfill
+\begin{minipage}[t]{.323\linewidth}
+  \centering
+  \begin{tikzpicture}[x=.98cm,y=.98cm]
+    \draw (-1,0)--(0,1.72)--(1,0)--cycle;
+    \foreach \x/\y in {-1/0,-.5/0,0/0,1/0,0/1.72,-.3/1.204,.655/.5934} {
+      \draw (0,.5934)--(\x,\y);
+      \fill (\x,\y) circle[radius=1.1pt];
+    }
+    \fill (0,.5934) circle[radius=1.1pt];
+    \node[above right,inner sep=2pt] at (0,.5934) {$w_0$};
+  \end{tikzpicture}\par\smallskip
+  \raggedright\emph{$K'*w_0$ = pictured triangles and their faces}
+\end{minipage}\par\smallskip
+
+We are now ready to prove the existence of the barycentric subdivision.
+Let $K$ be a simplicial complex. We \SpanAnchor{sym:subdivision}define
+$\operatorname{sd}K$ to be the simplicial complex whose vertices are the
+barycenters of the simplexes of $K$ and whose simplexes are finite nonempty
+collections of barycenters of simplexes which are totally ordered by the
+face relation in $K$. Thus the simplexes of $\operatorname{sd}K$ are finite
+sets $\{b(s_0),\ldots,b(s_q)\}$ such that $s_{i-1}$ is a face of $s_i$ for
+$i=1,\ldots,q$. We shall always assume the vertices of a simplex of
+$\operatorname{sd}K$ to be enumerated in this order.
+
+It is clear that $\operatorname{sd}K$ is a simplicial complex and that if
+$L$ is a subcomplex of $K$, then $\operatorname{sd}L$ is a subcomplex of
+$\operatorname{sd}K$. Furthermore, if $b(s_q)$ is the last vertex of a
+simplex $s'\in\operatorname{sd}K$, then $s'\subset|s_q|$, and since $s_q$ is
+the carrier of $b(s_q)$, $s_q$ is the carrier of $s'$. Therefore
+$\operatorname{sd}K$ and $K$ satisfy conditions (a) and (b).
+
+\SpanItem{9}{item:3.3.9}{Theorem}
+\textit{$\operatorname{sd}K$ is a subdivision of $K$.}
+
+\noindent\textsc{\textbf{Proof}}\quad
+We show that $\operatorname{sd}K$ and $K$ satisfy the hypotheses of
+\hyperref[item:3.3.4]{theorem 4}. If $s\in K$, then, by
+\hyperref[item:3.3.3]{lemma 3} and the remarks above,
+\begin{align*}
+  \{s'\in\operatorname{sd}K\mid\langle s'\rangle\subset\langle s\rangle\}
+    &=\{s'\in\operatorname{sd}K\mid\text{last vertex of $s'$}=b(s)\}\\
+    &=\{s'\in\operatorname{sd}\bar s\mid\langle s'\rangle\subset\langle s\rangle\}
+\end{align*}
+Therefore we need only show that $\operatorname{sd}\bar s$ is a subdivision
+of $\bar s$ for any $s\in K$. We do this by induction on $\dim s$. If
+$\dim s=0$, $\operatorname{sd}\bar s=\bar s$ is a subdivision of $\bar s$.
+For $q>0$, assume that $\operatorname{sd}\bar s_1$ is a subdivision of
+$\bar s_1$ for every simplex $s_1$ with $\dim s_1<q$, and let $s$ be a
+$q$-simplex. By the inductive assumption, $\operatorname{sd}\dot s$ is a
+subdivision of $\dot s$. The definition of the barycentric subdivision
+shows that $\operatorname{sd}\bar s=\operatorname{sd}\dot s*b(s)$. By
+\hyperref[item:3.3.8]{lemma 8}, this is a subdivision of
+$\bar s$.\nobreak\quad $\blacksquare$
+
+\SpanSource{140}The subdivision $\operatorname{sd}K$ is called the
+\emph{barycentric subdivision of $K$}. The
+\emph{iterated barycentric subdivisions} $\operatorname{sd}^n K$ are
+defined for $n\geq0$ inductively, so that
+\begin{align*}
+  \operatorname{sd}^0 K&=K\\
+  \operatorname{sd}^n K&=\operatorname{sd}(\operatorname{sd}^{n-1}K)\qquad n\geq1
+\end{align*}
+
+\SpanItem{10}{item:3.3.10}{Lemma}
+\textit{If $L$ is a subcomplex of $K$, $\operatorname{sd}L$ is a full
+subcomplex of $\operatorname{sd}K$.}
+
+\noindent\textsc{\textbf{Proof}}\quad
+Let $\{b(s_0),\ldots,b(s_q)\}$ be a simplex of $\operatorname{sd}K$ all of
+whose vertices belong to $\operatorname{sd}L$. Then $s_{i-1}$ is a face of
+$s_i$ for $i=1,\ldots,q$ and each $s_i\in L$. Therefore
+$\{b(s_0),\ldots,b(s_q)\}\in\operatorname{sd}L$.\nobreak\quad $\blacksquare$
+
+\SpanItem{11}{item:3.3.11}{Corollary}
+\textit{Let $(X,A)$ be a polyhedral pair. Then $A$ is a strong deformation
+retract of some neighborhood of $A$ in $X$.}
+
+\noindent\textsc{\textbf{Proof}}\quad
+Because of \hyperref[item:3.3.7]{statement 7} and
+\hyperref[item:3.3.10]{lemma 10}, it suffices to consider the case
+$(X,A)=(|K|,|L|)$, where $L$ is a full subcomplex of $K$. Let $N$ be the
+largest subcomplex of $K$ disjoint from $L$. We prove that $|L|$ is a
+strong deformation retract of $|K|-|N|$. If $\alpha\in|K|-|N|$, then, by
+\SpanPendingLink{item:3.1.10}{lemma 3.1.10}, either $\alpha\in|L|$ or there
+exist vertices $v_0,\ldots,v_p\in L$ and vertices $v_{p+1},\ldots,v_q\in N$,
+with $0\leq p$ and $p+1\leq q$, such that $\alpha\in\langle v_0,\ldots,v_q\rangle$.
+In the latter case, $\alpha=\sum_{0\leq i\leq q}\alpha_i v_i$, with
+$\alpha_i>0$, and we define $a=\sum_{0\leq i\leq p}\alpha_i$. Then
+$0<a<1$ and we let $\alpha'_i=\alpha_i/a$ for $0\leq i\leq p$ and
+$\alpha''_i=\alpha_i/(1-a)$ for $p+1\leq i\leq q$. Then
+$\alpha=a\alpha'+(1-a)\alpha''$, where $\alpha'=\sum_{0\leq i\leq p}\alpha'_i v_i$
+is in $|L|$ and $\alpha''=\sum_{p+1\leq i\leq q}\alpha''_i v_i$ is in $|N|$.
+A strong deformation retraction $F\colon(|K|-|N|)\times I\to|K|-|N|$ of
+$|K|-|N|$ to $|L|$ is defined by
+\[
+  F(\alpha,t)=\begin{cases}
+    \alpha & \alpha\in|L|,\ t\in I\\
+    t\alpha'+(1-t)\alpha & \alpha\in|K|-(|N|\cup|L|),\ t\in I
+  \end{cases}
+\]
+$F$ is continuous because $F\mid|L|\times I$ is continuous, and for any
+simplex of $K$ of the form $s'\cup s''$, where $s'\in L$ and $s''\in N$,
+$F\mid[|s'\cup s''|\cap(|K|-|N|)]\times I$ is continuous.\nobreak\quad $\blacksquare$
+
+Let $X$ be a polyhedron and let $\mathcal U$ be an open covering of $X$.
+A triangulation $(K,f)$ of $X$ is said to be \emph{finer} than $\mathcal U$
+if for every vertex $v\in K$ there is $U\in\mathcal U$ such that
+$f(\operatorname{st}v)\subset U$. A simplicial complex $K$ is said to be
+\emph{finer} than an open covering $\mathcal U$ of $|K|$ if the
+triangulation $(K,1_{|K|})$ of $|K|$ is finer than $\mathcal U$ (that is,
+for each vertex $v\in K$ there is $U\in\mathcal U$ such that
+$\operatorname{st}v\subset U$). We show that if $\mathcal U$ is any open
+covering of a compact polyhedron, there are triangulations finer than
+$\mathcal U$.
+
+A metric on $|K|$ is said to be \emph{linear on $K$} if it is induced
+from the norm in $\mathbf R^n$ by a realization of $K$ in $\mathbf R^n$.
+Any finite simplicial complex has linear metrics, and if $K'$ is any
+subdivision of $K$, a metric that is linear on $|K|$ is also linear on
+$|K'|$.
+
+\SpanItem{12}{item:3.3.12}{Lemma}
+\textit{Given a metric linear on an $m$-simplex $s$, then for any
+$s'\in\operatorname{sd}\bar s$}
+\[
+  \operatorname{diam}|s'|\leq\frac{m}{m+1}\operatorname{diam}|s|
+\]
+
+\noindent\SpanSource{141}\textsc{\textbf{Proof}}\quad
+Let $\{p_j\mid0\leq j\leq m\}$ be points of $\mathbf R^n$ and assume that
+$y$ is a convex combination of $\{p_j\}$ (that is, $y=\sum t_jp_j$, where
+$\sum t_j=1$ and $t_j\geq0$) and let $x\in\mathbf R^n$. Then
+\[
+  \lVert x-y\rVert\leq\bigl\lVert x-\sum t_jp_j\bigr\rVert
+  =\bigl\lVert\sum t_j(x-p_j)\bigr\rVert\leq\sum t_j\lVert x-p_j\rVert
+\]
+Therefore $\lVert x-y\rVert\leq\sup\lVert x-p_j\rVert$. If $x$ is also a
+convex combination of $\{p_j\}$, then
+$\lVert x-y\rVert\leq\sup\lVert p_i-p_j\rVert$.
+
+Regard $|s|$ as imbedded linearly in $\mathbf R^n$, with vertices
+$p_0,p_1,\ldots,p_m$. Then, by the above result,
+$\operatorname{diam}|s|\leq\sup\lVert p_i-p_j\rVert$, and if $s'$ is a simplex
+of $\operatorname{sd}\bar s$, $\operatorname{diam}|s'|\leq
+\sup\{\lVert p'-p''\rVert\mid p',p''\in s'\}$. Therefore we need only show
+that if $p'=(p_0+\cdots+p_q)/(q+1)$ and $p''=(p_0+\cdots+p_r)/(r+1)$, where
+$q\leq r$, then $\lVert p'-p''\rVert\leq[m/(m+1)]\sup\lVert p_i-p_j\rVert$.
+Again by the result above,
+\[
+  \lVert p'-p''\rVert\leq\sup\{\lVert p_i-p''\rVert\mid0\leq i\leq q\}
+\]
+and also, for $0\leq i\leq q$,
+\begin{align*}
+  \lVert p_i-p''\rVert
+  &=\biggl\lVert p_i-\frac{1}{r+1}\sum_{0\leq j\leq r}p_j\biggr\rVert
+    \leq\frac{1}{r+1}\sum_{0\leq j\leq r}\lVert p_i-p_j\rVert\\
+  &\leq\frac{r}{r+1}\sup\lVert p_i-p_j\rVert
+\end{align*}
+Therefore
+\begin{align*}
+  \lVert p'-p''\rVert
+    &\leq\frac{r}{r+1}\sup\{\lVert p_i-p_j\rVert\mid0\leq i\leq q,\ 0\leq j\leq r\}\\
+    &\leq\frac{r}{r+1}\operatorname{diam}|s|
+\end{align*}
+Because $r\leq m$, $r/(r+1)\leq m/(m+1)$ and
+$\operatorname{diam}|s'|\leq[m/(m+1)]\operatorname{diam}|s|$.\nobreak\quad $\blacksquare$
+
+Given a metric on $|K|$, we define \emph{mesh} of $K$ by
+\[
+  \operatorname{mesh}K=\sup\{\operatorname{diam}|s|\mid s\in K\}
+\]
+
+\SpanItem{13}{item:3.3.13}{Corollary}
+\textit{If $K$ is an $m$-dimensional complex and $|K|$ has a metric linear
+on $K$, then}
+\[
+  \operatorname{mesh}(\operatorname{sd}K)\leq\frac{m}{m+1}\operatorname{mesh}K
+  \qquad\blacksquare
+\]
+
+This gives us the important result toward which we have been heading.
+
+\SpanItem{14}{item:3.3.14}{Theorem}
+\textit{Let $\mathcal U$ be an open covering of a compact polyhedron $X$.
+Then $X$ has triangulations finer than $\mathcal U$.}
+
+\noindent\textsc{\textbf{Proof}}\quad
+Let $(K,f)$ be a triangulation of $X$. We shall show that there exists an
+integer $N$ such that if $n\geq N$, then $(\operatorname{sd}^nK,f)$ is finer
+than $\mathcal U$. Let $|K|$ be provided with a metric linear on $K$ and
+let $\varepsilon>0$ be a Lebesgue number of the open covering
+$f^{-1}\mathcal U=\{f^{-1}U\mid U\in\mathcal U\}$ with respect to this metric
+[thus, if \SpanSource{142}$A\subset|K|$ and $\operatorname{diam}A\leq\varepsilon$,
+then $f(A)$ is contained in some element of $\mathcal U$]. Such a number
+$\varepsilon>0$ exists because $|K|$ is compact. Let $m=\dim K$ and choose
+$N$ so that $[m/(m+1)]^N\operatorname{mesh}K\leq\varepsilon/2$ (such an
+$N$ exists because $\lim_{n\to\infty}[m/(m+1)]^n=0$). If $n\geq N$, then,
+by \hyperref[item:3.3.13]{corollary 13},
+$\operatorname{mesh}\operatorname{sd}^nK\leq\varepsilon/2$. If $v'$ is any
+vertex of $\operatorname{sd}^nK$,
+$\operatorname{diam}(\operatorname{st}v')\leq2\operatorname{mesh}\operatorname{sd}^nK
+\leq\varepsilon$. Therefore $f(\operatorname{st}v')$ is contained in some
+element of $\mathcal U$, and $(\operatorname{sd}^nK,f)$ is finer than
+$\mathcal U$ if $n\geq N$.\nobreak\quad $\blacksquare$
+
+This last result is true even if $X$ is not compact. More precisely, if
+$(K,f)$ is a triangulation of a polyhedron $X$ and $\mathcal U$ is an open
+covering of $X$, there exist subdivisions $K'$ of $K$ such that $(K',f)$
+is finer than $\mathcal U$.%
+\setcounter{footnote}{0}\footnote{See theorem 35 in J. H. C. Whitehead,
+  Simplicial spaces, nuclei, and $m$-groups, \emph{Proceedings of the London
+  Mathematical Society}, vol. 45, pp. 243--327 (1939).}
+However, when $X$ is not compact $K'$ cannot generally be chosen to be an
+iterated barycentric subdivision of $K$, and so the proof for this case is
+more complicated than the proof of \hyperref[item:3.3.14]{theorem 14}.
+We need only the form proven in \hyperref[item:3.3.14]{theorem 14}, however,
+and so omit further consideration of the more general case.

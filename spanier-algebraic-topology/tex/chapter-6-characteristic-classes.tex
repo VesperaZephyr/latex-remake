@@ -1,0 +1,777 @@
+\SpanSection{10}{sec:6.10}{Characteristic classes}
+\providecommand{\SpanSq}{\mathit{Sq}}
+
+This section is a culmination of our general work on homology theory.
+We use the cup product and Steenrod squares to define characteristic
+classes of a manifold and of one manifold imbedded in another. These
+characteristic classes are important invariants of the manifold and
+have interesting applications to nonimbedding problems.
+
+Let $X$ be an $n$-manifold with boundary $\dot X$ and
+$U\in H^n(X\times X,\,X\times X-\delta(X))$
+\SpanSource{363}be an orientation (over $R$) of $X$. Let
+$j\colon X-\dot X\subset X$ be the inclusion map. Then the maps
+\[
+  \begin{aligned}
+    j\times1&\colon(X-\dot X)\times(X,\dot X)\subset X\times(X,\dot X)\\
+    1\times j&\colon(X,\dot X)\times(X-\dot X)\subset(X,\dot X)\times X
+  \end{aligned}
+\]
+are both homotopy equivalences. Therefore there are elements
+\[
+  U_1\in H^n(X\times(X,\dot X))\qquad
+  U_2\in H^n((X,\dot X)\times X)
+\]
+such that
+\[
+  \begin{gathered}
+    (j\times1)^*U_1=U\mid(X-\dot X)\times(X,\dot X)\\
+    (1\times j)^*U_2=U\mid(X,\dot X)\times(X-\dot X)
+  \end{gathered}
+\]
+If $X$ is compact, let $z\in H_n(X,\dot X)$ be the fundamental class
+of $X$ corresponding to $U$, as in
+\hyperref[item:6.3.9]{theorem 6.3.9}. The
+\SpanAnchor{idx:euler-class}\emph{Euler class} of a compact oriented
+manifold $X$, denoted by $\chi\in H^n(X,\dot X)$, is defined by
+\[
+  \chi=(U_1\smile U_2)/z
+\]
+The reason for the name is furnished by \hyperref[item:6.10.2]{theorem 2}
+below.
+
+Assume that $R$ is a field and that $X$ is a compact $n$-manifold
+with boundary $\dot X$. By \SpanPendingLink{item:6.9.11}{theorem 6.9.11},
+$H_*(X)$ and $H_*(X,\dot X)$ are finitely generated. If $\{u_i\}$ is a
+basis of $H^*(X)$ and $\{v_j\}$ is a basis of $H^*(X,\dot X)$, then by
+the \hyperref[item:5.5.11]{Künneth formula for cohomology},
+$\{u_i\times v_j\}$ is a basis of $H^*(X\times(X,\dot X))$. Hence
+\[
+  U_1=\sum_{i,j}a_{ij}u_i\times v_j
+\]
+for some scalars $a_{ij}$. Let $b_{jk}=\langle v_j\smile u_k,z\rangle$,
+where $z$ is the fundamental class corresponding to $U$. Then we have
+matrices $A=(a_{ij})$ and $B=(b_{jk})$, and the following expresses
+their relation to each other.
+
+\SpanItem{1}{item:6.10.1}{Lemma}
+\textit{With the above notation,}
+\[
+  (AB)_{ik}=(-1)^{n\deg u_k}\delta_{ik}
+\]
+
+\noindent\textsc{\textbf{Proof}}\quad
+The proof is essentially the same as that for
+\hyperref[item:6.3.12]{theorem 6.3.12}. Because $z$ is the fundamental
+class corresponding to $U$, it follows that
+\[
+  U_1/z=1\in H^0(X)
+\]
+By \hyperref[item:6.1.4]{property 6.1.4}, for any $k$
+\[
+  u_k=u_k\smile1=u_k\smile U_1/z=[(u_k\times1)\smile U_1]/z
+\]
+From \hyperref[item:6.3.11]{lemma 6.3.11} it follows readily that
+\[
+  \begin{aligned}
+    (u_k\times1)\smile U_1
+      &=(1\times u_k)\smile U_1=(-1)^{n\deg u_k}U_1\smile(1\times u_k)\\
+      &=\sum_{i,j}(-1)^{n\deg u_k}a_{ij}u_i\times(v_j\smile u_k)
+  \end{aligned}
+\]
+Hence by \hyperref[item:6.1.2]{property 6.1.2}
+\[
+  u_k=\sum_{i,j}(-1)^{n\deg u_k}a_{ij}b_{jk}u_i
+\]
+Since $\{u_i\}$ is a basis, this implies the result.\nobreak\quad $\blacksquare$
+
+\SpanSource{364}
+\SpanItem{2}{item:6.10.2}{Theorem}
+\textit{If $\chi$ is the Euler class of a compact $n$-manifold $X$
+oriented over a field, then $\langle\chi,z\rangle$ is the Euler
+characteristic of $X$.}
+
+\noindent\textsc{\textbf{Proof}}\quad
+We first compute $U_2$. Let $T\colon X\times X\to X\times X$ be the
+map interchanging the factors. There is a commutative diagram, with
+all vertical maps induced by maps defined by $T$ and all horizontal
+maps induced by inclusions,\SpanAnchor{fig:6.10.euler-swap}
+\[
+  \begin{tikzcd}[column sep=normal,row sep=large]
+    {\begin{gathered}
+       H^n(X\times X,\\
+       X\times X-\delta(X))
+     \end{gathered}}\arrow[r]\arrow[d,"T_1^*"'] &
+    H^n((X-\dot X)\times(X,\dot X))\arrow[d,"T_2^*"'] &
+    H^n(X\times(X,\dot X))\arrow[l,"(j\times1)^*"',"\approx"]
+    \arrow[d,"T_3^*"]\\
+    {\begin{gathered}
+       H^n(X\times X,\\
+       X\times X-\delta(X))
+     \end{gathered}}\arrow[r] &
+    H^n((X,\dot X)\times(X-\dot X)) &
+    H^n((X,\dot X)\times X)\arrow[l,"(1\times j)^*"',"\approx"]
+  \end{tikzcd}
+\]
+In the proof of \hyperref[item:6.3.11]{lemma 6.3.11} it was shown
+that $T_1^*U=(-1)^nU$. Therefore $T_3^*U_1=(-1)^nU_2$, and so
+\[
+  \begin{aligned}
+    U_2&=(-1)^n T_3^*\Bigl(\sum_{k,l}a_{kl}u_k\times v_l\Bigr)\\
+       &=(-1)^n\sum_{k,l}(-1)^{\deg u_k\deg v_l}a_{kl}v_l\times u_k
+  \end{aligned}
+\]
+Therefore
+\[
+  \begin{aligned}
+    U_1\smile U_2
+      &=(-1)^n\sum(-1)^{\deg v_l\deg v_j+\deg u_k\deg v_l}
+        a_{ij}a_{kl}(u_i\smile v_l)\times(v_j\smile u_k)\\
+      &=(-1)^n\sum(-1)^{\deg v_l\deg v_j+\deg u_k\deg v_l+\deg u_i\deg v_l}
+        a_{ij}a_{kl}(v_l\smile u_i)\\
+      &\qquad{}\times(v_j\smile u_k)
+  \end{aligned}
+\]
+where the summation is over all $i$, $j$, $k$, and $l$ such that
+\[
+  \deg u_i+\deg v_j=n=\deg u_k+\deg v_l
+\]
+It follows that
+\[
+  U_1\smile U_2=\sum(-1)^{\deg u_k}a_{ij}a_{kl}
+  (v_l\smile u_i)\times(v_j\smile u_k)
+\]
+Using \hyperref[item:6.10.1]{lemma 1},
+\[
+  \begin{aligned}
+    \langle\chi,z\rangle
+      &=\langle U_1\smile U_2,z\times z\rangle\\
+      &=\sum_{i,j,k,l}(-1)^{\deg u_k}a_{ij}b_{jk}a_{kl}b_{li}\\
+      &=\sum_{i,k}(-1)^{\deg u_k}(AB)_{ik}(AB)_{ki}\\
+      &=\sum_k(-1)^{\deg u_k}
+  \end{aligned}
+\]
+and the last sum is the Euler characteristic of
+$X$.\nobreak\quad $\blacksquare$
+
+Classically, the Euler class is usually taken to be the Euler class
+(in our sense) over $\mathbf Z$. For any pair $(Y,B)$ whose homology
+is of finite type, it follows from the universal-coefficient formula
+for cohomology (\hyperref[item:5.5.10]{theorem 5.5.10}) that
+\[
+  H^q(Y,B;\,\mathbf R)\approx H^q(Y,B;\,\mathbf Z)\otimes\mathbf R
+\]
+Therefore the monomorphism $\mathbf Z\to\mathbf R$ induces a
+monomorphism
+\[
+  H^q(Y,B;\,\mathbf Z)\to H^q(Y,B;\,\mathbf R)
+\]
+
+\SpanSource{365}In particular, the monomorphism
+$H^n(X,\dot X;\,\mathbf Z)\to H^n(X,\dot X;\,\mathbf R)$ maps Euler
+class to Euler class, and therefore \hyperref[item:6.10.2]{theorem 2}
+remains valid for the integral Euler class of $X$.
+
+We now specialize to the case where the coefficient field is
+$\mathbf Z_2$, in which case $U$, hence also $U_1$, and (if $X$ is
+compact) $z$, are all unique. There is the Thom isomorphism
+\[
+  \begin{aligned}
+    \Phi^*\colon H^q(X-\dot X)&\approx
+    H^{q+n}\bigl((X-\dot X)\times(X-\dot X),\\
+    &\qquad(X-\dot X)\times(X-\dot X)-\delta(X-\dot X)\bigr)
+  \end{aligned}
+\]
+defined by $\Phi^*(v)=(v\times1)\smile U'$, where
+\[
+  U'=U\mid\bigl((X-\dot X)\times(X-\dot X),\,
+  (X-\dot X)\times(X-\dot X)-\delta(X-\dot X)\bigr)
+\]
+$\Phi^*$ can be extended to
+\[
+  \Phi^*\colon H^q(X)\to H^{q+n}(X\times X,\,X\times X-\delta(X))
+\]
+by $\Phi^*(v)=(v\times1)\smile U$. There is a commutative diagram
+whose vertical maps are isomorphisms\SpanAnchor{fig:6.10.thom-restriction}
+\[
+  \begin{tikzcd}[column sep=normal,row sep=large]
+    H^q(X)\arrow[r,"\Phi^*"]\arrow[d,"\approx"'] &
+    H^{q+n}(X\times X,\,X\times X-\delta(X))\arrow[d,"\approx"']\\
+    H^q(X-\dot X)\arrow[r,"\Phi^*"] &
+    {\begin{gathered}
+       H^{q+n}\bigl((X-\dot X)\times(X-\dot X),\\
+       (X-\dot X)\times(X-\dot X)-\delta(X-\dot X)\bigr)
+     \end{gathered}}
+  \end{tikzcd}
+\]
+from which it follows that $\Phi^*$ is also an isomorphism on
+$H^q(X)$. For $i\geq0$ the
+\SpanAnchor{sym:stiefel-whitney-class}\emph{$i$th Stiefel-Whitney class
+of $X$}, $w_i\in H^i(X;\mathbf Z_2)$, is defined by the formula
+\[
+  \Phi^*(w_i)=\SpanSq^i U
+\]
+[that is, $\SpanSq^i U=(w_i\times1)\smile U$]. Following are some
+examples.
+
+\SpanItem{3}{item:6.10.3}{}
+By \hyperref[prop:5.9.Sq.a]{condition $(a)$ on page 271}, $w_0=1$.
+
+\SpanItem{4}{item:6.10.4}{}
+By \hyperref[prop:5.9.Sq.b]{condition $(b)$ on page 271}, if $X$ is
+a compact $n$-manifold without boundary, $w_n$ is the Euler class of
+$X$ over $\mathbf Z_2$.
+
+\SpanItem{5}{item:6.10.5}{}
+By \hyperref[prop:5.9.Sq.c]{condition $(c)$ on page 271}, $w_i=0$
+for $i>\dim X$.
+
+\SpanItem{6}{item:6.10.6}{}
+A manifold $X$ is orientable over $\mathbf Z$ if and only if $w_1=0$
+(see \hyperref[exercise:5.H.3]{exercise 5.H.3d}).
+
+If $X$ is compact and $z\in H_n(X,\dot X)$ is the fundamental class
+of $X$ over $\mathbf Z_2$, then, by
+\hyperref[item:6.1.4]{property 6.1.4},
+\[
+  w_i=[(w_i\times1)\smile U_1]/z=\SpanSq^i U_1/z
+\]
+where $U_1\in H^n(X\times(X,\dot X))$ corresponds to $U$. We use
+this to determine the Stiefel-Whitney classes of a compact $X$ in
+terms of cohomology operations in $X$. For $i\geq0$ the homomorphism
+$\SpanSq^i\colon H^{n-i}(X,\dot X)\to H^n(X,\dot X)$ has a transpose
+homomorphism $\overline{\SpanSq^i}\colon H_n(X,\dot X)\to H_{n-i}(X,\dot X)$
+such that
+\[
+  \langle\SpanSq^i u,z\rangle=\langle u,\overline{\SpanSq^i}z\rangle
+  \qquad u\in H^{n-i}(X,\dot X)
+\]
+where $z$ is the fundamental class of $X$. By the isomorphism of
+\hyperref[item:6.3.12]{theorem 6.3.12},
+\SpanSource{366}
+\[
+  \kappa_z\colon H^i(X)\approx H_{n-i}(X,\dot X)
+\]
+and there is a unique $V_i\in H^i(X)$ such that
+$\kappa_z(V_i)=\overline{\SpanSq^i}(z)$. Then for
+$u\in H^{n-i}(X,\dot X;\,\mathbf Z_2)$
+\[
+  \begin{aligned}
+    \langle\SpanSq^i u,z\rangle
+      &=\langle u,\overline{\SpanSq^i}z\rangle=\langle u,\kappa_z(V_i)\rangle\\
+      &=\langle u,V_i\frown z\rangle=\langle u\smile V_i,z\rangle
+  \end{aligned}
+\]
+This equation holds trivially if $\deg u\ne n-i$. The following
+\SpanAnchor{idx:wu-formula}\emph{Wu formula} shows that the classes $V_i$
+and the Stiefel-Whitney classes $w_i$ determine each other.
+
+\SpanItem{7}{item:6.10.7}{Theorem}
+\textit{In a compact $n$-manifold, for $q\geq0$}
+\[
+  w_q=\sum_{0\leq i\leq q}\SpanSq^{q-i}V_i
+\]
+
+\noindent\textsc{\textbf{Proof}}\quad
+We have $U_1=\sum a_{ij}u_i\times v_j$, where $\{u_i\}$ is a basis of
+$H^*(X,\mathbf Z_2)$ and $\{v_j\}$ is a basis of
+$H^*(X,\dot X;\,\mathbf Z_2)$. By the Cartan formula,
+\hyperref[prop:5.9.Sq.d]{condition $(d)$ on page 271}
+\[
+  \SpanSq^q U_1=\sum_{k+l=q}a_{ij}\SpanSq^k u_i\times\SpanSq^l v_j
+\]
+Let $V_l=\sum c_{lm}u_m$. Then we have
+\[
+  \begin{aligned}
+    w_q&=(\SpanSq^q U_1)/z=\sum_{k+l=q}a_{ij}
+      \langle\SpanSq^l v_j,z\rangle\SpanSq^k u_i\\
+       &=\sum_{k+l=q}a_{ij}\langle v_j\smile V_l,z\rangle\SpanSq^k u_i\\
+       &=\sum_{k+l=q}a_{ij}c_{lm}\langle v_j\smile u_m,z\rangle\SpanSq^k u_i\\
+       &=\sum_{k+l=q}a_{ij}b_{jm}c_{lm}\SpanSq^k u_i
+  \end{aligned}
+\]
+Using \hyperref[item:6.10.1]{lemma 1}, we find that
+\[
+  w_q=\sum_{k+l=q}c_{li}\SpanSq^k u_i=\sum_{k+l=q}\SpanSq^k V_l
+  \qquad\blacksquare
+\]
+
+Let $P^n$ be the real projective $n$-space and let $w$ be a generator
+of $H^1(P^n)$ for any $n\geq1$. We use
+\hyperref[item:5.9.4]{lemma 5.9.4} to compute $\SpanSq^i(w^j)$ in
+the following examples.
+
+\SpanItem{8}{item:6.10.8}{}
+For the real projective plane $P^2$, $\SpanSq^1(w)=w^2$; therefore
+$V_1(P^2)=w$, $w_1(P^2)=w$, and $w_2(P^2)=w^2$.
+
+\SpanItem{9}{item:6.10.9}{}
+For $P^3$, $\SpanSq^2(w)=0$ and $\SpanSq^1(w^2)=0$, so $V_i(P^3)=0$
+for $i>0$ and $w_i(P^3)=0$ for $i>0$.
+
+\SpanItem{10}{item:6.10.10}{}
+For $P^4$, $\SpanSq^2(w^2)=w^4$ and $\SpanSq^1(w^3)=w^4$, so
+$V_1(P^4)=w$, $V_2(P^4)=w^2$, $w_1(P^4)=w$, $w_2(P^4)=0$,
+$w_3(P^4)=0$, and $w_4(P^4)=w^4$.
+
+\SpanItem{11}{item:6.10.11}{}
+For $P^5$, $\SpanSq^2(w^3)=w^5$ and $\SpanSq^1(w^4)=0$, and
+$V_2(P^5)=w^2$ is the only nonzero $V_i(P^5)$, where $i>0$. Hence
+$w_1(P^5)=0$, $w_2(P^5)=w^2$, $w_3(P^5)=0$, $w_4(P^5)=w^4$, and
+$w_5(P^5)=0$.
+
+The Euler class and Stiefel-Whitney classes of a manifold $X$ are
+topological invariants associated to $X$. We shall now define
+characteristic classes for a \SpanSource{367}manifold $X$ imbedded in
+a manifold $Y$. These will be topological invariants of the imbedding.
+First, however, we need an algebraic digression.
+
+In our consideration of the slant product we limited ourselves to one
+of the two possible slant products. We now introduce the other one.
+Given chain complexes $C$ and $C'$, a cochain
+$c^*\in\operatorname{Hom}((C\otimes C')_n,G)$, and chain
+$c\in C_q\otimes G'$, there is a
+\SpanAnchor{sym:left-slant-product}slant product
+$c\backslash c^*\in\operatorname{Hom}(C'_{n-q},\,G\otimes G')$
+which is the cochain such that if $c=\sum c_i\otimes g_i'$, with
+$c_i\in C_q$ and $g_i'\in G'$, then
+\[
+  \langle c\backslash c^*,c'\rangle
+  =\sum\langle c^*,c_i\otimes c'\rangle\otimes g_i'
+  \qquad c'\in C'_{n-q}
+\]
+Then
+\[
+  \delta(c\backslash c^*)=(-1)^q(c\backslash\delta c^*-\partial c\backslash c^*)
+\]
+from which it follows that there is an induced slant product of
+$H^n(C\otimes C';\,G)$ and $H_q(C;G')$ to $H^{n-q}(C';\,G\otimes G')$.
+This gives rise to a topological slant product of
+$H^n((X,A)\times(Y,B);\,G)$ and $H_q(X,A;G')$ to
+$H^{n-q}(Y,B;\,G\otimes G')$ having properties analogous to
+\hyperref[item:6.1.1]{6.1.1} to \hyperref[item:6.1.6]{6.1.6}.
+We list without proof two of these, to which we shall have occasion
+to refer.
+
+\SpanItem{12}{item:6.10.12}{}
+\textit{Given $u\in H^n((X,A)\times(Y,B);\,G)$,
+$z\in H_q(X,A;\,G'')$, and $v\in H^p(Y,B;\,G')$, let
+$T\colon G\otimes G''\otimes G'\to G\otimes G'\otimes G''$
+interchange the last two factors. In $H^{n-q+p}(Y,B;\,G\otimes G'\otimes
+G'')$ we have}
+\[
+  T_*\bigl((z\backslash u)\smile v\bigr)
+  =z\backslash[u\smile(1\times v)]\qquad\blacksquare
+\]
+
+\SpanItem{13}{item:6.10.13}{}
+\textit{Given $u\in H^n((X,A)\times(Y,B);\,G)$,
+$v\in H^p(X,A;\,G')$, and $z\in H_q(X,A;\,G'')$, then, in
+$H^{n+p-q}(Y,B;\,G\otimes G'\otimes G'')$,}
+\[
+  (v\frown z)\backslash u=z\backslash[u\smile(v\times1)]
+  \qquad\blacksquare
+\]
+
+Let $Y$ be an $m$-manifold without boundary and
+\[
+  U\in H^m(Y\times Y,\,Y\times Y-\delta(Y);\,R)
+\]
+an orientation of $Y$ over $R$. Given a pair $(A,B)$ in $Y$, we define
+\SpanAnchor{sym:left-duality-gamma}
+\[
+  \gamma'_U\colon H_q(A,B;\,G)\to H^{n-q}(Y-B,\,Y-A;\,G)
+\]
+by
+\[
+  \gamma'_U(z)=z\backslash[U\mid(A,B)\times(Y-B,\,Y-A)]
+  \qquad z\in H_q(A,B;\,G)
+\]
+Then we have the following complement to the duality theorem.
+
+\SpanItem{14}{item:6.10.14}{Lemma}
+\textit{Let $X$ be a compact homologically locally connected space
+in an $m$-manifold $Y$ with orientation class $U$. Then we have
+an isomorphism for all $q$ and all $G$}
+\[
+  \gamma'_U\colon H_q(X;G)\approx H^{m-q}(Y,\,Y-X;\,G)
+\]
+
+\noindent\textsc{\textbf{Proof}}\quad
+Since $X$ is compact and homologically locally connected, it follows
+from \SpanPendingLink{item:6.9.11}{theorem 6.9.11} that $H(\Delta(X))$
+is of finite type. By \hyperref[item:5.5.9]{lemma 5.5.9}, there is a free
+chain complex $C$ of finite type which is chain equivalent to
+$\Delta(X)$. Let $\lambda\colon C\to\Delta(X)$ be a chain equivalence.
+Let $\Delta'$ and $C'$ be the chain complexes obtained by reindexing
+the cochain complexes $\operatorname{Hom}(\Delta(X),R)$ and
+$\operatorname{Hom}(C,R)$, respectively, so that
+$\Delta'_q=\operatorname{Hom}(\Delta_{m-q}(X),R)$ and
+$C'_q=\operatorname{Hom}(C_{m-q},R)$. The
+\SpanSource{368}chain equivalence $\lambda$ defines a chain
+equivalence $\lambda'\colon\Delta'\to C'$. Because $C$ is free and of
+finite type, so is $C'$ [$\Delta'$ will not be free, in general,
+because $\Delta(X)$ need not be of finite type].
+
+Let $c^*\in\operatorname{Hom}([\Delta(X)\otimes
+(\Delta(Y)/\Delta(Y-X))]_m,R)$ be an $m$-cocycle corresponding to
+$U\mid X\times(Y,\,Y-X)$ under the
+\hyperref[item:5.3.6]{Eilenberg-Zilber isomorphism} and define a map
+\[
+  \tau\colon\Delta(Y)/\Delta(Y-X)\to\Delta'
+\]
+by $\tau(c)=c^*/c$ for $c\in\Delta(Y)/\Delta(Y-X)$. If $\deg c=q$,
+\[
+  \partial(\tau(c))=\delta(c^*/c)=(-1)^{m-q}c^*/\partial c
+  =(-1)^{m-q}\tau(\partial c)
+\]
+so $\tau$ either commutes or anticommutes with $\partial$, depending
+on degree. Hence $\tau$ induces homomorphisms $\tau_*$ on homology
+and $\tau^*$ on cohomology for any coefficient module. Clearly,
+\[
+  \tau_*=\gamma_U\colon H_q(Y,\,Y-X;\,R)\to H^{m-q}(X;R)
+\]
+Because $X$ is homologically locally connected, by
+\SpanPendingLink{item:6.9.8}{corollary 6.9.8}, $X$ is taut in $Y$,
+and by the \hyperref[sec:6.2]{duality theorem}, $\gamma_U$, and hence
+$\tau_*$, is an isomorphism. Therefore the composite $\lambda'\circ\tau$
+induces an isomorphism $\lambda'_*\circ\tau_*$ of $H_q(Y,\,Y-X;\,R)$ with
+$H_q(C')=H^{m-q}(C;R)$. Since $\Delta(Y)/\Delta(Y-X)$ and $C'$ are
+both free, it follows from the universal-coefficient formula for
+cohomology (\hyperref[item:5.5.3]{theorem 5.5.3}) that for any $G$
+\[
+  \begin{aligned}
+    (\lambda'\circ\tau)^*&=\tau^*\circ\lambda'^*
+      \colon H^*(\operatorname{Hom}(C',G))\\
+      &\qquad\approx H^*(\operatorname{Hom}(\Delta(Y)/\Delta(Y-X),\,G))
+  \end{aligned}
+\]
+There is also a commutative diagram\SpanAnchor{fig:6.10.duality-comparison}
+\[
+  \begin{tikzcd}[column sep=large,row sep=large]
+    H_q(\Delta(X)\otimes G)\arrow[d] &
+    H_q(C\otimes G)\arrow[l,"(\lambda\otimes1)_*"',"\approx"]\arrow[d,"\approx"]\\
+    H^{m-q}(\operatorname{Hom}(\Delta',G)) &
+    H^{m-q}(\operatorname{Hom}(C',G))\arrow[l,"\lambda'^*"',"\approx"]
+  \end{tikzcd}
+\]
+where the vertical maps are induced by the canonical map
+\[
+  A\otimes G\to\operatorname{Hom}(\operatorname{Hom}(A,R),\,G)
+\]
+for any module $A$ (the right-hand vertical map being an isomorphism
+because $C$ is of finite type). Hence there are isomorphisms
+\[
+  H_q(X;G)\xrightarrow[\approx]{}
+  H^{m-q}(\operatorname{Hom}(\Delta',G))
+  \xrightarrow[\approx]{\tau^*}H^{m-q}(Y,\,Y-X;\,G)
+\]
+It only remains to verify that this composite is $\gamma'_U$. If
+$\sigma\in\Delta_q(X)$ and $g\in G$, the composite
+\[
+  \begin{gathered}
+    \Delta_q(X)\otimes G\to\operatorname{Hom}(\Delta'_{m-q},G)
+    \xrightarrow{\operatorname{Hom}(\tau,1)}\\
+    \hfill\operatorname{Hom}(\Delta_{m-q}(Y)/\Delta_{m-q}(Y-X),G)
+  \end{gathered}
+\]
+maps $\sigma\otimes g$ to the homomorphism $h$ such that if
+$\sigma'\in\Delta_{m-q}(Y)$,
+\[
+  \begin{aligned}
+    h(\sigma')&=\tau(\sigma')(\sigma\otimes g)=(c^*/\sigma')(\sigma\otimes g)\\
+      &=\langle c^*,\sigma\otimes\sigma'\rangle g
+        =[(\sigma\otimes g)\backslash c^*](\sigma')
+  \end{aligned}
+\]
+\SpanSource{369}Therefore $h=(\sigma\otimes g)\backslash c^*$, and this
+gives the result on passing to homology.\nobreak\quad $\blacksquare$
+
+Let $X$ be a closed subset of a space $Y$ tautly imbedded with respect
+to singular cohomology and let $A\subset X$. Assuming $X-A$ taut in
+$Y-A$, we define
+\[
+  H^p(Y,\,Y-X;\,G)\smile H^q(X,\,X-A;\,G')\to H^{p+q}(Y,\,Y-A;\,G'')
+\]
+where $G$ and $G'$ are paired to $G''$. If $V$ is any neighborhood of
+$X$ in $Y$ and $V'$ is a neighborhood of $X-A$ in $V-A$, there is a
+cup product
+\[
+  H^p(V,\,V-X;\,G)\smile H^q(V,V';\,G')\to
+  H^{p+q}(V,\,(V-X)\cup V';\,G'')
+\]
+There are excision isomorphisms (for all coefficients)
+\[
+  \begin{aligned}
+    H^p(Y,\,Y-X)&\approx H^p(V,\,V-X)\\
+    H^{p+q}(Y,\,Y-A)&\approx H^{p+q}(V,\,V-A)
+  \end{aligned}
+\]
+Since $V-A=(V-X)\cup V'$ we have a cup product
+\[
+  H^p(Y,\,Y-X;\,G)\smile H^q(V,V';\,G')\to H^{p+q}(Y,\,Y-A;\,G'')
+\]
+As $V$ varies over neighborhoods of $X$ in $Y$ and $V'$ varies over
+neighborhoods of $X-A$ in $V-A$, it follows from the tautness assumptions
+and the \hyperref[item:4.5.11]{five lemma} that
+$\lim\nolimits_{\to}\{H^*(V,V';\,G')\}\approx H^*(X,\,X-A;\,G')$.
+The desired cup product is thus obtained by passing to the direct
+limit with the above cup product.
+
+Let $X$ be a compact $n$-manifold without boundary imbedded in an
+$m$-manifold $Y$ without boundary. Assume that $U$ and $U'$ are
+orientations of $X$ and $Y$, respectively, over $R$. There is then
+an isomorphism (for any $R$ module $G$)
+\[
+  \theta\colon H^q(X;G)\approx H^{m-n+q}(Y,\,Y-X;\,G)
+\]
+characterized by commutativity in the triangle of isomorphisms
+(note that $X$ is homologically locally connected, and so
+\hyperref[item:6.10.14]{lemma 14} applies to $X\subset Y$)
+\SpanAnchor{fig:6.10.normal-thom}
+\[
+  \begin{tikzcd}[column sep=small]
+    & H_{n-q}(X;G)\arrow[dl,"\gamma_U"']\arrow[dr,"\gamma'_{U'}"] & \\
+    H^q(X;G)\arrow[rr,"\theta"] && H^{m-n+q}(Y,\,Y-X;\,G)
+  \end{tikzcd}
+\]
+This map $\theta$ is similar to a Thom isomorphism and has the
+following multiplicative property.
+
+\SpanItem{15}{item:6.10.15}{Lemma}
+\textit{The isomorphism $\theta\colon H^q(X,G)\approx
+H^{m-n+q}(Y,\,Y-X;\,G)$ has the property that for $v\in H^q(X;G)$}
+\[
+  \theta(v)=\pm\theta(1)\smile v
+\]
+\textit{where $\theta(1)\in H^{m-n}(Y,\,Y-X;\,R)$}
+
+\noindent\textsc{\textbf{Proof}}\quad
+Let $z\in H_n(X;R)$ be the fundamental class of $X$ corresponding to
+$U$ and suppose $v=i^*v'$ for $v'\in H^q(V;G)$ and $i\colon X\subset V$,
+where $V$ is a neighborhood of $X$ in $Y$. By
+\hyperref[item:6.3.12]{theorem 6.3.12},
+$\gamma_U^{-1}(v)=\pm v\frown z=\pm i^*v'\frown z$. Then, using
+properties \hyperref[item:6.10.12]{12} and \hyperref[item:6.10.13]{13}
+(with all equations holding up to sign),\SpanSource{370}
+\[
+  \begin{aligned}
+    \theta(v)\mid(V,\,V-X)
+      &=\pm(i^*v'\frown z)\backslash[U'\mid X\times(V,\,V-X)]\\
+      &=\pm i_*(i^*v'\frown z)\backslash[U'\mid V\times(V,\,V-X)]\\
+      &=\pm(v'\frown i_*z)\backslash[U'\mid V\times(V,\,V-X)]\\
+      &=\pm i_*z\backslash\{[U'\mid V\times(V,\,V-X)]\smile(v'\times1_V)\}\\
+      &=\pm i_*z\backslash\{[U'\mid V\times(V,\,V-X)]\smile(1_V\times v')\}\\
+      &=\pm z\backslash\{[U'\mid X\times(V,\,V-X)]\smile(1_X\times v')\}\\
+      &=\pm[\theta(1)\mid(V,\,V-X)]\smile v'\\
+      &=\pm[\theta(1)\smile v]\mid(V,\,V-X)
+  \end{aligned}
+\]
+Since $H^*(Y,\,Y-X)\approx H^*(V,\,V-X)$, this gives the
+result.\nobreak\quad $\blacksquare$
+
+Our next result, a consequence of \hyperref[item:6.10.15]{lemma 15},
+follows immediately from the definition of the cup product,
+$H^p(Y,\,Y-X)\smile H^q(X)\to H^{p+q}(Y,\,Y-X)$.
+
+\SpanItem{16}{item:6.10.16}{Corollary}
+\textit{Let $X$ be a compact oriented $n$-manifold imbedded in an
+oriented $m$-manifold $Y$, both without boundary. For any element
+$v\in H^q(Y;G)$ we have}
+\[
+  \theta(v\mid X)=\pm\theta(1)\smile v\qquad\blacksquare
+\]
+
+The \SpanAnchor{idx:normal-euler-class}\emph{normal Euler class of $X$
+in $Y$}, denoted by $\chi_{X,Y}\in H^{m-n}(X;R)$, is defined by the
+equation
+\[
+  \theta(\chi_{X,Y})=\theta(1)\smile\theta(1)\in H^{2(m-n)}(Y,\,Y-X;\,R)
+\]
+Since $\theta(1)\smile\theta(1)=\theta(1)\smile[\theta(1)\mid Y]$, we
+obtain from \hyperref[item:6.10.16]{corollary 16} the following
+characterization of the normal Euler class.
+
+\SpanItem{17}{item:6.10.17}{Theorem}
+\textit{If a compact $n$-manifold $X$ is imbedded in an $m$-manifold
+$Y$, both without boundary and oriented over $R$, the normal Euler
+class $\chi_{X,Y}=\theta(1)\mid X$.}\nobreak\quad $\blacksquare$
+
+In particular, if $H^{m-n}(Y;R)\to H^{m-n}(X;R)$ is trivial, it
+follows that the normal Euler class is zero. Thus, if $Y$ is Euclidean
+space, the normal Euler class of any compact $X$ imbedded in $Y$ is
+zero.
+
+For $i\geq0$ the \SpanAnchor{sym:normal-stiefel-whitney-class}%
+\emph{$i$th normal Stiefel-Whitney class of $X$ in $Y$},
+$\bar w_i\in H^i(X;\mathbf Z_2)$, is defined by
+\[
+  \theta(\bar w_i)=\SpanSq^i\theta(1)
+\]
+Here are some examples.
+
+\SpanItem{18}{item:6.10.18}{}
+By \hyperref[prop:5.9.Sq.a]{condition $(a)$ on page 271}, $\bar w_0=1$.
+
+\SpanItem{19}{item:6.10.19}{}
+By \hyperref[prop:5.9.Sq.b]{condition $(b)$ on page 271}, if
+$k=\dim Y-\dim X$ then $\bar w_k$ is the normal Euler class of $X$
+in $Y$ over $\mathbf Z_2$.
+
+\SpanItem{20}{item:6.10.20}{}
+By \hyperref[prop:5.9.Sq.c]{condition $(c)$ on page 271}, $\bar w_i=0$
+for $i>\dim Y-\dim X$.
+
+There is an important relation between the Stiefel-Whitney classes
+of $X$ and $Y$ and the normal Stiefel-Whitney classes of $X$ in $Y$
+toward which we are heading.
+
+\SpanSource{371}
+\SpanItem{21}{item:6.10.21}{Lemma}
+\textit{Let $X$ be a compact $n$-manifold imbedded in an $m$-manifold
+$Y$, both without boundary. Let $U$ and $U'$ be the orientation classes
+of $X$ and $Y$, respectively, over $\mathbf Z_2$ and let
+$\theta(1)\in H^{m-n}(Y,\,Y-X;\,\mathbf Z_2)$. Then}
+\[
+  U'\mid(X\times Y,\,X\times Y-\delta(X))=[1\times\theta(1)]\smile U
+\]
+
+\noindent\textsc{\textbf{Proof}}\quad
+If $X'$ is a component of $X$, it suffices to prove that
+\[
+  \begin{aligned}
+    U'\mid(X'\times Y,\,X'\times Y-\delta(X'))
+      &=([1\times\theta(1)]\smile U)\mid{}\\
+      &\qquad(X'\times Y,\,X'\times Y-\delta(X'))
+  \end{aligned}
+\]
+Hence we may assume $X$ connected, in which case
+$(X\times Y,\,X\times Y-\delta(X))$ is a fiber-bundle pair over $X$
+with fiber pair $(Y,\,Y-x_0)$, where $x_0\in X$. Since
+$U'\mid(X\times Y,\,X\times Y-\delta(X))$ is an orientation over
+$\mathbf Z_2$ of this bundle pair, and there is a unique orientation
+over $\mathbf Z_2$, it suffices to prove that $[1\times\theta(1)]\smile U$
+is also an orientation over $\mathbf Z_2$ of this bundle pair. That
+is, we need only show that for $x\in X$,
+$([1\times\theta(1)]\smile U)\mid x\times(Y,\,Y-x)$ is nonzero.
+This will be so if its image in $x\times(Y,\,Y-X)$, which equals
+$([1\times\theta(1)]\smile U)\mid x\times(Y,\,Y-X)$, is nonzero.
+Because $U\in H^n(X\times X,\,X\times X-\delta(X))$ is an orientation,
+$U\mid x\times(X,\,X-x)=1_x\times u$, where $u\in H^n(X,\,X-x)$
+is nonzero. Because $H^n(X,\,X-x)\to H^n(X)$ is a monomorphism [dual to
+the monomorphism $H_0(x)\to H_0(X)$], $u\mid X$ is nonzero. We have
+\[
+  \begin{aligned}
+    ([1\times\theta(1)]\smile U)\mid x\times(Y,\,Y-X)
+      &=[1_x\times\theta(1)]\smile(1_x\times u\mid X)\\
+      &=1_x\times[\theta(1)\smile u\mid X]=1_x\times\theta(u\mid X)
+  \end{aligned}
+\]
+Since $\theta$ is an isomorphism, this implies that
+$([1\times\theta(1)]\smile U)\mid x\times(Y,\,Y-X)$ is
+nonzero.\nobreak\quad $\blacksquare$
+
+From this result we have the following
+\SpanAnchor{idx:whitney-duality}\emph{Whitney duality theorem}.
+
+\SpanItem{22}{item:6.10.22}{Theorem}
+\textit{Let $X$ be a compact $n$-manifold imbedded in an $m$-manifold
+$Y$, both without boundary. For $k\geq0$}
+\[
+  w_k(Y)\mid X=\sum_{i+j=k}\bar w_i\smile w_j(X)
+\]
+\textit{where $w_k(Y)$, $w_j(X)$, and $\bar w_i$ denote the
+Stiefel-Whitney classes of $Y$, $X$, and $X$ in $Y$, respectively.}
+
+\noindent\textsc{\textbf{Proof}}\quad
+The result follows easily from \hyperref[item:6.10.21]{lemma 21} and
+the \hyperref[prop:5.9.Sq.d]{Cartan formula} (rather, the equivalent
+form of \hyperref[item:5.9.4]{lemma 5.9.4}):
+\[
+  \begin{aligned}
+    &([w_k(Y)\mid X]\times1_Y)\smile U'\mid(X\times Y,\,X\times Y-\delta(X))\\
+    &\quad=([w_k(Y)\times1_Y]\smile U')\mid(X\times Y,\,X\times Y-\delta(X))\\
+    &\quad=\SpanSq^k U'\mid(X\times Y,\,X\times Y-\delta(X))\\
+    &\qquad=\SpanSq^k(U'\mid(X\times Y,\,X\times Y-\delta(X)))\\
+    &\quad=\SpanSq^k([1\times\theta(1)]\smile U)
+      =\sum_{i+j=k}[1_X\times\SpanSq^i\theta(1)]\smile\SpanSq^j U\\
+    &\quad=\sum_{i+j=k}(1_X\times[\theta(1)\smile\bar w_i])
+      \smile[w_j(X)\times1_X]\smile U\\
+    &\quad=\sum_{i+j=k}(\bar w_i\times1_X)\smile[w_j(X)\times1_X]
+      \smile[1_X\times\theta(1)]\smile U\\
+    &\quad=\biggl(\Bigl(\Bigl[\sum_{i+j=k}\bar w_i\smile w_j(X)\Bigr]\times1_Y
+      \Bigr)\smile U'\biggr)\mid(X\times Y,\,X\times Y-\delta(X))
+  \end{aligned}
+\]
+\SpanSource{372}By the Thom isomorphism theorem, this implies the
+result.\nobreak\quad $\blacksquare$
+
+In case $Y$ is Euclidean space, $w_k(Y)=0$ for $k>0$, and
+\hyperref[item:6.10.22]{theorem 22} shows that $\bar w_i$ and $w_j(X)$
+determine each other recursively. In particular, the classes $\bar w_i$
+are independent of the imbedding of $X$ in the Euclidean space. If
+$X$ is a compact $n$-manifold imbedded in $\mathbf R^{n+d}$, it
+follows from example \hyperref[item:6.10.19]{19} and
+\hyperref[item:6.10.20]{20} and from the fact that the Euler class of
+$X$ in $\mathbf R^{n+d}$ is zero that $\bar w_i=0$ for $i\geq d$.
+This gives the following necessary condition for imbeddability of
+$X$ in $\mathbf R^{n+d}$.
+
+\SpanItem{23}{item:6.10.23}{Corollary}
+\textit{Let $X$ be a compact $n$-manifold imbedded in
+$\mathbf R^{n+d}$ and let $\bar w_i\in H^i(X;\mathbf Z_2)$ be defined
+by}
+\[
+  \sum_{i+j=k}\bar w_i\smile w_j(X)=
+  \begin{cases}
+    1 & k=0\\
+    0 & k>0
+  \end{cases}
+\]
+\textit{Then $\bar w_i=0$ for $i\geq d$.}\nobreak\quad $\blacksquare$
+
+We present some examples.
+
+\SpanItem{24}{item:6.10.24}{}
+For $P^2$, $\bar w_1(P^2)=w$ and $\bar w_2(P^2)=0$, so $P^2$ cannot
+be imbedded in $\mathbf R^3$.
+
+\SpanItem{25}{item:6.10.25}{}
+For $P^3$, $\bar w_i(P^3)=0$ for $i>0$.
+
+\SpanItem{26}{item:6.10.26}{}
+For $P^4$, $\bar w_1(P^4)=w$, $\bar w_2(P^4)=w^2$,
+$\bar w_3(P^4)=w^3$, and $\bar w_4(P^4)=0$. Therefore $P^4$ cannot
+be imbedded in $\mathbf R^7$.
+
+\SpanItem{27}{item:6.10.27}{}
+For $P^5$, $\bar w_1(P^5)=0$, $\bar w_2(P^5)=w^2$, $\bar w_3(P^5)=0$,
+$\bar w_4(P^5)=0$, and $\bar w_5(P^5)=0$. Hence $P^5$ cannot be
+imbedded in $\mathbf R^7$ (which is also a consequence of
+\hyperref[item:6.10.26]{example 26}).
+
+The last examples show the importance of calculating $w_i(P^n)$,
+which we now do.
+
+\SpanItem{28}{item:6.10.28}{Theorem}
+\textit{Let $\tbinom{n}{i}_2$ be the binomial coefficient
+$\tbinom{n}{i}=n!/i!(n-i)!$ reduced modulo $2$. Then}
+\[
+  w_i(P^n)=\tbinom{n+1}{i}_2 w^i
+\]
+
+\noindent\textsc{\textbf{Proof}}\quad
+Since $\tbinom{n+1}{n}_2\equiv n+1=\chi(P^n)$, the result is true for
+$i=n$. For $i<n$, where $n>1$, we suppose $P^{n-1}$ linearly imbedded
+in $P^n$. Then $P^n-P^{n-1}$ is an affine space, hence
+$\tilde H^*(P^n-P^{n-1})=0$ and
+$H^q(P^n,\,P^n-P^{n-1})\approx\tilde H^q(P^n)$. Then the normal
+Thom class $\theta(1)\in H^1(P^n,\,P^n-P^{n-1})$ maps to $w$ in
+$H^q(P^n)$, so $\bar w_1=w$. By \hyperref[item:6.10.22]{theorem 22},
+$w_i(P^n)\mid P^{n-1}=w_i(P^{n-1})+w\smile w_{i-1}(P^{n-1})$.
+Since $H^q(P^n)\approx H^q(P^{n-1})$ for $q<n$, it follows by
+induction on $n$ that
+\[
+  w_i(P^n)=\bigl[\tbinom{n}{i-1}_2+\tbinom{n}{i}_2\bigr]w^i
+  =\tbinom{n+1}{i}_2 w^i\qquad\blacksquare
+\]
