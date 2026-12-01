@@ -10,6 +10,7 @@
 \usepackage{mathrsfs}
 \usepackage{graphicx}
 \usepackage{fancyhdr}
+\usepackage{emptypage}   % openright 空白页自动用 empty 页式，消除带页眉的白页
 \usepackage{titlesec}
 \usepackage{enumerate}
 \usepackage{imakeidx}
@@ -45,6 +46,8 @@
 
 %  行间距
 \linespread{1.5}
+% 窄版心下允许适度拉伸词间距，消除个别行的 hbox 溢出（不改动正文文字）
+\emergencystretch=3em
 
 % 定理环境定义
 \theoremstyle{plain}
@@ -75,6 +78,8 @@
 \hypersetup{
     colorlinks=true,
     linkcolor=linkblue,             % 内部链接(交叉引用) - 蓝色
+    citecolor=linkblue,             % 文献引用 - 蓝色
+    urlcolor=linkblue,              % 外链 - 蓝色（原先未设，页眉链接被渲染成洋红）
     hyperindex=true,
     bookmarksnumbered=true,         % 书签显示章节编号(章)
     bookmarksopen=true,             % 书签面板默认展开
@@ -94,8 +99,8 @@
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[LE,RO]{\thepage}
-\fancyhead[RE]{\leftmark}
-\fancyhead[LO]{\emph{\href{https://github.com/VesperaZephyr/latexremake-introduction-to-commutative-algebra}{Github地址}}}
+\fancyhead[RE]{\leftmark}   % 偶页内侧：章名
+\fancyhead[LO]{\rightmark}  % 奇页内侧：节名（与原书页眉体例一致；仓库链接保留在重排前言）
 \renewcommand{\headrulewidth}{0.4pt}
 \renewcommand{\footrulewidth}{0pt}
 
@@ -133,8 +138,20 @@
 \newcommand{\Max}{\operatorname{Max}}
 \newcommand{\Tor}{\operatorname{Tor}}
 \providecommand{\blank}{{-}}
+
+% 编者注：专用于指出原书的印刷错误/明显笔误。
+% 一律以粗体〔编者注〕开头，与原书自带脚注（普通正文体）明确区分。
+% 使用前请确认该处确为原书笔误，而非重排稿自身的录入错误。
+\newcommand{\ednote}[1]{\footnote{\textbf{〔编者注〕}#1}}
+
 % 索引
 \makeindex
+
+% hyperref 在本版漏写了印刷页 148 的 page.148 锚点，导致 makeindex 生成的
+% \hyperpage{148} 成为死链。这里给索引单独建立一套每页必写的锚点
+% idxpage.<页码>，并把 \hyperpage 改指向它，从而不依赖 hyperref 的页锚点。
+\AddToHook{shipout/background}{\hypertarget{idxpage.\thepage}{}}
+\renewcommand{\hyperpage}[1]{\hyperlink{idxpage.#1}{#1}}
 
 
 % 文档开始
@@ -151,15 +168,15 @@
         {\Large I. G. MacDonald\par}
         \vspace{0.5cm}
         {\large University of Oxford\par}
-        
+
         \vfill
-        
+
         {\large ADDISON-WESLEY SERIES IN MATHEMATICS\par}
         \vspace{0.5cm}
         {\large Consulting Editor: LYNN H. LOOMIS\par}
-        
+
         \vfill
-        
+
         {\large Addison-Wesley Publishing Company\par}
         {\large Reading, Massachusetts\par}
     \end{center}
@@ -184,36 +201,36 @@
 \pagestyle{plain}           % 目录页码用罗马数字
 \chapter*{重排前言}
 \addcontentsline{toc}{chapter}{重排前言}
-Atiyah 与 Macdonald 的《交换代数导引》(\textit{Introduction to Commutative Algebra}) 自 1969 年问世以来, 一直是交换代数领域的经典入门教材. 全书篇幅精炼, 却以极其清晰的脉络涵盖了环与模的基本理论、局部化、整性、赋值环、维数理论以及完备化等核心内容, 被无数数学工作者视为案头必读书. 
+Atiyah 与 Macdonald 的《交换代数导引》(\textit{Introduction to Commutative Algebra}) 自 1969 年问世以来, 一直是交换代数领域的经典入门教材. 全书篇幅精炼, 却以极其清晰的脉络涵盖了环与模的基本理论、局部化、整性、赋值环、维数理论以及完备化等核心内容, 被无数数学工作者视为案头必读书.
 
-然而, 由于原书成书年代较早, 网络上流通的扫描版电子文件普遍存在字体模糊、符号不清、版面拥挤的问题, 长期阅读容易造成视觉疲劳. 为了让新一代学习者能够更舒适地研读这部经典, 我们发起了本次非官方重排项目. 
+然而, 由于原书成书年代较早, 网络上流通的扫描版电子文件普遍存在字体模糊、符号不清、版面拥挤的问题, 长期阅读容易造成视觉疲劳. 为了让新一代学习者能够更舒适地研读这部经典, 我们发起了本次非官方重排项目.
 
-本次重排工作的要点如下: 
+本次重排工作的要点如下:
 \begin{enumerate}
-  \item \textbf{完全基于原书内容}: 定理编号、证明结构、习题安排均严格遵从 1969 年版, 未作任何删改. 已发现的印刷错误已在文中以脚注形式标明. 
-  \item \textbf{采用 \LaTeX{} 专业排版}: 数学公式清晰锐利, 正文行距和页边距经过仔细调整, 适合屏幕阅读和打印. 
-  \item \textbf{补充了超链接}: 在 PDF 版本中, 目录、引用、定理、编号、索引均为可点击超链接, 方便跳转. 
-  \item \textbf{完全开源}: 所有 \LaTeX{} 源代码以 MIT 许可证托管在 GitHub 仓库. 任何人均可自由获取、编译、修改和分发, 只需保留原书版权声明. 
+  \item \textbf{完全基于原书内容}: 定理编号、证明结构、习题安排均严格遵从 1969 年版, 未作任何删改. 已发现的印刷错误已在文中以脚注形式标明. 凡以\textbf{〔编者注〕}开头的脚注均为重排版所加, 用于说明原书笔误; 其余脚注为原书自带.
+  \item \textbf{采用 \LaTeX{} 专业排版}: 数学公式清晰锐利, 正文行距和页边距经过仔细调整, 适合屏幕阅读和打印.
+  \item \textbf{补充了超链接}: 在 PDF 版本中, 目录、引用、定理、编号、索引均为可点击超链接, 方便跳转.
+  \item \textbf{完全开源}: 所有 \LaTeX{} 源代码以 MIT 许可证托管在 GitHub 仓库. 任何人均可自由获取、编译、修改和分发, 只需保留原书版权声明.
 \end{enumerate}
 
 \noindent\textbf{关于开源与版权}\\
-我们深知, 经典教材的重排涉及复杂的版权问题. 本项目严格遵循“只重排形式、不改变内容”的原则, 且明确声明: 
+我们深知, 经典教材的重排涉及复杂的版权问题. 本项目严格遵循“只重排形式、不改变内容”的原则, 且明确声明:
 \begin{itemize}
-  \item 原书版权归原作者及原出版社所有, 本重排版并非官方版本, 也不声称拥有任何内容版权. 
-  \item 重排版的 \LaTeX{} 源码以 MIT 许可证开源, 其目的仅在于提供一种现代化的排版实现, 方便数学爱好者自行打印和学习. 
-  \item 本项目不涉及任何商业行为, 也不提供印刷成品的售卖. 若您需要正式出版物, 请支持正版原书. 
+  \item 原书版权归原作者及原出版社所有, 本重排版并非官方版本, 也不声称拥有任何内容版权.
+  \item 重排版的 \LaTeX{} 源码以 MIT 许可证开源, 其目的仅在于提供一种现代化的排版实现, 方便数学爱好者自行打印和学习.
+  \item 本项目不涉及任何商业行为, 也不提供印刷成品的售卖. 若您需要正式出版物, 请支持正版原书.
 \end{itemize}
 
-我们鼓励所有读者在遵守上述声明的前提下, 自由下载、编译和传播本重排版的 PDF 文件. 如果您在阅读过程中发现排版错误或内容疏漏, 欢迎通过 GitHub 的 Issue 或 Pull Request 参与改进, 也可以发送至我的邮箱 \href{vesperazephyr2006@gmail.com}{vesperazephyr2006@gmail.com}. 让我们共同维护一个高质量的开源数学资源. 
+我们鼓励所有读者在遵守上述声明的前提下, 自由下载、编译和传播本重排版的 PDF 文件. 如果您在阅读过程中发现排版错误或内容疏漏, 欢迎通过 GitHub 的 Issue 或 Pull Request 参与改进, 也可以发送至我的邮箱 \href{mailto:vesperazephyr2006@gmail.com}{vesperazephyr2006@gmail.com}. 让我们共同维护一个高质量的开源数学资源.
 
-最后, 由衷感谢 Atiyah 教授和 Macdonald 教授写下了这本不朽的小册子, 也感谢 Addison-Wesley 出版社当年独具慧眼的出版. 愿这份重排版能为更多后来者铺平通向交换代数世界的道路. 
+最后, 由衷感谢 Atiyah 教授和 Macdonald 教授写下了这本不朽的小册子, 也感谢 Addison-Wesley 出版社当年独具慧眼的出版. 愿这份重排版能为更多后来者铺平通向交换代数世界的道路.
 
 \vspace{1.5cm}
 \begin{flushright}
   作者: Vespera Zephyr\\
   Github地址:\url{https://github.com/VesperaZephyr/latexremake-introduction-to-commutative-algebra}
 
-  \today
+  2026-12-01
 \end{flushright}
 % 目录
 \tableofcontents

@@ -15,6 +15,8 @@ Let $A$ be a ring (commutative, as always). An \emph{$A$-module}\index{Module(s)
 \end{align*}
 (Equivalently, $M$ is an abelian group together with a ring homomorphism $A\to E(M)$, where $E(M)$ is the ring of endomorphisms of the abelian group $M$.)
 
+The notion of a module is a common generalization of several familiar concepts, as the following examples show:
+
 \begin{examples}
 1) An ideal $\mathfrak{a}$ of $A$ is an $A$-module. In particular $A$ itself is an $A$-module.
 
@@ -36,7 +38,7 @@ for all $a \in A$ and all $x, y \in M$. Thus $f$ is a homomorphism of abelian gr
 
 The composition of $A$-module homomorphisms is again an $A$-module homomorphism.
 
-The set of all $A$-module homomorphisms from $M$ to $N$ is denoted by $\Hom_A(M, N)$ (or just $\Hom(M, N)$ if there is no ambiguity about the ring $A$). This is an $A$-module with addition and scalar multiplication defined by:
+The set of all $A$-module homomorphisms from $M$ to $N$ can be turned into an $A$-module as follows: we define $f + g$ and $af$ by the rules
 \begin{align*}
     (f + g)(x) &= f(x) + g(x), \\
     (af)(x) &= af(x)
@@ -58,9 +60,11 @@ For any module $M$ there is a natural isomorphism $\Hom(A, M) \cong M$: any $A$-
 %=============================================================================
 \subsec{Submodules and Quotient Modules}
 
-A \emph{submodule}\index{Module(s)!sub} $M'$ of $M$ is a subgroup of $M$ which is closed under multiplication by elements of $A$. The abelian group $M/M'$ then inherits an $A$-module structure from $M$, defined by $a(x + M') = ax + M'$. The $A$-module $M/M'$ is the \emph{quotient}\index{Module(s)!quotient} of $M$ by $M'$.
+A \emph{submodule}\index{Module(s)!sub} $M'$ of $M$ is a subgroup of $M$ which is closed under multiplication by elements of $A$. The abelian group $M/M'$ then inherits an $A$-module structure from $M$, defined by $a(x + M') = ax + M'$. The $A$-module $M/M'$ is the \emph{quotient}\index{Module(s)!quotient} of $M$ by $M'$. The natural map of $M$ onto $M/M'$ is an $A$-module homomorphism.
 
-If $f \colon M \to N$ is an $A$-module homomorphism, the \emph{kernel}of $f$ is
+There is a one-to-one order-preserving correspondence between submodules of $M$ which contain $M'$, and submodules of $M''$ (just as for ideals; the statement for ideals is a special case).\ednote{原书此处印作 $M''$, 但上下文并未定义 $M''$; 按文义应为 $M/M'$. 此处照录原书.}
+
+If $f \colon M \to N$ is an $A$-module homomorphism, the \emph{kernel} of $f$ is
 \[
     \Ker(f) = \{x \in M : f(x) = 0\}
 \]
@@ -70,10 +74,11 @@ and is a submodule of $M$. The \emph{image} of $f$ is
 \]
 and is a submodule of $N$. The \emph{cokernel}\index{Cokernel} of $f$ is
 \[
-    \Coker(f) = N/\Image(f).
+    \Coker(f) = N/\Image(f),
 \]
+which is a quotient module of $N$.
 
-If $M'$ is a submodule of $M$ such that $M' \subseteq \Ker(f)$, then $f$ gives rise to a homomorphism $\bar{f} \colon M/M' \to N$, defined as follows: if $\bar{x} \in M/M'$ is the image of $x \in M$, then $\bar{f}(\bar{x}) = f(x)$. The kernel of $\bar{f}$ is $\Ker(f)/M'$. In particular, taking $M' = \Ker(f)$, we have an isomorphism of $A$-modules
+If $M'$ is a submodule of $M$ such that $M' \subseteq \Ker(f)$, then $f$ gives rise to a homomorphism $\bar{f} \colon M/M' \to N$, defined as follows: if $\bar{x} \in M/M'$ is the image of $x \in M$, then $\bar{f}(\bar{x}) = f(x)$. The kernel of $\bar{f}$ is $\Ker(f)/M'$. The homomorphism $\bar{f}$ is said to be \emph{induced by} $f$. In particular, taking $M' = \Ker(f)$, we have an isomorphism of $A$-modules
 \[
     M/\Ker(f) \cong \Image(f).
 \]
@@ -125,7 +130,6 @@ If $M, N$ are $A$-modules, their \emph{direct sum}\index{Module(s)!direct sum of
     (x_1, y_1) + (x_2, y_2) &= (x_1 + x_2, y_1 + y_2), \\
     a(x, y) &= (ax, ay).
 \end{align*}
-
 More generally, if $(M_i)_{i \in I}$ is any family of $A$-modules, we can define their \emph{direct sum} $\bigoplus_{i \in I} M_i$; its elements are families $(x_i)_{i \in I}$ such that $x_i \in M_i$ for each $i \in I$ and almost all $x_i$ are $0$. If we drop the restriction on the number of non-zero $x_i$'s we have the \emph{direct product}\index{Module(s)!direct product of} $\prod_{i \in I} M_i$. Direct sum and direct product are therefore the same if the index set $I$ is finite, but not otherwise, in general.
 
 Suppose that the ring $A$ is a direct product $\prod_{i=1}^n A_i$ (Chapter \ref{chapter1}). Then the set of all elements of $A$ of the form
@@ -145,7 +149,7 @@ where $\mathfrak{b}_i = \bigoplus_{j \neq i} \mathfrak{a}_j$. Each ideal $\mathf
 %=============================================================================
 \subsec{Finitely Generated Modules}
 
-A \emph{free}\index{Module(s)!free} $A$-module is one which is isomorphic to an $A$-module of the form $\bigoplus_{i \in I} M_i$, where each $M_i \cong A$ (as an $A$-module). A finitely generated free $A$-module is therefore isomorphic to $A \oplus \cdots \oplus A$ ($n$ summands), which is denoted by $A^n$.
+A \emph{free}\index{Module(s)!free} $A$-module is one which is isomorphic to an $A$-module of the form $\bigoplus_{i \in I} M_i$, where each $M_i \cong A$ (as an $A$-module). The notation $A^{(I)}$ is sometimes used. A finitely generated free $A$-module is therefore isomorphic to $A \oplus \cdots \oplus A$ ($n$ summands), which is denoted by $A^n$. (Conventionally, $A^0$ is the zero module, denoted by $0$.)
 
 \begin{proposition}\label{prop:finitely-generated-quotient}
 $M$ is a finitely generated $A$-module $\iff$ $M$ is isomorphic to a quotient of $A^n$ for some integer $n \geq 0$.
@@ -251,7 +255,7 @@ A sequence of type (3) is called a \emph{short exact sequence} Any long exact se
 All four parts of this proposition are easy exercises. For example, suppose that (i) is exact for all $N$. First of all, since $\bar{v}$ is injective for all $N$ it follows that $v$ is surjective. Next, we have $\bar{u} \circ \bar{v} = 0$, that is $\bar{v} \circ \bar{u} = v \circ u \circ f = 0$ for all $f \colon M'' \to N$. Taking $N$ to be $M''$ and $f$ to be the identity mapping, it follows that $v \circ u = 0$, hence $\Image(u) \subseteq \Ker(v)$. Next take $N = M/\Image(u)$ and let $\phi \colon M \to N$ be the projection. Then $\phi \in \Ker(\bar{u})$, hence there exists $\psi \colon M'' \to N$ such that $\phi = \psi \circ v$. Consequently $\Image(u) = \Ker(\phi) \supseteq \Ker(v)$.
 \end{proof}
 
-\begin{proposition}[Snake Lemma]\label{prop:snake-lemma}
+\begin{proposition}\label{prop:snake-lemma}
 Let
 \[\begin{tikzcd}
 	0 & {M'} & M & {M''} & 0 \\
@@ -269,10 +273,10 @@ Let
 	\arrow[from=2-4, to=2-5]
 \end{tikzcd}\]
 be a commutative diagram of $A$-modules and homomorphisms, with the rows exact. Then there exists an exact sequence
-\[
-    0 \longrightarrow \Ker(f') \longrightarrow \Ker(f) \longrightarrow \Ker(f'') \stackrel{d}{\longrightarrow} \Coker(f') \longrightarrow \Coker(f) \longrightarrow \Coker(f'') \longrightarrow 0
-\]
-in which the first two maps are restrictions of $u, v$, and the last two are induced by $u', v'$.
+{\small\[
+    0 \longrightarrow \Ker(f') \stackrel{\bar u}{\longrightarrow} \Ker(f) \stackrel{\bar v}{\longrightarrow} \Ker(f'') \stackrel{d}{\longrightarrow} \Coker(f') \stackrel{\bar u'}{\longrightarrow} \Coker(f) \stackrel{\bar v'}{\longrightarrow} \Coker(f'') \longrightarrow 0
+\]}
+in which $\bar u, \bar v$ are restrictions of $u, v$, and $\bar u', \bar v'$ are induced by $u', v'$.
 \end{proposition}
 
 \begin{proof}
@@ -321,7 +325,7 @@ We shall construct an $A$-module $T$, called the \textit{tensor product}\index{T
 \begin{proposition}\label{prop:tensor-universal}
 Let $M, N$ be $A$-modules. Then there exists a pair $(T, g)$ consisting of an $A$-module $T$ and an $A$-bilinear mapping $g \colon M \times N \to T$, with the following property:
 
-Given any $A$-module $P$ and any $A$-bilinear mapping $f \colon M \times N \to P$, there exists a unique $A$-linear mapping $f' \colon T \to P$ such that $f = f' \circ g$.
+Given any $A$-module $P$ and any $A$-bilinear mapping $f \colon M \times N \to P$, there exists a unique $A$-linear mapping $f' \colon T \to P$ such that $f = f' \circ g$ (in other words, every bilinear function on $M \times N$ factors through $T$).
 
 Moreover, if $(T, g)$ and $(T', g')$ are two pairs with this property, then there exists a unique isomorphism $j \colon T \to T'$ such that $j \circ g = g'$.
 \end{proposition}
@@ -353,9 +357,9 @@ Any map $f$ of $M \times N$ into an $A$-module $P$ extends by linearity to an $A
 \begin{remark}
 \begin{enumerate}[i)]
     \item The module $T$ constructed above is called the \emph{tensor product} of $M$ and $N$, and is denoted by $M \otimes_A N$, or just $M \otimes N$ if there is no ambiguity about the ring $A$. It is generated as an $A$-module by the ``products'' $x \otimes y$. If $(x_i)_{i \in I}$, $(y_j)_{j \in J}$ are families of generators of $M, N$ respectively, then the elements $x_i \otimes y_j$ generate $M \otimes N$. In particular, if $M$ and $N$ are finitely generated, so is $M \otimes N$.
-    
+
     \item The notation $x \otimes y$ is inherently ambiguous unless we specify the tensor product to which it belongs. Let $M', N'$ be submodules of $M, N$ respectively, and let $x \in M'$ and $y \in N'$. Then it can happen that $x \otimes y$ as an element of $M \otimes N$ is zero whilst $x \otimes y$ as an element of $M' \otimes N'$ is non-zero. For example, take $A = \Z$, $M = \Z$, $N = \Z/2\Z$, and let $M'$ be the submodule $2\Z$ of $\Z$, whilst $N' = N$. Let $x$ be the non-zero element of $N$ and consider $2 \otimes x$. As an element of $M \otimes N$, it is zero because $2 \otimes x = 1 \otimes 2x = 1 \otimes 0 = 0$. But as an element of $M' \otimes N'$ it is non-zero. See the example after \eqref{prop:tensor-right-exact}.
-    
+
     However, there is the following result:
 
     \begin{corollary}
@@ -363,7 +367,7 @@ Any map $f$ of $M \times N$ into an $A$-module $P$ extends by linearity to an $A
     \end{corollary}
 
     \begin{proof}
-        If $\sum x_i \otimes y_i = 0$ in $M \otimes N$, then in the notation of the proof of \eqref{prop:tensor-universal} we have $\sum (x_i, y_i) \in D$, and therefore $\sum (x_i, y_i)$ is a finite sum of generators of $D$. Let $M_0$ be the submodule of $M$ generated by the $x_i$ and all the elements of $M$ which occur as first coordinates in these generators of $D$, and define $N_0$ similarly. Then $\sum x_i \otimes y_i = 0$ as an element of $M_0 \otimes N_0$.
+        If $\sum x_i \otimes y_i = 0$ in $M \otimes N$, then in the notation of the proof of \eqref{prop:tensor-universal}\ednote{原书作 (2.11), 但 (2.11) 是关于可加函数的推论, 此处所用的 $C,D$ 记号出自 (2.12) 的证明; 据此排为 (2.12).} we have $\sum (x_i, y_i) \in D$, and therefore $\sum (x_i, y_i)$ is a finite sum of generators of $D$. Let $M_0$ be the submodule of $M$ generated by the $x_i$ and all the elements of $M$ which occur as first coordinates in these generators of $D$, and define $N_0$ similarly. Then $\sum x_i \otimes y_i = 0$ as an element of $M_0 \otimes N_0$.
     \end{proof}
 
     \item We shall never again need to use the construction of the tensor product given in \eqref{prop:tensor-universal}, and the reader may safely forget it if he prefers. What is essential to keep in mind is the defining property of the tensor product.
@@ -374,14 +378,14 @@ Any map $f$ of $M \times N$ into an $A$-module $P$ extends by linearity to an $A
     % 保存原始定义
     \let\savedtheproposition\theproposition
     \let\savedtheHproposition\theHproposition   % 保存锚点标识宏
-    
+
     % 计数器退回到 12
     \addtocounter{proposition}{-2}      % 假设原本是 14
-    
+
     % 修改显示格式：2.12*
     \renewcommand{\theproposition}{\savedtheproposition*}
     % 修改锚点标识：使锚点唯一，比如加上 star 后缀
-    \renewcommand{\theHproposition}{\savedtheHproposition.star} 
+    \renewcommand{\theHproposition}{\savedtheHproposition.star}
   \begin{proposition}\label{prop:multilinear-tensor}
     Let $M_1, \dots, M_r$ be $A$-modules. Then there exists a pair $(T, g)$ consisting of an $A$-module $T$ and an $A$-multilinear mapping $g: M_1 \times \cdots \times M_r \to T$ with the following property:
 
@@ -433,7 +437,7 @@ g: M \otimes N \otimes P \to (M \otimes N) \otimes P
 \]
 such that $g(x \otimes y \otimes z) = (x \otimes y) \otimes z$.
 
-Clearly $f \circ g$ and $g \circ f$ are identity maps, hence $f$ and $g$ are isomorphisms. 
+Clearly $f \circ g$ and $g \circ f$ are identity maps, hence $f$ and $g$ are isomorphisms.
 \end{proof}
 
 \begin{exercise}\label{ex:bimodule-tensor}
@@ -555,7 +559,7 @@ This definition of scalar multiplication makes the ring $B$ into an $A$-module (
 \begin{remark}
 \begin{enumerate}[i)]
     \item In particular, if $A$ is a field $K$ (and $B \neq 0$) then $f$ is injective by \eqref{prop:field-characterization} and therefore $K$ can be canonically identified with its image in $B$. Thus a $K$-algebra ($K$ a field) is effectively a ring containing $K$ as a subring.
-    
+
     \item Let $A$ be any ring. Since $A$ has an identity element there is a unique homomorphism of the ring of integers $\Z$ into $A$, namely $n \mapsto n \cdot 1$. Thus every ring is automatically a $\Z$-algebra.
 \end{enumerate}
 \end{remark}
@@ -591,7 +595,6 @@ which is such that
 \[
 \mu(b \otimes c, b' \otimes c') = bb' \otimes cc'.
 \]
-
 Of course, we could have written down this formula directly, but without some such argument as we have given there would be no guarantee that $\mu$ was well-defined.
 
 We have therefore defined a multiplication on the tensor product $D = B \otimes_A C$: for elements of the form $b \otimes c$ it is given by
@@ -602,7 +605,6 @@ and in general by
 \[
 \left(\sum_i (b_i \otimes c_i)\right)\left(\sum_j (b'_j \otimes c'_j)\right) = \sum_{i,j} (b_i b'_j \otimes c_i c'_j).
 \]
-
 The reader should check that with this multiplication $D$ is a commutative ring, with identity element $1 \otimes 1$. Furthermore, $D$ is an $A$-algebra: the mapping $a \mapsto f(a) \otimes g(a)$ is a ring homomorphism $A \to D$.
 
 In fact there is a commutative diagram of ring homomorphisms

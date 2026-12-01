@@ -8,21 +8,21 @@
 
 ## 项目简介 / Project Introduction
 
-本目录是 **latex-remake（LaTeX 书籍重排合集）** 中的一本：对经典数学教材《Introduction to Commutative Algebra》的 LaTeX 高保真重排。我们忠实于原书版式与内容，仅以 LaTeX 重新排版，不改动任何正文、公式、编号与引用。
+本目录是 **latex-remake（LaTeX 书籍重排合集）** 中的一本：对经典数学教材《Introduction to Commutative Algebra》的 LaTeX 高保真重排。我们逐句对照原书重排，校正录入偏差，并以编者注标明原书明显的印刷笔误；正文、公式、编号与引用均以原书为准。
 
-This directory is part of the **latex-remake (LaTeX book retypesetting collection)**: a high-fidelity LaTeX retypesetting of the classic textbook *Introduction to Commutative Algebra*. We stay faithful to the original layout and content, re-typesetting it in LaTeX without altering any text, formulas, numbering, or references.
+This directory is part of the **latex-remake (LaTeX book retypesetting collection)**: a high-fidelity LaTeX retypesetting of the classic textbook *Introduction to Commutative Algebra*. The text was checked sentence by sentence against the original scan; transcription deviations were corrected and obvious misprints in the source are flagged with editor's notes. Text, formulas, numbering and references follow the original book.
 
 ---
 
 ## 项目特点 / Project Features
 
-- **忠实原书**：版式、公式、定理编号、习题安排均严格遵从原版，不改动内容
+- **对照原书校正**：版式、公式、定理编号、习题安排均严格遵从原版；录入偏差已修正，原书笔误以 `〔编者注〕` 脚注指出
 - **专业 LaTeX 排版**：数学公式清晰锐利，选用与原书风格相近的现代字体
 - **优化的阅读体验**：行距与页边距经仔细调整，适合屏幕阅读与打印
 - **完整的超链接支持**：目录、引用、定理编号、索引页码均为可点击链接
 - **开源**：所有 LaTeX 源以 CC BY-NC-SA 4.0 国际许可证托管，可自由获取与改进
 
-- **Faithful to the source**: layout, formulas, theorem numbering and exercise arrangement strictly follow the original; no content is altered
+- **Checked against the source**: layout, formulas, theorem numbering and exercise arrangement follow the original; transcription deviations were corrected and source misprints are flagged in `〔编者注〕` footnotes
 - **Professional LaTeX typesetting**: crisp and sharp mathematical formulas with modern fonts
 - **Optimized reading experience**: carefully adjusted line spacing and margins for screen and print
 - **Full hyperlink support**: table of contents, citations, theorem numbers and index page numbers are clickable
@@ -37,12 +37,9 @@ This directory is part of the **latex-remake (LaTeX book retypesetting collectio
 This project uses the XeLaTeX compiler. We recommend `latexmk` for multiple passes:
 
 ```bash
-# 基础编译 / basic
+# 推荐顺序 / recommended sequence
 xelatex main.tex
-
-# 若使用 biblatex/biber:
-xelatex main.tex
-biber main
+makeindex main.idx
 xelatex main.tex
 xelatex main.tex
 
@@ -85,10 +82,23 @@ atiyah-macdonald/
 ├── chapter11-exercises.tex
 ├── chapter11.tex
 ├── introduction.tex
-└── main.tex
+├── main.tex
+├── math-font-allowlist.tsv
+├── REVIEW-2026-12-01.md
+└── REVIEW-2026-12-01-CONTENT.md
 ```
 
-> 说明：上表为源码概要；被 `\includegraphics` 实际引用的插图（如 `figs/`、`figures/`）一并纳入，构建产物（`*.pdf`、`*.aux` 等）不随仓库分发。
+> 说明：上表为源码概要；被 `\includegraphics` 实际引用的插图（如 `figs/`、`figures/`）一并纳入，构建产物（`*.pdf`、`*.aux` 等）与逐页扫描证据图不随仓库分发。
+
+---
+
+## 审阅与修订记录 / Audit and revision record
+
+- [`REVIEW-2026-12-01.md`](REVIEW-2026-12-01.md)：结构、版式、链接、编译与技能要求逐条复核。
+- [`REVIEW-2026-12-01-CONTENT.md`](REVIEW-2026-12-01-CONTENT.md)：逐句对照原书的内容保真度审阅与修复记录。
+- [`math-font-allowlist.tsv`](math-font-allowlist.tsv)：OCR 数学字体审计允许清单。
+
+凡以 **〔编者注〕** 开头的脚注均为重排版所加，用于指出原书明显的印刷笔误；其余脚注为原书自带。
 
 ---
 
