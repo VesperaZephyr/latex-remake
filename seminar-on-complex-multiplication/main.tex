@@ -7,7 +7,7 @@
 % LaTeX 重排（依据《数学书籍LaTeX重排规范》）
 % 编译：xelatex -> biber -> xelatex -> xelatex
 % =====================================================================
-\documentclass[11pt,oneside,openany,scheme=plain]{ctexbook}
+\documentclass[11pt,oneside,openany,scheme=plain,leqno]{ctexbook}
 
 % ---------- 页面 ----------
 \usepackage[a4paper,left=3.0cm,right=3.0cm,top=3.0cm,bottom=3.2cm]{geometry}
@@ -15,8 +15,15 @@
 % ---------- 数学宏包 ----------
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{graphicx}
+\usepackage{pdfpages}
+\usepackage{tikz}
 \usepackage{enumitem}
 \usepackage{etoolbox}
+\usepackage{multicol}
+\usepackage[english]{babel}
+\babelprovide[import]{german}
+\babelprovide[import]{french}
+\usepackage{csquotes}
 
 % ---------- 颜色与超链接（与模板一致） ----------
 \usepackage[dvipsnames]{xcolor}
@@ -25,7 +32,9 @@
   linkcolor=MidnightBlue,
   citecolor=BrickRed,
   urlcolor=MidnightBlue,
-  linktoc=all]{hyperref}
+  linktoc=all,
+  pdftitle={Seminar on Complex Multiplication},
+  pdfauthor={A. Borel, S. Chowla, C. S. Herz, K. Iwasawa, J-P. Serre}]{hyperref}
 
 % ---------- 定理类环境 ----------
 \theoremstyle{plain}
@@ -44,6 +53,10 @@
 \renewcommand{\theHproposition}{ch\arabic{chapter}.\arabic{proposition}}
 \renewcommand{\theHlemma}{ch\arabic{chapter}.\arabic{lemma}}
 \renewcommand{\theHcorollary}{ch\arabic{chapter}.\arabic{corollary}}
+\renewcommand{\theHdefinition}{ch\arabic{chapter}.\arabic{definition}}
+\renewcommand{\theHexample}{ch\arabic{chapter}.\arabic{example}}
+\renewcommand{\theHremark}{ch\arabic{chapter}.\arabic{remark}}
+\renewcommand{\qedsymbol}{}
 
 % 文字型陈述（原书编号不规则处：THEOREM IV'、Criterion、
 % ARTIN RECIPROCITY LAW 等），标签文字与原书一致地写出。
@@ -51,6 +64,9 @@
   \par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}{\par\medskip}
 % 参考文献条目的行内格式
 \newcommand{\bibentry}[1]{\par\noindent\hangindent=2em\hangafter=1 #1\par\vspace{0.35em}}
+\DeclareRobustCommand{\criticalnote}[2]{%
+  \footnote{\textit{Editorial note #1.}\enspace #2}%
+}
 
 % ---------- 章节样式 ----------
 % 各章标题居中，编号为罗马数字 I--VIII，章题下附讲演者与日期一行，
@@ -59,12 +75,12 @@
   chapter = {
     name = {},
     number = \Roman{chapter},
-    format = {\centering\bfseries},
+    format = {\centering\bfseries\Large},
     aftername = {\hspace{1em}},
     beforeskip = -20pt,
-    afterskip = 2.2em plus .1em,
+    afterskip = .65em plus .1em,
     afterindent = false,
-    pagestyle = fancy,
+    pagestyle = lecturefirst,
   },
   section = {
     name = {§,{.}},
@@ -81,37 +97,50 @@
 % 讲演者信息：\lecture{目录题}{章题}{讲演者}{日期}
 % 章题排为原书的大写形式（如 I STATEMENT OF RESULTS），
 % 其下居中排 "(Lecturer, Date)" 一行，均与原书版面一致。
-\makeatletter
 \newcommand{\lecture}[4]{%
-  \chapter[#2]{\MakeUppercase{#2}}%
-  \begin{center}\normalfont(#3, #4)\end{center}\vspace{0.6em}%
+  \clearpage
+  \setcounter{page}{1}%
+  \chapter[#1]{\MakeUppercase{#2}}%
+  \label{chap:\Roman{chapter}}%
+  {\centering\normalfont(#3, #4)\par}\vspace{0.6em}%
 }
-\makeatother
 
 % ---------- 页眉页脚 ----------
 \usepackage{fancyhdr}
-\pagestyle{fancy}
-\fancyhf{}
-\renewcommand{\headrulewidth}{0pt}
-\fancyhead[L]{\small\itshape Seminar on Complex Multiplication}
-\fancyhead[R]{\small IAS, 1957--58}
-\fancyfoot[C]{\thepage}
-\fancypagestyle{plain}{%
+\setlength{\headheight}{26pt}
+\fancypagestyle{lecturepages}{%
   \fancyhf{}%
-  \fancyfoot[C]{\thepage}%
+  \fancyhead[R]{\small\thepage}%
   \renewcommand{\headrulewidth}{0pt}%
 }
-% frontmatter 用页脚中央页码
-\newcommand{\frontpagestyle}{\pagestyle{plain}}
+\fancypagestyle{lecturefirst}{%
+  \fancyhf{}%
+  \fancyhead[L]{\small\shortstack[l]{Seminar on complex multiplication\\[2pt]\strut}}%
+  \fancyhead[R]{\small\shortstack[l]{IAS, 1957--58\\[2pt]\thepage}}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
 
 % ---------- 参考文献 ----------
 \usepackage[
   backend=biber,
   sorting=nyt,
-  hyperref=auto,
-  backref=true,
-  backrefstyle=three]{biblatex}
+  hyperref=auto]{biblatex}
 \addbibresource{refs.bib}
+\defbibnote{editorial}{Bibliographic details and links supplied for this edition. The references printed in the 1966 seminar remain in their original locations.}
+\AtBeginBibliography{\raggedright}
+\DeclareCiteCommand{\originalcite}
+  {}
+  {\printtext[bibhyperref]{\originalcitetext}}
+  {}
+  {}
+\newcommand{\orighypercite}[2]{%
+  \ifblank{#2}{\nocite{#1}}{%
+    \begingroup
+    \def\originalcitetext{#2}%
+    \originalcite{#1}%
+    \endgroup
+  }%
+}
 
 % ---------- 杂项 ----------
 % 中文段落无缩进（本书正文为英文）
@@ -125,9 +154,17 @@
 \begin{document}
 
 \frontmatter
+\pagestyle{empty}
+\hypersetup{pageanchor=false}
+\includepdf[pages=1,fitpaper=true,pagecommand={\thispagestyle{empty}\thispdfpagelabel{Cover}}]{figures/source-cover.pdf}
+\hypersetup{pageanchor=true}
+\input{series-notices}
+\seriesnoticepage
 \input{frontmatter}
 
 \mainmatter
+\renewcommand{\thepage}{\Roman{chapter}-\arabic{page}}
+\pagestyle{lecturepages}
 \input{chapters/ch01}
 \input{chapters/ch02}
 \input{chapters/ch03}
@@ -138,7 +175,17 @@
 \input{chapters/ch08}
 
 \backmatter
-\printbibliography[heading=bibintoc]
+\pagenumbering{Roman}
+\renewcommand{\thepage}{Back-\arabic{page}}
+\pagestyle{empty}
 \input{backmatter}
+
+\clearpage
+\pagenumbering{arabic}
+\renewcommand{\thepage}{Ref-\arabic{page}}
+\chapter*{Editorial Bibliography}
+\thispagestyle{empty}
+\addcontentsline{toc}{chapter}{Editorial Bibliography}
+\printbibliography[heading=none,prenote=editorial]
 
 \end{document}
