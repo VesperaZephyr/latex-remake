@@ -32,6 +32,15 @@ This repository collects high-fidelity LaTeX retypesettings of mathematics textb
 | `iversen-cohomology-of-sheaves/` | Cohomology of Sheaves（层上同调，Universitext） | Birger Iversen |
 | `mathanalysis-exam-collection/` | 数学分析试题汇总 | — |
 
+## 中文译本 / Chinese Translations
+
+以下两本为**中文译本**，与上面的英文重排项目性质不同：
+
+| 目录 / Directory | 书名 / Title | 译者 / Translators |
+|---|---|---|
+| [`milne-class-field-theory/`](milne-class-field-theory/README.md) | Class Field Theory（类域论，中文译本） | Fingolfin（模型 GLM 5.3-flash） |
+| [`sga1/`](sga1/README.md) | Schémas en groupes I（SGA1，中文译本） | Fingolfin & Codex |
+
 > 更多书籍将逐步加入。/ More books will be added over time.
 
 ## 目录结构 / Structure
