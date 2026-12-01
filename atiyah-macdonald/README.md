@@ -83,20 +83,15 @@ atiyah-macdonald/
 ├── chapter11.tex
 ├── introduction.tex
 ├── main.tex
-├── math-font-allowlist.tsv
-├── REVIEW-2026-12-01.md
-└── REVIEW-2026-12-01-CONTENT.md
+├── main.pdf
+└── math-font-allowlist.tsv
 ```
 
-> 说明：上表为源码概要；被 `\includegraphics` 实际引用的插图（如 `figs/`、`figures/`）一并纳入，构建产物（`*.pdf`、`*.aux` 等）与逐页扫描证据图不随仓库分发。
+> 说明：上表为源码与成品 PDF 概要；被 `\includegraphics` 实际引用的插图（如 `figs/`、`figures/`）一并纳入。除 `main.pdf` 外的构建产物（`*.aux`、`*.log` 等）不随仓库分发。
 
 ---
 
-## 审阅与修订记录 / Audit and revision record
-
-- [`REVIEW-2026-12-01.md`](REVIEW-2026-12-01.md)：结构、版式、链接、编译与技能要求逐条复核。
-- [`REVIEW-2026-12-01-CONTENT.md`](REVIEW-2026-12-01-CONTENT.md)：逐句对照原书的内容保真度审阅与修复记录。
-- [`math-font-allowlist.tsv`](math-font-allowlist.tsv)：OCR 数学字体审计允许清单。
+### 编者注 / Editor's notes
 
 凡以 **〔编者注〕** 开头的脚注均为重排版所加，用于指出原书明显的印刷笔误；其余脚注为原书自带。
 
