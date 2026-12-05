@@ -11,7 +11,7 @@
 %%   * statements: italic run-in "Theorem 1.  ..." ; separate counters for
 %%     theorem / proposition / corollary / lemma / definition, each restarting
 %%     inside every section, displayed as bare numbers
-%%   * display equations numbered "(n)" per section, flush right
+%%   * display equations numbered "(n)" per section, flush left
 %%   * running heads
 %%       verso: folio | CHAPTER TITLE | §§ c.s1--c.s2 (or § c.s)
 %%       recto: §§ c.s1--c.s2 | SECTION TITLE | folio
@@ -28,13 +28,17 @@
   ItalicFont=*-italic, BoldItalicFont=*-bolditalic,
   SmallCapsFeatures={Letters=SmallCaps},
 ]
-\RequirePackage{amsmath}
+\RequirePackage[leqno]{amsmath}
+\RequirePackage{arydshln}
 \RequirePackage{unicode-math}
 \setmathfont{texgyretermes-math.otf}
-\RequirePackage{mathtools}
+\RequirePackage{graphicx}
+\RequirePackage{perpage}
+\MakePerPage{footnote}
 \RequirePackage[english]{babel}
 \RequirePackage{enumitem}
 \RequirePackage{multicol}
+\RequirePackage{needspace}
 \setlength{\emergencystretch}{2em}
 
 %% ---------- base type size (measured from the original: 8.5/9.8 pt) ----------
@@ -48,42 +52,45 @@
 \geometry{
   paperwidth=141.7mm, paperheight=189.2mm,
   textwidth=113mm, textheight=158mm,
-  inner=12.5mm, outer=16.2mm, top=18mm,
+  inner=12.5mm, top=18mm,
   headheight=11pt, headsep=4mm, footskip=8mm
 }
 
 %% ---------- running heads ----------
 \RequirePackage{fancyhdr}
-\RequirePackage{afterpage}
-\pagestyle{fancy}
-\fancyhf{}
-\renewcommand{\headrulewidth}{0pt}
 \newcommand{\chaptertitle}{}
-\newcommand{\currentsectitle}{}
-\newcommand{\currentseccode}{}
-\newcommand{\pagefirstsec}{}
-\newcommand{\secrange}{}
-% "§ 1.1" when the page starts and ends in the same section, else
-% "§§ 1.1--1.2" (sections appearing on the page), computed explicitly:
-% \pagefirstsec is the section in force at the start of the page,
-% \currentseccode the last section begun on it.
-\newcommand{\makesecrange}{%
-  \ifx\pagefirstsec\empty
-    \def\secrange{}%
-  \else
-    \ifx\pagefirstsec\currentseccode
-      \edef\secrange{§\,\currentseccode}%
+\NewMarkClass{sam-section}
+\NewMarkClass{sam-title}
+\newcommand{\samuelmarks}[2]{%
+  \InsertMark{sam-section}{#1}\InsertMark{sam-title}{\unexpanded{#2}}}
+\newcommand{\secrange}{%
+  \edef\samfirst{\TopMark{sam-section}}%
+  \edef\samlast{\LastMark{sam-section}}%
+  % The appendix starts partway through the last page of section 2.9.
+  \ifx\samlast\empty\ifnum0\chapnum=2\relax\let\samlast\samfirst\fi\fi
+  \ifx\samfirst\empty\let\samfirst\samlast\fi
+  \ifx\samlast\empty\else
+    \ifx\samfirst\samlast
+      §\,\samlast
     \else
-      \edef\secrange{§§\,\pagefirstsec--\currentseccode}%
+      §§\,\samfirst--\samlast
     \fi
   \fi
 }
-\fancyhead[LE]{\normalfont\small\thepage}
-\fancyhead[RO]{\normalfont\small\thepage}
-\fancyhead[CE]{\normalfont\scshape\small\chaptertitle}
-\fancyhead[CO]{\normalfont\small\currentsectitle}
-\fancyhead[RE]{\normalfont\small\makesecrange\secrange}
-\fancyhead[LO]{\normalfont\small\makesecrange\secrange}
+\fancypagestyle{samuelchapter}{%
+  \fancyhf{}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \fancyhead[LE,RO]{\normalfont\small\thepage}%
+  \fancyhead[CE]{\normalfont\scshape\small\chaptertitle}%
+  \fancyhead[CO]{\normalfont\scshape\small\LastMark{sam-title}}%
+  \fancyhead[RE,LO]{\normalfont\small\secrange}%
+}
+\fancypagestyle{samueldivision}{%
+  \fancyhf{}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \fancyhead[LE,RO]{\normalfont\small\thepage}%
+  \fancyhead[CE,CO]{\normalfont\scshape\small\chaptertitle}%
+}
 \fancypagestyle{plain}{%
   \fancyhf{}%
   \renewcommand{\headrulewidth}{0pt}%
@@ -99,54 +106,60 @@
 %% \chapterhead{<arabic>}{<roman>}{<Title>}{<TITLE IN CAPS>}
 \newcommand\chapterhead[4]{%
   \clearpage
+  \pagestyle{samuelchapter}%
   \setcounter{section}{0}%
   \renewcommand{\chapnum}{#1}%
   \renewcommand{\seclabelprefix}{#1.}%
   \renewcommand{\chaptertitle}{#4}%
-  \def\currentsectitle{}%
+  \samuelmarks{}{}%
   \thispagestyle{emptyhead}%
-  \pdfbookmark[0]{Chapter #2: #3}{chap:#2}%
+  \samuelopening
   \phantomsection
+  \samuelbookmark{0}{Chapter #2: #3}%
   \edef\@currentlabel{#2}%
   \label{chap:#2}%
+  \ifnum#1=4\relax\addtocontents{toc}{\protect\tocnextpage}\fi
   \addtocontents{toc}{\string\chlc{#2}{#3}{\thepage}{chap:#2}}%
   \begingroup
     \centering
-    {\large\scshape Chapter #2\par}\vspace{1.4\baselineskip}
-    {\huge #3\par}
+    {\normalsize Chapter \textsc{#2}\par}\vspace{1.6\baselineskip}
+    {\Large #3\par}
   \endgroup
-  \vspace{2.2\baselineskip}%
+  \ifnum#1=1\relax\vspace{84pt}%
+  \else\ifnum#1=6\relax\vspace{84pt}%
+  \else\vspace{96pt}\fi\fi
   \@afterheading
 }
 \newcommand{\chapnum}{1}
 
 %% ---------- front-matter division heading ----------
 %% \fmhead{<title>}{<running head>}{<toc anchor>}
+\newcommand{\samuelopening}{\vspace*{-17pt}}
+\newcommand{\divisiontitle}[1]{{\centering\Large #1\par}}
 \newcommand\fmhead[3]{%
   \clearpage
   \renewcommand{\chapnum}{}%
   \renewcommand{\chaptertitle}{#2}%
-  \def\currentsectitle{}%
+  \pagestyle{samueldivision}%
   \thispagestyle{emptyhead}%
+  \samuelopening
   \phantomsection
-  \pdfbookmark[0]{#1}{fm:#3}%
+  \samuelbookmark{0}{#1}%
   \edef\@currentlabel{\thepage}%
   \label{fm:#3}%
   \addtocontents{toc}{\string\fml{#1}{\thepage}{fm:#3}}%
-  \begin{center}{\Large #1}\end{center}%
-  \vspace{1.6\baselineskip}%
+  \divisiontitle{#1}%
   \@afterheading
 }
 
 %% ---------- bold unnumbered division head (Supplement subsections) ----------
-\newcounter{divbm}
 \newcommand\divhead[1]{%
   \par\medskip
+  \noindent
   \phantomsection
-  \stepcounter{divbm}%
-  \pdfbookmark[1]{#1}{div:\arabic{divbm}}%
-  \renewcommand{\currentsectitle}{\MakeUppercase{#1}}%
-  \noindent{\bfseries #1}%
+  \samuelbookmark{1}{#1}%
+  \InsertMark{sam-title}{#1}%
+  {\bfseries #1}%
   \par\nobreak\vspace{0.4\baselineskip}%
   \@afterheading
 }
@@ -158,17 +171,15 @@
 \newcommand\sechead[3]{%
   \par\bigskip
   \stepcounter{section}%
+  \noindent
   \phantomsection
   \edef\@currentlabel{#1}%
   \edef\@seclab{\chapnum.#1}%
-  \pdfbookmark[1]{#1}{sec:\@seclab}%
+  \samuelbookmark{1}{#1. #3}%
   \label{sec:\@seclab}%
-  \renewcommand{\currentsectitle}{\MakeUppercase{#3}}%
-  \global\let\currentseccode\@seclab
-  \afterpage{\global\let\pagefirstsec\currentseccode}%
+  \samuelmarks{\@seclab}{#3}%
   \addtocontents{toc}{\string\chls{#1}{#2}{\thepage}{sec:\@seclab}}%
-  \markboth{\@seclab}{\@seclab}%
-  \noindent{\bfseries \@seclab\quad #2}%
+  {\bfseries \@seclab\quad #2}%
   \par\nobreak\vspace{0.5\baselineskip}%
   \@afterheading
 }
@@ -191,15 +202,12 @@
   \par\bigskip
   \phantomsection
   \edef\@seclab{\chapnum.Appendix}%
-  \pdfbookmark[1]{Appendix: #1}{sec:\@seclab}%
+  \samuelbookmark{1}{Appendix: #1}%
   \label{sec:\@seclab}%
-  \renewcommand{\currentsectitle}{\MakeUppercase{#2}}%
+  \samuelmarks{}{APPENDIX}%
   \addtocontents{toc}{\string\chlapp{}{#1}{\thepage}{sec:\@seclab}}%
-  \begin{center}
-    {\scshape Appendix}\par\vspace{0.8\baselineskip}
-    {\itshape #1\par}
-  \end{center}
-  \vspace{0.8\baselineskip}\@afterheading
+  {\centering\scshape Appendix\par}\nobreak\vspace{0.8\baselineskip}%
+  \noindent{\bfseries #1\par}\nobreak\vspace{0.8\baselineskip}\@afterheading
 }
 %% \apphead{<code>}{<Title>}{<TITLE FOR RUNNING HEAD>}
 \newcommand\apphead[3]{%
@@ -207,7 +215,7 @@
   \phantomsection
   \edef\@seclab{\chapnum.Appendix}%
   \label{sec:\@seclab}%
-  \renewcommand{\currentsectitle}{\MakeUppercase{#3}}%
+  \InsertMark{sam-title}{#3}%
   \addtocontents{toc}{\string\chlapp{#1}{#2}{\thepage}{sec:\@seclab}}%
   \noindent{\bfseries Appendix.\quad #2}%
   \par\nobreak\vspace{0.5\baselineskip}%
@@ -271,15 +279,15 @@
   \par\addvspace{0.1\baselineskip}%
 }
 
-%% ---------- proofs: roman body, italic "Proof." label, auto Q.E.D. mark ----------
+%% ---------- proofs: place the mark only where it appears in the source ----------
 \newenvironment{proof}[1][Proof]{%
   \par\addvspace{0.5\baselineskip}\noindent
   {\itshape #1.}\hspace{0.5em}\ignorespaces
-}{%
-  \leavevmode\nobreak\hspace{0.7em}\qed
-  \par\addvspace{0.25\baselineskip}%
-}
+}{\par\addvspace{0.25\baselineskip}}
 \newcommand{\qed}{Q.E.D.}
+\newcommand{\proofend}{%
+  \ifmmode\qquad\text{\qed}\else\leavevmode\unskip\nobreak\hspace{0.7em}\qed\fi}
+\newcommand{\proofendline}{\par\nobreak\noindent\hfill\qed\par}
 
 %% ---------- lists ----------
 \newlist{alist}{enumerate}{2}
@@ -294,39 +302,50 @@
 \AtBeginDocument{%
   \numberwithin{equation}{section}%
   \renewcommand{\theequation}{\arabic{equation}}%
-  \renewcommand{\theHequation}{\arabic{equation}}%
+  \renewcommand{\theHequation}{\ifx\chapnum\empty supp\else\chapnum.\arabic{section}\fi.\arabic{equation}}%
 }
 
 %% ---------- ToC ----------
 \RequirePackage{xcolor}
 \RequirePackage{hyperref}
+\renewcommand{\theHsection}{\ifx\chapnum\empty supp\else\chapnum\fi.\arabic{section}}
 \hypersetup{colorlinks=true,linkcolor=blue!70!black,citecolor=blue!70!black,
   urlcolor=blue!70!black,
   pdftitle={Algebraic Theory of Numbers},pdfauthor={Pierre Samuel}}
 \makeatletter
+%% Use the heading's existing destination for the PDF outline and in-text links.
+\newcommand{\samuelbookmark}[2]{%
+  \Hy@writebookmark{}{#2}{\@currentHref}{#1}{toc}%
+}
 \renewcommand{\tableofcontents}{%
   \clearpage
+  \pagestyle{samueldivision}%
   \thispagestyle{emptyhead}%
-  \pdfbookmark[0]{Contents}{toc}%
-  \begin{center}{\Large\scshape Contents}\end{center}%
-  \vspace{1.2\baselineskip}%
+  \samuelopening
+  \phantomsection
+  \samuelbookmark{0}{Contents}%
+  \divisiontitle{Contents}%
+  \vspace{120pt}%
   \@starttoc{toc}%
 }
+\newcommand{\tocnextpage}{\clearpage}
+\newcommand{\unnumberedlabel}[1]{%
+  \phantomsection\begingroup\def\@currentlabel{}\label{#1}\endgroup}
 \newcommand{\hyperpage@samuel}[2]{%
   \@ifundefined{r@#2}{#1}{\hyperref[#2]{#1}}}
 \newcommand{\tocline@samuel}[4]{%
   \par\noindent {#1}\dotfill\ \hyperpage@samuel{#2}{#3}\par}
 \newcommand{\fml}[3]{%
-  \addvspace{1.0\baselineskip}%
+  \addvspace{0.23\baselineskip}%
   \tocline@samuel{\bfseries\scshape #1}{#2}{#3}{}}
 \newcommand{\chlc}[4]{%
-  \addvspace{1.2\baselineskip}%
+  \addvspace{0.65\baselineskip}%
   \tocline@samuel{\bfseries \textsc{Chapter #1}\quad #2}{#3}{#4}{}}
 \newcommand{\chls}[4]{%
-  \nobreak\vspace{0.25\baselineskip}%
+  \nobreak
   \par\noindent\hspace{2em}#1.\quad #2\dotfill\ \hyperpage@samuel{#3}{#4}\par}
 \newcommand{\chlapp}[4]{%
-  \nobreak\vspace{0.25\baselineskip}%
+  \nobreak
   \par\noindent\hspace{2em}Appendix\quad #2\dotfill\ \hyperpage@samuel{#3}{#4}\par}
 \newcommand{\chlu}[4]{%
   \par\noindent\hspace{3.5em}{\itshape #1\quad #2}\dotfill\ \hyperpage@samuel{#3}{#4}\par}
@@ -351,7 +370,7 @@
 \newcommand{\Coker}{\mathrm{Coker}}
 \newcommand{\Ima}{\mathrm{Im}}
 \newcommand{\Tr}{\mathrm{Tr}}
-\newcommand{\Norm}{\mathrm{N}}
-\newcommand{\disc}{\mathrm{D}}
+\DeclareMathOperator{\Norm}{N}
+\DeclareMathOperator{\disc}{D}
 
 \endinput

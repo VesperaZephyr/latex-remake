@@ -65,12 +65,15 @@ samuel-algebraic-theory-of-numbers/
 ├── latexmkrc
 ├── main.tex
 ├── samuel.cls
+├── main.pdf              # 审阅定稿成品 PDF
 ├── back/  (4 个 .tex)
 ├── chapters/  (7 个 .tex)
-└── front/  (1 个 .tex)
+├── front/  (1 个 .tex)
+├── └── assets/hermann-mark.png   # 书眉印记（必需插图）
+└── review/REPORT.md      # 逐句审阅报告
 ```
 
-> 说明：上表为源码概要；被 `\includegraphics` 实际引用的插图（如 `figs/`、`figures/`）一并纳入，构建产物（`*.pdf`、`*.aux` 等）不随仓库分发。
+> 说明：上表为源码概要；被 `\includegraphics` 实际引用的插图（如 `front/assets/`）一并纳入，审阅定稿的成品 PDF 也一并放行（需在根目录 `.gitignore 中白名单放行）；其余构建产物（`*.aux`、`*.log`、`*.toc 等）不随仓库分发。
 
 ---
 
