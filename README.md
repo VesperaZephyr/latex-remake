@@ -7,36 +7,39 @@ This repository collects high-fidelity LaTeX retypesettings of mathematics textb
 中文译本请见姊妹仓库 [`latex-mathtranslation-Chinese`](https://github.com/VesperaZephyr/latex-mathtranslation-Chinese)。
 Chinese translations are maintained in the companion repository [`latex-mathtranslation-Chinese`](https://github.com/VesperaZephyr/latex-mathtranslation-Chinese).
 
+**最终编译 PDF 随源码分发**：每本书目录内均附 `main.pdf`（早期四本按书名命名，见下表链接），可直接在 GitHub 阅读或下载，无需本地编译；其余构建产物不入库。
+**Final compiled PDFs are distributed with the sources**: each book ships a `main.pdf` (four early books use their book-title filenames, see links below) for direct reading on GitHub.
+
 ## 收录书籍 / Books
 
-| 目录 / Directory | 书名 / Title | 原作者 / Authors |
-|---|---|---|
-| [`helem-banach-algebra-homology/`](helem-banach-algebra-homology/README.md) | The Homology of Banach and Topological Algebras | A. Ya. Helemskii |
-| [`deligne-hodge-cycles-motives-shimura/`](deligne-hodge-cycles-motives-shimura/README.md) | Hodge Cycles, Motives, and Shimura Varieties | P. Deligne, J. S. Milne, A. Ogus & K.-y. Shih |
-| [`topics-transcendental-algebraic-geometry/`](topics-transcendental-algebraic-geometry/README.md) | Topics in Transcendental Algebraic Geometry | Phillip Griffiths (ed.) |
-| [`spanier-algebraic-topology/`](spanier-algebraic-topology/README.md) | Algebraic Topology | Edwin H. Spanier |
-| `atiyah-macdonald/` | Introduction to Commutative Algebra（交换代数导引） | Atiyah & Macdonald |
-| `yosida-functional-analysis/` | Functional Analysis（泛函分析） | Kōsaku Yosida |
-| `conway-gtm96/` | A Course in Functional Analysis（泛函分析教程，GTM 96） | John B. Conway |
-| `conway-gtm11/` | Functions of One Complex Variable（单复变函数，GTM 11） | John B. Conway |
-| `ahlfors-complex-analysis/` | Complex Analysis（复分析，3rd ed.） | Lars Ahlfors |
-| `serre-abelian-l-adic/` | Abelian l-Adic Representations and Elliptic Curves（l进表示与椭圆曲线） | Jean-Pierre Serre |
-| `samuel-algebraic-theory-of-numbers/` | Algebraic Theory of Numbers（代数数论） | Pierre Samuel |
-| `katz-mazur-arithmetic-moduli-elliptic/` | Arithmetic Moduli of Elliptic Curves（椭圆曲线的算术模） | Nicholas M. Katz & Barry Mazur |
-| `chandrasekharan-classical-fourier-transforms/` | Classical Fourier Transforms（经典傅里叶变换） | K. Chandrasekharan |
-| `matsumura-commutative-ring-theory/` | Commutative Ring Theory（交换环论） | Hideyuki Matsumura |
-| `gelbart-automorphic-forms/` | Automorphic Forms on Adele Groups（自守形式） | Stephen S. Gelbart |
-| `stein-weiss-fourier-analysis-euclidean/` | Introduction to Fourier Analysis on Euclidean Spaces（欧氏空间上的傅里叶分析） | Elias M. Stein & Guido Weiss |
-| `katz-p-adic-modular-forms/` | p-adic Properties of Modular Schemes and Modular Forms（模概形与模形式的 p 进性质） | Nicholas M. Katz |
-| `seminar-on-complex-multiplication/` | Seminar on Complex Multiplication（复乘讨论班） | A. Borel, S. Chowla, C. S. Herz, K. Iwasawa & J.-P. Serre |
-| `fengkeqin-algebraic-number-theory/` | 代数数论 | 冯克勤 |
-| `xushulin-mathanalysis-v1/` | 数学分析（第一册） | 徐森林 & 薛春华 |
-| `xushulin-mathanalysis-v2/` | 数学分析（第二册） | 徐森林 & 薛春华 |
-| `xushulin-mathanalysis-v3/` | 数学分析（第三册） | 徐森林、金亚东 & 薛春华 |
-| `deng-concise-mathanalysis-v1/` | 数学分析简明教程（上册） | 邓东皋 & 尹小玲 |
-| `deng-concise-mathanalysis-v2/` | 数学分析简明教程（下册） | 邓东皋 & 尹小玲 |
-| `iversen-cohomology-of-sheaves/` | Cohomology of Sheaves（层上同调，Universitext） | Birger Iversen |
-| `mathanalysis-exam-collection/` | 数学分析试题汇总 | — |
+| 目录 / Directory | 书名 / Title | 原作者 / Authors | 成品 PDF / PDF |
+|---|---|---|---|
+| [`helem-banach-algebra-homology/`](helem-banach-algebra-homology/README.md) | The Homology of Banach and Topological Algebras | A. Ya. Helemskii | [PDF](helem-banach-algebra-homology/main.pdf) |
+| [`deligne-hodge-cycles-motives-shimura/`](deligne-hodge-cycles-motives-shimura/README.md) | Hodge Cycles, Motives, and Shimura Varieties | P. Deligne, J. S. Milne, A. Ogus & K.-y. Shih | [PDF](deligne-hodge-cycles-motives-shimura/deligne-hodge-cycles-motives-shimura.pdf) |
+| [`topics-transcendental-algebraic-geometry/`](topics-transcendental-algebraic-geometry/README.md) | Topics in Transcendental Algebraic Geometry | Phillip Griffiths (ed.) | [PDF](topics-transcendental-algebraic-geometry/topics-transcendental-algebraic-geometry.pdf) |
+| [`spanier-algebraic-topology/`](spanier-algebraic-topology/README.md) | Algebraic Topology | Edwin H. Spanier | [PDF](spanier-algebraic-topology/spanier-algebraic-topology.pdf) |
+| `atiyah-macdonald/` | Introduction to Commutative Algebra（交换代数导引） | Atiyah & Macdonald | [PDF](atiyah-macdonald/main.pdf) |
+| `yosida-functional-analysis/` | Functional Analysis（泛函分析） | Kōsaku Yosida | [PDF](yosida-functional-analysis/main.pdf) |
+| `conway-gtm96/` | A Course in Functional Analysis（泛函分析教程，GTM 96） | John B. Conway | [PDF](conway-gtm96/main.pdf) |
+| `conway-gtm11/` | Functions of One Complex Variable（单复变函数，GTM 11） | John B. Conway | [PDF](conway-gtm11/main.pdf) |
+| `ahlfors-complex-analysis/` | Complex Analysis（复分析，3rd ed.） | Lars Ahlfors | [PDF](ahlfors-complex-analysis/main.pdf) |
+| `serre-abelian-l-adic/` | Abelian l-Adic Representations and Elliptic Curves（l进表示与椭圆曲线） | Jean-Pierre Serre | [PDF](serre-abelian-l-adic/main.pdf) |
+| `samuel-algebraic-theory-of-numbers/` | Algebraic Theory of Numbers（代数数论） | Pierre Samuel | [PDF](samuel-algebraic-theory-of-numbers/main.pdf) |
+| `katz-mazur-arithmetic-moduli-elliptic/` | Arithmetic Moduli of Elliptic Curves（椭圆曲线的算术模） | Nicholas M. Katz & Barry Mazur | [PDF](katz-mazur-arithmetic-moduli-elliptic/main.pdf) |
+| `chandrasekharan-classical-fourier-transforms/` | Classical Fourier Transforms（经典傅里叶变换） | K. Chandrasekharan | [PDF](chandrasekharan-classical-fourier-transforms/main.pdf) |
+| `matsumura-commutative-ring-theory/` | Commutative Ring Theory（交换环论） | Hideyuki Matsumura | [PDF](matsumura-commutative-ring-theory/main.pdf) |
+| `gelbart-automorphic-forms/` | Automorphic Forms on Adele Groups（自守形式） | Stephen S. Gelbart | [PDF](gelbart-automorphic-forms/main.pdf) |
+| `stein-weiss-fourier-analysis-euclidean/` | Introduction to Fourier Analysis on Euclidean Spaces（欧氏空间上的傅里叶分析） | Elias M. Stein & Guido Weiss | [PDF](stein-weiss-fourier-analysis-euclidean/main.pdf) |
+| `katz-p-adic-modular-forms/` | p-adic Properties of Modular Schemes and Modular Forms（模概形与模形式的 p 进性质） | Nicholas M. Katz | [PDF](katz-p-adic-modular-forms/main.pdf) |
+| `seminar-on-complex-multiplication/` | Seminar on Complex Multiplication（复乘讨论班） | A. Borel, S. Chowla, C. S. Herz, K. Iwasawa & J.-P. Serre | [PDF](seminar-on-complex-multiplication/seminar-on-complex-multiplication.pdf) |
+| `fengkeqin-algebraic-number-theory/` | 代数数论 | 冯克勤 | [PDF](fengkeqin-algebraic-number-theory/main.pdf) |
+| `xushulin-mathanalysis-v1/` | 数学分析（第一册） | 徐森林 & 薛春华 | [PDF](xushulin-mathanalysis-v1/main.pdf) |
+| `xushulin-mathanalysis-v2/` | 数学分析（第二册） | 徐森林 & 薛春华 | [PDF](xushulin-mathanalysis-v2/main.pdf) |
+| `xushulin-mathanalysis-v3/` | 数学分析（第三册） | 徐森林、金亚东 & 薛春华 | [PDF](xushulin-mathanalysis-v3/main.pdf) |
+| `deng-concise-mathanalysis-v1/` | 数学分析简明教程（上册） | 邓东皋 & 尹小玲 | [PDF](deng-concise-mathanalysis-v1/main.pdf) |
+| `deng-concise-mathanalysis-v2/` | 数学分析简明教程（下册） | 邓东皋 & 尹小玲 | [PDF](deng-concise-mathanalysis-v2/main.pdf) |
+| `iversen-cohomology-of-sheaves/` | Cohomology of Sheaves（层上同调，Universitext） | Birger Iversen | [PDF](iversen-cohomology-of-sheaves/main.pdf) |
+| `mathanalysis-exam-collection/` | 数学分析试题汇总 | — | [PDF](mathanalysis-exam-collection/main.pdf) |
 
 ## 目录结构 / Structure
 

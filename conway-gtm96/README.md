@@ -14,6 +14,13 @@ This directory is part of the **latex-remake (LaTeX book retypesetting collectio
 
 ---
 
+## 成品 PDF / Final PDF
+
+本书最终编译 PDF 为 [`main.pdf`](main.pdf)，随源码一并分发，可直接在 GitHub 页面打开阅读；其余构建产物（`*.aux`、`*.log` 等）不随仓库分发。
+The final compiled PDF is [`main.pdf`](main.pdf), distributed alongside the sources for direct reading on GitHub. Other build artifacts are not distributed.
+
+---
+
 ## 项目特点 / Project Features
 
 - **忠实原书**：版式、公式、定理编号、习题安排均严格遵从原版，不改动内容
@@ -61,7 +68,7 @@ conway-gtm96/
 └── assets/           # 封面用 Springer 标识（编译时必需）
 ```
 
-> 被 `\makegtmcover` 引用的插图一并纳入；构建产物（`*.pdf`、`*.aux` 等）不随仓库分发。
+> 被 `\makegtmcover` 引用的插图一并纳入；除 `main.pdf` 外的构建产物（`*.aux` 等）不随仓库分发。
 
 ---
 

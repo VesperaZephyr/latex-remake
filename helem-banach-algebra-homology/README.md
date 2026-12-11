@@ -16,3 +16,10 @@ xelatex main.tex
 ```
 
 生成文件为 main.pdf。
+
+---
+
+## 成品 PDF / Final PDF
+
+本书最终编译 PDF 为 [`main.pdf`](main.pdf)，随源码一并分发，可直接在 GitHub 页面打开阅读；其余构建产物（`*.aux`、`*.log` 等）不随仓库分发。
+The final compiled PDF is [`main.pdf`](main.pdf), distributed alongside the sources for direct reading on GitHub. Other build artifacts are not distributed.

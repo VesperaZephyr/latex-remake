@@ -30,6 +30,13 @@ numbers such as "8.2" on the **left margin**, `leqno` style). A custom document 
 
 ---
 
+## 成品 PDF / Final PDF
+
+本书最终编译 PDF 为 [`main.pdf`](main.pdf)，随源码一并分发，可直接在 GitHub 页面打开阅读；其余构建产物（`*.aux`、`*.log` 等）不随仓库分发。
+The final compiled PDF is [`main.pdf`](main.pdf), distributed alongside the sources for direct reading on GitHub. Other build artifacts are not distributed.
+
+---
+
 ## 项目特点 / Project Features
 
 - **忠实原书**：正文、公式、编号、习题与文献表严格遵从原版；原书排印笔误一律照录，不做无声修正
@@ -89,7 +96,7 @@ iversen-cohomology-of-sheaves/
 └── back/   (1 个 .tex)   # 文献表 / bibliography
 ```
 
-> 说明：构建产物（`*.pdf`、`*.aux` 等）不随仓库分发；原书扫描件亦不包含在内。
+> 说明：除 `main.pdf` 外的构建产物（`*.aux` 等）不随仓库分发；原书扫描件亦不包含在内。
 > Note: build artifacts (`*.pdf`, `*.aux`, ...) are not distributed; the scanned original
 > is not included either.
 
