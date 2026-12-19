@@ -15,7 +15,7 @@
 \RequirePackage{geometry}
 \geometry{paperwidth=170mm, paperheight=244mm,
           hmargin=63pt, tmargin=62pt, bmargin=80pt,
-          headheight=12pt, headsep=8pt, footskip=0pt}
+          headheight=19pt, headsep=8pt, footskip=7pt}
 
 % ============================================================
 % 字体：正文/数学 = 默认 Computer Modern（Latin Modern）

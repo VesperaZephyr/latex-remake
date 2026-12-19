@@ -90,8 +90,8 @@ R(z) = \sum_{j=1}^{n} f(\gamma(t_{j-1})) \, [\gamma(t_j) - \gamma(t_{j-1})] \, [
 The poles of $R(z)$ are $\gamma(t_0), \gamma(t_1), \ldots, \gamma(t_{n-1})$. Using \eqref{eq:8.1.6} yields that
 \begin{align*}
 \left| \int_\gamma \frac{f(w)}{w - z}\,dw - R(z) \right|
-  &= \left| \sum_{j=1}^{n} \int_{t_{j-1}}^{t_j} \left[ \frac{f(\gamma(t))}{\gamma(t) - z} - \frac{f(\gamma(t_{j-1}))}{\gamma(t_{j-1}) - z} \right] dy(t) \right| \\
-  &\le \frac{\epsilon}{V(\gamma)} \sum_{j=1}^{n} \int_{t_{j-1}}^{t_j} dy(t) \\
+  &= \left| \sum_{j=1}^{n} \int_{t_{j-1}}^{t_j} \left[ \frac{f(\gamma(t))}{\gamma(t) - z} - \frac{f(\gamma(t_{j-1}))}{\gamma(t_{j-1}) - z} \right] d\gamma(t) \right| \\
+  &\le \frac{\epsilon}{V(\gamma)} \sum_{j=1}^{n} \int_{t_{j-1}}^{t_j} d|\gamma|(t) \\
   &= \epsilon
 \end{align*}
 for all $z$ in $K$.
@@ -128,12 +128,12 @@ Let $V$ and $U$ be open subsets of $\mathbb{C}$ with $V \subset U$ and $\partial
 \end{lemma}
 
 \begin{proof}
-Let $a \in H \cap V$ and let $G$ be the component of $V$ such that $a \in G$. Then $H \cup G$ is connected (II.2.6) and contained in $U$. Since $H$ is a component of $U$, $G \subset H$. But $\partial G \cap H = \eset$ and so the hypothesis of the lemma says that $\partial G \cap H = \eset$. This implies that
+Let $a \in H \cap V$ and let $G$ be the component of $V$ such that $a \in G$. Then $H \cup G$ is connected (II.2.6) and contained in $U$. Since $H$ is a component of $U$, $G \subset H$. But $\partial G \subset \partial V$ and so the hypothesis of the lemma says that $\partial G \cap H = \eset$. This implies that
 \begin{align*}
 H - G &= H \cap [(\mathbb{C} - G^{-}) \cup \partial G] \\
      &= H \cap (\mathbb{C} - G^{-})
 \end{align*}
-so that $G$ is open in $H$. But $G$ open implies that $H - G = H \cap (\mathbb{C} - G)$ is closed in $H$. Since $H$ is connected and $G \ne \eset$, $H - G = \eset$. That is, $H = G \cup V$.
+so that $G$ is open in $H$. But $G$ open implies that $H - G = H \cap (\mathbb{C} - G)$ is closed in $H$. Since $H$ is connected and $G \ne \eset$, $H - G = \eset$. That is, $H = G \subset V$.
 \end{proof}
 
 \begin{lemma}\label{lem:8.1.10}
@@ -200,7 +200,7 @@ The condition that $E^{-}$ meet every component of $\mathbb{C}_\infty - G$ canno
 \end{gtmeq}
 for $\frac{1}{n} \le |z| \le n$. Then $|1 - z p_n(z)| \le \frac{|z|}{n} \le 1$ for $\frac{1}{n} \le |z| \le n$. But if $|z| = n$ then
 \[
-|p_n(z)| = \frac{1}{n}|z p_n(z)| \le \frac{1}{n}|z p_n(z) - 1| + \frac{1}{n} \le \frac{1}{n} \cdot \frac{2}{n}.
+|p_n(z)| = \frac{1}{n}|z p_n(z)| \le \frac{1}{n}|z p_n(z) - 1| + \frac{1}{n} \le \frac{2}{n}.
 \]
 By the Maximum Modulus Theorem, $|p_n(z)| \le \frac{2}{n}$ for $|z| \le n$. In particular, $p_n(z) \to 0$ uniformly on $|z| \le 1$. This clearly contradicts \eqref{eq:8.1.16} and shows that $E$ must be the set $\{0, \infty\}$.
 
@@ -245,7 +245,7 @@ If $K$ is an annulus then $\hat{K}$ is the disk obtained by filling in the inter
     \begin{enumerate}[label=\upshape(\alph*), leftmargin=*]
       \item Show that if $\mathbb{C}_\infty - G$ is connected then $K_G = \hat{K}$.
       \item Show that $d(K, \mathbb{C} - G) = d(\hat{K}_G, \mathbb{C} - G)$.
-      \item Show that $\hat{K}_G$ is the convex hull of $K$ = the intersection of all convex subsets of $\mathbb{C}$ which contain $K$.
+      \item Show that $\hat{K}_G \subset$ the convex hull of $K \equiv$ the intersection of all convex subsets of $\mathbb{C}$ which contain $K$.
       \item If $\hat{K}_G \subset G_1 \subset G$ and $G_1$ is open then for every $g$ in $H(G_1)$ and $\epsilon > 0$ there is a function $f$ in $H(G)$ such that $|f(z) - g(z)| < \epsilon$ for all $z$ in $\hat{K}_G$. (Hint: see Exercise \ref{ex:8.1.4}.)
       \item $\hat{K}_G =$ the union of $K$ and all bounded components of $G - K$ whose closure does not intersect $\partial G$.
     \end{enumerate}
@@ -483,7 +483,7 @@ In fact, from Exercise V.2.\ref{ex:5.2.8} we have that this function is $\pi\cot
 
 \begin{exercises}
   \item\label{ex:8.3.1} Let $G$ be a region and let $\{a_n\}$ and $\{b_m\}$ be two sequences of distinct points
-        in $G$ such that $a_n \ne b_m$ for all $n$, $m$. Let $S_n(z)$ be a singular part at $a_n$ and let
+        in $G$ without limit points in $G$ such that $a_n \ne b_m$ for all $n$, $m$. Let $S_n(z)$ be a singular part at $a_n$ and let
         $p_m$ be a positive integer. Show that there is a meromorphic function $f$ on $G$
         whose only poles and zeros are $\{a_n\}$ and $\{b_m\}$ respectively, with the singular part
         at $z = a_n$ is $S_n(z)$, and $z = b_m$ is a zero of multiplicity $p_m$.
@@ -595,7 +595,7 @@ In fact, from Exercise V.2.\ref{ex:5.2.8} we have that this function is $\pi\cot
             $f$ then $(f)$ is called a \emph{principal ideal}.
       \item Show that every finitely generated ideal in $H(G)$ is a principal ideal.
       \item An ideal $\mathcal{S}$ is called a \emph{fixed ideal} if $\mathcal{Z}(\mathcal{S}) \ne \eset$; otherwise it is called
-            a \emph{free ideal}. Prove that if $\mathcal{J} = (\mathcal{S})$ then $\mathcal{Z}(\mathcal{J}) = \mathcal{Z}(\mathcal{S})$ and that a principal
+            a \emph{free ideal}. Prove that if $\mathcal{J} = (\mathcal{S})$ then $\mathcal{Z}(\mathcal{J}) = \mathcal{Z}(\mathcal{S})$ and that a proper principal
             ideal is fixed.
       \item Let $f_n(z) = \sin{(2^{-n}z)}$ for all $n \ge 0$ and let $\mathcal{S} = (\{f_1, f_2, \ldots\})$. Show
             that $\mathcal{S}$ is a fixed ideal in $H(\mathbb{C})$ which is not a principal ideal.
@@ -607,17 +607,17 @@ In fact, from Exercise V.2.\ref{ex:5.2.8} we have that this function is $\pi\cot
       \item Let $\{a_n\}$ be a sequence of distinct points in $G$ with no limit point in $G$.
             Let $\mathcal{S} = \left\{f \in H(G)\colon f(a_n) = 0\ \text{for all but}\right.$ $\left.\text{a finite number of the}\ a_n\right\}$. Show
             that $\mathcal{S}$ is a proper free ideal in $H(G)$.
-      \item If $\mathcal{S}$ is a free ideal show that for any finite subset $\mathcal{S}$ of $\mathcal{S}$, $\mathcal{Z}(\mathcal{S})\!
+      \item If $\mathcal{S}$ is a free ideal show that for any finite subset $\mathcal{S}^\prime$ of $\mathcal{S}$, $\mathcal{Z}(\mathcal{S}^\prime)\!
             \ne \eset$. Use this to show that $\mathcal{S}$ can contain no polynomials.
-      \item Let $\mathcal{S}$ be a free ideal; then $\mathcal{S}$ is a maximal ideal iff whenever $g \in H(G)$
+      \item Let $\mathcal{S}$ be a proper free ideal; then $\mathcal{S}$ is a maximal ideal iff whenever $g \in H(G)$
             and $\mathcal{Z}(g) \cap \mathcal{Z}(f) \ne \eset$ for all $f$ in $\mathcal{S}$ then $g \in \mathcal{S}$.
     \end{enumerate}
   \item\label{ex:8.3.5} Let $G$ be a region and let $\{a_n\}$ be a sequence of distinct points in $G$ with
         no limit point in $G$. For each integer $n \ge 1$ choose integers $k_n \ge 0$ and
         constants $A_n^{(k)}$, $0 \le k \le k_n$. Show that there is an analytic function $f$ on $G$
         such that $f^{(k)}(a_n) = k! A_n^{(k)}$. (Hint: Let $g$ be an analytic function on $G$ with a
-        zero at $a_n$ of multiplicity $k_n$. Let $h$ be a meromorphic function on $G$ with
-        poles at each $a_n$ of order $k_n$ and with singular part $S_n(z)$. Choose the $S_n$ so
+        zero at $a_n$ of multiplicity $k_n + 1$. Let $h$ be a meromorphic function on $G$ with
+        poles at each $a_n$ of order $k_n + 1$ and with singular part $S_n(z)$. Choose the $S_n$ so
         that $f = gh$ has the desired property.)
   \item\label{ex:8.3.6} Find a meromorphic function with poles of order 2 at $1$, $\sqrt{2}$, $\sqrt{3}$, \ldots
         such that the residue at each pole is $0$ and $\lim_{z\to\sqrt{n}} (z - \sqrt{n})^2 f(z) = 1$ for all $n$.

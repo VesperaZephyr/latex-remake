@@ -1,0 +1,32 @@
+\begin{tikzpicture}[x=1.05cm,y=.78cm]
+\foreach \n/\shift/\xx/\count in {1/0/1/4,2/-7/-1/2}{
+\begin{scope}[shift={(0,\shift)}]
+\coordinate (O) at (0,0); \coordinate (A) at (1,0); \coordinate (B) at (\xx,4);
+\draw (-.02,0)--(7.4,0) (O)--({1.38*\xx},5.52);
+\ifnum\n=1
+ \draw (O)--(0,5.5) (A)--(B); \fill (0,5.5) circle (1.45pt);
+ \foreach \y in {1,2,3,4}{\draw (-.06,\y)--(.06,\y);}
+ \foreach \i in {1,2,3}{
+  \draw[densely dashed] (O)--({min(5.14,5.5/\i)},{min(5.14*\i,5.5)});
+  \fill (1,\i) circle (1.45pt) node[below right] {$r_{\i}$};
+ }
+ \node[above right,fill=white,inner sep=1.2pt] at (B) {$x_2=(1,4)$};
+\else
+ \draw[densely dashed] (O)--(0,5.5);
+ \draw (B)--(0,1)--(A);
+ \fill (0,1) circle (1.45pt) node[above right] {$r_1$};
+ \node[left] at (B) {$x_2=(-1,4)$};
+\fi
+\begin{scope}
+\clip (A)--(5.1,0)--(4.4,5.5)--({1.38*\xx},5.5)--(B)
+ \ifnum\n=2 -- (0,1) \fi --cycle;
+\foreach \y in {-.4,0,...,5.6}{\draw[black!62,thin] (-1.6,\y)--(5.4,{\y+.83});}
+\end{scope}
+\fill (A) circle (1.5pt) node[below] {$x_1=(1,0)$};
+\fill (B) circle (1.5pt);
+\node at (-1.61,5.65) {\underline{Ex.\ \n}};
+\node at (5.53,3.6) {$\Sigma$};
+\node[align=left,anchor=west] at (6,3.2) {$\sigma$ breaks up into\\ \count\ smaller sectors};
+\end{scope}
+}
+\end{tikzpicture}

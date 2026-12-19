@@ -1,0 +1,58 @@
+\ProvidesPackage{toroidal}
+\usepackage[paperwidth=483bp,paperheight=720bp,inner=62bp,outer=58bp,top=65bp,bottom=65bp,headsep=16bp,headheight=14bp]{geometry}
+\usepackage{fontspec}
+\setmainfont[SmallCapsFont=lmromancaps10-regular.otf]{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont{Latin Modern Mono}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,mathtools}
+\usepackage{graphicx,adjustbox,tikz-cd}
+\usepackage{fancyhdr}
+\usepackage{needspace}
+\usepackage[unicode,colorlinks,linkcolor=blue,bookmarksopen]{hyperref}
+\hypersetup{pdftitle={Toroidal Embeddings I},pdfsubject={English retypeset edition},pdfauthor={G. Kempf; F. Knudsen; D. Mumford; B. Saint-Donat}}
+\pagestyle{fancy}
+\fancyhf{}\fancyhead[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyhead[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\parindent}{1.5em}
+\setlength{\emergencystretch}{1.4em}
+\setlength{\parskip}{0pt}
+\raggedbottom
+\newcommand{\SrcPage}[1]{\leavevmode\hypertarget{src:#1}{}\ignorespaces}
+\newcommand{\BookChapter}[2]{\clearpage\pdfbookmark[0]{Chapter #1: #2}{ch:#1}%
+  \begin{center}\Large\hypertarget{ch:#1}{}Chapter #1\par\vspace{.6em}\textbf{#2}\end{center}\vspace{.65em}}
+\newcommand{\BookSection}[3]{\par\Needspace{5\baselineskip}\bigskip\pdfbookmark[1]{#2. #3}{sec:#1:#2}\noindent\hypertarget{sec:#1:#2}{}\textbf{\S#2.\enspace #3}\par\nobreak\medskip}
+\newcommand{\TocChap}[3]{\par\noindent\hyperlink{ch:#1}{\textbf{Chapter #1:}\enspace #2}\dotfill\hyperlink{ch:#1}{#3}\par}
+\newcommand{\TocSec}[5]{\par\noindent\hspace*{1.15em}\hyperlink{sec:#1:#2}{\S#2.\enspace #3}\dotfill\hyperlink{sec:#1:#2}{#4}\par}
+\newcommand{\EqFit}[1]{\par\nopagebreak\vspace{.55\baselineskip}%
+  \noindent\makebox[\linewidth][c]{\adjustbox{max width=.96\linewidth}{\(\displaystyle #1\)}}\par\nobreak\vspace{.55\baselineskip}}
+\newcommand{\EqNum}[2]{\par\nopagebreak\vspace{.55\baselineskip}%
+  \noindent\makebox[0pt][l]{\small(#1)}\makebox[\linewidth][c]{\adjustbox{max width=.80\linewidth}{\(\displaystyle #2\)}}\par\nobreak\vspace{.55\baselineskip}}
+\newcommand{\SourceCrop}[2]{\par\smallskip\noindent\makebox[\linewidth][c]{\includegraphics[width=#2\linewidth,height=.58\textheight,keepaspectratio]{#1}}\par\smallskip}
+\newcommand{\DraftFootnote}[1]{\par\smallskip{\small\noindent #1\par}\smallskip}
+\newcommand{\CharX}{\mathfrak X}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Gm}{\mathbb G_{m}}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Hom}{Hom}
+
+% Optional TikZ artwork edition; styles are local to the substituted drawings.
+\usetikzlibrary{arrows.meta,calc,patterns.meta}
+\newcommand{\RedrawnFigure}[2]{%
+  \par\smallskip\noindent\makebox[\linewidth][c]{%
+    \adjustbox{width=#2\linewidth,max totalheight=.58\textheight}{%
+      \begingroup
+      \tikzset{every picture/.append style={line cap=round,line join=round,>=Stealth,semithick}}%
+      \input{#1}\endgroup
+    }}\par\smallskip}
+
+% Editorial notes have their own sequence, separate from the source notes.
+\newcounter{editorialfootnote}
+\makeatletter
+\newcommand{\EditorialNote}[1]{%
+  \begingroup
+  \let\c@footnote\c@editorialfootnote
+  \renewcommand{\thefootnote}{E\arabic{editorialfootnote}}%
+  \footnote{\textit{Editorial note.} #1}%
+  \endgroup}
+\makeatother

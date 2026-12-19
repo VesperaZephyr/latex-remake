@@ -60,7 +60,7 @@
 \RequirePackage{tikz-cd}
 \RequirePackage{fontspec}
 
-\definecolor{gtmyellow}{RGB}{245, 247, 23}
+\definecolor{gtmyellow}{RGB}{250, 177, 23}
 \definecolor{springerblue}{RGB}{30, 32, 50}
 
 \newfontfamily{\gtmtitlefont}{texgyreheros}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold, ItalicFont=*-italic, BoldItalicFont=*-bolditalic]

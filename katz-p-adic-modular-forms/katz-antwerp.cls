@@ -64,6 +64,7 @@
 % ------------------------------------------------------------------------------
 \RequirePackage[leqno]{amsmath}
 \RequirePackage{amssymb}
+\RequirePackage{needspace}
 \RequirePackage{amsthm}
 \RequirePackage{mathtools}
 \RequirePackage{mathrsfs}

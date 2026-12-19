@@ -6,17 +6,17 @@
 \subsection{组合设计}
 
 \begin{definition}\label{def:ch9-5}
-设 $X=\{x_1,\cdots,x_v\}$ 是 $v$ 元集合, $X_1,\cdots,X_b$ 是 $X$ 的 $b$ 个不同的子集合. 我们称这 $b$ 个子集组成一个参数为 $(b,v,k,r)$ 的组合构图, 是指满足以下两个条件（用 $|S|$ 表示集合 $S$ 的元素个数）:
+设 $X=\{x_1,\cdots,x_v\}$ 是 $v$ 元集合, $X_1,\cdots,X_b$ 是 $X$ 的 $b$ 个不同的子集合. 我们称这 $b$ 个子集组成一个参数为 $(b,v,k,r)$ 的组合构图, 是指满足以下两个条件(用 $|S|$ 表示集合 $S$ 的元素个数):
 
 (1) $|X_i|=k\ (1\leqslant i\leqslant b)$, 即每个 $X_i$ 都是 $k$ 元子集;
 
 (2) 每个 $x_i$ 都恰好在 $r$ 个 $X_j$ 之中 $(1\leqslant i\leqslant v)$.
 
-每个子集 $X_j$ 叫作是一个\emph{区组}（block）, $X$ 中元素 $x_i$ 叫作是一个\emph{品种}（variety）. 这种历史上沿用的名称来源于统计学中的试验方案设计.
+每个子集 $X_j$ 叫作是一个\emph{区组}(block), $X$ 中元素 $x_i$ 叫作是一个\emph{品种}(variety). 这种历史上沿用的名称来源于统计学中的试验方案设计.
 \end{definition}
 
 每个区组有 $k$ 个品种, $b$ 个区组共有 $bk$ 个品种, 但是每个品种在其中都出现 $r$ 次. 于是我们得到参数关系
-\begin{equation}\tag{1}
+\begin{equation}\tag{1}\label{eq:c9s5-1}
   vr=bk.
 \end{equation}
 特别当 $v=b$ 时, $k=r$, 这时称作参数为 $(v,k)$ 的对称组合构图.
@@ -24,33 +24,27 @@
 组合构图只是考虑到各种因素的均衡选择. 如果还要考虑不同因素的交互影响, 便有如下方案:
 
 \begin{definition}\label{def:ch9-6}
-一个参数为 $(b,v,k,r)$ 的组合构图叫作是不完全平衡区组设计（Balanced Incomplete Block Design, 简称作 BIBD）, 是指 $v\geqslant k\geqslant 2$, 并且对 $X$ 中任意两个不同的品种 $x_i$ 和 $x_j$, 它们均恰好同时出现在 $\lambda$ 个区组 $X_j$ 之中.
+一个参数为 $(b,v,k,r)$ 的组合构图叫作是不完全平衡区组设计(Balanced Incomplete Block Design, 简称作 BIBD), 是指 $v\geqslant k\geqslant 2$, 并且对 $X$ 中任意两个不同的品种 $x_i$ 和 $x_j$, 它们均恰好同时出现在 $\lambda$ 个区组 $X_j$ 之中.
 \end{definition}
 
 包含品种 $x_1$ 的区组共有 $r$ 个. 而对于其中每个区组, $x_1$ 都与其余 $k-1$ 个品种共处于这个区组. 另一方面, $x_1$ 与 $x_1$ 之外的 $v-1$ 个品种每个都共处于 $\lambda$ 个区组. 于是我们有
-\begin{equation}\tag{2}
+\begin{equation}\tag{2}\label{eq:c9s5-2}
   r(k-1)=\lambda(v-1).
 \end{equation}
-由 (1) 和 (2) 式可知 $b$ 和 $r$ 由参数 $v,k,\lambda$ 所决定, 所以通常对于 BIBD 只列出参数 $(v,k,\lambda)$. 当 $b=v$（从而 $k=r$）时, BIBD 也叫作是对称的, 这时 $k(k-1)=\lambda(v-1)$.
+由~\eqref{eq:c9s5-1} 和~\eqref{eq:c9s5-2} 式可知 $b$ 和 $r$ 由参数 $v,k,\lambda$ 所决定, 所以通常对于 BIBD 只列出参数 $(v,k,\lambda)$. 当 $b=v$(从而 $k=r$)时, BIBD 也叫作是对称的, 这时 $k(k-1)=\lambda(v-1)$.
 
 \begin{example}
 令 $X=\F_7=\{0,1,2,3,4,5,6\}$, $X_0=\{0,1,3\}$ 而 $X_i=\{i,1+i,3+i\}=i+X_0\ (0\leqslant i\leqslant 6)$, 即 $7$ 个区组为
-\[
-  X_0=\{0,1,3\},\ X_1=\{1,2,4\},\ X_2=\{2,3,5\},\ X_3=\{3,4,6\},
-\]
-\[
-  X_4=\{4,5,0\},\ X_5=\{5,6,1\},\ X_6=\{6,0,2\}.
-\]
+\begin{align*}
+  X_0 &= \{0,1,3\},\ X_1=\{1,2,4\},\ X_2=\{2,3,5\},\ X_3=\{3,4,6\}, \\
+  X_4 &= \{4,5,0\},\ X_5=\{5,6,1\},\ X_6=\{6,0,2\}.
+\end{align*}
 这是一个对称 BIBD, 参数为
-\[
-  b=v=7\ (\text{7 个品种, 7 个区组}),
-\]
-\[
-  k=r=3\ (\text{每区组有 3 个品种, 每品种在 3 个区组中}),
-\]
-\[
-  \lambda=1\ (\text{任意两个不同品种均恰好同时在一个区组中}).
-\]
+\begin{align*}
+  b &= v=7\ (\text{7 个品种, 7 个区组}), \\
+  k &= r=3\ (\text{每区组有 3 个品种, 每品种在 3 个区组中}), \\
+  \lambda &= 1\ (\text{任意两个不同品种均恰好同时在一个区组中}).
+\end{align*}
 \end{example}
 
 利用有限域上的仿射几何和射影几何, 可以构作出许多 BIBD. 又如: 对每个素数 $p\equiv 3\ (\mathrm{mod}\ 4)$, 取 $X=\F_p$, $X_0=\left\{a\mid 1\leqslant a\leqslant p-1,\ \left(\frac{a}{p}\right)=1\right\}$, 则可以证明
@@ -89,7 +83,7 @@
 \[
   |A|=(k-\lambda)^{v-1}(k+(v-1)\lambda)=k^2(k-\lambda)^{v-1}.
 \]
-我们以下设 $k>\lambda$（当 $k=\lambda$ 时, 由 $k(k-1)=\lambda(v-1)$ 知 $k=v$, 即 $X_i=X\ (1\leqslant i\leqslant v)$, 这是平凡的区组设计）. 于是
+我们以下设 $k>\lambda$(当 $k=\lambda$ 时, 由 $k(k-1)=\lambda(v-1)$ 知 $k=v$, 即 $X_i=X\ (1\leqslant i\leqslant v)$, 这是平凡的区组设计). 于是
 \[
   0<k^2(k-\lambda)^{v-1}=|A|=|CC^{\mathrm{T}}|=|C|^2.
 \]
@@ -122,11 +116,11 @@ $v$ 为偶数时, $(k-\lambda)$ 一定为平方数. 所以对 $(v,k,\lambda)$ �
     =M.
   \end{aligned}
 \]
-这就表明 $I_v$（$v$ 阶单位方阵）和对角阵 $M$ 是 $\C$-等价的. 根据第 $9.3$ 节可知, 对每个素数 $p$, 应当
+这就表明 $I_v$($v$ 阶单位方阵)和对角阵 $M$ 是 $\C$-等价的. 根据第 $9.3$ 节可知, 对每个素数 $p$, 应当
 \[
   \varepsilon_p(M)=\varepsilon_p(I_v)=1.
 \]
-我们现在计算 $\varepsilon_p(M)$（记 $(a,b)_p$ 为 $(a,b)$）:
+我们现在计算 $\varepsilon_p(M)$(记 $(a,b)_p$ 为 $(a,b)$):
 \[
   \begin{aligned}
     \varepsilon_p(M)&=\prod_{i=2}^{v}(k^2v,(i-1)i(k-\lambda))\\
@@ -188,11 +182,11 @@ $v$ 为偶数时, $(k-\lambda)$ 一定为平方数. 所以对 $(v,k,\lambda)$ �
 
 可以证明: 所有的线都包含同样多个点. 令 $|X_j|=n+1\ (1\leqslant j\leqslant v)$, 则每个点都恰好在 $n+1$ 条线上. 这就表明这是一个对称的 BIBD, 参数为 $k=n+1$, $\lambda=1$. 于是 $n(n+1)=\lambda(v-1)=v-1$, 所以 $v=n^2+n+1$. 这样的有限射影平面叫作是 $n$ 阶射影平面, 它是参数 $(v,k,\lambda)=(n^2+n+1,n+1,1)$ 的对称 BIBD.
 
-利用有限域可以对任何素数 $p$ 和 $m\geqslant 1$ 构作出 $p^m$ 阶射影平面. 目前也只对这样的阶构作出有限射影平面. 另一方面, 由于 $n$ 阶射影平面是 $(v,k,\lambda)=(n^2+n+1,n+1,1)$ 的对称 BIBD, 条件 (C) 表明（注意 $v=n^2+n+1$ 必为奇数）:
+利用有限域可以对任何素数 $p$ 和 $m\geqslant 1$ 构作出 $p^m$ 阶射影平面. 目前也只对这样的阶构作出有限射影平面. 另一方面, 由于 $n$ 阶射影平面是 $(v,k,\lambda)=(n^2+n+1,n+1,1)$ 的对称 BIBD, 条件 (C) 表明(注意 $v=n^2+n+1$ 必为奇数):
 
 (C$'$) 若对某个素数 $p$, $(n,-1)_p^{\frac{n(n+1)}{2}}=-1$, 则 $n$ 阶射影平面不存在.
 
-即若 $n\equiv 1,2\ (\mathrm{mod}\ 4)$, 并且对某个素数 $p$, $(n,-1)_p=-1$, 则 $n$ 阶射影平面不存在. 特别若 $p\equiv 3\ (\mathrm{mod}\ 4)$, 则 $2p$ 阶射影平面是不存在的（因为 $(2p,-1)_p=-1$）.
+即若 $n\equiv 1,2\ (\mathrm{mod}\ 4)$, 并且对某个素数 $p$, $(n,-1)_p=-1$, 则 $n$ 阶射影平面不存在. 特别若 $p\equiv 3\ (\mathrm{mod}\ 4)$, 则 $2p$ 阶射影平面是不存在的(因为 $(2p,-1)_p=-1$).
 
 由条件 (C$'$) 知阶为 $n=6,14,21,22$ 的射影平面不存在, 而 $n=2,3,4,5,7,8,9,11,13,\cdots$ 的 $n$ 阶射影平面存在. $1987$ 年, 三位数学家借助于计算机证明了 $10$ 阶射影平面不存在. $12$ 阶有限射影平面的存在性至今未解决, 人们倾向于认为: 当 $n\neq p^m$ 时, $n$ 阶射影平面均不存在.
 
@@ -217,7 +211,7 @@ $v$ 为偶数时, $(k-\lambda)$ 一定为平方数. 所以对 $(v,k,\lambda)$ �
     =\sum_{x\in Z_m^n}1=m^n.
   \end{aligned}
 \]
-当 $|F(y)|^2\ (y\in Z_m^n)$ 均相等（从而等于 $m^n$）时, 称 $f$ 为广义 bent 函数. 也就是说,
+当 $|F(y)|^2\ (y\in Z_m^n)$ 均相等(从而等于 $m^n$)时, 称 $f$ 为广义 bent 函数. 也就是说,
 
 \begin{definition}\label{def:ch9-8}
 $f\colon Z_m^n\to Z_m$ 叫作参数为 $[m,n]$ 的广义 bent 函数, 是指对每个 $y\in Z_m^n$,
@@ -226,13 +220,13 @@ $f\colon Z_m^n\to Z_m$ 叫作参数为 $[m,n]$ 的广义 bent 函数, 是指对�
 \]
 \end{definition}
 
-对于 $m=2$ 情形由 Rothaus 于 $1976$ 年提出这个概念, 叫 bent 函数. 推广到任意 $m$ 是 $1985$ 年的事情（Kumar, Scholtz, Welch, Generalized bent functions and their properties, Jour. Combinatorial Theory (A), 40(1985), 90--107）. 这种函数近年来在通信和密码方面有很多应用. 研究课题是:
+对于 $m=2$ 情形由 Rothaus 于 $1976$ 年提出这个概念, 叫 bent 函数. 推广到任意 $m$ 是 $1985$ 年的事情(Kumar, Scholtz, Welch, Generalized bent functions and their properties, Jour. Combinatorial Theory (A), 40(1985), 90--107). 这种函数近年来在通信和密码方面有很多应用. 研究课题是:
 
-(1) 对于哪些 $m$ 和 $n$, 参数为 $[m,n]$ 的广义 bent 函数是存在的？
+(1) 对于哪些 $m$ 和 $n$, 参数为 $[m,n]$ 的广义 bent 函数是存在的?
 
-(2) 如何具体构作出参数为 $[m,n]$ 的广义 bent 函数？
+(2) 如何具体构作出参数为 $[m,n]$ 的广义 bent 函数?
 
-(3) 参数为 $[m,n]$ 的广义 bent 函数共有多少个？如何分类？
+(3) 参数为 $[m,n]$ 的广义 bent 函数共有多少个? 如何分类?
 
 我们主要介绍前两个问题. 目前对于 $n$ 为偶数或者 $m\not\equiv 2\ (\mathrm{mod}\ 4)$ 的时候, 均已经具体构作出参数 $[m,n]$ 的广义 bent 函数. 剩下的情形为
 
@@ -278,7 +272,7 @@ $f\colon Z_m^n\to Z_m$ 叫作参数为 $[m,n]$ 的广义 bent 函数, 是指对�
 是参数为 $[m,n+n']$ 的广义 bent 函数.
 \end{proof}
 
-于是, 对 $m\not\equiv 2\ (\mathrm{mod}\ 4)$, 为了证明参数 $[m,n]$（对任意 $n\geqslant 1$）广义 bent 函数存在, 我们只需证明参数 $[m,1]$ 广义 bent 函数存在, 即要证存在 $f\colon Z_m\to Z_m$, 使得对每个 $y\in Z_m$,
+于是, 对 $m\not\equiv 2\ (\mathrm{mod}\ 4)$, 为了证明参数 $[m,n]$(对任意 $n\geqslant 1$)广义 bent 函数存在, 我们只需证明参数 $[m,1]$ 广义 bent 函数存在, 即要证存在 $f\colon Z_m\to Z_m$, 使得对每个 $y\in Z_m$,
 \[
   |F(y)|=\left|\sum_{x\in Z_m}\zeta_m^{f(x)-xy}\right|=\sqrt{m}.
 \]
@@ -370,7 +364,7 @@ $f\colon Z_m^n\to Z_m$ 叫作参数为 $[m,n]$ 的广义 bent 函数, 是指对�
 (4) $k=\prod_{i=1}^{l}p_i^{e_i}\cdot\prod_{j=1}^{s}p_j'^{f_j}$, $p_i\equiv 5\ (\mathrm{mod}\ 8)\ (1\leqslant i\leqslant l)$, $p_j'\equiv 1\ (\mathrm{mod}\ 8)$ 并且 $I(p_j')=2\ (1\leqslant j\leqslant s)$.
 \end{lemma}
 
-于是, 当 $k$ 满足上述条件之一时, 对每个奇数 $n$, 参数 $[2k,n]$ 的广义 bent 函数都不存在（包括 $k=1$）.
+于是, 当 $k$ 满足上述条件之一时, 对每个奇数 $n$, 参数 $[2k,n]$ 的广义 bent 函数都不存在(包括 $k=1$).
 
 下面将给出广义 bent 函数不存在的一些新结果. 我们需要作一些准备. 仍设 $k$ 为正奇数, $k\geqslant 3$, $L=\Q(\zeta_k)$, $K$ 是 $2$ 在 $L$ 中的分解域, 对应的分解群 $D$ 是由 $\sigma_2$ 生成的 $f$ 阶循环群, $f$ 是 $2$ 模 $k$ 的阶.
 
@@ -379,7 +373,7 @@ $f\colon Z_m^n\to Z_m$ 叫作参数为 $[m,n]$ 的广义 bent 函数, 是指对�
 \end{lemma}
 
 \begin{proof}
-由于 $\sigma_2$ 固定 $2$ 在 $O_L$ 中的所有素理想因子, 从 $\alpha\bar{\alpha}=2^n$ 可知 $\alpha O_L=\sigma_2(\alpha)O_L$. 所以 $\sigma_2(\alpha)=\alpha\varepsilon$, 其中 $\varepsilon\in U_L$（$O_L$ 的单位群）. 对每个 $\sigma\in G=\Gal(L/\Q)$,
+由于 $\sigma_2$ 固定 $2$ 在 $O_L$ 中的所有素理想因子, 从 $\alpha\bar{\alpha}=2^n$ 可知 $\alpha O_L=\sigma_2(\alpha)O_L$. 所以 $\sigma_2(\alpha)=\alpha\varepsilon$, 其中 $\varepsilon\in U_L$($O_L$ 的单位群). 对每个 $\sigma\in G=\Gal(L/\Q)$,
 \[
   \sigma(\alpha)\overline{\sigma(\alpha)}=\sigma(\alpha\bar{\alpha})=2^n,
   \qquad\sigma\sigma_2(\alpha)=\sigma(\alpha\varepsilon)=\sigma(\alpha)\sigma(\varepsilon).
@@ -408,7 +402,7 @@ $f\colon Z_m^n\to Z_m$ 叫作参数为 $[m,n]$ 的广义 bent 函数, 是指对�
 
 \begin{proof}
 如果存在参数为 $[2k,n]$ 的广义 bent 函数, 则对于 $L=\Q(\zeta_k)$, 存在 $\xi\in O_L$, 使得 $\xi\bar{\xi}=(2k)^n=2^np^{ln}$. $p$ 在 $L$ 中完全分歧, $p=P^{\varphi(k)}$, 其中 $P=(1-\zeta_k^i)O_L\ (p\mid i)$.
-\begin{equation}\tag{4}
+\begin{equation}\tag{4}\label{eq:c9s5-4}
   V_P(\xi)=V_P(\bar{\xi})=\frac{1}{2}V_P(\xi\bar{\xi})
   =\frac{1}{2}V_P(p^{ln})=\frac{ln}{2}\varphi(k).
 \end{equation}
@@ -416,13 +410,13 @@ $f\colon Z_m^n\to Z_m$ 叫作参数为 $[m,n]$ 的广义 bent 函数, 是指对�
 \[
   \eta=\prod_{\substack{1\leqslant i<k/2\\ p\nmid i}}(1-\zeta_k^i)^{ln}\in O_L,
 \]
-则 $\eta O_L=P^{\frac{ln\varphi(k)}{2}}$, 因此 $\alpha=\frac{\xi}{\eta}\in O_L$（由 (4) 式）, 并且
+则 $\eta O_L=P^{\frac{ln\varphi(k)}{2}}$, 因此 $\alpha=\frac{\xi}{\eta}\in O_L$(由~\eqref{eq:c9s5-4} 式), 并且
 \[
   \alpha\bar{\alpha}=\xi\bar{\xi}/\eta\bar{\eta}
   =2^np^{ln}\left(\prod_{\substack{1\leqslant i<k\\ p\nmid i}}(1-\zeta_k^i)\right)^{-ln}
   =2^n.
 \]
-由于 $p\equiv 7\ (\mathrm{mod}\ 8)$, $\left(\frac{2}{p}\right)=1$, 可知 $2$ 模 $k\ (=p^l)$ 的阶 $f$ 是奇数. 根据引理 \ref{lem:ch9-11} 即知存在 $\beta\in O_K$, 使得 $\beta\bar{\beta}=2^n$, 这里 $K$ 是 $2$ 在 $L$ 中的分解域, $[L:K]=f$ 为奇数. 记 $E=\Q(\sqrt{-p})$ 为 $L$ 的惟一的二次子域. 由于 $[L:K]$ 是奇数, 可知 $E\subseteq K$, 并且 $[K:E]=\frac{1}{2}[K:\Q]=\frac{g}{2}=s$, 而 $s$ 为奇数（因为 $s=\frac{g}{2}\mid\frac{\varphi(p^l)}{2}$, 而 $\frac{\varphi(p^l)}{2}=\frac{p-1}{2}\cdot p^{l-1}$ 是奇数）. 令 $\gamma=N_{K/E}(\beta)\in O_E$, 则
+由于 $p\equiv 7\ (\mathrm{mod}\ 8)$, $\left(\frac{2}{p}\right)=1$, 可知 $2$ 模 $k\ (=p^l)$ 的阶 $f$ 是奇数. 根据引理~\ref{lem:ch9-11} 即知存在 $\beta\in O_K$, 使得 $\beta\bar{\beta}=2^n$, 这里 $K$ 是 $2$ 在 $L$ 中的分解域, $[L:K]=f$ 为奇数. 记 $E=\Q(\sqrt{-p})$ 为 $L$ 的惟一的二次子域. 由于 $[L:K]$ 是奇数, 可知 $E\subseteq K$, 并且 $[K:E]=\frac{1}{2}[K:\Q]=\frac{g}{2}=s$, 而 $s$ 为奇数(因为 $s=\frac{g}{2}\mid\frac{\varphi(p^l)}{2}$, 而 $\frac{\varphi(p^l)}{2}=\frac{p-1}{2}\cdot p^{l-1}$ 是奇数). 令 $\gamma=N_{K/E}(\beta)\in O_E$, 则
 \[
   \gamma\bar{\gamma}=N_{K/E}(\beta\bar{\beta})=N_{K/E}(2^n)=2^{sn}.
 \]
@@ -439,7 +433,7 @@ $f\colon Z_m^n\to Z_m$ 叫作参数为 $[m,n]$ 的广义 bent 函数, 是指对�
 \]
 初等数论中已经知道: 在所有奇素数 $p<6\times 10^9$ 当中, 除了 $p=1093$ 和 $3511$ 之外, 均满足 $2^{p-1}\not\equiv 1\ (\mathrm{mod}\ p^2)$. 所以对这些素数 $p$ 我们只需计算 $g_1$, 而对所有 $l\geqslant 1$, $g_l=g_1$, 从而有相同的 $s=\frac{g}{2}$ 值.
 
-(2) 定理 \ref{thm:9.26} 中 $\lambda$ 的定义是初等的, 但是有如下的代数数论意义. 按照定义, $\lambda$ 是最小的奇整数, 使得 $x^2+py^2=2^{\lambda+2}$ 有整数解 $(x,y)=(A,B)$. 这时 $A$ 和 $B$ 必为奇数. 于是 $\delta=\frac{1}{2}(A+B\sqrt{-p})\in O_E$（$E=\Q(\sqrt{-p})$）, 并且 $\delta\bar{\delta}=2^{\lambda}$. 由 $p\equiv 7\ (\mathrm{mod}\ 8)$ 可知 $2$ 在 $E$ 中分裂, 即 $2O_E=P\overline{P}$, $P\neq\overline{P}$. 由 $\lambda$ 的极小性易知 $\delta O_E=P^{\lambda}$ 或者 $\overline{P}^{\lambda}$, 即 $P^{\lambda}$ 是主理想. 换句话说, $\lambda$ 是理想类 $[P]$ 的阶. 从而 $\lambda$ 是域 $E$ 的理想类数 $h(-p)$ 的因子. 由高斯的 genus 理论可知 $h(-p)$ 为奇数. 另一方面, $2^{\lambda+2}=A^2+PB^2>p$, 这给出下界 $\lambda>\frac{\log p}{\log 2}-2$. 特别在 $p\equiv 7\ (\mathrm{mod}\ 8)$, $p\neq 7$ 时, $\lambda\geqslant 3$. 所以当 $h(-p)$ 是素数的时候, $\lambda=h(-p)$.
+(2) 定理~\ref{thm:9.26} 中 $\lambda$ 的定义是初等的, 但是有如下的代数数论意义. 按照定义, $\lambda$ 是最小的奇整数, 使得 $x^2+py^2=2^{\lambda+2}$ 有整数解 $(x,y)=(A,B)$. 这时 $A$ 和 $B$ 必为奇数. 于是 $\delta=\frac{1}{2}(A+B\sqrt{-p})\in O_E$($E=\Q(\sqrt{-p})$), 并且 $\delta\bar{\delta}=2^{\lambda}$. 由 $p\equiv 7\ (\mathrm{mod}\ 8)$ 可知 $2$ 在 $E$ 中分裂, 即 $2O_E=P\overline{P}$, $P\neq\overline{P}$. 由 $\lambda$ 的极小性易知 $\delta O_E=P^{\lambda}$ 或者 $\overline{P}^{\lambda}$, 即 $P^{\lambda}$ 是主理想. 换句话说, $\lambda$ 是理想类 $[P]$ 的阶. 从而 $\lambda$ 是域 $E$ 的理想类数 $h(-p)$ 的因子. 由高斯的 genus 理论可知 $h(-p)$ 为奇数. 另一方面, $2^{\lambda+2}=A^2+PB^2>p$, 这给出下界 $\lambda>\frac{\log p}{\log 2}-2$. 特别在 $p\equiv 7\ (\mathrm{mod}\ 8)$, $p\neq 7$ 时, $\lambda\geqslant 3$. 所以当 $h(-p)$ 是素数的时候, $\lambda=h(-p)$.
 \end{remark}
 
 \begin{example}
@@ -459,12 +453,12 @@ $\lambda$ & 1 & 3 & 3 & 5 & 7 & 5 & 5 & 5 & 7 & 13 & 9\\
 \end{tabular}
 \end{center}
 
-其中 $g=\frac{\varphi(p)}{f}$, 而 $f$ 是 $2$ 模 $p$ 的阶. 类数 $h(-p)$ 可以查表. 而 $\lambda$ 的计算: 对 $p=199$, $\lambda\mid h(-199)=9$, 并且 $\lambda>\frac{\log 199}{\log 2}-2>3$, 于是 $\lambda=9$. 对表中其余 $p$, $h(-p)$ 为素数（或 $1$）, 于是 $\lambda=h(-p)$.
+其中 $g=\frac{\varphi(p)}{f}$, 而 $f$ 是 $2$ 模 $p$ 的阶. 类数 $h(-p)$ 可以查表. 而 $\lambda$ 的计算: 对 $p=199$, $\lambda\mid h(-199)=9$, 并且 $\lambda>\frac{\log 199}{\log 2}-2>3$, 于是 $\lambda=9$. 对表中其余 $p$, $h(-p)$ 为素数(或 $1$), 于是 $\lambda=h(-p)$.
 
-由定理 \ref{thm:9.26} 可知, 对于 $p=23,47,71,79,103,191$ 和 $199$, $s=1$, 所以若奇数 $n$ 小于 $\lambda$, 则对每个 $l\geqslant 1$ 均不存在参数 $[2p^l,n]$ 的广义 bent 函数. 对于 $p=151$, $s=5$, $\lambda=7$, 从而对所有 $l\geqslant 1$, 不存在参数 $[2\cdot 151^l,1]$ 的广义 bent 函数.
+由定理~\ref{thm:9.26} 可知, 对于 $p=23,47,71,79,103,191$ 和 $199$, $s=1$, 所以若奇数 $n$ 小于 $\lambda$, 则对每个 $l\geqslant 1$ 均不存在参数 $[2p^l,n]$ 的广义 bent 函数. 对于 $p=151$, $s=5$, $\lambda=7$, 从而对所有 $l\geqslant 1$, 不存在参数 $[2\cdot 151^l,1]$ 的广义 bent 函数.
 \end{example}
 
-由前面的注记可知定理 \ref{thm:9.26} 有以下的推论.
+由前面的注记可知定理~\ref{thm:9.26} 有以下的推论.
 
 \begin{corollary}[1]
 设 $p\equiv 7\ (\mathrm{mod}\ 8)$, $p\neq 7$, $2^{p-1}\not\equiv 1\ (\mathrm{mod}\ p^2)$, 并且 $2$ 模 $p$ 的阶为 $f=\frac{p-1}{2}$, 则当奇数 $n$ 小于 $\lambda$ 时, 对每个 $l\geqslant 1$ 均不存在参数 $[2p^l,n]$ 的广义 bent 函数.
@@ -474,4 +468,4 @@ $\lambda$ & 1 & 3 & 3 & 5 & 7 & 5 & 5 & 5 & 7 & 13 & 9\\
 设 $p\equiv 7\ (\mathrm{mod}\ 8)$, $p\neq 7$, $2^{p-1}\not\equiv 1\ (\mathrm{mod}\ p^2)$, 并且 $\Q(\sqrt{-p})$ 的类数 $h(-p)$ 为素数, $f$ 为 $2$ 模 $p$ 的阶, $s=\frac{p-1}{2f}$, 则奇数 $n$ 小于 $h(-p)/s$ 时, 对每个 $l\geqslant 1$ 均不存在参数 $[2\cdot p^l,n]$ 的广义 bent 函数.
 \end{corollary}
 
-根据同样的思想, 对于 $k=p^lq^s$（$p\equiv 3\ (\mathrm{mod}\ 4)$, $q\equiv 5\ (\mathrm{mod}\ 8)$）的某些情形, 也可证明关于广义 bent 函数不存在的新结果.
+根据同样的思想, 对于 $k=p^lq^s$($p\equiv 3\ (\mathrm{mod}\ 4)$, $q\equiv 5\ (\mathrm{mod}\ 8)$)的某些情形, 也可证明关于广义 bent 函数不存在的新结果.

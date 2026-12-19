@@ -632,18 +632,21 @@ as it follows from the following calculation
 \usetikzlibrary{decorations.pathmorphing}
 \tikzset{ivwavy/.style={decorate, decoration={snake, amplitude=0.35mm, segment length=1.1mm, post length=1.4mm}}}
 % ---- 标签用小矩阵（tikzcd 引号标签内不得直接出现 & 与 \\）----
-\newcommand\ivmTwoThree{\begin{pmatrix}-1&0&0\\0&0&1\end{pmatrix}}
-\newcommand\ivmB{\begin{pmatrix}3&-1\\0&3\end{pmatrix}}
-\newcommand\ivmC{\begin{pmatrix}0&0\\1&0\end{pmatrix}}
-\newcommand\ivmD{\begin{pmatrix}1&0\\0&v\end{pmatrix}}
-\newcommand\ivmE{\begin{pmatrix}u[1]&0\\0&1\end{pmatrix}}
-\newcommand\ivmF{\begin{pmatrix}1&0&0&0\\0&1&0&0\end{pmatrix}}
-\newcommand\ivmG{\begin{pmatrix}-\partial&0\\-u&\partial\end{pmatrix}}
-\newcommand\ivmI{\begin{pmatrix}-\partial&0\\-vu&\partial\end{pmatrix}}
-\newcommand\ivmJ{\begin{pmatrix}0&0\\1&0\\0&0\\0&1\end{pmatrix}}
-\newcommand\ivmK{\begin{pmatrix}0&1&u&0\\0&0&0&1\end{pmatrix}}
-\newcommand\ivmL{\begin{pmatrix}-\partial&0\\-v&\partial\end{pmatrix}}
-\newcommand\ivmM{\begin{pmatrix}\partial&0&0&0\\u&-\partial&0&0\\-1&0&-\partial&0\\0&-v&-vu&\partial\end{pmatrix}}
+\newcommand\ivcolP{\left(\begin{smallmatrix}0\\1\\0\end{smallmatrix}\right)}
+\newcommand\ivcolQ{\left(\begin{smallmatrix}0\\0\\1\end{smallmatrix}\right)}
+\newcommand\ivmIncl{\left(\begin{smallmatrix}0&0\\0&0\\1&0\\0&1\end{smallmatrix}\right)}
+\newcommand\ivmTwoThree{\left(\begin{smallmatrix}-1&0&0\\0&0&1\end{smallmatrix}\right)}
+\newcommand\ivmB{\left(\begin{smallmatrix}3&-1\\0&3\end{smallmatrix}\right)}
+\newcommand\ivmC{\left(\begin{smallmatrix}0&0\\1&0\end{smallmatrix}\right)}
+\newcommand\ivmD{\left(\begin{smallmatrix}1&0\\0&v\end{smallmatrix}\right)}
+\newcommand\ivmE{\left(\begin{smallmatrix}u[1]&0\\0&1\end{smallmatrix}\right)}
+\newcommand\ivmF{\left(\begin{smallmatrix}1&0&0&0\\0&1&0&0\end{smallmatrix}\right)}
+\newcommand\ivmG{\left(\begin{smallmatrix}-\partial&0\\-u&\partial\end{smallmatrix}\right)}
+\newcommand\ivmI{\left(\begin{smallmatrix}-\partial&0\\-vu&\partial\end{smallmatrix}\right)}
+\newcommand\ivmJ{\left(\begin{smallmatrix}0&0\\1&0\\0&0\\0&1\end{smallmatrix}\right)}
+\newcommand\ivmK{\left(\begin{smallmatrix}0&1&u&0\\0&0&0&1\end{smallmatrix}\right)}
+\newcommand\ivmL{\left(\begin{smallmatrix}-\partial&0\\-v&\partial\end{smallmatrix}\right)}
+\newcommand\ivmM{\left(\begin{smallmatrix}\partial&0&0&0\\u&-\partial&0&0\\-1&0&-\partial&0\\0&-v&-vu&\partial\end{smallmatrix}\right)}
 
 \section{Homotopy theory of complexes}\label{sec:I.4}
 
@@ -1057,19 +1060,19 @@ P^{\bullet} \longrightarrow \mathrm{Cyl}^{\bullet}(u)
 \]
 Consider the following diagram
 \[
-\begin{tikzcd}[row sep=3.0em]
+\begin{tikzcd}[row sep=4.2em,column sep=4em]
 P^{\bullet} \arrow[r,"u"] \arrow[d,"1"'] &
-Q^{\bullet} \arrow[r,"\binom{0}{1}"] \arrow[d,"\begin{pmatrix}0\\0\\1\end{pmatrix}"'] &
+Q^{\bullet} \arrow[r,"\binom{0}{1}"] \arrow[d,"\ivcolQ"] &
 \mathrm{Con}^{\bullet}(u) \arrow[r,"{(1,0)}"] \arrow[d,"1"'] &
 P^{\bullet}[1] \arrow[d,"1"'] \\
-P^{\bullet} \arrow[r,"\begin{pmatrix}0\\1\\0\end{pmatrix}"'] &
-\mathrm{Cyl}^{\bullet}(u) \arrow[r,"\ivmTwoThree"'] &
+P^{\bullet} \arrow[r,"\ivcolP"] &
+\mathrm{Cyl}^{\bullet}(u) \arrow[r,"\ivmTwoThree"] &
 \mathrm{Con}^{\bullet}(u) \arrow[r,"{(1,0)}"] &
 P^{\bullet}[1]
 \end{tikzcd}
 \]
 The first square is homotopy commutative, since
-$\begin{pmatrix}0\\1\\0\end{pmatrix}$ has the homotopy inverse $(0,u,1)$ and
+$\ivcolQ$ has the homotopy inverse $(0,u,1)$ and
 \[
 (0,u,1)\begin{pmatrix}0\\1\\0\end{pmatrix} = u
 \]
@@ -1355,11 +1358,11 @@ u\colon X^{\bullet} \to Y^{\bullet}, \qquad v\colon Y^{\bullet} \to Z^{\bullet}
 \]
 we can build a new triangle
 \begin{iveq}\label{eq:I.4.22}
-\begin{tikzcd}[row sep=1.8em]
+\begin{tikzcd}[row sep=2.7em,column sep=3.2em]
 {} & \mathrm{Con}^{\bullet}(v) \arrow[ddl,ivwavy,"\ivmC"'] & {} \\
 {} & {} & {} \\
-\mathrm{Con}^{\bullet}(u) \arrow[rr,"\ivmD"'] & {} &
-\mathrm{Con}^{\bullet}(vu) \arrow[uul,"\ivmE"]
+\mathrm{Con}^{\bullet}(u) \arrow[rr,"\ivmD"] & {} &
+\mathrm{Con}^{\bullet}(vu) \arrow[uul,"\ivmE"']
 \end{tikzcd}
 \end{iveq}
 \textbf{Verification\footnote{To simplify the notation we write
@@ -1368,26 +1371,26 @@ $u[1]$ causes notational inconveniences.}}
 
 We shall derive this triangle from the mapping cone triangle
 \[
-\begin{tikzcd}[row sep=1.8em]
+\begin{tikzcd}[row sep=2.7em,column sep=3.2em]
 {} & \mathrm{Con}^{\bullet}(V) \arrow[ddl,ivwavy,"\ivmF"'] & {} \\
 {} & {} & {} \\
 \ivmG\;\; \mathrm{Con}^{\bullet}(u) \arrow[rr,"{V=\ivmD}"'] & {} &
-\mathrm{Con}^{\bullet}(vu)\;\; \ivmI \arrow[uul,"\ivmJ"]
+\mathrm{Con}^{\bullet}(vu)\;\; \ivmI \arrow[uul,"\ivmIncl"']
 \end{tikzcd}
 \]
-and the following identfication $\mathrm{Con}^{\bullet}(v)$ and
+and the following identification $\mathrm{Con}^{\bullet}(v)$ and
 $\mathrm{Con}^{\bullet}(V)$
 \[
 \begin{tikzcd}[row sep=0.6em]
 \ivmL\;\; \mathrm{Con}^{\bullet}(v)
-\arrow[rr,shift left=1.0em,"\ivmJ"] & {} &
-\mathrm{Con}^{\bullet}(V) \arrow[ll,shift left=1.0em,"\ivmK"']
+\arrow[rr,shift left=.35em,"\ivmJ"] & {} &
+\mathrm{Con}^{\bullet}(V) \arrow[ll,shift left=.35em,"\ivmK"]
 \end{tikzcd}
 \quad ; \quad \ivmM
 \]
 using the explicit homotopy
 \[
-\ivmK \begin{pmatrix} 0 & 1 & u & 0 \\ 0 & 0 & 0 & 1 \end{pmatrix} -
+\begin{pmatrix}0&0\\1&0\\0&0\\0&1\end{pmatrix} \begin{pmatrix} 0 & 1 & u & 0 \\ 0 & 0 & 0 & 1 \end{pmatrix} -
 \begin{pmatrix} 1&0&0&0\\0&1&0&0\\0&0&1&0\\0&0&0&1 \end{pmatrix} =
 \begin{pmatrix} -1&0&0&0\\0&0&u&0\\0&0&-1&0\\0&0&0&0 \end{pmatrix} =
 \]
@@ -2231,7 +2234,7 @@ Z \arrow[r] \arrow[d] & 0 \\
 \]
 then there results a commutative ladder
 \begin{iveq}\label{eq:I.7.3}
-{\small\begin{tikzcd}[row sep=1.6em, column sep=1.2em]% ????74.9pt Overfull???????+???
+{\begin{tikzcd}[cells={nodes={font=\small}},row sep=1.6em, column sep=1.2em]% ????74.9pt Overfull???????+???
 \arrow[r] & R^{n}T(X) \arrow[r] \arrow[d] & R^{n}T(Y) \arrow[r]
 \arrow[d] & R^{n}T(Z) \arrow[r,"{\partial^{n}}"] \arrow[d] &
 R^{n+1}T(X) \arrow[r] \arrow[d] & R^{n+1}T(Y) \arrow[r] \arrow[d] & {}

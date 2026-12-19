@@ -1,67 +1,45 @@
-# LaTeX 书籍重排合集 / LaTeX Book Retypesetting Collection
+# 数学书籍 LaTeX 重排
 
-本仓库统一收纳各类数学教材的**高保真 LaTeX 重排版**：忠实于原书，不改动内容、不做翻译。
+本仓库收录 28 个项目。点击书名查看源码结构与编译方法，点击 PDF 阅读成品。多册讲义按册列出。
 
-This repository collects high-fidelity LaTeX retypesettings of mathematics textbooks: faithful to the originals, with content unaltered and untranslated.
+[查看中文译本](https://github.com/VesperaZephyr/latex-mathtranslation-Chinese)
 
-中文译本请见姊妹仓库 [`latex-mathtranslation-Chinese`](https://github.com/VesperaZephyr/latex-mathtranslation-Chinese)。
-Chinese translations are maintained in the companion repository [`latex-mathtranslation-Chinese`](https://github.com/VesperaZephyr/latex-mathtranslation-Chinese).
+## 书目
 
-**最终编译 PDF 随源码分发**：每本书目录内均附 `main.pdf`（早期四本按书名命名，见第一栏 PDF 链接），可直接在 GitHub 阅读或下载，无需本地编译；其余构建产物不入库。
-**Final compiled PDFs are distributed with the sources**: each book ships a `main.pdf` (four early books use their book-title filenames, see PDF links in the first column) for direct reading on GitHub.
+| 书名与项目说明 | 阅读 |
+|---|---|
+| [Complex Analysis（复分析，3rd ed.） · Lars Ahlfors](ahlfors-complex-analysis/README.md) | [PDF](ahlfors-complex-analysis/main.pdf) |
+| [Introduction to Commutative Algebra（交换代数导引） · Atiyah & Macdonald](atiyah-macdonald/README.md) | [PDF](atiyah-macdonald/main.pdf) |
+| [Classical Fourier Transforms（经典傅里叶变换） · K. Chandrasekharan](chandrasekharan-classical-fourier-transforms/README.md) | [PDF](chandrasekharan-classical-fourier-transforms/main.pdf) |
+| [Functions of One Complex Variable I · John B. Conway](conway-gtm11/README.md) | [PDF](conway-gtm11/main.pdf) |
+| [A Course in Functional Analysis（泛函分析教程，GTM 96） · John B. Conway](conway-gtm96/README.md) | [PDF](conway-gtm96/main.pdf) |
+| [Hodge Cycles, Motives, and Shimura Varieties · P. Deligne, J. S. Milne, A. Ogus & K.-y. Shih](deligne-hodge-cycles-motives-shimura/README.md) | [PDF](deligne-hodge-cycles-motives-shimura/deligne-hodge-cycles-motives-shimura.pdf) |
+| [数学分析简明教程（上册） · 邓东皋 & 尹小玲](deng-concise-mathanalysis-v1/README.md) | [PDF](deng-concise-mathanalysis-v1/main.pdf) |
+| [数学分析简明教程（下册） · 邓东皋 & 尹小玲](deng-concise-mathanalysis-v2/README.md) | [PDF](deng-concise-mathanalysis-v2/main.pdf) |
+| [代数数论 · 冯克勤](fengkeqin-algebraic-number-theory/README.md) | [PDF](fengkeqin-algebraic-number-theory/main.pdf) |
+| [Introduction to Toric Varieties · William Fulton](fulton-toric-varieties/README.md) | [PDF](fulton-toric-varieties/main.pdf) |
+| [Automorphic Forms on Adele Groups（自守形式） · Stephen S. Gelbart](gelbart-automorphic-forms/README.md) | [PDF](gelbart-automorphic-forms/main.pdf) |
+| [The Homology of Banach and Topological Algebras · A. Ya. Helemskii](helem-banach-algebra-homology/README.md) | [PDF](helem-banach-algebra-homology/main.pdf) |
+| [Cohomology of Sheaves · Birger Iversen](iversen-cohomology-of-sheaves/README.md) | [PDF](iversen-cohomology-of-sheaves/main.pdf) |
+| [Arithmetic Moduli of Elliptic Curves（椭圆曲线的算术模） · Nicholas M. Katz & Barry Mazur](katz-mazur-arithmetic-moduli-elliptic/README.md) | [PDF](katz-mazur-arithmetic-moduli-elliptic/main.pdf) |
+| [p-adic Properties of Modular Schemes and Modular Forms · Nicholas M. Katz](katz-p-adic-modular-forms/README.md) | [PDF](katz-p-adic-modular-forms/main.pdf) |
+| [数学分析试题汇总 · —](mathanalysis-exam-collection/README.md) | [PDF](mathanalysis-exam-collection/main.pdf) |
+| [Commutative Ring Theory（交换环论） · Hideyuki Matsumura](matsumura-commutative-ring-theory/README.md) | [PDF](matsumura-commutative-ring-theory/main.pdf) |
+| [Algebraic Theory of Numbers（代数数论） · Pierre Samuel](samuel-algebraic-theory-of-numbers/README.md) | [PDF](samuel-algebraic-theory-of-numbers/main.pdf) |
+| [Seminar on Complex Multiplication（复乘讨论班） · A. Borel, S. Chowla, C. S. Herz, K. Iwasawa & J.-P. Serre](seminar-on-complex-multiplication/README.md) | [PDF](seminar-on-complex-multiplication/seminar-on-complex-multiplication.pdf) |
+| [Abelian l-Adic Representations and Elliptic Curves（l进表示与椭圆曲线） · Jean-Pierre Serre](serre-abelian-l-adic/README.md) | [PDF](serre-abelian-l-adic/main.pdf) |
+| [Algebraic Topology · Edwin H. Spanier](spanier-algebraic-topology/README.md) | [PDF](spanier-algebraic-topology/spanier-algebraic-topology.pdf) |
+| [Introduction to Fourier Analysis on Euclidean Spaces（欧氏空间上的傅里叶分析） · Elias M. Stein & Guido Weiss](stein-weiss-fourier-analysis-euclidean/README.md) | [PDF](stein-weiss-fourier-analysis-euclidean/main.pdf) |
+| [Topics in Transcendental Algebraic Geometry · Phillip Griffiths (ed.)](topics-transcendental-algebraic-geometry/README.md) | [PDF](topics-transcendental-algebraic-geometry/topics-transcendental-algebraic-geometry.pdf) |
+| [Toroidal Embeddings I · G. Kempf、F. Knudsen、D. Mumford、B. Saint-Donat](toroidal-embeddings-i/README.md) | [PDF](toroidal-embeddings-i/main.pdf) |
+| [数学分析（第一册） · 徐森林 & 薛春华](xushulin-mathanalysis-v1/README.md) | [PDF](xushulin-mathanalysis-v1/main.pdf) |
+| [数学分析（第二册） · 徐森林 & 薛春华](xushulin-mathanalysis-v2/README.md) | [PDF](xushulin-mathanalysis-v2/main.pdf) |
+| [数学分析（第三册） · 徐森林、金亚东 & 薛春华](xushulin-mathanalysis-v3/README.md) | [PDF](xushulin-mathanalysis-v3/main.pdf) |
+| [Functional Analysis（泛函分析） · Kōsaku Yosida](yosida-functional-analysis/README.md) | [PDF](yosida-functional-analysis/main.pdf) |
 
-## 收录书籍 / Books
+## 本地编译
 
-| 目录 / Directory | 书名 / Title | 原作者 / Authors |
-|---|---|---|
-| [`helem-banach-algebra-homology/`](helem-banach-algebra-homology/README.md) · [PDF](helem-banach-algebra-homology/main.pdf) | The Homology of Banach and Topological Algebras | A. Ya. Helemskii |
-| [`deligne-hodge-cycles-motives-shimura/`](deligne-hodge-cycles-motives-shimura/README.md) · [PDF](deligne-hodge-cycles-motives-shimura/deligne-hodge-cycles-motives-shimura.pdf) | Hodge Cycles, Motives, and Shimura Varieties | P. Deligne, J. S. Milne, A. Ogus & K.-y. Shih |
-| [`topics-transcendental-algebraic-geometry/`](topics-transcendental-algebraic-geometry/README.md) · [PDF](topics-transcendental-algebraic-geometry/topics-transcendental-algebraic-geometry.pdf) | Topics in Transcendental Algebraic Geometry | Phillip Griffiths (ed.) |
-| [`spanier-algebraic-topology/`](spanier-algebraic-topology/README.md) · [PDF](spanier-algebraic-topology/spanier-algebraic-topology.pdf) | Algebraic Topology | Edwin H. Spanier |
-| [`atiyah-macdonald/`](atiyah-macdonald/README.md) · [PDF](atiyah-macdonald/main.pdf) | Introduction to Commutative Algebra（交换代数导引） | Atiyah & Macdonald |
-| [`yosida-functional-analysis/`](yosida-functional-analysis/README.md) · [PDF](yosida-functional-analysis/main.pdf) | Functional Analysis（泛函分析） | Kōsaku Yosida |
-| [`conway-gtm96/`](conway-gtm96/README.md) · [PDF](conway-gtm96/main.pdf) | A Course in Functional Analysis（泛函分析教程，GTM 96） | John B. Conway |
-| [`conway-gtm11/`](conway-gtm11/README.md) · [PDF](conway-gtm11/main.pdf) | Functions of One Complex Variable（单复变函数，GTM 11） | John B. Conway |
-| [`ahlfors-complex-analysis/`](ahlfors-complex-analysis/README.md) · [PDF](ahlfors-complex-analysis/main.pdf) | Complex Analysis（复分析，3rd ed.） | Lars Ahlfors |
-| [`serre-abelian-l-adic/`](serre-abelian-l-adic/README.md) · [PDF](serre-abelian-l-adic/main.pdf) | Abelian l-Adic Representations and Elliptic Curves（l进表示与椭圆曲线） | Jean-Pierre Serre |
-| [`samuel-algebraic-theory-of-numbers/`](samuel-algebraic-theory-of-numbers/README.md) · [PDF](samuel-algebraic-theory-of-numbers/main.pdf) | Algebraic Theory of Numbers（代数数论） | Pierre Samuel |
-| [`katz-mazur-arithmetic-moduli-elliptic/`](katz-mazur-arithmetic-moduli-elliptic/README.md) · [PDF](katz-mazur-arithmetic-moduli-elliptic/main.pdf) | Arithmetic Moduli of Elliptic Curves（椭圆曲线的算术模） | Nicholas M. Katz & Barry Mazur |
-| [`chandrasekharan-classical-fourier-transforms/`](chandrasekharan-classical-fourier-transforms/README.md) · [PDF](chandrasekharan-classical-fourier-transforms/main.pdf) | Classical Fourier Transforms（经典傅里叶变换） | K. Chandrasekharan |
-| [`matsumura-commutative-ring-theory/`](matsumura-commutative-ring-theory/README.md) · [PDF](matsumura-commutative-ring-theory/main.pdf) | Commutative Ring Theory（交换环论） | Hideyuki Matsumura |
-| [`gelbart-automorphic-forms/`](gelbart-automorphic-forms/README.md) · [PDF](gelbart-automorphic-forms/main.pdf) | Automorphic Forms on Adele Groups（自守形式） | Stephen S. Gelbart |
-| [`stein-weiss-fourier-analysis-euclidean/`](stein-weiss-fourier-analysis-euclidean/README.md) · [PDF](stein-weiss-fourier-analysis-euclidean/main.pdf) | Introduction to Fourier Analysis on Euclidean Spaces（欧氏空间上的傅里叶分析） | Elias M. Stein & Guido Weiss |
-| [`katz-p-adic-modular-forms/`](katz-p-adic-modular-forms/README.md) · [PDF](katz-p-adic-modular-forms/main.pdf) | p-adic Properties of Modular Schemes and Modular Forms（模概形与模形式的 p 进性质） | Nicholas M. Katz |
-| [`seminar-on-complex-multiplication/`](seminar-on-complex-multiplication/README.md) · [PDF](seminar-on-complex-multiplication/seminar-on-complex-multiplication.pdf) | Seminar on Complex Multiplication（复乘讨论班） | A. Borel, S. Chowla, C. S. Herz, K. Iwasawa & J.-P. Serre |
-| [`fengkeqin-algebraic-number-theory/`](fengkeqin-algebraic-number-theory/README.md) · [PDF](fengkeqin-algebraic-number-theory/main.pdf) | 代数数论 | 冯克勤 |
-| [`xushulin-mathanalysis-v1/`](xushulin-mathanalysis-v1/README.md) · [PDF](xushulin-mathanalysis-v1/main.pdf) | 数学分析（第一册） | 徐森林 & 薛春华 |
-| [`xushulin-mathanalysis-v2/`](xushulin-mathanalysis-v2/README.md) · [PDF](xushulin-mathanalysis-v2/main.pdf) | 数学分析（第二册） | 徐森林 & 薛春华 |
-| [`xushulin-mathanalysis-v3/`](xushulin-mathanalysis-v3/README.md) · [PDF](xushulin-mathanalysis-v3/main.pdf) | 数学分析（第三册） | 徐森林、金亚东 & 薛春华 |
-| [`deng-concise-mathanalysis-v1/`](deng-concise-mathanalysis-v1/README.md) · [PDF](deng-concise-mathanalysis-v1/main.pdf) | 数学分析简明教程（上册） | 邓东皋 & 尹小玲 |
-| [`deng-concise-mathanalysis-v2/`](deng-concise-mathanalysis-v2/README.md) · [PDF](deng-concise-mathanalysis-v2/main.pdf) | 数学分析简明教程（下册） | 邓东皋 & 尹小玲 |
-| [`iversen-cohomology-of-sheaves/`](iversen-cohomology-of-sheaves/README.md) · [PDF](iversen-cohomology-of-sheaves/main.pdf) | Cohomology of Sheaves（层上同调，Universitext） | Birger Iversen |
-| [`mathanalysis-exam-collection/`](mathanalysis-exam-collection/README.md) · [PDF](mathanalysis-exam-collection/main.pdf) | 数学分析试题汇总 | — |
-
-## 目录结构 / Structure
-
-每本书一个独立子目录，各自包含 `main.tex` 与章节源文件，可独立编译。
-
-Each book lives in its own subdirectory containing its own `main.tex` and chapter sources, and compiles independently.
-
-```
-latex-remake/
-├── README.md          # 本文件 / this file
-├── .gitignore         # 统一忽略构建产物与工程文件
-└── <book-slug>/       # 每本书一个子目录 / one subdirectory per book
-    ├── README.md      # 该书说明 / per-book notes
-    ├── main.tex
-    └── chapter*.tex
-```
-
-## 编译 / Build
-
-进入对应子目录，按该书的 `README` 说明编译（通常为 XeLaTeX）。
-
-Enter the book's subdirectory and follow its `README` (usually XeLaTeX).
+下载整本书的目录，保留子目录结构。多数项目使用 XeLaTeX。若涉及书目或索引，请按该书说明运行 Biber、MakeIndex 或 texindy，再次编译以更新目录和交叉引用。
 
 ## 支持作者 / Support the Authors
 
@@ -92,3 +70,4 @@ If this collection helps your study or research, you may consider a small donati
 各书源码沿用其原项目许可证（如 CC BY-NC-SA 4.0）。详见各子目录。
 
 Source code is licensed per the original project (e.g., CC BY-NC-SA 4.0). See each subdirectory.
+
