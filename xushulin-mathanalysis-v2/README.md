@@ -1,5 +1,21 @@
 # 数学分析（第二册）
 
+[PDF](main.pdf) · [返回书目](../README.md)
+
+## 书目信息与内容简介
+
+| 项目 | 书目信息 |
+|---|---|
+| 书名 | 数学分析（第二册） |
+| 作者或编者 | 徐森林、薛春华 |
+| 出版社或来源 | 清华大学出版社 |
+| 版次与年份 | 2006 年版 |
+| 丛书或卷次 | 未列丛书 |
+| ISBN | 978-7-302-13141-0 |
+| 印次 | 未注明 |
+
+从欧氏空间中的极限过渡到多元微分学和重积分。曲线、曲面积分与外微分形式将几种积分公式放到统一的框架中。
+
 *LaTeX 重排版* — 高保真重排 / high-fidelity LaTeX retypeset
 
 本目录是 **latex-remake（LaTeX 书籍重排合集）** 的一个子项目。
@@ -123,4 +139,3 @@ Full license text: see the `LICENSE` file in this directory.
 
 - Sincere thanks to **徐森林 & 薛春华** for writing *数学分析（第二册）*.
 - Thanks to all mathematics enthusiasts who contributed to this sub-project.
-

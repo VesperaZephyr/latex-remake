@@ -1,5 +1,21 @@
 # 数学分析（第三册）
 
+[PDF](main.pdf) · [返回书目](../README.md)
+
+## 书目信息与内容简介
+
+| 项目 | 书目信息 |
+|---|---|
+| 书名 | 数学分析（第三册） |
+| 作者或编者 | 徐森林、金亚东、薛春华 |
+| 出版社或来源 | 清华大学出版社 |
+| 版次与年份 | 2007 年版 |
+| 丛书或卷次 | 未列丛书 |
+| ISBN | 978-7-302-14572-1 |
+| 印次 | 未注明 |
+
+围绕极限与其他运算能否交换，讨论函数项级数、幂级数和含参变量积分，并以多项式逼近与 Fourier 分析研究函数表示。
+
 *LaTeX 重排版* — 高保真重排 / high-fidelity LaTeX retypeset
 
 本目录是 **latex-remake（LaTeX 书籍重排合集）** 的一个子项目。
@@ -122,4 +138,3 @@ Full license text: see the `LICENSE` file in this directory.
 
 - Sincere thanks to **徐森林、金亚东、薛春华** for writing *数学分析（第三册）*.
 - Thanks to all mathematics enthusiasts who contributed to this sub-project.
-

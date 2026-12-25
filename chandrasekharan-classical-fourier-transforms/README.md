@@ -1,4 +1,21 @@
-# Classical Fourier Transforms（经典傅里叶变换）
+# Classical Fourier Transforms
+
+[PDF](main.pdf) · [返回书目](../README.md)
+
+## 书目信息与内容简介
+
+| 项目 | 书目信息 |
+|---|---|
+| 书名 | Classical Fourier Transforms |
+| 作者或编者 | K. Chandrasekharan |
+| 出版社或来源 | Springer-Verlag |
+| 版次与年份 | 1989 年初版 |
+| 丛书或卷次 | Universitext |
+| ISBN | 978-3-540-50248-7 |
+| 印次 | 未注明 |
+| 书目来源 | [查看版本信息](https://doi.org/10.1007/978-3-642-74029-9) |
+
+从具体函数的变换和反演公式切入，讨论 Fourier 变换如何作用于不同函数空间，并用求和公式联系连续积分与离散级数。
 
 *LaTeX 重排版* — 高保真重排 / high-fidelity LaTeX retypeset
 
@@ -129,4 +146,3 @@ Full license text: see the `LICENSE` file in this directory.
 
 - Sincere thanks to **Komaravolu Chandrasekharan** for writing *Classical Fourier Transforms*.
 - Thanks to all mathematics enthusiasts who contributed to this sub-project.
-

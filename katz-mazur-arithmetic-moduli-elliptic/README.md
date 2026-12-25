@@ -1,4 +1,20 @@
-# Arithmetic Moduli of Elliptic Curves（椭圆曲线的算术模）
+# Arithmetic Moduli of Elliptic Curves
+
+[PDF](main.pdf) · [返回书目](../README.md)
+
+## 书目信息与内容简介
+
+| 项目 | 书目信息 |
+|---|---|
+| 书名 | Arithmetic Moduli of Elliptic Curves |
+| 作者或编者 | Nicholas M. Katz、Barry Mazur |
+| 出版社或来源 | Princeton University Press |
+| 版次与年份 | 1985 年版 |
+| 丛书或卷次 | Annals of Mathematics Studies 108 |
+| ISBN | 0-691-08349-5（精装）、0-691-08352-5（平装） |
+| 印次 | 未注明 |
+
+研究带层结构的椭圆曲线族及其模问题。重点在于当剩余特征整除层数时，怎样定义层结构并描述相应模曲线的特殊纤维。
 
 *LaTeX 重排版* — 高保真重排 / high-fidelity LaTeX retypeset
 
@@ -125,4 +141,3 @@ Full license text: see the `LICENSE` file in this directory.
 
 - Sincere thanks to **Nicholas M. Katz & Barry Mazur** for writing *Arithmetic Moduli of Elliptic Curves*.
 - Thanks to all mathematics enthusiasts who contributed to this sub-project.
-

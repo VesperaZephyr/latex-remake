@@ -1,4 +1,20 @@
-# Abelian l-Adic Representations and Elliptic Curves（l进表示与椭圆曲线）
+# Abelian ℓ-Adic Representations and Elliptic Curves
+
+[PDF](main.pdf) · [返回书目](../README.md)
+
+## 书目信息与内容简介
+
+| 项目 | 书目信息 |
+|---|---|
+| 书名 | Abelian ℓ-Adic Representations and Elliptic Curves |
+| 作者或编者 | Jean-Pierre Serre |
+| 出版社或来源 | A K Peters |
+| 版次与年份 | 1998 年增订本，初版于 1968 年 |
+| 丛书或卷次 | Research Notes in Mathematics 7 |
+| ISBN | 1-56881-077-6 |
+| 印次 | 未注明 |
+
+先用类域论描述阿贝尔 ℓ 进表示，再考察椭圆曲线挠点上的 Galois 作用。复乘与非复乘情形的对照揭示了表示像的差异。
 
 *LaTeX 重排版* — 高保真重排 / high-fidelity LaTeX retypeset
 
@@ -126,4 +142,3 @@ Full license text: see the `LICENSE` file in this directory.
 
 - Sincere thanks to **Jean-Pierre Serre** for writing *Abelian l-Adic Representations and Elliptic Curves*.
 - Thanks to all mathematics enthusiasts who contributed to this sub-project.
-

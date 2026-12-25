@@ -1,4 +1,21 @@
-# Commutative Ring Theory（交换环论）
+# Commutative Ring Theory
+
+[PDF](main.pdf) · [返回书目](../README.md)
+
+## 书目信息与内容简介
+
+| 项目 | 书目信息 |
+|---|---|
+| 书名 | Commutative Ring Theory |
+| 作者或编者 | Hideyuki Matsumura，M. Reid 英译 |
+| 出版社或来源 | Cambridge University Press |
+| 版次与年份 | 1986 年英译初版，1989 年修订平装版 |
+| 丛书或卷次 | Cambridge Studies in Advanced Mathematics 8 |
+| ISBN | 978-0-521-36764-6 |
+| 印次 | 2006 年第 9 次印刷，2008 年数字印刷 |
+| 书目来源 | [查看版本信息](https://assets.cambridge.org/97805213/67646/copyright/9780521367646_copyright_info.pdf) |
+
+以 Noether 环及其局部性质为主线，联系平坦性、维数、深度和正则序列。通过完备化与形式纤维考察局部环的结构。
 
 *LaTeX 重排版* — 高保真重排 / high-fidelity LaTeX retypeset
 
@@ -181,4 +198,3 @@ Full license text: see the `LICENSE` file in this directory.
 
 - Sincere thanks to **Hideyuki Matsumura** for writing *Commutative Ring Theory*.
 - Thanks to all mathematics enthusiasts who contributed to this sub-project.
-

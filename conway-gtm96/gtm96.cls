@@ -17,13 +17,13 @@
 \geometry{
   paperwidth  = 155mm,
   paperheight = 235mm,
-  inner       = 21mm,
-  outer       = 20mm,
-  top         = 22mm,
-  bottom      = 22mm,
-  headheight  = 14pt,
-  headsep     = 14pt,
-  footskip    = 20pt,
+  inner       = 18mm,
+  outer       = 18mm,
+  top         = 20mm,
+  bottom      = 15mm,
+  headheight  = 13pt,
+  headsep     = 15pt,
+  footskip    = 18pt,
   heightrounded
 }
 
@@ -49,6 +49,16 @@
 \RequirePackage{amssymb}
 \RequirePackage{microtype}
 \RequirePackage{bm}
+% Body density calibrated against the line-length/leading ratio of the printed pages.
+\renewcommand\normalsize{%
+  \@setfontsize\normalsize{10.5pt}{12.4pt}%
+  \abovedisplayskip 7pt plus 2pt minus 3pt%
+  \belowdisplayskip 7pt plus 2pt minus 3pt%
+  \abovedisplayshortskip 2pt plus 2pt%
+  \belowdisplayshortskip 5pt plus 2pt minus 2pt%
+  \let\@listi\@listI}
+\DeclareMathSizes{10.5}{10.5}{7.5}{5.5}
+\AtBeginDocument{\normalsize\setlength{\parindent}{12pt}\emergencystretch=2.5em\tolerance=1000\raggedbottom}
 
 % ------------------------------------------------------------------------------
 % 3. Graphics, Colors, and Cover Assets
@@ -60,7 +70,7 @@
 \RequirePackage{tikz-cd}
 \RequirePackage{fontspec}
 
-\definecolor{gtmyellow}{RGB}{245, 247, 23}
+\definecolor{gtmyellow}{RGB}{255, 222, 64}
 \definecolor{springerblue}{RGB}{30, 32, 50}
 
 \newfontfamily{\gtmtitlefont}{texgyreheros}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold, ItalicFont=*-italic, BoldItalicFont=*-bolditalic]
@@ -87,31 +97,32 @@
 \global\long\def\numberline#1{\hb@xt@ 2.6em{#1\ttl@idot\hfil}\leftprotrusion}
 \endgroup
 
-% Chapter formatting (Chapter I / <Title>, centered)
+% Printed GTM: flush-left uppercase chapter label and large title;
+% the chapter text begins low on the opening leaf.
 \renewcommand{\thechapter}{\Roman{chapter}}
 \titleformat{\chapter}[display]
-  {\centering\normalfont}
-  {\large\itshape\chaptertitlename\ \thechapter}
-  {4pt}
-  {\Large\bfseries}
-\titlespacing*{\chapter}{0pt}{18pt}{24pt}
+  {\normalfont\raggedright}
+  {\fontsize{12.5}{15}\selectfont\bfseries\MakeUppercase{\chaptertitlename}\ \thechapter}
+  {10pt}
+  {\fontsize{19}{23}\selectfont}
+\titlespacing*{\chapter}{0pt}{-23pt}{174pt}
 
 % Unnumbered chapter formatting (Preface, Bibliography, List of Symbols, Index: flush left, bold)
 \titleformat{name=\chapter,numberless}[hang]
-  {\normalfont\Large\bfseries}
+  {\normalfont\fontsize{19}{23}\selectfont}
   {}
   {0pt}
   {}
-\titlespacing*{name=\chapter,numberless}{0pt}{18pt}{24pt}
+\titlespacing*{name=\chapter,numberless}{0pt}{-23pt}{168pt}
 
 % Section formatting (§1. <Title>, bold section sign & bold italic title)
 \renewcommand{\thesection}{\arabic{section}}
 \titleformat{\section}
-  {\normalfont\normalsize\bfseries\itshape}
+  {\normalfont\fontsize{14}{17}\selectfont\raggedright}
   {\S\thesection.}
   {0.5em}
   {}
-\titlespacing*{\section}{0pt}{16pt plus 4pt minus 2pt}{6pt plus 2pt}
+\titlespacing*{\section}{0pt}{19pt plus 2pt minus 2pt}{8pt plus 2pt}
 
 % Unnumbered subsections
 \titleformat{name=\subsection,numberless}
@@ -131,21 +142,27 @@
 \renewcommand{\footrulewidth}{0pt}
 
 % Even pages: [folio] ... [Chapter Title]
-\fancyhead[LE]{\small\thepage}
-\fancyhead[RE]{\small\nouppercase{\leftmark}}
+\fancyhead[LE]{\normalsize\thepage}
+\fancyhead[RE]{\gtmheader{\leftmark}}
 
 % Odd pages: [Section Title] ... [folio]
-\fancyhead[LO]{\small\nouppercase{\rightmark}}
-\fancyhead[RO]{\small\thepage}
+\newsavebox{\gtmheaderbox}
+\newcommand{\gtmheader}[1]{%
+  \sbox{\gtmheaderbox}{\normalsize\nouppercase{#1}}%
+  \ifdim\wd\gtmheaderbox>.89\textwidth
+    \resizebox{.89\textwidth}{!}{\usebox{\gtmheaderbox}}%
+  \else \usebox{\gtmheaderbox}\fi}
+\fancyhead[LO]{\gtmheader{\rightmark}}
+\fancyhead[RO]{\normalsize\thepage}
 
 \fancypagestyle{plain}{%
   \fancyhf{}%
   \renewcommand{\headrulewidth}{0pt}%
-  \fancyfoot[C]{\small\thepage}%
+  % As in the source, chapter openings have no printed folio.%
 }
 
-\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
-\renewcommand{\sectionmark}[1]{\markright{#1}}
+\renewcommand{\chaptermark}[1]{\markboth{\thechapter.\enspace #1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\S\thesection.\enspace #1}}
 
 % ------------------------------------------------------------------------------
 % 6. Unified Numbering Scheme for Theorems, Definitions & Equations
@@ -167,7 +184,7 @@
   {\bfseries}% Theorem head font
   {.}% Punctuation after theorem head
   {0.5em}% Space after theorem head
-  {\thmnumber{#2 }\thmname{\if\relax\detokenize{#3}\relax#1\else#3\fi}}% Head spec: e.g. "2.7 Theorem." or "3.7 Cantor's Theorem."
+  {\thmnumber{#2.\enspace}\thmname{\if\relax\detokenize{#3}\relax#1\else#3\fi}}% Head spec: e.g. "2.7 Theorem." or "3.7 Cantor's Theorem."
 
 % "s.i Definition." (bold head with dot), body upright
 \newtheoremstyle{gtmdefinition}%
@@ -178,7 +195,7 @@
   {\bfseries}% Theorem head font
   {.}% Punctuation after theorem head
   {0.5em}% Space after theorem head
-  {\thmnumber{#2 }\thmname{\if\relax\detokenize{#3}\relax#1\else#3\fi}}% Head spec: e.g. "2.5 Definition."
+  {\thmnumber{#2.\enspace}\thmname{\if\relax\detokenize{#3}\relax#1\else#3\fi}}% Head spec: e.g. "2.5 Definition."
 
 \theoremstyle{gtmplain}
 \newtheorem{theorem}[gtmitem]{Theorem}
@@ -202,7 +219,7 @@
 \newtheorem*{remark*}{Remark}
 
 % Unlabelled numbered statement / item (e.g. 1.7 Let S be any set...)
-\newcommand{\gtmitem}{\refstepcounter{gtmitem}\par\medskip\noindent\textbf{\thegtmitem}\enspace}
+\newcommand{\gtmitem}{\refstepcounter{gtmitem}\par\medskip\noindent\textbf{\thegtmitem.}\enspace}
 
 % Displayed equation tagged with gtmitem
 % Authentic Springer Conway GTM style: bold tag flush left without parentheses in display, but in text referenced with parentheses (e.g. (4.4))
@@ -244,7 +261,7 @@
 
 % Proof environment with solid square QED
 \renewenvironment{proof}[1][Proof]{\par\pushQED{\qed}\normalfont\topsep6\p@\@plus4\p@\relax
-  \trivlist\item[\hskip\labelsep\itshape #1.]\ignorespaces
+  \trivlist\item[\hskip\labelsep\scshape #1.]\ignorespaces
 }{%
   \popQED\endtrivlist\@endpefalse
 }
@@ -252,9 +269,11 @@
 
 % Exercises environment
 \RequirePackage[shortlabels]{enumitem}
+\setlist[enumerate,1]{leftmargin=1.6em,labelsep=.5em,align=left,
+  topsep=3pt,partopsep=0pt,parsep=0pt,itemsep=1pt}
 \newenvironment{exercises}[1][Exercises]{%
-  \par\vspace{16pt plus 4pt minus 2pt}%
-  \noindent{\normalfont\normalsize\bfseries #1}\par\vspace{6pt}%
+  \par\vspace{21pt plus 2pt minus 2pt}%
+  \noindent{\normalfont\fontsize{12}{14}\selectfont\bfseries #1}\par\vspace{6pt}%
   \begin{enumerate}[label=\arabic*., ref=\arabic*, leftmargin=*, itemsep=4pt, topsep=2pt, parsep=0pt]%
 }{%
   \end{enumerate}%
@@ -298,7 +317,7 @@
   \begingroup
   \setlength{\parindent}{0pt}%
   \emergencystretch=1.5em
-  \setlength{\parskip}{2.5pt}%
+  \setlength{\parskip}{0.3pt}%
 }{%
   \par
   \endgroup
@@ -308,7 +327,7 @@
 \RequirePackage{multicol}
 \newenvironment{gtmindex}{%
   \par
-  \begin{multicols}{2}
+  \fontsize{9.5}{11.3}\selectfont\begin{multicols}{2}
   \setlength{\parindent}{0pt}%
   \setlength{\parskip}{0pt}%
   \emergencystretch=1.5em
@@ -341,6 +360,7 @@
 % ------------------------------------------------------------------------------
 % 8. Authentic GTM Cover Command (\makegtmcover)
 % ------------------------------------------------------------------------------
+\RequirePackage{emptypage}
 \newcommand{\makegtmcover}{%
   \hypersetup{pageanchor=false}%
   \begin{titlepage}
@@ -356,43 +376,42 @@
 
     % 3. Top Masthead: High-res authentic GTM "Graduate Texts in Mathematics"
     \node[anchor=south west, inner sep=0pt] at ($(splitLeft) + (6mm, 4.5mm)$) {
-      \includegraphics[width=143mm, height=58mm, keepaspectratio]{assets/gtm_masthead_clean.png}
+      \includegraphics[width=143mm, height=58mm, keepaspectratio]{assets/gtm_masthead_warm.png}
     };
 
     % 4. Yellow field contents
     % Author
-    \node[anchor=north west, inner sep=0pt] at ($(splitLeft) + (20mm, -16mm)$) {
-      {\gtmtitlefont\bfseries\fontsize{18}{22}\selectfont\color{black} John B. Conway}
+    \node[anchor=north west, inner sep=0pt] at ($(splitLeft) + (32mm, -16mm)$) {
+      {\gtmtitlefont\bfseries\fontsize{24}{28}\selectfont\color{black} John B. Conway}
     };
 
     % Book Title
-    \node[anchor=north west, inner sep=0pt] at ($(splitLeft) + (20mm, -33mm)$) {
+    \node[anchor=north west, inner sep=0pt] at ($(splitLeft) + (32mm, -39mm)$) {
       \begin{minipage}{115mm}
         \linespread{0.92}\selectfont
-        {\gtmtitlefont\bfseries\fontsize{26}{30}\selectfont\color{black}
+        {\gtmtitlefont\bfseries\fontsize{32}{36}\selectfont\color{black}
         A Course in\\[10pt]
-        Functional Analysis}
+        Functional\\[10pt] Analysis}
       \end{minipage}
     };
 
     % Edition
-    \node[anchor=north west, inner sep=0pt] at ($(splitLeft) + (20mm, -85mm)$) {
-      {\gtmtitlefont\bfseries\fontsize{15}{18}\selectfont\color{black} Second Edition}
+    \node[anchor=north west, inner sep=0pt] at ($(splitLeft) + (32mm, -90mm)$) {
+      {\gtmtitlefont\bfseries\fontsize{17}{20}\selectfont\color{black} Second Edition}
     };
 
     % 5. Bottom Logo & Publisher
     % Springer Knight Logo
-    \node[anchor=south west, inner sep=0pt] (logo) at ($(current page.south west) + (20mm, 18mm)$) {
-      \includegraphics[width=1.35cm, keepaspectratio]{assets/springer_logo_transparent.png}
+    \node[anchor=south west, inner sep=0pt] (logo) at ($(current page.south west) + (24mm, 9mm)$) {
+      \includegraphics[width=1.0cm, keepaspectratio]{assets/original-front-knight.png}
     };
 
     % Publisher Text
     \node[anchor=south west, inner sep=0pt] at ($(logo.south east) + (4mm, 1.5mm)$) {
       \begin{minipage}{90mm}
         \linespread{1.08}\selectfont
-        {\gtmtitlefont\bfseries\fontsize{10.5}{13.5}\selectfont\color{black}
-        Springer-Verlag\\[1.5pt]
-        New York\enspace Heidelberg\enspace Berlin}
+        {\rmfamily\bfseries\fontsize{15}{17}\selectfont\color{black}
+        Springer}
       \end{minipage}
     };
   \end{tikzpicture}

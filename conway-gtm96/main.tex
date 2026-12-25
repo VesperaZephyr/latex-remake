@@ -21,10 +21,39 @@
 \input{frontmatter/frontmatter}
 
 \cleardoublepage
+\begingroup
+% Match the four printed contents leaves while retaining live page numbers.
+\raggedbottom\emergencystretch=2em\relax
+\makeatletter
+% Printed contents use plain white space instead of dot leaders,
+% with chapter title and number aligned to the same left edge.
+\def\@dotsep{1000}
+\patchcmd{\l@chapter}{\setlength\@tempdima{1.5em}}{\setlength\@tempdima{0pt}}{}{}
+\patchcmd{\l@chapter}{\vskip 1.0em \@plus\p@}{\vskip .65em \@plus\p@}{}{}
+\renewcommand*\l@section{\@dottedtocline{1}{.45em}{2.6em}}
+\makeatother
+\let\GTMcontentsline\contentsline
+\renewcommand{\contentsline}[4]{%
+  \ifstrequal{#4}{section.3.3}{\clearpage}{}%
+  \ifstrequal{#4}{chapter.7}{\clearpage\linespread{0.96}\selectfont}{}%
+  \ifstrequal{#4}{chapter.11}{\clearpage\linespread{1}\selectfont}{}%
+  \ifstrequal{#1}{section}{%
+    \def\numberline##1{\makebox[2.6em][l]{\S##1.}}%
+  }{%
+    \def\numberline##1{\ifstrequal{##1}{A}{APPENDIX}{\ifstrequal{##1}{B}{APPENDIX}{\ifstrequal{##1}{C}{APPENDIX}{CHAPTER}}}~##1\newline}%
+  }%
+  \def\GTMprefix##1.##2\relax{\def\GTMkind{##1}}%
+  \GTMprefix#4.\relax
+  \ifboolexpr{test {\ifstrequal{#4}{appendix.A}} or test {\ifdefstring{\GTMkind}{chapter}}}%
+    {\GTMcontentsline{#1}{#2}{}{#4}}%
+    {\GTMcontentsline{#1}{#2}{#3}{#4}}%
+}
 \tableofcontents
+\endgroup
 
 % ------------------------------- Main Matter ----------------------------------
 \mainmatter
+\makeatletter\@openrightfalse\makeatother
 
 % Chapters will be included here:
 \input{chapters/ch01}
@@ -50,5 +79,6 @@
 \input{backmatter/bibliography}
 \input{backmatter/symbols}
 \input{backmatter/index}
+\input{backmatter/backcover}
 
 \end{document}

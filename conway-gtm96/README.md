@@ -1,4 +1,22 @@
-# A Course in Functional Analysis（泛函分析教程，GTM 96）
+# A Course in Functional Analysis
+
+[PDF](main.pdf) · [返回书目](../README.md)
+
+## 书目信息与内容简介
+
+| 项目 | 书目信息 |
+|---|---|
+| 书名 | A Course in Functional Analysis |
+| 作者或编者 | John B. Conway |
+| 出版社或来源 | Springer-Verlag |
+| 版次与年份 | 1990 年第 2 版 |
+| 丛书或卷次 | Graduate Texts in Mathematics (GTM) 96 |
+| ISBN | 0-387-97245-5 |
+| 印次 | 1997 年第 4 次印刷，含勘误 |
+
+从 Hilbert 空间中的正交投影出发，逐步转向 Banach 空间的对偶性和弱拓扑。后半部以算子谱、函数演算和算子代数为主线，解释正规算子的谱分解。
+
+本次收录 2026 年 12 月 23 日原书版式修订稿，共 411 页。
 
 *LaTeX 高保真重排版 / high-fidelity LaTeX retypeset* — John B. Conway, 2nd Edition, Graduate Texts in Mathematics Vol. 96
 

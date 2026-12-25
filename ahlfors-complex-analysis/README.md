@@ -1,4 +1,20 @@
-# Complex Analysis (3rd ed.)（复分析（第 3 版））
+# Complex Analysis: An Introduction to the Theory of Analytic Functions of One Complex Variable
+
+[PDF](main.pdf) · [返回书目](../README.md)
+
+## 书目信息与内容简介
+
+| 项目 | 书目信息 |
+|---|---|
+| 书名 | Complex Analysis: An Introduction to the Theory of Analytic Functions of One Complex Variable |
+| 作者或编者 | Lars V. Ahlfors |
+| 出版社或来源 | McGraw-Hill |
+| 版次与年份 | 1979 年第 3 版 |
+| 丛书或卷次 | International Series in Pure and Applied Mathematics |
+| ISBN | 0-07-000657-1 |
+| 印次 | 未注明 |
+
+从复可微性与保角性出发，经 Cauchy 积分公式建立解析函数的局部理论。留数、解析延拓和共形映射把局部计算与区域的整体形状联系起来。
 
 *LaTeX 重排版* — 高保真重排 / high-fidelity LaTeX retypeset
 
@@ -123,4 +139,3 @@ Full license text: see the `LICENSE` file in this directory.
 
 - Sincere thanks to **Lars Ahlfors** for writing *Complex Analysis (3rd ed.)*.
 - Thanks to all mathematics enthusiasts who contributed to this sub-project.
-

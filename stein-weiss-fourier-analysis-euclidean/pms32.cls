@@ -35,7 +35,7 @@
   outer=0.72in,
   top=1.05in,
   bottom=1.10in,
-  headheight=13pt,
+  headheight=23pt,
   headsep=15pt,
   footskip=22pt,
   heightrounded
@@ -146,16 +146,18 @@
 % ---------- titles ----------
 \RequirePackage{titlesec}
 \renewcommand{\chaptername}{CHAPTER}
-\renewcommand{\contentsname}{CONTENTS}
+\renewcommand{\contentsname}{Contents}
 \titleformat{\chapter}[display]
   {\normalfont\large\filcenter}
   {\filcenter CHAPTER \thechapter}
   {1.5ex}
-  {\large}
+  {\Large\itshape}
+\titleformat{name=\chapter,numberless}[display]
+  {\normalfont\Large\filcenter}{}{0pt}{}
 \titlespacing*{\chapter}{0pt}{0pt}{2.5ex}
 
 \titleformat{\section}
-  {\normalfont\bfseries\filcenter}
+  {\normalfont\bfseries\itshape\filcenter}
   {\thesection.}{0.5em}{}
 \titlespacing*{\section}{0pt}{2.2ex plus .6ex minus .2ex}{1.2ex plus .3ex}
 
@@ -169,6 +171,7 @@
   \begin{center}\bfseries Bibliographical Notes\end{center}\vspace{0.5ex}}
 
 % ---------- running heads ----------
+\RequirePackage{emptypage}
 \RequirePackage{fancyhdr}
 \pagestyle{fancy}
 \fancyhf{}
@@ -178,7 +181,7 @@
 \fancyhead[OC]{\small\MakeUppercase{\rightmark}}
 \fancyhead[LE,RO]{\small\thepage}
 \renewcommand{\headrulewidth}{0pt}
-\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
 
 % ---------- paragraph shape ----------
 \setlength{\parindent}{10pt}
@@ -200,7 +203,7 @@
 \makeindex[columns=2,intoc=true,title={Index}]
 
 % ---------- bibliography (biblatex / biber, mandatory) ----------
-\RequirePackage[backend=biber,style=alphabetic,sorting=nyt,
+\RequirePackage[backend=biber,style=numeric,sorting=none,
   hyperref=auto,backref=true,backrefstyle=three]{biblatex}
 
 % ---------- hyperlinks & bookmarks ----------
@@ -228,4 +231,13 @@
 % helper: footnote-style raised marker used in the original for notes
 \newcommand{\note}[1]{$^{#1}$}
 
+\hypersetup{pdftitle={Introduction to Fourier Analysis on Euclidean Spaces},pdfauthor={Elias M. Stein and Guido Weiss},pdflang=en-US}
+% Keep a statement heading with the first lines of its text.
+\RequirePackage{needspace}
+\newcommand{\swstatementspace}{\par\Needspace{3.3\baselineskip}}
+\BeforeBeginEnvironment{theorem}{\swstatementspace}
+\BeforeBeginEnvironment{corollary}{\swstatementspace}
+\BeforeBeginEnvironment{lemma}{\swstatementspace}
+\BeforeBeginEnvironment{proposition}{\swstatementspace}
+\BeforeBeginEnvironment{proof}{\swstatementspace}
 \endinput

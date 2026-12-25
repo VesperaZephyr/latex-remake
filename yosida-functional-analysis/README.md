@@ -1,4 +1,21 @@
-# Functional Analysis（泛函分析）
+# Functional Analysis
+
+[PDF](main.pdf) · [返回书目](../README.md)
+
+## 书目信息与内容简介
+
+| 项目 | 书目信息 |
+|---|---|
+| 书名 | Functional Analysis |
+| 作者或编者 | Kôsaku Yosida |
+| 出版社或来源 | Springer-Verlag |
+| 版次与年份 | 1980 年第 6 版 |
+| 丛书或卷次 | Grundlehren der mathematischen Wissenschaften 123，重印收入 Classics in Mathematics |
+| ISBN | 978-3-540-58654-8 |
+| 印次 | 1995 年重印 |
+| 书目来源 | [查看版本信息](https://doi.org/10.1007/978-3-642-61859-8) |
+
+从赋范空间与局部凸空间的基本定理出发，深入研究无界算子、谱理论和强连续半群，说明如何用算子方法解演化方程。
 
 *LaTeX 重排版* — 高保真重排 / high-fidelity LaTeX retypeset
 
@@ -122,4 +139,3 @@ Full license text: see the `LICENSE` file in this directory.
 
 - Sincere thanks to **Kōsaku Yosida** for writing *Functional Analysis*.
 - Thanks to all mathematics enthusiasts who contributed to this sub-project.
-

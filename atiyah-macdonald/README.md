@@ -1,4 +1,20 @@
-# Introduction to Commutative Algebra（交换代数导引）
+# Introduction to Commutative Algebra
+
+[PDF](main.pdf) · [返回书目](../README.md)
+
+## 书目信息与内容简介
+
+| 项目 | 书目信息 |
+|---|---|
+| 书名 | Introduction to Commutative Algebra |
+| 作者或编者 | M. F. Atiyah、I. G. Macdonald |
+| 出版社或来源 | Addison-Wesley |
+| 版次与年份 | 1969 年初版 |
+| 丛书或卷次 | Addison-Wesley Series in Mathematics |
+| ISBN | 0-201-00361-9 |
+| 印次 | 未注明 |
+
+以素理想和局部化为起点，研究模、整扩张、准素分解和完备化。书中的习题承接正文，逐步引出赋值环和维数理论。
 
 *LaTeX 重排版* — 高保真重排 / high-fidelity LaTeX retypeset
 
@@ -140,4 +156,3 @@ Full license text: see the `LICENSE` file in this directory.
 
 - Sincere thanks to **M. F. Atiyah & I. G. Macdonald** for writing *Introduction to Commutative Algebra*.
 - Thanks to all mathematics enthusiasts who contributed to this sub-project.
-

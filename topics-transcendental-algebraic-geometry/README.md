@@ -1,5 +1,21 @@
 # Topics in Transcendental Algebraic Geometry
 
+[PDF](topics-transcendental-algebraic-geometry.pdf) · [返回书目](../README.md)
+
+## 书目信息与内容简介
+
+| 项目 | 书目信息 |
+|---|---|
+| 书名 | Topics in Transcendental Algebraic Geometry |
+| 作者或编者 | Phillip Griffiths 主编 |
+| 出版社或来源 | Princeton University Press |
+| 版次与年份 | 1984 年版 |
+| 丛书或卷次 | Annals of Mathematics Studies 106 |
+| ISBN | 0-691-08335-5（精装）、0-691-08339-8（平装） |
+| 印次 | 未注明 |
+
+各篇从复代数簇的周期积分和 Hodge 结构出发，讨论这些数据在簇的变形中如何变化，以及能从周期映射恢复哪些几何信息。
+
 *LaTeX 高保真重排版 / high-fidelity LaTeX retypeset* — ed. Phillip Griffiths, Annals of Mathematics Studies No. 106, Princeton University Press, 1984
 
 本目录是 **latex-remake（LaTeX 书籍重排合集）** 的一个子项目，对 *Topics in Transcendental Algebraic Geometry*（AM-106）作 LaTeX 高保真重排。全书前置页 i–viii、半标题页 1–2 与第 I–XVII 章正文 3–316 页均逐页对照原书校订；数学变量用斜体，集合隶属统一为 ∈ / ∉，原印异文照录并在审阅记录中说明。无翻译，不改动正文、公式、编号与引用。

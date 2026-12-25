@@ -1,4 +1,21 @@
-# Seminar on Complex Multiplication（复乘讨论班）
+# Seminar on Complex Multiplication
+
+[PDF](seminar-on-complex-multiplication.pdf) · [返回书目](../README.md)
+
+## 书目信息与内容简介
+
+| 项目 | 书目信息 |
+|---|---|
+| 书名 | Seminar on Complex Multiplication |
+| 作者或编者 | A. Borel、S. Chowla、C. S. Herz、K. Iwasawa、J.-P. Serre |
+| 出版社或来源 | Springer-Verlag |
+| 版次与年份 | 1966 年版，源自 1957–1958 年讨论班 |
+| 丛书或卷次 | Lecture Notes in Mathematics (LNM) 21 |
+| ISBN | 978-3-540-03604-3 |
+| 印次 | 未注明 |
+| 书目来源 | [查看版本信息](https://doi.org/10.1007/BFb0091550) |
+
+从椭圆函数的周期格和额外自同态出发，讨论具有复乘的椭圆曲线如何产生虚二次域的阿贝尔扩张。
 
 *LaTeX 高保真重排 / high-fidelity LaTeX retypeset* — A. Borel, S. Chowla, C. S. Herz, K. Iwasawa & J.-P. Serre, Lecture Notes in Mathematics 21, Springer-Verlag (1966)
 

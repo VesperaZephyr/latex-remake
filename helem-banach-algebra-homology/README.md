@@ -1,5 +1,21 @@
 # The Homology of Banach and Topological Algebras
 
+[PDF](main.pdf) · [返回书目](../README.md)
+
+## 书目信息与内容简介
+
+| 项目 | 书目信息 |
+|---|---|
+| 书名 | The Homology of Banach and Topological Algebras |
+| 作者或编者 | A. Ya. Helemskii |
+| 出版社或来源 | Kluwer Academic Publishers |
+| 版次与年份 | 1989 年英译本 |
+| 丛书或卷次 | Mathematics and Its Applications · Soviet Series 41 |
+| ISBN | 978-94-010-7560-2 |
+| 印次 | 精装初版的平装重印本 |
+
+在拓扑模范畴中重新考察正合性、投射模和张量积，构造连续同调与上同调，并用它们研究 Banach 代数的可和性及同调维数。
+
 原作者：A. Ya. Helemskii。1989 年英文版 LaTeX 重排源码。
 
 ## 源码结构

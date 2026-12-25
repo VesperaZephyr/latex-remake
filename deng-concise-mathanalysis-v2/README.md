@@ -1,5 +1,22 @@
 # 数学分析简明教程（下册）
 
+[PDF](main.pdf) · [返回书目](../README.md)
+
+## 书目信息与内容简介
+
+| 项目 | 书目信息 |
+|---|---|
+| 书名 | 数学分析简明教程（下册） |
+| 作者或编者 | 邓东皋、尹小玲 |
+| 出版社或来源 | 高等教育出版社 |
+| 版次与年份 | 第 2 版 |
+| 丛书或卷次 | 普通高等教育“十一五”国家级规划教材 |
+| ISBN | 978-7-04-019954-3 |
+| 印次 | 未注明 |
+| 书目来源 | [查看版本信息](https://xuanshu.hep.com.cn/front/book/findBookDetails?bookId=59cc853bba9eb884cf81748c) |
+
+由数项级数和广义积分过渡到函数项级数，讨论何时可以逐项求导或积分。幂级数与 Fourier 级数给出两种不同的函数展开方法。
+
 *LaTeX 重排版* — 高保真重排 / high-fidelity LaTeX retypeset
 
 本目录是 **latex-remake（LaTeX 书籍重排合集）** 的一个子项目。
@@ -123,4 +140,3 @@ Full license text: see the `LICENSE` file in this directory.
 
 - Sincere thanks to **邓东皋 & 尹小玲** for writing *数学分析简明教程（下册）*.
 - Thanks to all mathematics enthusiasts who contributed to this sub-project.
-

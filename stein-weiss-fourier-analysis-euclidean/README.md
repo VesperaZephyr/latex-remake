@@ -1,4 +1,20 @@
-# Introduction to Fourier Analysis on Euclidean Spaces（欧氏空间上的傅里叶分析）
+# Introduction to Fourier Analysis on Euclidean Spaces
+
+[PDF](main.pdf) · [返回书目](../README.md)
+
+## 书目信息与内容简介
+
+| 项目 | 书目信息 |
+|---|---|
+| 书名 | Introduction to Fourier Analysis on Euclidean Spaces |
+| 作者或编者 | Elias M. Stein、Guido Weiss |
+| 出版社或来源 | Princeton University Press |
+| 版次与年份 | 1971 年初版 |
+| 丛书或卷次 | Princeton Mathematical Series (PMS) 32 |
+| ISBN | 978-0-691-08078-9 |
+| 印次 | 1975 年第 2 印修订，1990 年第 6 印 |
+
+以调和函数的边界值为线索，讨论 Hardy 空间、Fourier 变换的对称性及算子插值，继而研究奇异积分和多重 Fourier 级数。
 
 *LaTeX 重排版* — 高保真重排 / high-fidelity LaTeX retypeset
 
@@ -130,4 +146,3 @@ Full license text: see the `LICENSE` file in this directory.
 
 - Sincere thanks to **Elias M. Stein & Guido Weiss** for writing *Introduction to Fourier Analysis on Euclidean Spaces*.
 - Thanks to all mathematics enthusiasts who contributed to this sub-project.
-

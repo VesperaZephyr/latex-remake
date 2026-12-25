@@ -1,4 +1,20 @@
-# Algebraic Theory of Numbers（代数数论）
+# Algebraic Theory of Numbers
+
+[PDF](main.pdf) · [返回书目](../README.md)
+
+## 书目信息与内容简介
+
+| 项目 | 书目信息 |
+|---|---|
+| 书名 | Algebraic Theory of Numbers |
+| 作者或编者 | Pierre Samuel，Allan J. Silberger 英译 |
+| 出版社或来源 | Hermann，巴黎 |
+| 版次与年份 | 1970 年英译本 |
+| 丛书或卷次 | 未列丛书 |
+| ISBN | 未核实此版书号 |
+| 印次 | 未注明 |
+
+由二次域中的算术现象引出整闭性与 Dedekind 环，建立理想分解理论，再用格点方法证明理想类群的有限性并研究单位群。
 
 *LaTeX 重排版* — 高保真重排 / high-fidelity LaTeX retypeset
 
@@ -120,4 +136,3 @@ Full license text: see the `LICENSE` file in this directory.
 
 - Sincere thanks to **Pierre Samuel** for writing *Algebraic Theory of Numbers*.
 - Thanks to all mathematics enthusiasts who contributed to this sub-project.
-

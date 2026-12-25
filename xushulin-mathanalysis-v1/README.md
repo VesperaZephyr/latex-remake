@@ -1,5 +1,21 @@
 # 数学分析（第一册）
 
+[PDF](main.pdf) · [返回书目](../README.md)
+
+## 书目信息与内容简介
+
+| 项目 | 书目信息 |
+|---|---|
+| 书名 | 数学分析（第一册） |
+| 作者或编者 | 徐森林、薛春华 |
+| 出版社或来源 | 清华大学出版社 |
+| 版次与年份 | 2005 年版 |
+| 丛书或卷次 | 未列丛书 |
+| ISBN | 7-302-11746-2 |
+| 印次 | 未注明 |
+
+由数列极限进入函数的连续性与可微性，通过中值定理和 Taylor 公式研究近似与误差，最后建立 Riemann 积分理论。
+
 *LaTeX 重排版* — 高保真重排 / high-fidelity LaTeX retypeset
 
 本目录是 **latex-remake（LaTeX 书籍重排合集）** 的一个子项目。
@@ -122,4 +138,3 @@ Full license text: see the `LICENSE` file in this directory.
 
 - Sincere thanks to **徐森林 & 薛春华** for writing *数学分析（第一册）*.
 - Thanks to all mathematics enthusiasts who contributed to this sub-project.
-

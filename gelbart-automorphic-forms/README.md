@@ -1,4 +1,21 @@
-# Automorphic Forms on Adele Groups（自守形式）
+# Automorphic Forms on Adele Groups
+
+[PDF](main.pdf) · [返回书目](../README.md)
+
+## 书目信息与内容简介
+
+| 项目 | 书目信息 |
+|---|---|
+| 书名 | Automorphic Forms on Adele Groups |
+| 作者或编者 | Stephen S. Gelbart |
+| 出版社或来源 | Princeton University Press |
+| 版次与年份 | 1975 年版 |
+| 丛书或卷次 | Annals of Mathematics Studies 83 |
+| ISBN | 9780691081564 |
+| 印次 | 未注明 |
+| 书目来源 | [查看版本信息](https://press.princeton.edu/books/paperback/9780691081564/automorphic-forms-on-adele-groups) |
+
+从经典模形式过渡到 GL₂ 的阿代尔表示。通过分解局部表示和研究 Whittaker 模型，说明 Hecke 特征值怎样进入整体 L 函数。
 
 *LaTeX 重排版* — 高保真重排 / high-fidelity LaTeX retypeset
 
@@ -132,4 +149,3 @@ Full license text: see the `LICENSE` file in this directory.
 
 - Sincere thanks to **Stephen S. Gelbart** for writing *Automorphic Forms on Adele Groups*.
 - Thanks to all mathematics enthusiasts who contributed to this sub-project.
-
